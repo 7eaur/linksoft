@@ -119,7 +119,7 @@
                                                 <td>
                                                     <h6 class="mb-0 {{ $transaction->trx_type == '+' ? 'text-success' : 'text-danger' }}">{{ $transaction->trx_type . currencyPosition($transaction->amount_in_base) }}</h6>
                                                 </td>
-                                                <td> @lang($transaction->remarks)</td>
+                                                <td> {{ $transaction->localizedRemarks() }}</td>
                                                 <td>{{ dateTime($transaction->created_at, 'd M Y h:i A') }}</td>
                                             </tr>
                                         @empty

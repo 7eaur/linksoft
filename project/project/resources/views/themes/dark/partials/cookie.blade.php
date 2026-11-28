@@ -5,7 +5,7 @@
             @lang(basicControl()->cookie_heading)
         </h4>
         <p>
-            @lang(\Illuminate\Support\Str::limit(basicControl()->cookie_description, 180))
+            {{ \Illuminate\Support\Str::limit(__(basicControl()->cookie_description ?? ''), 180) }}
             @lang('By continuing to use our website, you agree to our')
             <a class="cookieSeemoreButton" href="{{ url('/cookie-policy') }}">@lang(basicControl()->cookie_button)</a>
         </p>

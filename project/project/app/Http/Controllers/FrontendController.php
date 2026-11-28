@@ -41,7 +41,7 @@ class FrontendController extends Controller
             abort(404);
         }
         try {
-            $pageDetails = PageDetail::with(['page'])
+            $pageDetails = PageDetail::with(['page', 'language'])
                 ->whereHas('page', function ($query) use ($slug, $selectedTheme) {
                     $query->where(['slug' => $slug, 'template_name' => $selectedTheme]);
                 })->first();
@@ -58,7 +58,7 @@ class FrontendController extends Controller
                     getFile(optional($pageDetails->page)->breadcrumb_image_driver, optional($pageDetails->page)->breadcrumb_image) : null,
             ];
 
-            $sectionsData = $this->getSectionsData($pageDetails->sections, $pageDetails->content, $selectedTheme);
+            $sectionsData = $this->getSectionsData($pageDetails->sections, $pageDetails->content, $selectedTheme, $pageDetails->language);
             return view("themes.{$selectedTheme}.page", compact('sectionsData', 'pageSeo'));
         } catch (\Exception $exception) {
 

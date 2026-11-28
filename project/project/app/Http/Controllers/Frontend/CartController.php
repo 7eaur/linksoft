@@ -92,7 +92,7 @@ class CartController extends Controller
             session()->put('cart', $cart);
             return response()->json(['status' => true]);
         }
-        return response()->json(['status' => false, 'message', __('Something went wrong')]);
+        return response()->json(['status' => false, 'message' => __('Something went wrong')]);
     }
 
     public function remove(Request $request)
@@ -105,7 +105,7 @@ class CartController extends Controller
                 return response()->json(['status' => true]);
             }
         }
-        return response()->json(['status' => false, 'message', __('Something went wrong')]);
+        return response()->json(['status' => false, 'message' => __('Something went wrong')]);
     }
 
     public function cartCount()

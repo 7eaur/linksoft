@@ -104,7 +104,7 @@ class CardController extends Controller
         $service = CardService::where('status', 1)->find($request->serviceId);
 
         if (!$service) {
-            return response()->json(['status' => false, 'message' => 'Service not found']);
+            return response()->json(['status' => false, 'message' => __('Service not found')]);
         }
 
         DB::beginTransaction();
@@ -120,7 +120,7 @@ class CardController extends Controller
             return response()->json(['status' => true, 'route' => route('card.user.order', ['utr' => $order->utr])]);
         } catch (\Exception $e) {
             DB::rollBack();
-            return response()->json(['status' => false, 'message' => 'Something went wrong']);
+            return response()->json(['status' => false, 'message' => __('Something went wrong')]);
         }
     }
 

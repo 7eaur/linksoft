@@ -2348,5 +2348,11 @@
     "Images MAX  10MB ALLOW!": "الحد الأقصى لحجم الملف 10 ميغابايت.",
     "Only png, jpg, jpeg, pdf images are allowed": "الصيغ المسموح بها هي PNG وJPG وJPEG وPDF.",
     "Maximum 5 images can be uploaded": "يمكنك إرفاق خمسة ملفات كحد أقصى.",
-    "Dashboard appearance": "مظهر لوحة الحساب"
+    "Dashboard appearance": "مظهر لوحة الحساب",
+    "Payment for :order via :method": "دفع طلب :order عبر :method",
+    "Order Refund For Card": "استرداد مبلغ طلب البطاقة",
+    "Add Balance to wallet": "إضافة رصيد إلى المحفظة",
+    "Deduction Balance from wallet": "خصم رصيد من المحفظة",
+    "You have sufficient balance to order": "رصيد المحفظة غير كافٍ لإتمام الطلب.",
+    "Order Refund For TopUp": "استرداد مبلغ طلب الشحن"
 }

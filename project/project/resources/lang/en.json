@@ -2348,5 +2348,11 @@
     "Images MAX  10MB ALLOW!": "Images MAX  10MB ALLOW!",
     "Only png, jpg, jpeg, pdf images are allowed": "Only png, jpg, jpeg, pdf images are allowed",
     "Maximum 5 images can be uploaded": "Maximum 5 images can be uploaded",
-    "Dashboard appearance": "Dashboard appearance"
+    "Dashboard appearance": "Dashboard appearance",
+    "Payment for :order via :method": "Payment for :order via :method",
+    "Order Refund For Card": "Card order refund",
+    "Add Balance to wallet": "Wallet balance added",
+    "Deduction Balance from wallet": "Wallet balance deducted",
+    "You have sufficient balance to order": "Your wallet balance is insufficient to place this order.",
+    "Order Refund For TopUp": "Top-up order refund"
 }

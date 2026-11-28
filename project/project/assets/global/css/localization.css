@@ -219,3 +219,24 @@ html[dir="rtl"].admin-locale #header .navbar-nav-wrap-content-end {
 
     .dashboard-locale #dashboard-theme-panel.active { visibility: visible; }
 }
+
+.localized-document {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+    text-align: start;
+}
+
+.localized-document :is(ol, ul) {
+    padding-inline-start: 1.5rem;
+    padding-inline-end: 0;
+}
+
+.localized-document :is(img, iframe, video) {
+    max-inline-size: 100%;
+}
+
+.localized-document pre {
+    max-inline-size: 100%;
+    overflow-x: auto;
+}

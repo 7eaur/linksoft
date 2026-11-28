@@ -65,7 +65,7 @@
                                             @endif
                                         </td>
                                         <td data-label="@lang('Remark')">
-                                            <span>{{$log->remarks}}</span>
+                                            <span>{{ $log->localizedRemarks() }}</span>
                                         </td>
                                         <td data-label="@lang('Date')">
                                             <span>{{dateTime($log->created_at,basicControl()->date_time_format)}}</span>
