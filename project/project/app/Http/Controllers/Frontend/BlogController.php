@@ -48,8 +48,9 @@ class BlogController extends Controller
         return view(template() . 'blog', $data);
     }
 
-    public function blogDetails(Request $request, $slug)
+    public function blogDetails(Request $request, $slug = null)
     {
+        abort_if(!$slug, 404);
         $data['pageSeo']['page_title'] = 'Blog Details';
         $data['blogDetails'] = BlogDetails::with('blog')
             ->whereHas('blog', function ($query) use($slug) {
