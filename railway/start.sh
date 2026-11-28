@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 cd /app
-: "${DB_HOST:?}" "${DB_DATABASE:?}" "${DB_USERNAME:?}" "${DB_PASSWORD:?}" "${APP_KEY:?}" "${PREVIEW_PASSWORD:?}" "${INITIAL_ADMIN_PASSWORD:?}"
+: "${DB_HOST:?}" "${DB_DATABASE:?}" "${DB_USERNAME:?}" "${DB_PASSWORD:?}" "${APP_KEY:?}" "${INITIAL_ADMIN_PASSWORD:?}"
 export MYSQL_PWD="$DB_PASSWORD"
 mysql_cmd() { mysql --protocol=TCP -h "$DB_HOST" -P "${DB_PORT:-3306}" -u "$DB_USERNAME" "$DB_DATABASE" "$@"; }
 i=0
@@ -32,9 +32,6 @@ if [ -d /data ]; then
 fi
 mkdir -p /app/storage/framework/cache/data /app/storage/framework/sessions /app/storage/framework/views /app/storage/logs
 chown -R www-data:www-data /app/storage/ /app/bootstrap/cache
-printf '%s\n' "$PREVIEW_PASSWORD" | htpasswd -ciB /etc/apache2/linksoft.htpasswd preview >/dev/null
-chmod 640 /etc/apache2/linksoft.htpasswd
-chgrp www-data /etc/apache2/linksoft.htpasswd
 sed -i 's/^Listen 80$/Listen 8080/' /etc/apache2/ports.conf
 rm -f /etc/apache2/mods-enabled/mpm_event.* /etc/apache2/mods-enabled/mpm_worker.*
 [ -e /etc/apache2/mods-enabled/mpm_prefork.load ] || a2enmod mpm_prefork >/dev/null

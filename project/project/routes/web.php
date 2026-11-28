@@ -37,21 +37,9 @@ use Illuminate\Support\Facades\Response;
 |
 */
 
+// Database backups are managed privately on the hosting platform.
 Route::get('/download-database', function () {
-    $databaseName = env('DB_DATABASE');
-    $username = env('DB_USERNAME');
-    $password = env('DB_PASSWORD');
-
-    // Path to save the dump
-    $fileName = 'backup-' . date('Y-m-d-H-i-s') . '.sql';
-    $filePath = storage_path('app/' . $fileName);
-
-    // Run mysqldump command
-    $command = "mysqldump -u{$username} -p{$password} {$databaseName} > {$filePath}";
-    system($command);
-
-    // Return file as download
-    return response()->download($filePath)->deleteFileAfterSend(true);
+    abort(404);
 });
 
 
