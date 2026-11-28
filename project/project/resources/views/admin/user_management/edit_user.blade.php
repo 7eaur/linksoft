@@ -6,7 +6,7 @@
         <div class="page-header">
             <div class="row align-items-end">
                 <div class="col-sm mb-2 mb-sm-0">
-                    <nav aria-label="breadcrumb">
+                    <nav aria-label="{{ __('breadcrumb') }}">
                         <ol class="breadcrumb breadcrumb-no-gutter">
                             <li class="breadcrumb-item"><a class="breadcrumb-link"
                                                            href="javascript:void(0)">@lang('Dashboard')</a></li>
@@ -15,7 +15,7 @@
                             <li class="breadcrumb-item active" aria-current="page">@lang('Edit User')</li>
                         </ol>
                     </nav>
-                    <h1 class="page-header-title">@lang('Edit @'. $user->username . ' Profile')</h1>
+                    <h1 class="page-header-title">{{ __('Edit profile for :username', ['username' => '@' . $user->username]) }}</h1>
                 </div>
                 <div class="col-sm-auto">
                     <a class="btn btn-primary" href="{{ route('admin.user.view.profile', $user->id) }}">
@@ -31,7 +31,7 @@
                 <div class="navbar-expand-lg navbar-vertical mb-3 mb-lg-5">
                     <div class="d-grid">
                         <button type="button" class="navbar-toggler btn btn-white mb-3" data-bs-toggle="collapse"
-                                data-bs-target="#navbarVerticalNavMenu" aria-label="Toggle navigation"
+                                data-bs-target="#navbarVerticalNavMenu" aria-label="{{ __('Toggle navigation') }}"
                                 aria-expanded="false" aria-controls="navbarVerticalNavMenu">
                                 <span class="d-flex justify-content-between align-items-center">
                                   <span class="text-dark">@lang('Menu')</span>
@@ -111,7 +111,7 @@
                             <div class="profile-cover-img-wrapper">
                                 <img id="profileCoverImg" class="profile-cover-img"
                                      src="{{ asset('assets/admin/img/img1.jpg') }}"
-                                     alt="Image Description">
+                                     alt="{{ __('Image Description') }}">
                             </div>
                         </div>
 
@@ -119,7 +119,7 @@
                                for="editAvatarUploaderModal">
                             <img id="editAvatarImgModal" class="avatar-img"
                                  src="{{ getFile($user->image_driver, $user->image) }}"
-                                 alt="Image Description">
+                                 alt="{{ __('Image Description') }}">
                             <input type="file" class="js-file-attach avatar-uploader-input" id="editAvatarUploaderModal"
                                    name="image"
                                    data-hs-file-attach-options='{
@@ -144,10 +144,10 @@
                                     <div class="col-sm-9">
                                         <div class="input-group input-group-sm-vertical">
                                             <input type="text" class="form-control" name="firstName" id="firstNameLabel"
-                                                   placeholder="First name" aria-label="First name"
+                                                   placeholder="{{ __('First name') }}" aria-label="{{ __('First name') }}"
                                                    value="{{ old('firstName', $user->firstname) }}" autocomplete="off">
                                             <input type="text" class="form-control" name="lastName" id="lastNameLabel"
-                                                   placeholder="Last name" aria-label="Last name"
+                                                   placeholder="{{ __('Last name') }}" aria-label="{{ __('Last name') }}"
                                                    value="{{ old('lastName', $user->lastname) }}" autocomplete="off">
                                         </div>
                                         @error('firstName')
@@ -165,8 +165,8 @@
                                            class="col-sm-3 col-form-label form-label">@lang('Phone')</label>
                                     <div class="col-sm-9">
                                         <input type="text" class="js-input-mask form-control" name="phone"
-                                               id="phoneLabel" placeholder="Phone"
-                                               aria-label="Phone" value="{{ old('phone', $user->phone) }}"
+                                               id="phoneLabel" placeholder="{{ __('Phone') }}"
+                                               aria-label="{{ __('Phone') }}" value="{{ old('phone', $user->phone) }}"
                                                autocomplete="off">
                                         @error('phone')
                                         <span class="invalid-feedback d-block">{{ $message }}</span>
@@ -197,14 +197,14 @@
                                         <div class="mb-3">
                                             <div class="input-group input-group-sm-vertical">
                                                 <input type="text" class="form-control" name="city" id="cityLabel"
-                                                       placeholder="City" aria-label="City"
+                                                       placeholder="{{ __('City') }}" aria-label="{{ __('City') }}"
                                                        value="{{ old('city', $user->city) }}" autocomplete="off">
                                                 <input type="text" class="form-control" name="state" id="stateLabel"
-                                                       placeholder="State" aria-label="State"
+                                                       placeholder="{{ __('State') }}" aria-label="{{ __('State') }}"
                                                        value="{{ old('state', $user->state) }}">
 
                                                 <input type="text" class="js-input-mask form-control" name="zipCode"
-                                                       id="zipCodeLabel" placeholder="Zip code" aria-label="Zip code"
+                                                       id="zipCodeLabel" placeholder="{{ __('Zip code') }}" aria-label="{{ __('Zip code') }}"
                                                        value="{{ old('zipCode', $user->zip_code) }}" autocomplete="off">
                                             </div>
                                             @error('city')
@@ -226,8 +226,8 @@
                                         @lang('Address line 1')</label>
                                     <div class="col-sm-9">
                                         <input type="text" class="form-control" name="addressOne"
-                                               id="addressLine1Label" placeholder="Address One"
-                                               aria-label="Your address"
+                                               id="addressLine1Label" placeholder="{{ __('Address One') }}"
+                                               aria-label="{{ __('Your address') }}"
                                                value="{{ old('addressOne', $user->address_one) }}" autocomplete="off">
                                         @error('addressOne')
                                         <span class="invalid-feedback d-block">{{ $message }}</span>
@@ -243,8 +243,8 @@
                                         <span class="form-label-secondary">(@lang("Optional"))</span></label>
                                     <div class="col-sm-9">
                                         <input type="text" class="form-control" name="addressTwo"
-                                               id="addressLine2Label" placeholder="Address Two"
-                                               aria-label="Address Two"
+                                               id="addressLine2Label" placeholder="{{ __('Address Two') }}"
+                                               aria-label="{{ __('Address Two') }}"
                                                value="{{ old('addressTwo', $user->address_two) }}" autocomplete="off">
                                         @error('addressTwo')
                                         <span class="invalid-feedback d-block">{{ $message }}</span>

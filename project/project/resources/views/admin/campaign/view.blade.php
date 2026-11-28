@@ -5,7 +5,7 @@
         <div class="page-header">
             <div class="row align-items-end">
                 <div class="col-sm">
-                    <nav aria-label="breadcrumb">
+                    <nav aria-label="{{ __('breadcrumb') }}">
                         <ol class="breadcrumb breadcrumb-no-gutter">
                             <li class="breadcrumb-item"><a class="breadcrumb-link"
                                                            href="javascript:void(0)">@lang('Dashboard')</a></li>
@@ -44,7 +44,7 @@
                                     <div class="input-group mb-3 custom">
                                         <input type="text" id="filter_date_range" name="date"
                                                class="js-flatpickr form-control"
-                                               placeholder="Select dates"
+                                               placeholder="{{ __('Select dates') }}"
                                                aria-describedby="flatpickr_filter_date_range">
                                         <span class="input-group-text"
                                               id="flatpickr_filter_date_range">
@@ -204,7 +204,7 @@
                 <!-- Header -->
                 <div class="modal-close">
                     <button type="button" class="btn btn-ghost-secondary btn-icon btn-sm" data-bs-dismiss="modal"
-                            aria-label="Close">
+                            aria-label="{{ __('Close') }}">
                         <i class="bi-x-lg"></i>
                     </button>
                 </div>
@@ -220,11 +220,11 @@
                     <div class="d-flex">
                         <div class="flex-shrink-0">
                             <img class="avatar avatar-xl avatar-4x3"
-                                 src="{{asset('assets/admin/dark-oc-looking-for-answers.svg')}}" alt="Image Description"
+                                 src="{{asset('assets/admin/dark-oc-looking-for-answers.svg')}}" alt="{{ __('Image Description') }}"
                                  data-hs-theme-appearance="default">
                             <img class="avatar avatar-xl avatar-4x3"
                                  src="{{asset('assets/admin/light-oc-looking-for-answers.svg')}}"
-                                 alt="Image Description" data-hs-theme-appearance="dark">
+                                 alt="{{ __('Image Description') }}" data-hs-theme-appearance="dark">
                         </div>
 
                         <div class="flex-grow-1 ms-4">
@@ -238,7 +238,7 @@
 
                 <!-- Footer -->
                 <div class="modal-footer justify-content-center">
-                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal" aria-label="Close">Continue
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal" aria-label="{{ __('Close') }}">{{ __('Continue') }}
                     </button>
                 </div>
                 <!-- End Footer -->
@@ -360,7 +360,7 @@
             offerTopUps.forEach((obj) => {
                 show += `<tr>
                                 <th>
-                                    <img class="avatar" src="${obj.image_path}" alt="Image Description">
+                                    <img class="avatar" src="${obj.image_path}" alt="{{ __('Image Description') }}">
                                 </th>
                                 <th class="table-column-ps-0">
                                     <input type="text" value="${obj.name}" class="form-control" readonly style="min-width: 12rem;">
@@ -376,8 +376,8 @@
                                 </th>
                                 <th class="table-column-ps-0">
                                     <select class="form-select" name="topup_discount_type[${obj.id}]" style="min-width: 6rem;">
-                                         <option value="flat" ${obj.discount_type === 'flat' ? 'selected' : ''}>Flat</option>
-                                         <option value="percentage" ${obj.discount_type === 'percentage' ? 'selected' : ''}>Percentage</option>
+                                         <option value="flat" ${obj.discount_type === 'flat' ? 'selected' : ''}>{{ __('Flat') }}</option>
+                                         <option value="percentage" ${obj.discount_type === 'percentage' ? 'selected' : ''}>{{ __('Percentage') }}</option>
                                     </select>
                                 </th>
                                 <th class="table-column-ps-0">
@@ -397,7 +397,7 @@
             offerCards.forEach((obj) => {
                 show += `<tr>
                                 <th>
-                                    <img class="avatar" src="${obj.image_path}" alt="Image Description">
+                                    <img class="avatar" src="${obj.image_path}" alt="{{ __('Image Description') }}">
                                 </th>
                                 <th class="table-column-ps-0">
                                     <input type="text" value="${obj.name}" class="form-control" readonly style="min-width: 12rem;">
@@ -413,8 +413,8 @@
                                 </th>
                                 <th class="table-column-ps-0">
                                     <select class="form-select" name="card_discount_type[${obj.id}]" style="min-width: 6rem;">
-                                         <option value="flat" ${obj.discount_type === 'flat' ? 'selected' : ''}>Flat</option>
-                                         <option value="percentage" ${obj.discount_type === 'percentage' ? 'selected' : ''}>Percentage</option>
+                                         <option value="flat" ${obj.discount_type === 'flat' ? 'selected' : ''}>{{ __('Flat') }}</option>
+                                         <option value="percentage" ${obj.discount_type === 'percentage' ? 'selected' : ''}>{{ __('Percentage') }}</option>
                                     </select>
                                 </th>
                                 <th class="table-column-ps-0">

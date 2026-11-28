@@ -10,6 +10,8 @@ class ContentDetails extends Model
 {
     use HasFactory, Translatable;
 
+    protected string $translationParentKey = 'content_id';
+
     public $fillable = ['content_id', 'language_id', 'description'];
 
     public $casts = ['description' => "object"];

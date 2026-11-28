@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ session('rtl', app()->getLocale() === 'ar') ? 'rtl' : 'ltr' }}" class="{{ session('rtl', app()->getLocale() === 'ar') ? 'rtl' : '' }} admin-locale">
 <head>
     <!-- Required Meta Tags Always Come First -->
     <meta charset="utf-8">
@@ -63,7 +63,7 @@
                     }, "font": "Inter"
                 }
             },
-            "languageDirection": {"lang": "en"},
+            "languageDirection": {"lang": @json(app()->getLocale())},
             "skipFilesFromBundle": {
                 "dist": ["assets/js/hs.theme-appearance.js", "assets/js/hs.theme-appearance-charts.js", "assets/js/demo.js"],
                 "build": ["assets/css/theme.css", "assets/vendor/hs-navbar-vertical-aside/dist/hs-navbar-vertical-aside-mini-cache.js", "assets/js/demo.js", "assets/css/theme-dark.css", "assets/css/docs.css", "assets/vendor/icon-set/style.css", "assets/js/hs.theme-appearance.js", "assets/js/hs.theme-appearance-charts.js", "node_modules/chartjs-plugin-datalabels/dist/chartjs-plugin-datalabels.min.js", "assets/js/demo.js"]
@@ -88,6 +88,7 @@
             "fileTypes": "jpg|png|svg|mp4|webm|ogv|json"
         }
     </script>
+    @include('layouts.locale-styles')
 </head>
 
 <body>
@@ -110,6 +111,7 @@
     <div class="container py-5 py-sm-7">
         <div class="login-form mx-auto">
             @yield('content')
+            <div class="text-center mt-3">@include('components.locale-switch')</div>
         </div>
     </div>
 </main>

@@ -80,10 +80,10 @@
 
                                                 @if(isset($cardService->card->reviewByReviewer))
                                                     @for($i=0;$i < $cardService->card->reviewByReviewer->rating;$i++)
-                                                        <img src="{{asset('assets/admin/img/star.svg')}}" alt="Review rating" width="14">
+                                                        <img src="{{asset('assets/admin/img/star.svg')}}" alt="{{ __('Review rating') }}" width="14">
                                                     @endfor
                                                     @for($i=0; $i < (5 - $cardService->card->reviewByReviewer->rating); $i++)
-                                                        <img src="{{asset('assets/admin/img/star_unfilled.png')}}" alt="Review rating" width="14">
+                                                        <img src="{{asset('assets/admin/img/star_unfilled.png')}}" alt="{{ __('Review rating') }}" width="14">
                                                     @endfor
                                                 @endif
                                             </div>
@@ -122,7 +122,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title" id="staticBackdropLabel">@lang('Code List')</h4>
-                    <button type="button" class="cmn-btn-close" data-bs-dismiss="modal" aria-label="Close">
+                    <button type="button" class="cmn-btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}">
                         <i class="fa-light fa-xmark"></i>
                     </button>
                 </div>

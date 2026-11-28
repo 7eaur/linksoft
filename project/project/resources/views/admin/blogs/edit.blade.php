@@ -5,7 +5,7 @@
         <div class="page-header">
             <div class="row align-items-end">
                 <div class="col-sm">
-                    <nav aria-label="breadcrumb">
+                    <nav aria-label="{{ __('breadcrumb') }}">
                         <ol class="breadcrumb breadcrumb-no-gutter">
                             <li class="breadcrumb-item"><a class="breadcrumb-link"
                                                            href="javascript:void(0)">@lang('Dashboard')</a></li>
@@ -24,10 +24,10 @@
                 <div class="flex-shrink-0">
                     <img class="avatar avatar-xl alert_image"
                          src="{{ asset('assets/admin/img/oc-megaphone.svg') }}"
-                         alt="Image Description" data-hs-theme-appearance="default">
+                         alt="{{ __('Image Description') }}" data-hs-theme-appearance="default">
                     <img class="avatar avatar-xl alert_image"
                          src="{{ asset('assets/admin/img/oc-megaphone-light.svg') }}"
-                         alt="Image Description" data-hs-theme-appearance="dark">
+                         alt="{{ __('Image Description') }}" data-hs-theme-appearance="dark">
                 </div>
 
                 <div class="flex-grow-1 ms-3">
@@ -73,7 +73,7 @@
                                                       "placeholder": "Select a category",
                                                       "hideSearch": true
                                                     }'>
-                                                <option value="">Select a category</option>
+                                                <option value="">{{ __('Select a category') }}</option>
                                                 @foreach($blogCategory as $category)
                                                     <option
                                                         value="{{ $category->id }}" {{ $blog->category_id == $category->id ? 'selected' : '' }}>{{ $category->name }}</option>
@@ -93,7 +93,7 @@
                                                 <span id="editable-post-name">{{ $blog->slug }}</span>
                                             </span>
                                                     <span id="edit-slug-buttons">
-                                               <button class="btn btn-white btn-sm ms-1" id="change_slug" type="button">Edit</button>
+                                               <button class="btn btn-white btn-sm ms-1" id="change_slug" type="button">{{ __('Edit') }}</button>
                                            </span>
                                                 </div>
                                                 @error("slug")

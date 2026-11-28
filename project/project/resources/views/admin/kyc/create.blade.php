@@ -5,7 +5,7 @@
         <div class="page-header">
             <div class="row align-items-end">
                 <div class="col-sm mb-2 mb-sm-0">
-                    <nav aria-label="breadcrumb">
+                    <nav aria-label="{{ __('breadcrumb') }}">
                         <ol class="breadcrumb breadcrumb-no-gutter">
                             <li class="breadcrumb-item">
                                 <a class="breadcrumb-link" href="javascript:void(0)">
@@ -37,7 +37,7 @@
                                     <div class="col-md-6">
                                         <label for="nameLabel" class="form-label">@lang('Name')</label>
                                         <input type="text" class="form-control  @error('name') is-invalid @enderror"
-                                               name="name" id="nameLabel" placeholder="Name" aria-label="Name"
+                                               name="name" id="nameLabel" placeholder="{{ __('Name') }}" aria-label="{{ __('Name') }}"
                                                autocomplete="off"
                                                value="{{ old('name') }}">
                                         @error('name')

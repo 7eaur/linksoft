@@ -6,11 +6,11 @@
 @section('content')
     <section class="product-details-section">
         <div class="container">
-            <div class="row g-4 g-xl-5">
+            <div class="row g-4 gx-xl-4 gy-xl-5">
                 <div class="col-lg-8">
                     <div class="product-details-header mb-50">
                         <div class="img-box">
-                            <img src="{{getFile($topUp->image->image_driver,$topUp->image->image)}}"
+                            <img src="{{getFile($topUp->image->image_driver ?? null, $topUp->image->image ?? null)}}"
                                  alt="{{$topUp->name}}">
                         </div>
                         <div class="text-box">

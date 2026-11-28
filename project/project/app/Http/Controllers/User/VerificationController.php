@@ -76,7 +76,7 @@ class VerificationController extends Controller
         if ($this->checkValidCode($user, $user->verify_code, 2)) {
             $target_time = Carbon::parse($user->sent_at)->addMinutes(2)->timestamp;
             $delay = $target_time - time();
-            throw ValidationException::withMessages(['resend' => 'Please Try after ' . gmdate("i:s", $delay) . ' minutes']);
+            throw ValidationException::withMessages(['resend' => __('Try again in :time minutes.', ['time' => gmdate('i:s', $delay)])]);
         }
         if (!$this->checkValidCode($user, $user->verify_code)) {
             $user->verify_code = code(6);
@@ -98,7 +98,7 @@ class VerificationController extends Controller
             ]);
             return back()->with('success', 'SMS verification code has been sent');
         } else {
-            throw ValidationException::withMessages(['error' => 'Sending Failed']);
+            throw ValidationException::withMessages(['error' => __('Sending Failed')]);
         }
     }
 
@@ -109,7 +109,7 @@ class VerificationController extends Controller
             'code' => 'required',
         ];
         $msg = [
-            'code.required' => 'Email verification code is required',
+            'code.required' => __('Email verification code is required'),
         ];
 
         $this->validate($request, $rules, $msg);
@@ -139,7 +139,7 @@ class VerificationController extends Controller
             'code' => 'required',
         ];
         $msg = [
-            'code.required' => 'Sms verification code is required',
+            'code.required' => __('Sms verification code is required'),
         ];
         $validate = $this->validate($request, $rules, $msg);
         $user = Auth::user();
@@ -152,7 +152,7 @@ class VerificationController extends Controller
 
             return redirect()->intended(route('user.dashboard'));
         }
-        throw ValidationException::withMessages(['error' => 'Verification code didn\'t match!']);
+        throw ValidationException::withMessages(['error' => __('Verification code didn\'t match!')]);
     }
 
     public function twoFAverify(Request $request)
@@ -160,7 +160,7 @@ class VerificationController extends Controller
         $this->validate($request, [
             'code' => 'required',
         ], [
-            'code.required' => 'Email verification code is required',
+            'code.required' => __('Email verification code is required'),
         ]);
         $ga = new GoogleAuthenticator();
         $user = Auth::user();
@@ -170,7 +170,7 @@ class VerificationController extends Controller
             $user->save();
             return redirect()->intended(route('user.dashboard'));
         }
-        throw ValidationException::withMessages(['error' => 'Wrong Verification Code']);
+        throw ValidationException::withMessages(['error' => __('Wrong Verification Code')]);
 
     }
 

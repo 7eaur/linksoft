@@ -77,7 +77,7 @@ trait Notify
             $subject = ($subject == null) ? $templateObj->subject : $subject;
             $email_from = $basic->sender_email;
 
-            Mail::to($user)->queue(new SendMail($email_from, $subject, $message));
+            Mail::to($user)->queue((new SendMail($email_from, $subject, $message))->locale($templateObj->lang_code ?: config('app.fallback_locale')));
         } catch (\Exception $exception) {
             return true;
         }
@@ -209,7 +209,7 @@ trait Notify
         $subject = ($subject == null) ? $templateObj->subject : $subject;
         $email_from = ($templateObj) ? $templateObj->email_from : $basic->sender_email;
 
-        Mail::to($user)->send(new SendMail($email_from, $subject, $message));
+        Mail::to($user)->send((new SendMail($email_from, $subject, $message))->locale($templateObj->lang_code ?: config('app.fallback_locale')));
     }
 
     public function verifyToSms($user, $templateKey, $params = [], $requestMessage = null)
@@ -591,7 +591,7 @@ trait Notify
         $admins = Admin::all();
         foreach ($admins as $admin) {
             $message = str_replace("[[name]]", $admin->username, $message);
-            Mail::to($admin)->queue(new SendMail($email_from, $subject, $message));
+            Mail::to($admin)->queue((new SendMail($email_from, $subject, $message))->locale($templateObj->lang_code ?: config('app.fallback_locale')));
         }
     }
     public function sendRealTimeMessageThrowFirebase($user, $message, $chatUId): void

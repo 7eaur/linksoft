@@ -5,7 +5,7 @@
         <div class="page-header">
             <div class="row align-items-end">
                 <div class="col-sm mb-2 mb-sm-0">
-                    <nav aria-label="breadcrumb">
+                    <nav aria-label="{{ __('breadcrumb') }}">
                         <ol class="breadcrumb breadcrumb-no-gutter">
                             <li class="breadcrumb-item"><a class="breadcrumb-link"
                                                            href="javascript:void(0);">@lang('Dashboard')</a>
@@ -36,7 +36,7 @@
                                         <label for="nameLabel" class="form-label">@lang('Name')</label>
                                         <input type="text" class="form-control  @error('name') is-invalid @enderror"
                                                name="name" id="nameLabel"
-                                               placeholder="Name" aria-label="Name" autocomplete="off"
+                                               placeholder="{{ __('Name') }}" aria-label="{{ __('Name') }}" autocomplete="off"
                                                value="{{ old('name', $method->name ?? '') }}">
                                         @error('name')
                                         <span class="invalid-feedback">{{ $message }}</span>
@@ -118,7 +118,7 @@
                                                                    readonly>
                                                             <a class="js-clipboard input-group-append input-group-text"
                                                                href="javascript:void(0);" data-bs-toggle="tooltip"
-                                                               title="Copy to clipboard!"
+                                                               title="{{ __('Copy to clipboard!') }}"
                                                                data-hs-clipboard-options='{
                                                                "type": "tooltip",
                                                                "successText": "Copied!",
@@ -141,7 +141,7 @@
                                 <div class="row">
                                     <div class="col-md-12 mt-4">
                                         <label class="form-label" for="descriptionArea">@lang("Description")</label>
-                                        <textarea id="descriptionArea" class="form-control" name="description" placeholder="Description"
+                                        <textarea id="descriptionArea" class="form-control" name="description" placeholder="{{ __('Description') }}"
                                                   rows="3">{{ old('description', $method->description) }}</textarea>
                                         <span class="invalid-feedback">
                                             @error('description') @lang($message) @enderror
@@ -156,11 +156,11 @@
                                             <img id="logoImg"
                                                  class="avatar avatar-xl avatar-4x3 avatar-centered h-100 mb-2 rounded"
                                                  src="{{ getFile($method->driver, $method->image, true) }}"
-                                                 alt="Image Description" data-hs-theme-appearance="default">
+                                                 alt="{{ __('Image Description') }}" data-hs-theme-appearance="default">
                                             <img id="logoImg"
                                                  class="avatar avatar-xl avatar-4x3 avatar-centered h-100 mb-2 rounded"
                                                  src="{{ getFile($method->driver, $method->image, true) }}"
-                                                 alt="Image Description" data-hs-theme-appearance="dark">
+                                                 alt="{{ __('Image Description') }}" data-hs-theme-appearance="dark">
                                             <span class="d-block">@lang("Browse your file here")</span>
                                             <input type="file" class="js-file-attach form-check-input" name="image"
                                                    id="logoUploader" data-hs-file-attach-options='{
@@ -266,8 +266,8 @@
                                                             <div class="mb-1">
                                                                 <input type="text" class="form-control"
                                                                        name="receivable_currencies[{{ $i }}][currency_symbol]"
-                                                                       placeholder="Currency Symbol"
-                                                                       aria-label="Currency Symbol"
+                                                                       placeholder="{{ __('Currency Symbol') }}"
+                                                                       aria-label="{{ __('Currency Symbol') }}"
                                                                        value="{{ old("receivable_currencies.$i.currency_symbol",  $method->receivable_currencies[$i]->name ?? '') }}"
                                                                        autocomplete="off">
                                                                 @error("receivable_currencies.$i.currency_symbol")
@@ -299,7 +299,7 @@
                                                                 <input type="text"
                                                                        class="form-control @error('min_limit') is-invalid @enderror"
                                                                        name="receivable_currencies[{{ $i }}][min_limit]"
-                                                                       aria-label="Amount (to the nearest dollar)"
+                                                                       aria-label="{{ __('Amount (to the nearest dollar)') }}"
                                                                        value="{{ old("receivable_currencies.$i.min_limit", $method->receivable_currencies[$i]->min_limit ?? '')  }}"
                                                                        autocomplete="off">
                                                                 <span
@@ -315,7 +315,7 @@
                                                                 <input type="text"
                                                                        class="form-control @error('max_limit') is-invalid @enderror"
                                                                        name="receivable_currencies[{{$i}}][max_limit]"
-                                                                       aria-label="Amount"
+                                                                       aria-label="{{ __('Amount') }}"
                                                                        value="{{ old("receivable_currencies.$i.max_limit", $method->receivable_currencies[$i]->max_limit ?? '') }}"
                                                                        autocomplete="off">
                                                                 <span
@@ -331,7 +331,7 @@
                                                                 <input type="text"
                                                                        class="form-control @error('percentage_charge') is-invalid @enderror"
                                                                        name="receivable_currencies[{{ $i }}][percentage_charge]"
-                                                                       aria-label="Amount (to the nearest dollar)"
+                                                                       aria-label="{{ __('Amount (to the nearest dollar)') }}"
                                                                        value="{{ old("receivable_currencies.$i.percentage_charge", $method->receivable_currencies[$i]->percentage_charge ?? "") }}"
                                                                        autocomplete="off">
                                                                 <span
@@ -347,7 +347,7 @@
                                                                 <input type="text"
                                                                        class="form-control @error('fixed_charge') is-invalid @enderror"
                                                                        name="receivable_currencies[{{ $i }}][fixed_charge]"
-                                                                       aria-label="Amount (to the nearest dollar)"
+                                                                       aria-label="{{ __('Amount (to the nearest dollar)') }}"
                                                                        value="{{ old("receivable_currencies.$i.fixed_charge", $method->receivable_currencies[$i]->fixed_charge ?? '') }}"
                                                                        autocomplete="off">
                                                                 <span

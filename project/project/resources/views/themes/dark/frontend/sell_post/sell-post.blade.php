@@ -11,7 +11,7 @@
                             <div class="sidebar-widget-area">
                                 <h5 class="widget-title">@lang('Search')</h5>
                                 <div class="search-box">
-                                    <input type="text" class="form-control" name="search" placeholder="Search here..."
+                                    <input type="text" class="form-control" name="search" placeholder="{{ __('Search here...') }}"
                                            value="{{old('search',request()->search)}}">
                                     <button type="submit" class="search-btn"><i class="far fa-search"></i></button>
                                 </div>

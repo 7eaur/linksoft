@@ -5,7 +5,7 @@
         <div class="page-header">
             <div class="row align-items-end">
                 <div class="col-sm mb-2 mb-sm-0">
-                    <nav aria-label="breadcrumb">
+                    <nav aria-label="{{ __('breadcrumb') }}">
                         <ol class="breadcrumb breadcrumb-no-gutter">
                             <li class="breadcrumb-item">
                                 <a class="breadcrumb-link" href="javascript:void(0)">@lang("Dashboard")</a>
@@ -127,7 +127,7 @@
                                                                         type="checkbox"
                                                                         name="status"
                                                                         id="status"
-                                                                        value="1" {{ old('rtl', $language->status) == 1 ? 'checked' : ''}}>
+                                                                        value="1" {{ old('status', $language->status) == 1 ? 'checked' : ''}}>
                                                                     <label class="form-check-label"
                                                                            for="status"></label>
                                                                     @error('status')

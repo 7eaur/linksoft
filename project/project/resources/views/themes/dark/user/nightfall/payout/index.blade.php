@@ -112,7 +112,7 @@
          aria-labelledby="offcanvasRightLabel">
         <div class="offcanvas-header">
             <h5 class="offcanvas-title" id="offcanvasExampleLabel">@lang('Transaction Filter')</h5>
-            <button type="button" class="cmn-btn-close" data-bs-dismiss="offcanvas" aria-label="Close">
+            <button type="button" class="cmn-btn-close" data-bs-dismiss="offcanvas" aria-label="{{ __('Close') }}">
                 <i class="fa-light fa-arrow-right"></i>
             </button>
         </div>

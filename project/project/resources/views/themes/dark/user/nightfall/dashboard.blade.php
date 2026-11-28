@@ -18,10 +18,9 @@
                 <div class="text-box text-center text-lg-start">
                     <div
                         class="d-flex align-items-center gap-3 justify-content-center justify-content-lg-start">
-                        <h2 class="title mb-1">@lang('Hi'), @lang(auth()->user()->fullname)!</h2>
+                        <h2 class="title mb-1">@lang('Hi,') <bdi>{{ auth()->user()->fullname }}</bdi>!</h2>
                     </div>
-                    <h2 class="title mb-1">@lang('What do you want to') <span class="highlight">@lang('buy')</span>
-                        @lang('today')?
+                    <h2 class="title mb-1">@lang('What would you like to') <span class="highlight">@lang('buy today?')</span>
                     </h2>
                     <h5 class="sub-title ">@lang('Digital Game Marketplace offers a seamless shopping experience for gamers ')
                     </h5>
@@ -196,11 +195,11 @@
         document.addEventListener("DOMContentLoaded", function () {
             var options = {
                 series: [{
-                    name: 'Top Up',
+                    name: @json(__('Top Up')),
                     color: '#567eae',
                     data: []
                 }, {
-                    name: 'Card',
+                    name: @json(__('Card')),
                     color: '#32c36c',
                     data: []
                 }],
@@ -225,7 +224,7 @@
                     colors: ['transparent']
                 },
                 xaxis: {
-                    categories: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+                    categories: Array.from({ length: 12 }, (_, month) => new Intl.DateTimeFormat(document.documentElement.lang, { month: 'long' }).format(new Date(2024, month, 1))),
                     labels: {
                         style: {
                             colors: '#ffffff'
@@ -234,7 +233,7 @@
                 },
                 yaxis: {
                     title: {
-                        text: 'Order Count',
+                        text: @json(__('Order Count')),
                         style: {
                             color: '#ffffff'
                         }

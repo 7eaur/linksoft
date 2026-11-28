@@ -13,6 +13,21 @@ class Transaction extends Model
 
     protected $guarded = ['id'];
 
+    public function localizedRemarks(): string
+    {
+        $remarks = (string) $this->remarks;
+        if (preg_match('/^Payment For (Direct Top Up|Card) Via (.+)$/D', $remarks, $parts)) {
+            return __('Payment for :order via :method', [
+                'order' => __($parts[1]),
+                'method' => $parts[2] === 'Wallet' ? __('Wallet') : $parts[2],
+            ]);
+        }
+
+        $translation = __($remarks);
+
+        return is_string($translation) ? $translation : $remarks;
+    }
+
     public function user()
     {
         return $this->belongsTo(User::class, 'user_id', 'id');

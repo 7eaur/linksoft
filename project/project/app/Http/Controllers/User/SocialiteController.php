@@ -38,7 +38,7 @@ class SocialiteController extends Controller
                 return redirect('user/dashboard');
 
             } else {
-                $languageId = Language::select('id')->where('default_status', 1)->first()->id ?? null;
+                $languageId = Language::preferredId();
 
                 $newUser = User::create([
                     'first_name' => $user->name,

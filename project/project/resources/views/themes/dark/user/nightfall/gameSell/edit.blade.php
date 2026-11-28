@@ -34,7 +34,7 @@
                                             name="title"
                                             value="{{$sellPost->title}}"
                                             id="exampleFormControlInput1"
-                                            placeholder="Title" required
+                                            placeholder="{{ __('Title') }}" required
                                         />
                                         @if($errors->has('title'))
                                             <div
@@ -58,7 +58,7 @@
                                                 name="price"
                                                 value="{{old('price',$sellPost->price)}}"
                                                 id="exampleFormControlInput1"
-                                                placeholder="Price"
+                                                placeholder="{{ __('Price') }}"
                                             />
 
                                             <button class="cmn-btn"
@@ -261,7 +261,7 @@
                                             name="details"
                                             id="exampleFormControlTextarea1"
                                             rows="2"
-                                            placeholder="Description" required
+                                            placeholder="{{ __('Description') }}" required
                                         >{{$sellPost->details}}</textarea>
                                         @if($errors->has('details'))
                                             <div
@@ -347,7 +347,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title" id="staticBackdropLabel">@lang('How Much You Earn')</h4>
-                    <button type="button" class="cmn-btn-close" data-bs-dismiss="modal" aria-label="Close">
+                    <button type="button" class="cmn-btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}">
                         <i class="fa-light fa-xmark"></i>
                     </button>
                 </div>
@@ -400,7 +400,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title" id="delete-modalLabel">@lang('Delete Confirm')</h4>
-                    <button type="button" class="cmn-btn-close" data-bs-dismiss="modal" aria-label="Close">
+                    <button type="button" class="cmn-btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}">
                         <i class="fa-light fa-xmark"></i>
                     </button>
                 </div>

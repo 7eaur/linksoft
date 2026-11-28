@@ -187,7 +187,7 @@ class CategoryController extends Controller
         } catch (\Exception $e) {
             return back()->with('error', $e->getMessage());
         }
-        return back()->with('success', 'Status ' . ucfirst($request->status) . ' Successfully');
+        return back()->with('success', __('Status updated to :status.', ['status' => __(ucfirst($request->status))]));
     }
 
     public function categorySort(Request $request)

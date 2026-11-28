@@ -46,7 +46,6 @@ class LoginController extends Controller
      */
     public function __construct()
     {
-        $this->theme = template();
         $this->middleware('guest')->except('logout');
     }
 
@@ -55,7 +54,7 @@ class LoginController extends Controller
         $template = ContentDetails::whereHas('content', function ($query) {
             $query->whereIn('name', ['authentication']);
         })->get()->groupBy('content.name');
-        return view($this->theme . 'auth/login', compact('template'));
+        return view(template() . 'auth/login', compact('template'));
     }
 
     protected function validateLogin(Request $request)
@@ -78,8 +77,8 @@ class LoginController extends Controller
             ];
         }
 
-        $message['captcha.confirmed'] = "The captcha does not match.";
-        $message['g-recaptcha-response.required'] = 'The reCAPTCHA field is required.';
+        $message['captcha.confirmed'] = __("The captcha does not match.");
+        $message['g-recaptcha-response.required'] = __('The reCAPTCHA field is required.');
 
         $request->validate($rules, $message);
     }
@@ -109,7 +108,7 @@ class LoginController extends Controller
             $rules['g-recaptcha-response'] = 'sometimes|required';
         }
 
-        $message['captcha.confirmed'] = "The captcha does not match.";
+        $message['captcha.confirmed'] = __("The captcha does not match.");
         $validator = Validator::make($request->all(), $rules, $message);
         if ($validator->fails()) {
             return back()->withErrors($validator)->withInput();

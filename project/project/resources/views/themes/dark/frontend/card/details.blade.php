@@ -8,7 +8,7 @@
             <div class="row g-4 g-xxl-5">
                 <div class="col-lg-3 col-md-4">
                     <div class="img-box">
-                        <img src="{{ getFile($card->image->image_driver,$card->image->image) }}" alt="{{$card->name}}">
+                        <img src="{{ getFile($card->image->image_driver ?? null, $card->image->image ?? null) }}" alt="{{$card->name}}">
                     </div>
                 </div>
                 <div class="col-lg-9 col-md-8">
@@ -177,7 +177,7 @@
 
         function addToCart() {
             if (isLogin == false) {
-                Notiflix.Notify.failure('Please Login before add to cart');
+                Notiflix.Notify.failure({{ Js::from(__('Please Login before add to cart')) }});
                 return 0;
             }
             $(".btn-ring").show();
@@ -189,7 +189,7 @@
                 .then(function (response) {
                     $(".btn-ring").hide();
                     if (response.data.status) {
-                        Notiflix.Notify.success('Added Cart');
+                        Notiflix.Notify.success({{ Js::from(__('Added Cart')) }});
                         cartCount();
                     } else {
                         Notiflix.Notify.failure(response.data.message);
@@ -202,7 +202,7 @@
 
         function buyNow() {
             if (isLogin == false) {
-                Notiflix.Notify.failure('Please Login before purchase card');
+                Notiflix.Notify.failure({{ Js::from(__('Please Login before purchase card')) }});
                 return 0;
             }
 

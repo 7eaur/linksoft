@@ -65,7 +65,7 @@
                                             @endif
                                         </td>
                                         <td data-label="@lang('Remark')">
-                                            <span>{{$log->remarks}}</span>
+                                            <span>{{ $log->localizedRemarks() }}</span>
                                         </td>
                                         <td data-label="@lang('Date')">
                                             <span>{{dateTime($log->created_at,basicControl()->date_time_format)}}</span>
@@ -90,7 +90,7 @@
          aria-labelledby="offcanvasRightLabel">
         <div class="offcanvas-header">
             <h5 class="offcanvas-title" id="offcanvasExampleLabel">@lang('Transaction Filter')</h5>
-            <button type="button" class="cmn-btn-close" data-bs-dismiss="offcanvas" aria-label="Close">
+            <button type="button" class="cmn-btn-close" data-bs-dismiss="offcanvas" aria-label="{{ __('Close') }}">
                 <i class="fa-light fa-arrow-right"></i>
             </button>
         </div>

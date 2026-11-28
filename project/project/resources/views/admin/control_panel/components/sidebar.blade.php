@@ -3,7 +3,7 @@
     <div class="d-grid">
         <button type="button" class="navbar-toggler btn btn-white mb-3"
                 data-bs-toggle="collapse" data-bs-target="#navbarVerticalNavMenu"
-                aria-label="Toggle navigation" aria-expanded="false"
+                aria-label="{{ __('Toggle navigation') }}" aria-expanded="false"
                 aria-controls="navbarVerticalNavMenu">
                 <span class="d-flex justify-content-between align-items-center">
                     <span class="text-dark">@lang('Menu')</span>
@@ -35,7 +35,7 @@
                     <a class="nav-link {{ isMenuActive($setting['route']) }}"
                        href="{{ getRoute($setting['route'], $setting['route_segment'] ?? null) }}">
                         <i class="{{ $setting['icon'] }} nav-icon"></i>
-                        {{ __(getTitle($key.' '.$suffix)) }}
+                        {{ __(getTitle(trim($key.' '.$suffix))) }}
                     </a>
                 </li>
             @endforeach

@@ -73,7 +73,7 @@
                                         <div class="modal-header">
                                             <h4 class="modal-title" id="staticBackdropLabel">@lang('Payment')</h4>
                                             <button type="button" class="cmn-btn-close text-white"
-                                                    data-bs-dismiss="modal" aria-label="Close">
+                                                    data-bs-dismiss="modal" aria-label="{{ __('Close') }}">
                                                 <i class="fa-light fa-times"></i>
                                             </button>
                                         </div>

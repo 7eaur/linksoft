@@ -5,7 +5,7 @@
         <div class="page-header">
             <div class="row align-items-end">
                 <div class="col-sm mb-2 mb-sm-0">
-                    <nav aria-label="breadcrumb">
+                    <nav aria-label="{{ __('breadcrumb') }}">
                         <ol class="breadcrumb breadcrumb-no-gutter">
                             <li class="breadcrumb-item"><a class="breadcrumb-link"
                                                            href="javascript:void(0)">@lang('Dashboard')</a>
@@ -28,9 +28,9 @@
                     <div class="d-flex align-items-center">
                         <div class="flex-shrink-0">
                             <img class="avatar avatar-xl" src="{{ asset('assets/admin/img/oc-megaphone.svg') }}"
-                                 alt="Image Description" data-hs-theme-appearance="default">
+                                 alt="{{ __('Image Description') }}" data-hs-theme-appearance="default">
                             <img class="avatar avatar-xl" src="{{ asset('assets/admin/img/oc-megaphone.svg')}}"
-                                 alt="Image Description" data-hs-theme-appearance="dark">
+                                 alt="{{ __('Image Description') }}" data-hs-theme-appearance="dark">
                         </div>
                         <div class="flex-grow-1 ms-3">
                             <h3 class="alert-heading">@lang('Attention!')</h3>

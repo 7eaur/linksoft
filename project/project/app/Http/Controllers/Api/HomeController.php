@@ -44,13 +44,7 @@ class HomeController extends Controller
                 return response()->json($this->withErrors('Record not found'));
             }
 
-            $json = file_get_contents(resource_path('lang/') . $lang->short_name . '.json');
-            if (empty($json)) {
-                return response()->json($this->withErrors('File Not Found.'));
-            }
-
-            $json = json_decode($json, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
-            return response()->json($this->withSuccess($json));
+            return response()->json($this->withSuccess((object) app(\App\Services\LocalizationService::class)->catalog($lang->short_name)));
         } catch (\Exception $e) {
             return response()->json($this->withErrors($e->getMessage()));
         }

@@ -6,7 +6,7 @@
             <div class="modal-header">
                 <h4 class="modal-title" id="editKeywordModalLabel"><i class="fa fa-edit"></i> @lang("Edit Keyword")
                 </h4>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"></button>
             </div>
             <form action="" method="post" class="edit-keyword-form">
                 @csrf
@@ -16,13 +16,15 @@
                         <label class="edit-key form-label" for="nameLabel"></label>
                         <div class="input-group">
                             <input type="text" class="form-control edit-value input-field" name="value"
-                                   placeholder="Value" aria-label="Value"
+                                   placeholder="{{ __('Value') }}" aria-label="{{ __('Value') }}"
                                    aria-describedby="basic-addon2">
-                            <button type="button" class="input-group-text translate_btn"
+                            @if($canTranslate)
+                            <button type="button" class="input-group-text translate_btn" aria-label="{{ __('Preview translation') }}"
                                     data-route="{{ route('admin.single.keyword.translate') }}"
                                     id="basic-addon2">
                                 <i class="fa-sharp fa-light fa-language"></i>
                             </button>
+                            @endif
                         </div>
                         <span class="text-danger value-error"></span>
                     </div>

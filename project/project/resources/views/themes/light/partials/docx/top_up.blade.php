@@ -424,7 +424,7 @@ puts response.read_body
                     }
                 },
                 "description": "About MICO Live\r\n<p>MICO Live is one of the most popular worldwide social networking apps for live.</p>",
-                "guide": "How to top-up MICO Live Coins?\r\n<p>Refer the simple steps below:</p>\r\n<ol>\r\n<li>Enter your Mico Live ID and select the top up amount.</li></li>\r\n</ol>",
+                "guide": "How to top-up MICO Live Coins?\r\n<p>{{ __('Refer the simple steps below:') }}</p>\r\n<ol>\r\n<li>{{ __('Enter your Mico Live ID and select the top up amount.') }}</li></li>\r\n</ol>",
                 "total_review": 0,
                 "avg_rating": 0,
                 "sort_by": 1,
@@ -950,7 +950,7 @@ puts response.read_body
                     }
                 },
                 "description": "About MICO Live\r\n<p>MICO Live is one of the most popular worldwide social networking apps for live streaming.</p>",
-                "guide": "How to top-up MICO Live Coins?\r\n<p>Refer the simple steps below:</p>\r\n<ol>\r\n<li>Enter your Mico Live ID and select the top up amount.</li>\r\n<li>Check out and select your payment method.</li>\r\n<li>Once payment made, Mico Live coins will top up automatically into your Mico Live account.</li>\r\n</ol>",
+                "guide": "How to top-up MICO Live Coins?\r\n<p>{{ __('Refer the simple steps below:') }}</p>\r\n<ol>\r\n<li>{{ __('Enter your Mico Live ID and select the top up amount.') }}</li>\r\n<li>{{ __('Check out and select your payment method.') }}</li>\r\n<li>Once payment made, Mico Live coins will top up automatically into your Mico Live account.</li>\r\n</ol>",
                 "total_review": 0,
                 "avg_rating": 0,
                 "sort_by": 4,
@@ -2652,7 +2652,7 @@ puts response.read_body
                                 <div class="row align-items-center">
                                     <div class="col-md-8">
                                         <p class="mb-0">
-                                            Order information of the top up. You get from <a href="#topUpDetail" class="docs-link">Top Up Details</a> endpoint.
+                                            Order information of the top up. You get from <a href="#topUpDetail" class="docs-link">{{ __('Top Up Details') }}</a> endpoint.
                                         Pass the all order_information field_name here</p>
                                     </div>
                                     <div class="col-md-4">
@@ -2673,7 +2673,7 @@ puts response.read_body
                                 <div class="row align-items-center">
                                     <div class="col-md-8">
                                         <p class="mb-0">
-                                            Order information of the top up. You get from <a href="#topUpDetail" class="docs-link">Top Up Details</a> endpoint.
+                                            Order information of the top up. You get from <a href="#topUpDetail" class="docs-link">{{ __('Top Up Details') }}</a> endpoint.
                                             Pass the all order_information field_name here</p>
                                     </div>
                                     <div class="col-md-4">
@@ -3047,7 +3047,7 @@ puts response.read_body
                             <div class="col-12">
                                 <p class="mb-0">
                                     <b>comment:</b>
-                                    <span>Product rating comment</span>
+                                    <span>{{ __('Product rating comment') }}</span>
                                 </p>
                             </div>
                         </div>

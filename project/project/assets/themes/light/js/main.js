@@ -25,7 +25,7 @@ $(document).ready(function () {
         margin: 20,
         autoplayTimeout: 2000,
         navText: ["<i class='fa-regular fa-angle-left'></i>", "<i class='fa-regular fa-angle-right'></i>"],
-        // rtl: true,
+        rtl: document.documentElement.dir === 'rtl',
         responsive: {
             0: {
                 items: 1,
@@ -59,7 +59,7 @@ $(document).ready(function () {
         autoplay: true,
         margin: 20,
         autoplayTimeout: 3000,
-        // rtl: true,
+        rtl: document.documentElement.dir === 'rtl',
         nav: true,
         dots: false,
         navText: ["<i class='fa-regular fa-angle-left'></i>", "<i class='fa-regular fa-angle-right'></i>"],
@@ -83,7 +83,7 @@ $(document).ready(function () {
         autoplay: true,
         margin: 20,
         autoplayTimeout: 2000,
-        // rtl: true,
+        rtl: document.documentElement.dir === 'rtl',
         nav: true,
         dots: false,
         navText: ["<i class='fa-regular fa-angle-left'></i>", "<i class='fa-regular fa-angle-right'></i>"],
@@ -122,7 +122,7 @@ $(document).ready(function () {
         autoplay: true,
         margin: 10,
         autoplayTimeout: 2000,
-        // rtl: true,
+        rtl: document.documentElement.dir === 'rtl',
         nav: false,
         dots: true,
         responsive: {

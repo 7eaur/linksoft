@@ -44,11 +44,11 @@ Route::get('/download-database', function () {
 
 
 $basicControl = basicControl();
-Route::get('language/{locale}', function ($locale) {
-    $language = \App\Models\Language::where('short_name', $locale)->first();
-    if (!$language) $locale = 'en';
-    session()->put('lang', $locale);
-    session()->put('rtl', $language ? $language->rtl : 0);
+Route::get('language/{locale}', function (string $locale, \App\Http\Middleware\Language $language) {
+    if ($language->canSelect($locale)) {
+        $language->setPreference($locale);
+    }
+
     return back();
 })->name('language');
 

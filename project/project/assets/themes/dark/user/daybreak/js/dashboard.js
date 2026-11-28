@@ -45,7 +45,19 @@ $(document).ready(function () {
 
     // Jquery UI start
     if ($('#datepicker').length) {
+        const locale = document.documentElement.lang;
+        const arabic = locale === 'ar';
+        const datepickerLocale = arabic ? {
+            isRTL: true,
+            monthNames: Array.from({ length: 12 }, (_, month) =>
+                new Intl.DateTimeFormat(locale, { month: 'long' }).format(new Date(2024, month, 1))),
+            dayNames: Array.from({ length: 7 }, (_, day) =>
+                new Intl.DateTimeFormat(locale, { weekday: 'long' }).format(new Date(2024, 0, 7 + day))),
+            dayNamesMin: Array.from({ length: 7 }, (_, day) =>
+                new Intl.DateTimeFormat(locale, { weekday: 'short' }).format(new Date(2024, 0, 7 + day)))
+        } : {};
         $("#datepicker").datepicker({
+            ...datepickerLocale,
             buttonImageOnly: false,
         });
     }

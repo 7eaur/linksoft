@@ -5,7 +5,7 @@
         <div class="page-header">
             <div class="row align-items-end">
                 <div class="col-sm mb-2 mb-sm-0">
-                    <nav aria-label="breadcrumb">
+                    <nav aria-label="{{ __('breadcrumb') }}">
                         <ol class="breadcrumb breadcrumb-no-gutter">
                             <li class="breadcrumb-item"><a class="breadcrumb-link"
                                                            href="javascript:void(0)">@lang('Dashboard')</a></li>
@@ -102,10 +102,10 @@
                                                 <div class="tom-select-custom">
                                                     <select class="js-select form-select" id="filter_method">
                                                         <option value="all"
-                                                                data-option-template='<span class="d-flex align-items-center"><img class="avatar avatar-xss avatar-circle me-2" src="{{ asset("assets/upload/gateway/all_gateway.png")  }}" alt="..." /><span class="text-truncate">@lang("All Gateway")</span></span>'
+                                                                data-option-template='<span class="d-flex align-items-center"><i class="bi-credit-card me-2" aria-hidden="true"></i><span class="text-truncate">@lang("All Gateway")</span></span>'
                                                         @forelse($methods as $method)
                                                             <option value="@lang($method->id)"
-                                                                    data-option-template='<span class="d-flex align-items-center"><img class="avatar avatar-xss avatar-circle me-2" src="{{getFile($method->driver, $method->image)}}" alt="Flag" /><span class="text-truncate">{{ $method->name }}</span></span>'>
+                                                                    data-option-template='<span class="d-flex align-items-center"><img class="avatar avatar-xss avatar-circle me-2" src="{{getFile($method->driver, $method->image)}}" alt="{{ __('Flag') }}" /><span class="text-truncate">{{ $method->name }}</span></span>'>
                                                                 @lang($method->name)
                                                             </option>
                                                         @empty
@@ -121,7 +121,7 @@
                                                 <div class="input-group mb-3 custom">
                                                     <input type="text" id="filter_date_range"
                                                            class="js-flatpickr form-control"
-                                                           placeholder="Select dates"
+                                                           placeholder="{{ __('Select dates') }}"
                                                            data-hs-flatpickr-options='{
                                                                  "dateFormat": "d/m/Y",
                                                                  "mode": "range"
@@ -225,7 +225,7 @@
 
                     <div class="col-sm-auto">
                         <div class="d-flex  justify-content-center justify-content-sm-end">
-                            <nav id="datatablePagination" aria-label="Activity pagination"></nav>
+                            <nav id="datatablePagination" aria-label="{{ __('Activity pagination') }}"></nav>
                         </div>
                     </div>
                 </div>
@@ -287,9 +287,9 @@
 
                 language: {
                     zeroRecords: `<div class="text-center p-4">
-                    <img class="dataTables-image mb-3" src="{{ asset('assets/admin/img/oc-error.svg') }}" alt="Image Description" data-hs-theme-appearance="default">
-                    <img class="dataTables-image mb-3" src="{{ asset('assets/admin/img/oc-error-light.svg') }}" alt="Image Description" data-hs-theme-appearance="dark">
-                    <p class="mb-0">No data to show</p>
+                    <img class="dataTables-image mb-3" src="{{ asset('assets/admin/img/oc-error.svg') }}" alt="{{ __('Image Description') }}" data-hs-theme-appearance="default">
+                    <img class="dataTables-image mb-3" src="{{ asset('assets/admin/img/oc-error-light.svg') }}" alt="{{ __('Image Description') }}" data-hs-theme-appearance="dark">
+                    <p class="mb-0">{{ __('No data to show') }}</p>
                     </div>`,
                     processing: `<div><div></div><div></div><div></div><div></div></div>`
                 },
@@ -343,7 +343,7 @@
                         return `<li class="list-group-item text-dark">
                                     <div class="d-flex justify-content-between align-items-center">
                                         <span>${field_name}</span>
-                                        <a href="${field_value}" target="_blank"><img src="${field_value}" alt="Image Description" class="rounded-1" width="100"></a>
+                                        <a href="${field_value}" target="_blank"><img src="${field_value}" alt="{{ __('Image Description') }}" class="rounded-1" width="100"></a>
                                     </div>
                                 </li>`;
                     } else {
@@ -360,7 +360,7 @@
                 if (feedback == '') {
                     feedbackField = `<div class="mb-3">
                                         <small class="text-cap mb-2">@lang('Send You Feedback')</small>
-                                        <textarea name="feedback" class="form-control feedback" placeholder="Feedback" rows="3">{{old('feedback')}}</textarea>
+                                        <textarea name="feedback" class="form-control feedback" placeholder="{{ __('Feedback') }}" rows="3">{{old('feedback')}}</textarea>
                                          <span class="message text-danger"></span>
                                      </div>`;
 

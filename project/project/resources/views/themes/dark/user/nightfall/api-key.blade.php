@@ -49,7 +49,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="editModalLabel">@lang('Confirmation')</h5>
-                    <button type="button" class="cmn-btn-close" data-bs-dismiss="modal" aria-label="Close">
+                    <button type="button" class="cmn-btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}">
                         <i class="fal fa-times"></i>
                     </button>
                 </div>
@@ -81,7 +81,7 @@
                     Notiflix.Notify.success(`Copied: ${copyText.value}`);
                 })
                 .catch(err => {
-                    Notiflix.Notify.failure('Failed to copy text');
+                    Notiflix.Notify.failure({{ Js::from(__('Failed to copy text')) }});
                     console.error('Error copying text: ', err);
                 });
         }
@@ -95,7 +95,7 @@
                     Notiflix.Notify.success(`Copied: ${copyText.value}`);
                 })
                 .catch(err => {
-                    Notiflix.Notify.failure('Failed to copy text');
+                    Notiflix.Notify.failure({{ Js::from(__('Failed to copy text')) }});
                     console.error('Error copying text: ', err);
                 })
                 .finally(() => {

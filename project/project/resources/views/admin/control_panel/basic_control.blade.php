@@ -5,7 +5,7 @@
         <div class="page-header">
             <div class="row align-items-end">
                 <div class="col-sm mb-2 mb-sm-0">
-                    <nav aria-label="breadcrumb">
+                    <nav aria-label="{{ __('breadcrumb') }}">
                         <ol class="breadcrumb breadcrumb-no-gutter">
                             <li class="breadcrumb-item">
                                 <a class="breadcrumb-link" href="javascript:void(0)">@lang('Dashboard')
@@ -27,10 +27,10 @@
                         <div class="flex-shrink-0">
                             <img class="avatar avatar-xl"
                                  src="{{ asset('assets/admin/img/oc-megaphone.svg') }}"
-                                 alt="Image Description" data-hs-theme-appearance="default">
+                                 alt="{{ __('Image Description') }}" data-hs-theme-appearance="default">
                             <img class="avatar avatar-xl"
                                  src="{{ asset('assets/admin/img/oc-megaphone-light.svg') }}"
-                                 alt="Image Description" data-hs-theme-appearance="dark">
+                                 alt="{{ __('Image Description') }}" data-hs-theme-appearance="dark">
                         </div>
 
                         <div class="flex-grow-1 ms-3">
@@ -140,7 +140,7 @@
                                         <label for="paginateLabel" class="form-label">@lang('Paginate')</label>
                                         <input type="text" class="form-control @error('paginate') is-invalid @enderror"
                                                name="paginate" id="paginateLabel"
-                                               placeholder="Paginate" aria-label="Paginate" autocomplete="off"
+                                               placeholder="{{ __('Paginate') }}" aria-label="{{ __('Paginate') }}" autocomplete="off"
                                                value="{{ old('paginate',$basicControl->paginate) }}">
                                         @error('paginate')
                                         <span class="invalid-feedback">{{ $message }}</span>
@@ -156,7 +156,7 @@
                                             <input type="text" class="form-control" name="payment_expired"
                                                    value="{{ old('payment_expired') ?? $basicControl->payment_expired ?? 15 }}"
                                                    id="paymentLockLabel"
-                                                   aria-label="Amount (to the nearest dollar)">
+                                                   aria-label="{{ __('Amount (to the nearest dollar)') }}">
                                             <span class="input-group-text">@lang('Minutes')</span>
                                             @error('payment_expired')
                                             <span class="invalid-feedback">{{ $message }}</span>
@@ -172,7 +172,7 @@
                                             <input type="text" class="form-control" name="payment_released"
                                                    value="{{ old('payment_released') ?? $basicControl->payment_released ?? 7 }}"
                                                    id="paymentReleaseLabel"
-                                                   aria-label="Amount (to the nearest dollar)">
+                                                   aria-label="{{ __('Amount (to the nearest dollar)') }}">
                                             <span class="input-group-text">@lang('Days')</span>
                                             @error('payment_released')
                                             <span class="invalid-feedback">{{ $message }}</span>
@@ -221,7 +221,7 @@
                                         <input type="text"
                                                class="form-control @error('contact_number') is-invalid @enderror"
                                                name="contact_number" id="contactNumberLabel"
-                                               placeholder=" e.g. +1 252256 25522" aria-label="Contact Number"
+                                               placeholder=" e.g. +1 252256 25522" aria-label="{{ __('Contact Number') }}"
                                                autocomplete="off"
                                                value="{{ old('contact_number',$basicControl->contact_number) }}">
                                         @error('contact_number')
@@ -609,7 +609,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title" id="accountUpdatePlanModalLabel">@lang('Mobile Version Table View')</h4>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"></button>
                 </div>
                 <div class="modal-body">
                     <form action="{{route('admin.basic.control.table.update')}}" method="POST">
@@ -628,7 +628,7 @@
 
                                         <img class="card-img-top"
                                              src="{{asset('assets/admin/img/flex.png')}}"
-                                             alt="Image Description">
+                                             alt="{{ __('Image Description') }}">
                                     </div>
                                     @error('table_view')
                                     <span class="text-danger">{{$message}}</span>
@@ -648,7 +648,7 @@
                                         <!-- End Form Check -->
                                         <img class="card-img-top"
                                              src="{{asset('assets/admin/img/scroll.png')}}"
-                                             alt="Image Description">
+                                             alt="{{ __('Image Description') }}">
                                     </div>
                                 </div>
                                 @error('table_view')

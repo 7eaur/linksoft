@@ -7,7 +7,7 @@ use App\Models\Card;
 use App\Models\CardService;
 use App\Models\Currency;
 use App\Models\Gateway;
-use App\Models\Language;
+use App\Http\Middleware\Language;
 use App\Models\PageDetail;
 use App\Models\SellPost;
 use App\Models\SellPostCategory;
@@ -19,7 +19,6 @@ use App\Traits\Frontend;
 use App\Traits\PaymentValidationCheck;
 use App\Traits\Rating;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
@@ -42,13 +41,13 @@ class FrontendController extends Controller
             abort(404);
         }
         try {
-            $pageDetails = PageDetail::with(['page'])
+            $pageDetails = PageDetail::with(['page', 'language'])
                 ->whereHas('page', function ($query) use ($slug, $selectedTheme) {
                     $query->where(['slug' => $slug, 'template_name' => $selectedTheme]);
                 })->first();
 
             $pageSeo = [
-                'page_title' => optional($pageDetails->page)->page_title,
+                'page_title' => optional($pageDetails->page)->page_title ?? $pageDetails->name,
                 'meta_title' => optional($pageDetails->page)->meta_title,
                 'meta_keywords' => implode(',', optional($pageDetails->page)->meta_keywords ?? []),
                 'meta_description' => optional($pageDetails->page)->meta_description,
@@ -59,7 +58,7 @@ class FrontendController extends Controller
                     getFile(optional($pageDetails->page)->breadcrumb_image_driver, optional($pageDetails->page)->breadcrumb_image) : null,
             ];
 
-            $sectionsData = $this->getSectionsData($pageDetails->sections, $pageDetails->content, $selectedTheme);
+            $sectionsData = $this->getSectionsData($pageDetails->sections, $pageDetails->content, $selectedTheme, $pageDetails->language);
             return view("themes.{$selectedTheme}.page", compact('sectionsData', 'pageSeo'));
         } catch (\Exception $exception) {
 
@@ -381,19 +380,18 @@ class FrontendController extends Controller
 
     }
 
-    public function settingChange(Request $request)
+    public function settingChange(Request $request, Language $language)
     {
         $request->validate([
-            'language' => 'required|exists:languages,short_name',
+            'language' => ['required', 'string', function ($attribute, $value, $fail) use ($language) {
+                if (!$language->canSelect($value)) {
+                    $fail('validation.exists')->translate();
+                }
+            }],
             'currency' => 'sometimes|exists:currencies,id',
         ]);
 
-
-        $language = Language::where('short_name', $request->language)->firstOrFail();
-        Artisan::call('cache:clear');
-        session()->forget(['lang', 'rtl']);
-        session()->put('lang', $language->short_name);
-        session()->put('rtl', $language->rtl);
+        $language->setPreference($request->language);
 
         $currency = Currency::where('status', 1)->find($request->currency);
         if ($currency) {
@@ -403,6 +401,6 @@ class FrontendController extends Controller
             session()->put('currency_rate', $currency->rate ?? 1);
         }
 
-        return back()->with('success', 'Update Successfully');
+        return back()->with('success', __('Preferences updated.'));
     }
 }

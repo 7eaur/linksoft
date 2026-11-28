@@ -80,7 +80,7 @@
                                                 <a href="javascript:void(0)" class="d-lg-block d-none"
                                                    title="{{optional($row->user)->username}}">
                                                     <img src="{{ getFile(auth()->user()->image_driver, auth()->user()->image) }}" class="rounded-circle"
-                                                         width="35" height="35" alt="Sample Image">
+                                                         width="35" height="35" alt="{{ __('Sample Image') }}">
                                                 </a>
                                             </div>
 
@@ -90,7 +90,7 @@
                                                         <a href="javascript:void(0)" class="d-lg-none d-block"
                                                            title="{{optional($row->user)->username}}">
                                                             <img src="{{ getFile(auth()->user()->image_driver, auth()->user()->image) }}" class="rounded-circle"
-                                                                 width="35" height="35" alt="Sample Image">
+                                                                 width="35" height="35" alt="{{ __('Sample Image') }}">
                                                         </a>
                                                         <h6>{{optional($row->user)->fullname}}</h6>
                                                     </div>
@@ -196,7 +196,7 @@
                                     <div class="row g-4">
                                         <div class="col-12">
                                             <label class="form-label" for="Amount">@lang('Amount')</label>
-                                            <input type="number" class="form-control" id="Amount" placeholder="Enter Amount" name="amount" required>
+                                            <input type="number" class="form-control" id="Amount" placeholder="{{ __('Enter Amount') }}" name="amount" required>
 
                                             @error('amount')
                                             <span class="text-danger">{{ $message }}</span>

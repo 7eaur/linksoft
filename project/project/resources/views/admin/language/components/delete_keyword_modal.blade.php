@@ -6,19 +6,17 @@
             <div class="modal-header">
                 <h4 class="modal-title" id="deleteModalLabel">
                     <i class="bi bi-check2-square"></i> @lang("Confirmation")</h4>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"></button>
             </div>
             <div class="modal-body">
-                <p>@lang('Do you want to delete this') <span class="keyword"></span> @lang("keyword?")</p>
+                <p>{{ __('Confirm removing or restoring this keyword.') }} <bdi class="keyword"></bdi></p>
             </div>
-            <form action="{{ route('admin.delete.language.keyword',[$language->short_name, urlencode($key)]) }}"
+            <form action=""
                   method="post">
                 @csrf
                 @method('delete')
-                <input type="hidden" name="key">
-                <input type="hidden" name="value">
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-sm btn-white" data-dismiss="modal">@lang('Close')</button>
+                    <button type="button" class="btn btn-sm btn-white" data-bs-dismiss="modal">@lang('Close')</button>
                     <button type="submit" class="btn btn-sm btn-primary ">@lang('Confirm')</button>
                 </div>
             </form>

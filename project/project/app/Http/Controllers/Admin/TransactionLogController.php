@@ -90,12 +90,12 @@ class TransactionLogController extends Controller
                 }
             })
             ->addColumn('remarks', function ($item) {
-                return $item->remarks;
+                return $item->localizedRemarks();
             })
             ->addColumn('date-time', function ($item) {
                 return dateTime($item->created_at, 'd M Y h:i A');
             })
-            ->rawColumns(['trx', 'base_amount', 'user', 'type', 'remarks', 'date-time'])
+            ->rawColumns(['trx', 'base_amount', 'user', 'type', 'date-time'])
             ->make(true);
     }
 }

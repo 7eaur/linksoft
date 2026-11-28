@@ -9,13 +9,13 @@
                 <li>
                     <a href="tel:{{ $socialData['single']->description->footer_phone ?? '' }}">
                         <i class="fa-regular fa-headphones"></i>
-                        <span>{{ $socialData['single']->description->footer_phone ?? '' }}</span>
+                        <bdi dir="ltr">{{ $socialData['single']->description->footer_phone ?? '' }}</bdi>
                     </a>
                 </li>
                 <li>
                     <a href="mailto:{{ $socialData['single']->description->footer_email ?? '' }}">
                         <i class="fa-regular fa-envelope-open"></i>
-                        <span>{{ $socialData['single']->description->footer_email ?? '' }}</span>
+                        <bdi dir="ltr">{{ $socialData['single']->description->footer_email ?? '' }}</bdi>
                     </a>
                 </li>
             </ul>
@@ -114,21 +114,21 @@
                                                         });
                                                     } else {
                                                         console.error('Expected an array but got:', response.data);
-                                                        resultsContainer.innerHTML = '<div class="text-area p-3"><p class="mb-0">No results found.</p></div>';
+                                                        resultsContainer.innerHTML = '<div class="text-area p-3"><p class="mb-0">{{ __('No results found.') }}</p></div>';
                                                     }
                                                 })
                                                 .catch(error => {
                                                     console.error('Error fetching search results:', error);
-                                                    resultsContainer.innerHTML = '<p>Error occurred while searching.</p>';
+                                                    resultsContainer.innerHTML = '<p>{{ __('Error occurred while searching.') }}</p>';
                                                 });
                                         } else {
-                                            resultsContainer.innerHTML = '<div class="text-area p-3"><p class="mb-0">No results found.</p></div>';
+                                            resultsContainer.innerHTML = '<div class="text-area p-3"><p class="mb-0">{{ __('No results found.') }}</p></div>';
                                         }
                                     });
 
                                     searchInput.addEventListener('focus', function () {
                                         if (searchInput.value.trim().length === 0) {
-                                            resultsContainer.innerHTML = '<div class="text-area p-3"><p class="mb-0">Start typing to search...</p></div>';
+                                            resultsContainer.innerHTML = '<div class="text-area p-3"><p class="mb-0">{{ __('Start typing to search...') }}</p></div>';
                                         }
                                     });
 
@@ -327,7 +327,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title" id="staticBackdropLabel">@lang('Select Language and Currency')</h4>
-                <button type="button" class="cmn-btn-close" data-bs-dismiss="modal" aria-label="Close">
+                <button type="button" class="cmn-btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}">
                     <i class="fa-light fa-xmark"></i>
                 </button>
             </div>

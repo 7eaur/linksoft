@@ -2,10 +2,13 @@
 @section('page_title', __('Language Setting'))
 @section('content')
     <div class="content container-fluid">
+        @if ($errors->any())
+            <div class="alert alert-danger" role="alert">{{ $errors->first() }}</div>
+        @endif
         <div class="page-header">
             <div class="row align-items-end">
                 <div class="col-sm mb-2 mb-sm-0">
-                    <nav aria-label="breadcrumb">
+                    <nav aria-label="{{ __('breadcrumb') }}">
                         <ol class="breadcrumb breadcrumb-no-gutter">
                             <li class="breadcrumb-item"><a class="breadcrumb-link"
                                                            href="javascript:void(0)">@lang('Dashboard')</a>
@@ -60,7 +63,7 @@
                                             <span
                                                 class="badge bg-soft-{{ $language->getStatusClass() }} text-{{ $language->getStatusClass() }}">
                                                 <span
-                                                    class="legend-indicator bg-{{ $language->getStatusClass() }}"></span>{{ $language->status ? __('Active') : 'Inactive' }}
+                                                    class="legend-indicator bg-{{ $language->getStatusClass() }}"></span>{{ $language->status ? __('Active') : __('Inactive') }}
                                             </span>
                                         </td>
                                         <td>
@@ -81,7 +84,7 @@
                                                            class="dropdown-item">
                                                             <i class="fas fa-code dropdown-item-icon"></i> @lang('Keywords')
                                                         </a>
-                                                        @if(!$language->default_status)
+                                                        @if(!$language->default_status && !in_array($language->short_name, ['ar', 'en'], true))
                                                             <a href=""
                                                                class="dropdown-item status-change"
                                                                data-bs-toggle="modal"
@@ -112,8 +115,8 @@
                                 @empty
                                 <tr>
                                     <div class="text-center p-4">
-                                        <img class="dataTables-image mb-3" src="{{ asset('assets/admin/img/oc-error.svg') }}" alt="Image Description" data-hs-theme-appearance="default">
-                                        <img class="dataTables-image mb-3" src="{{ asset('assets/admin/img/oc-error-light.svg') }}" alt="Image Description" data-hs-theme-appearance="dark">
+                                        <img class="dataTables-image mb-3" src="{{ asset('assets/admin/img/oc-error.svg') }}" alt="{{ __('Image Description') }}" data-hs-theme-appearance="default">
+                                        <img class="dataTables-image mb-3" src="{{ asset('assets/admin/img/oc-error-light.svg') }}" alt="{{ __('Image Description') }}" data-hs-theme-appearance="dark">
                                         <p class="mb-0">@lang("No data to show")</p>
                                     </div>
                                 </tr>
@@ -136,7 +139,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title" id="accountAddCardModalLabel"><i class="bi bi-check2-square"></i> @lang("Confirmation")</h4>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"></button>
                 </div>
                 <form action="" method="post" class="setRoute">
                     @csrf
@@ -161,7 +164,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title" id="accountAddCardModalLabel"><i class="bi bi-check2-square"></i> @lang("Confirmation")</h4>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"></button>
                 </div>
                 <form action="" method="post" class="setRoute">
                     @csrf

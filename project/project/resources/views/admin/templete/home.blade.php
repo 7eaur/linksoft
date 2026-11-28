@@ -5,7 +5,7 @@
         <div class="page-header">
             <div class="row align-items-end">
                 <div class="col-sm">
-                    <nav aria-label="breadcrumb">
+                    <nav aria-label="{{ __('breadcrumb') }}">
                         <ol class="breadcrumb breadcrumb-no-gutter">
                             <li class="breadcrumb-item"><a class="breadcrumb-link"
                                                            href="javascript:void(0)">@lang('Dashboard')</a></li>
@@ -27,7 +27,7 @@
                                        id="formControlRadio{{$key}}" @checked(basicControl()->theme == $key)>
                                 <img class="img-fluid w-100 themeImage"
                                      src="{{ asset($theme['preview']) }}"
-                                     alt="Image Description">
+                                     alt="{{ __('Image Description') }}">
                             </span>
                         </label>
                     </div>

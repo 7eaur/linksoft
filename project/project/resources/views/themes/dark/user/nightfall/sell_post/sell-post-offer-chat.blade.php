@@ -136,7 +136,7 @@
                                                         <span class="timmer">@{{ item.formatted_date }}</span>
                                                     </div>
                                                     <img :src="item.chatable.imgPath" width="30" height="30"
-                                                         alt="User Image" class="userImageChat">
+                                                         alt="{{ __('User Image') }}" class="userImageChat">
                                                 </div>
 
                                                 <div
@@ -144,7 +144,7 @@
                                                     class="d-flex flex-row justify-content-start p-3"
                                                     :title="item.chatable.username">
                                                     <img :src="item.chatable.imgPath" width="30" height="30"
-                                                         alt="User Image" class="userImageChat">
+                                                         alt="{{ __('User Image') }}" class="userImageChat">
                                                     <div
                                                         class="chat ms-2 pt-1 ps-2 pe-5 position-relative mw-130 userMessageOption">
                                                         <span>@{{ item.description }}</span>
@@ -162,7 +162,7 @@
                                                         <input
                                                             class="form-control type_msg"
                                                             v-model.trim="message"
-                                                            placeholder="Type your message"
+                                                            placeholder="{{ __('Type your message') }}"
                                                         />
                                                     </div>
                                                     <div class="send text-center">

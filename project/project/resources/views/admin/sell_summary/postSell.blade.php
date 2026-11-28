@@ -160,16 +160,16 @@
                                                                   "dropdownWidth": "10rem"
                                                                 }'>
                                                                 <option value="all"
-                                                                        data-option-template='<span class="d-flex align-items-center"><span class="legend-indicator bg-secondary"></span>All Status</span>'>
+                                                                        data-option-template='<span class="d-flex align-items-center"><span class="legend-indicator bg-secondary"></span>{{ __('All Status') }}</span>'>
                                                                 </option>
                                                                 <option value="1"
-                                                                        data-option-template='<span class="d-flex align-items-center"><span class="legend-indicator bg-success"></span>Released</span>'>
+                                                                        data-option-template='<span class="d-flex align-items-center"><span class="legend-indicator bg-success"></span>{{ __('Released') }}</span>'>
                                                                 </option>
                                                                 <option value="0"
-                                                                        data-option-template='<span class="d-flex align-items-center"><span class="legend-indicator bg-warning"></span>Upcoming</span>'>
+                                                                        data-option-template='<span class="d-flex align-items-center"><span class="legend-indicator bg-warning"></span>{{ __('Upcoming') }}</span>'>
                                                                 </option>
                                                                 <option value="2"
-                                                                        data-option-template='<span class="d-flex align-items-center"><span class="legend-indicator bg-danger"></span>Hold</span>'>
+                                                                        data-option-template='<span class="d-flex align-items-center"><span class="legend-indicator bg-danger"></span>{{ __('Hold') }}</span>'>
                                                                 </option>
                                                             </select>
                                                         </div>
@@ -182,7 +182,7 @@
                                                         <div class="input-group mb-3 custom">
                                                             <input type="text" id="filter_date_range"
                                                                    class="js-flatpickr form-control"
-                                                                   placeholder="Select dates"
+                                                                   placeholder="{{ __('Select dates') }}"
                                                                    data-hs-flatpickr-options='{
                                                                  "dateFormat": "d/m/Y",
                                                                  "mode": "range"
@@ -282,7 +282,7 @@
                             </div>
                             <div class="col-sm-auto">
                                 <div class="d-flex  justify-content-center justify-content-sm-end">
-                                    <nav id="datatablePagination" aria-label="Activity pagination"></nav>
+                                    <nav id="datatablePagination" aria-label="{{ __('Activity pagination') }}"></nav>
                                 </div>
                             </div>
                         </div>
@@ -299,7 +299,7 @@
             <div class="modal-content">
                 <div class="modal-header ">
                     <h4 class="modal-title" id="myModalLabel">@lang('Credentials')</h4>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"></button>
                 </div>
                 <div class="modal-body">
                     <ul class="list-group withdraw-detail">
@@ -320,7 +320,7 @@
                 <div class="modal-header">
                     <h4 class="modal-title" id="primary-header-modalLabel">@lang('Hold Confirmation')
                     </h4>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"></button>
                 </div>
                 <div class="modal-body">
                     <p>@lang('Are you sure to hold this payment?')</p>
@@ -346,7 +346,7 @@
                 <div class="modal-header">
                     <h4 class="modal-title" id="primary-header-modalLabel">@lang('Unhold Confirmation')
                     </h4>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"></button>
                 </div>
                 <div class="modal-body">
                     <p>@lang('Are you sure to Unhold this payment?')</p>
@@ -432,9 +432,9 @@
 
                 language: {
                     zeroRecords: `<div class="text-center p-4">
-                    <img class="dataTables-image mb-3" src="{{ asset('assets/admin/img/oc-error.svg') }}" alt="Image Description" data-hs-theme-appearance="default">
-                    <img class="dataTables-image mb-3" src="{{ asset('assets/admin/img/oc-error-light.svg') }}" alt="Image Description" data-hs-theme-appearance="dark">
-                    <p class="mb-0">No data to show</p>
+                    <img class="dataTables-image mb-3" src="{{ asset('assets/admin/img/oc-error.svg') }}" alt="{{ __('Image Description') }}" data-hs-theme-appearance="default">
+                    <img class="dataTables-image mb-3" src="{{ asset('assets/admin/img/oc-error-light.svg') }}" alt="{{ __('Image Description') }}" data-hs-theme-appearance="dark">
+                    <p class="mb-0">{{ __('No data to show') }}</p>
                     </div>`,
                     processing: `<div><div></div><div></div><div></div><div></div></div>`
                 },

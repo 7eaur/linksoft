@@ -49,22 +49,22 @@
                             });
                         } else {
                             console.error('Expected an array but got:', response.data);
-                            resultsContainer.innerHTML = '<div class="text-area p-3"><p class="mb-0">No results found.</p></div>';
+                            resultsContainer.innerHTML = '<div class="text-area p-3"><p class="mb-0">{{ __('No results found.') }}</p></div>';
                         }
                     })
                     .catch(error => {
                         console.error('Error fetching search results:', error);
-                        resultsContainer.innerHTML = '<p>Error occurred while searching.</p>';
+                        resultsContainer.innerHTML = '<p>{{ __('Error occurred while searching.') }}</p>';
                     });
             } else {
-                resultsContainer.innerHTML = '<div class="text-area p-3"><p class="mb-0">No results found.</p></div>';
+                resultsContainer.innerHTML = '<div class="text-area p-3"><p class="mb-0">{{ __('No results found.') }}</p></div>';
             }
         });
 
         searchInput.addEventListener('focus', function () {
             if (searchInput.value.trim().length === 0) {
                 $('.search-result').removeClass('d-none');
-                resultsContainer.innerHTML = '<div class="text-area p-3"><p class="mb-0">Start typing to search...</p></div>';
+                resultsContainer.innerHTML = '<div class="text-area p-3"><p class="mb-0">{{ __('Start typing to search...') }}</p></div>';
             }
         });
 

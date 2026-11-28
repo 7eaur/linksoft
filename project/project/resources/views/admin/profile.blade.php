@@ -6,7 +6,7 @@
         <div class="page-header">
             <div class="row align-items-end">
                 <div class="col-sm mb-2 mb-sm-0">
-                    <nav aria-label="breadcrumb">
+                    <nav aria-label="{{ __('breadcrumb') }}">
                         <ol class="breadcrumb breadcrumb-no-gutter">
                             <li class="breadcrumb-item">
                                 <a class="breadcrumb-link" href="javascript:void(0);">
@@ -33,7 +33,7 @@
                                 <div class="profile-cover-img-wrapper">
                                     <img id="profileCoverImg" class="profile-cover-img"
                                          src="{{ asset('assets/admin/img/img1.jpg') }}"
-                                         alt="Image Description">
+                                         alt="{{ __('Image Description') }}">
                                 </div>
                             </div>
 
@@ -41,7 +41,7 @@
                                    for="editAvatarUploaderModal">
                                 <img id="editAvatarImgModal" class="avatar-img"
                                      src="{{ getFile($admin->image_driver, $admin->image) }}"
-                                     alt="Image Description">
+                                     alt="{{ __('Image Description') }}">
                                 <input type="file" class="js-file-attach avatar-uploader-input"
                                        id="editAvatarUploaderModal"
                                        name="image"
@@ -229,10 +229,10 @@
                                                 <div class="mb-1">
                                                     <img class="avatar avatar-xs"
                                                          src="{{ asset("assets/admin/img/oc-email-at.svg") }}"
-                                                         alt="Image Description" data-hs-theme-appearance="default">
+                                                         alt="{{ __('Image Description') }}" data-hs-theme-appearance="default">
                                                     <img class="avatar avatar-xs"
                                                          src="{{ asset("assets/admin/img/oc-email-at-light.svg") }}"
-                                                         alt="Image Description" data-hs-theme-appearance="dark">
+                                                         alt="{{ __('Image Description') }}" data-hs-theme-appearance="dark">
                                                 </div>
                                                 @lang("Email")
                                             </th>
@@ -241,10 +241,10 @@
                                                 <div class="mb-1">
                                                     <img class="avatar avatar-xs"
                                                          src="{{ asset("assets/admin/img/oc-message.svg") }}"
-                                                         alt="Image Description" data-hs-theme-appearance="default">
+                                                         alt="{{ __('Image Description') }}" data-hs-theme-appearance="default">
                                                     <img class="avatar avatar-xs"
                                                          src="{{ asset("assets/admin/img/oc-message.svg") }}"
-                                                         alt="Image Description" data-hs-theme-appearance="dark">
+                                                         alt="{{ __('Image Description') }}" data-hs-theme-appearance="dark">
                                                 </div>
                                                 @lang("SMS")
                                             </th>
@@ -253,10 +253,10 @@
                                                 <div class="mb-1">
                                                     <img class="avatar avatar-xs"
                                                          src="{{ asset("assets/admin/img/oc-phone.svg") }}"
-                                                         alt="Image Description" data-hs-theme-appearance="default">
+                                                         alt="{{ __('Image Description') }}" data-hs-theme-appearance="default">
                                                     <img class="avatar avatar-xs"
                                                          src="{{ asset("assets/admin/img/oc-phone-light.svg") }}"
-                                                         alt="Image Description" data-hs-theme-appearance="dark">
+                                                         alt="{{ __('Image Description') }}" data-hs-theme-appearance="dark">
                                                 </div>
                                                 @lang("In-App")
                                             </th>
@@ -265,10 +265,10 @@
                                                 <div class="mb-1">
                                                     <img class="avatar avatar-xs"
                                                          src="{{ asset("assets/admin/img/oc-globe.svg") }}"
-                                                         alt="Image Description" data-hs-theme-appearance="default">
+                                                         alt="{{ __('Image Description') }}" data-hs-theme-appearance="default">
                                                     <img class="avatar avatar-xs"
                                                          src="{{ asset("assets/admin/img/oc-globe-light.svg") }}"
-                                                         alt="Image Description" data-hs-theme-appearance="dark">
+                                                         alt="{{ __('Image Description') }}" data-hs-theme-appearance="dark">
                                                 </div>
                                                 @lang("Push")
                                             </th>
@@ -330,8 +330,8 @@
                                         @empty
                                         <tr>
                                             <div class="text-center p-4">
-                                                <img class="dataTables-image mb-3" src="{{ asset('assets/admin/img/oc-error.svg') }}" alt="Image Description" data-hs-theme-appearance="default">
-                                                <img class="dataTables-image mb-3" src="{{ asset('assets/admin/img/oc-error-light.svg') }}" alt="Image Description" data-hs-theme-appearance="dark">
+                                                <img class="dataTables-image mb-3" src="{{ asset('assets/admin/img/oc-error.svg') }}" alt="{{ __('Image Description') }}" data-hs-theme-appearance="default">
+                                                <img class="dataTables-image mb-3" src="{{ asset('assets/admin/img/oc-error-light.svg') }}" alt="{{ __('Image Description') }}" data-hs-theme-appearance="dark">
                                                 <p class="mb-0">@lang("No data to show")</p>
                                             </div>
                                         </tr>

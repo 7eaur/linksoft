@@ -7,7 +7,7 @@
         <form class="search-form d-flex align-items-center">
             <input type="search" class="form-control global-search" name="query" placeholder="@lang('Search')"
                    title="@lang('Enter search keyword')">
-            <span class="search-icon" title="Search"><i class="fa-regular fa-magnifying-glass"></i></span>
+            <span class="search-icon" title="{{ __('Search') }}"><i class="fa-regular fa-magnifying-glass"></i></span>
             <div class="search-result d-none">
                 <div class="search-header">
                     @lang('Result')
@@ -20,6 +20,8 @@
     <!-- Start Icons Navigation -->
     <nav class="header-nav ms-auto">
         <ul class="nav-icons">
+                <li class="nav-item locale-switch-item">@include('components.locale-switch', ['compactOnMobile' => true, 'iconClass' => 'fa-regular fa-language'])</li>
+                @include('themes.dark.partials.user.mobile-theme-toggle')
 
             @include(template().'partials.user.pushNotify')
 

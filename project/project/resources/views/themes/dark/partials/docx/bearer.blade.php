@@ -26,7 +26,7 @@
                         <p>
                             <b>@lang("API Key:")</b>
                             <span>@lang("Get <code>YOUR_PUBLIC_KEY </code> and <code>YOUR_SECRET_KEY </code> from the account page") <a
-                                    class="docs-link" href="{{route('user.apiKey')}}">API Key</a></span>
+                                    class="docs-link" href="{{route('user.apiKey')}}">{{ __('API Key') }}</a></span>
                         </p>
                         <p>
                             <b>@lang("Response format:")</b>

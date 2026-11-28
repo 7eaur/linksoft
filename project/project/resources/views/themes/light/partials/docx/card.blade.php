@@ -884,14 +884,14 @@ puts response.read_body
                         <div class="row g-2 mb-2">
                             <div class="col-12">
                                 <p class="mb-0">
-                                    <b>services:</b> <span>Card Services</span>
+                                    <b>services:</b> <span>{{ __('Card Services') }}</span>
                                 </p>
                             </div>
                         </div>
                         <div class="row g-2 mb-2">
                             <div class="col-12">
                                 <p class="mb-0">
-                                    <b>gateways:</b> <span>Active gateways for payment</span>
+                                    <b>gateways:</b> <span>{{ __('Active gateways for payment') }}</span>
                                 </p>
                             </div>
                         </div>
@@ -2526,7 +2526,7 @@ puts response.read_body
                             <div class="col-12">
                                 <p class="mb-0">
                                     <b>comment:</b>
-                                    <span>Product rating comment</span>
+                                    <span>{{ __('Product rating comment') }}</span>
                                 </p>
                             </div>
                         </div>

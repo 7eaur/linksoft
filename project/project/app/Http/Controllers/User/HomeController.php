@@ -188,7 +188,7 @@ class HomeController extends Controller
                 $purifiedData = (object)$purifiedData;
 
                 if (!Hash::check($purifiedData->currentPassword, $user->password)) {
-                    return back()->withInput()->withErrors(['currentPassword' => 'current password did not match']);
+                    return back()->withInput()->withErrors(['currentPassword' => __('current password did not match')]);
                 }
 
                 $user->password = bcrypt($purifiedData->password);

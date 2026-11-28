@@ -692,12 +692,12 @@ class UsersController extends Controller
 
             })
             ->addColumn('remarks', function ($item) {
-                return $item->remarks;
+                return $item->localizedRemarks();
             })
             ->addColumn('date-time', function ($item) {
                 return dateTime($item->created_at, 'd M Y h:i A');
             })
-            ->rawColumns(['amount', 'charge', 'no', 'trx', 'base_amount', 'remarks', 'date-time'])
+            ->rawColumns(['amount', 'charge', 'no', 'trx', 'base_amount', 'date-time'])
             ->make(true);
     }
 

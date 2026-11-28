@@ -152,7 +152,7 @@
                                     <div class="input-box col-12 pb-3">
                                         <label for="" class="form-label">${value.field_label}</label>
                                         <div class="attach-file w-100">
-                                            <img id="${value.field_name}_preview" src="" alt="Image Preview" style="display:none; max-width: 100%; margin-top: 10px;"/>
+                                            <img id="${value.field_name}_preview" src="" alt="{{ __('Image Preview') }}" style="display:none; max-width: 100%; margin-top: 10px;"/>
                                             <input class="form-control" accept="image/*" name="${value.field_name}" type="file" id="${value.field_name}_input" onchange="previewFile(event)"/>
                                         </div>
                                     </div>`;

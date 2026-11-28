@@ -55,7 +55,7 @@ class CategoryLiveCountTest extends TestCase
         $byId = collect($all)->keyBy('id');
         $this->assertSame(1, $byId[$c1]['active_children']);
 
-        $html = $this->get('/top-ups?category=' . $c2)->assertOk()->getContent();
+        $html = $this->withSession(['lang' => 'en'])->get('/top-ups?category=' . $c2)->assertOk()->getContent();
         $this->assertStringContainsString('No data found', $html);
         $this->assertStringNotContainsString('NoSvc TopUp', $html);
     }

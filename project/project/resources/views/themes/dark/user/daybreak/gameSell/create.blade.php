@@ -44,7 +44,7 @@
                                             name="title"
                                             value="{{old('title')}}"
                                             id="exampleFormControlInput1"
-                                            placeholder="Title"
+                                            placeholder="{{ __('Title') }}"
                                         />
                                         @if($errors->has('title'))
                                             <div
@@ -68,7 +68,7 @@
                                                 name="price"
                                                 value="{{old('price')}}"
                                                 id="exampleFormControlInput1"
-                                                placeholder="Price"
+                                                placeholder="{{ __('Price') }}"
                                             />
 
                                             <button class="cmn-btn2"
@@ -271,7 +271,7 @@
                                             name="details"
                                             id="exampleFormControlTextarea1"
                                             rows="5"
-                                            placeholder="Description"
+                                            placeholder="{{ __('Description') }}"
                                         >{{old('details')}}</textarea>
                                         @if($errors->has('details'))
                                             <div class="error text-danger">@lang($errors->first('details')) </div>
@@ -286,7 +286,7 @@
                                             name="comments"
                                             id="exampleFormControlTextarea1"
                                             rows="2"
-                                            placeholder="Comment"
+                                            placeholder="{{ __('Comment') }}"
                                         >{{old('comments')}}</textarea>
                                         @if($errors->has('comments'))
                                             <div

@@ -3,7 +3,7 @@
 @section('content')
     <section class="blog-details-section">
         <div class="container">
-            <div class="row g-4 g-sm-5">
+            <div class="row g-4 gx-sm-4 gy-sm-5">
                 <div class="col-lg-7">
                     <div class="blog-box-large">
                         <div class="thumbs-area">
@@ -35,9 +35,9 @@
                     <div class="blog-sidebar">
                         <form action="{{route('blog')}}" method="get">
                             <div class="sidebar-widget-area">
-                                <h4 class="widget-title">Search</h4>
+                                <h4 class="widget-title">{{ __('Search') }}</h4>
                                 <div class="search-box">
-                                    <input type="text" class="form-control" name="search" value="{{ @request()->title }}" placeholder="Search here...">
+                                    <input type="text" class="form-control" name="search" value="{{ @request()->title }}" placeholder="{{ __('Search here...') }}">
                                     <button type="submit" class="search-btn"><i class="far fa-search"></i></button>
                                 </div>
                             </div>

@@ -5,7 +5,7 @@
         <div class="page-header">
             <div class="row align-items-end">
                 <div class="col-sm mb-2 mb-sm-0">
-                    <nav aria-label="breadcrumb">
+                    <nav aria-label="{{ __('breadcrumb') }}">
                         <ol class="breadcrumb breadcrumb-no-gutter">
                             <li class="breadcrumb-item"><a class="breadcrumb-link"
                                                            href="javascript:void(0);">@lang('Dashboard')</a></li>
@@ -22,7 +22,7 @@
                 <div class="d-grid gap-3 gap-lg-5">
                     <div class="card">
                         <div class="card-header">
-                            <h2 class="card-title h4">@lang($card->name . ' Page SEO')</h2>
+                            <h2 class="card-title h4">{{ __(':page SEO settings', ['page' => $card->name]) }}</h2>
                         </div>
                         <div class="card-body">
                             <form action="{{ route('admin.card.seo', $card->id) }}" method="post"
@@ -133,11 +133,11 @@
                                             <img id="SeoImg"
                                                  class="avatar avatar-xl avatar-4x3 avatar-centered h-100 mb-2"
                                                  src="{{ getFile($card->meta_image_driver, $card->meta_image, true) }}"
-                                                 alt="Image Description" data-hs-theme-appearance="default">
+                                                 alt="{{ __('Image Description') }}" data-hs-theme-appearance="default">
                                             <img id="SeoImg"
                                                  class="avatar avatar-xl avatar-4x3 avatar-centered h-100 mb-2"
                                                  src="{{ getFile($card->meta_image_driver, $card->meta_image, true) }}"
-                                                 alt="Image Description" data-hs-theme-appearance="dark">
+                                                 alt="{{ __('Image Description') }}" data-hs-theme-appearance="dark">
                                             <span class="d-block">@lang("Browse your file here")</span>
                                             <input type="file" class="js-file-attach form-check-input"
                                                    id="imageUploader" name="meta_image"

@@ -5,7 +5,7 @@
         <div class="page-header">
             <div class="row align-items-end">
                 <div class="col-sm">
-                    <nav aria-label="breadcrumb">
+                    <nav aria-label="{{ __('breadcrumb') }}">
                         <ol class="breadcrumb breadcrumb-no-gutter">
                             <li class="breadcrumb-item"><a class="breadcrumb-link"
                                                            href="javascript:void(0)">@lang('Dashboard')</a></li>
@@ -37,7 +37,7 @@
 
                                         <input type="text" class="form-control" value="{{$coupon->title}}" name="title"
                                                id="productNameLabel"
-                                               placeholder="Flash Sale">
+                                               placeholder="{{ __('Flash Sale') }}">
                                         @error('title')
                                         <span class="text-danger">{{$message}}</span>
                                         @enderror
@@ -144,7 +144,7 @@
                                                 <input type="text" name="start_date"
                                                        value="{{\Carbon\Carbon::parse($coupon->start_date)->format('d M Y H:i')}}"
                                                        class="js-flatpickr form-control"
-                                                       placeholder="Select dates"
+                                                       placeholder="{{ __('Select dates') }}"
                                                        data-hs-flatpickr-options='{
                                                  "dateFormat": "d M Y H:i",
                                                  "enableTime": true
@@ -171,7 +171,7 @@
                                             <input type="text" name="end_date"
                                                    value="{{$coupon->end_date ? \Carbon\Carbon::parse($coupon->end_date)->format('d M Y H:i') : null}}"
                                                    class="js-flatpickr form-control"
-                                                   placeholder="Select dates"
+                                                   placeholder="{{ __('Select dates') }}"
                                                    data-hs-flatpickr-options='{
                                                  "dateFormat": "d M Y H:i",
                                                  "enableTime": true
@@ -241,7 +241,7 @@
                                                 <i class="bi-search"></i>
                                             </div>
                                             <input id="datatableWithSearchInput" type="search" class="form-control"
-                                                   placeholder="@lang('Search Top Up')" aria-label="Search Top Up">
+                                                   placeholder="@lang('Search Top Up')" aria-label="{{ __('Search Top Up') }}">
                                         </div>
                                         <!-- End Search -->
                                     </form>
@@ -326,11 +326,11 @@
                                             <div class="text-center p-4">
                                                 <img class="dataTables-image mb-3"
                                                      src="{{ asset('assets/admin/img/oc-error.svg') }}"
-                                                     alt="Image Description"
+                                                     alt="{{ __('Image Description') }}"
                                                      data-hs-theme-appearance="default">
                                                 <img class="dataTables-image mb-3"
                                                      src="{{ asset('assets/admin/img/oc-error-light.svg') }}"
-                                                     alt="Image Description" data-hs-theme-appearance="dark">
+                                                     alt="{{ __('Image Description') }}" data-hs-theme-appearance="dark">
                                                 <p class="mb-0">@lang('No data to show')</p>
                                             </div>
                                         </td>
@@ -345,7 +345,7 @@
                         <div class="card-footer">
                             <!-- Pagination -->
                             <div class="d-flex justify-content-center justify-content-sm-end">
-                                <nav id="datatableWithSearchPagination" aria-label="Activity pagination"></nav>
+                                <nav id="datatableWithSearchPagination" aria-label="{{ __('Activity pagination') }}"></nav>
                             </div>
                             <!-- End Pagination -->
                         </div>
@@ -388,7 +388,7 @@
                                                 <i class="bi-search"></i>
                                             </div>
                                             <input id="datatableWithSearchInputCard" type="search" class="form-control"
-                                                   placeholder="@lang('Search Card')" aria-label="Search Card">
+                                                   placeholder="@lang('Search Card')" aria-label="{{ __('Search Card') }}">
                                         </div>
                                         <!-- End Search -->
                                     </form>
@@ -475,11 +475,11 @@
                                             <div class="text-center p-4">
                                                 <img class="dataTables-image mb-3"
                                                      src="{{ asset('assets/admin/img/oc-error.svg') }}"
-                                                     alt="Image Description"
+                                                     alt="{{ __('Image Description') }}"
                                                      data-hs-theme-appearance="default">
                                                 <img class="dataTables-image mb-3"
                                                      src="{{ asset('assets/admin/img/oc-error-light.svg') }}"
-                                                     alt="Image Description" data-hs-theme-appearance="dark">
+                                                     alt="{{ __('Image Description') }}" data-hs-theme-appearance="dark">
                                                 <p class="mb-0">@lang('No data to show')</p>
                                             </div>
                                         </td>
@@ -494,7 +494,7 @@
                         <div class="card-footer">
                             <!-- Pagination -->
                             <div class="d-flex justify-content-center justify-content-sm-end">
-                                <nav id="datatableWithSearchPagination" aria-label="Activity pagination"></nav>
+                                <nav id="datatableWithSearchPagination" aria-label="{{ __('Activity pagination') }}"></nav>
                             </div>
                             <!-- End Pagination -->
                         </div>

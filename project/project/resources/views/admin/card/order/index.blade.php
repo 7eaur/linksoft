@@ -169,16 +169,16 @@
                                                                   "dropdownWidth": "10rem"
                                                                 }'>
                                                                 <option value="all"
-                                                                        data-option-template='<span class="d-flex align-items-center"><span class="legend-indicator bg-info"></span>All Status</span>'>
+                                                                        data-option-template='<span class="d-flex align-items-center"><span class="legend-indicator bg-info"></span>{{ __('All Status') }}</span>'>
                                                                 </option>
                                                                 <option value="0"
-                                                                        data-option-template='<span class="d-flex align-items-center"><span class="legend-indicator bg-warning"></span>Pending</span>'>
+                                                                        data-option-template='<span class="d-flex align-items-center"><span class="legend-indicator bg-warning"></span>{{ __('Pending') }}</span>'>
                                                                 </option>
                                                                 <option value="1"
-                                                                        data-option-template='<span class="d-flex align-items-center"><span class="legend-indicator bg-success"></span>Complete</span>'>
+                                                                        data-option-template='<span class="d-flex align-items-center"><span class="legend-indicator bg-success"></span>{{ __('Complete') }}</span>'>
                                                                 </option>
                                                                 <option value="2"
-                                                                        data-option-template='<span class="d-flex align-items-center"><span class="legend-indicator bg-secondary"></span>Refund</span>'>
+                                                                        data-option-template='<span class="d-flex align-items-center"><span class="legend-indicator bg-secondary"></span>{{ __('Refund') }}</span>'>
                                                                 </option>
                                                             </select>
                                                         </div>
@@ -191,7 +191,7 @@
                                                         <div class="input-group mb-3 custom">
                                                             <input type="text" id="filter_date_range"
                                                                    class="js-flatpickr form-control"
-                                                                   placeholder="Select dates"
+                                                                   placeholder="{{ __('Select dates') }}"
                                                                    data-hs-flatpickr-options='{
                                                                  "dateFormat": "d/m/Y",
                                                                  "mode": "range"
@@ -290,7 +290,7 @@
                             </div>
                             <div class="col-sm-auto">
                                 <div class="d-flex  justify-content-center justify-content-sm-end">
-                                    <nav id="datatablePagination" aria-label="Activity pagination"></nav>
+                                    <nav id="datatablePagination" aria-label="{{ __('Activity pagination') }}"></nav>
                                 </div>
                             </div>
                         </div>
@@ -305,7 +305,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="ModalHeader">@lang('Delete Confirmation!')</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"></button>
                 </div>
                 <div class="modal-body">
                     <p id="ModalBody">@lang('Are you certain you want to proceed with the deletion?')</p>
@@ -328,7 +328,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="exampleModalCenteredScrollableTitle">@lang('Order Products')</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"></button>
                 </div>
                 <div class="modal-body" id="showAll">
 
@@ -367,7 +367,7 @@
                 show += `<div class="d-flex mb-5">
                                     <div class="flex-shrink-0">
                                         <div class="avatar avatar-xl">
-                                            <img class="img-fluid" src="${detail.image_path}" alt="Image Description">
+                                            <img class="img-fluid" src="${detail.image_path}" alt="{{ __('Image Description') }}">
                                         </div>
                                     </div>
 
@@ -377,7 +377,7 @@
                                                 <a class="h5 d-block">${detail.name}</a>
 
                                                 <div class="fs-6 text-body">
-                                                    <span>Category:</span>
+                                                    <span>{{ __('Category:') }}</span>
                                                     <span class="fw-semibold">${detail.detailable.card.name}</span>
                                                 </div>
                                             </div>
@@ -442,9 +442,9 @@
 
                 language: {
                     zeroRecords: `<div class="text-center p-4">
-                    <img class="dataTables-image mb-3" src="{{ asset('assets/admin/img/oc-error.svg') }}" alt="Image Description" data-hs-theme-appearance="default">
-                    <img class="dataTables-image mb-3" src="{{ asset('assets/admin/img/oc-error-light.svg') }}" alt="Image Description" data-hs-theme-appearance="dark">
-                    <p class="mb-0">No data to show</p>
+                    <img class="dataTables-image mb-3" src="{{ asset('assets/admin/img/oc-error.svg') }}" alt="{{ __('Image Description') }}" data-hs-theme-appearance="default">
+                    <img class="dataTables-image mb-3" src="{{ asset('assets/admin/img/oc-error-light.svg') }}" alt="{{ __('Image Description') }}" data-hs-theme-appearance="dark">
+                    <p class="mb-0">{{ __('No data to show') }}</p>
                     </div>`,
                     processing: `<div><div></div><div></div><div></div><div></div></div>`
                 },

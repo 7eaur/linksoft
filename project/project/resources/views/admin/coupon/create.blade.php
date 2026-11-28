@@ -5,7 +5,7 @@
         <div class="page-header">
             <div class="row align-items-end">
                 <div class="col-sm">
-                    <nav aria-label="breadcrumb">
+                    <nav aria-label="{{ __('breadcrumb') }}">
                         <ol class="breadcrumb breadcrumb-no-gutter">
                             <li class="breadcrumb-item"><a class="breadcrumb-link"
                                                            href="javascript:void(0)">@lang('Dashboard')</a></li>
@@ -36,7 +36,7 @@
 
                                         <input type="text" class="form-control" value="{{old('title')}}" name="title"
                                                id="productNameLabel"
-                                               placeholder="Flash Sale">
+                                               placeholder="{{ __('Flash Sale') }}">
                                         @error('title')
                                         <span class="text-danger">{{$message}}</span>
                                         @enderror
@@ -140,7 +140,7 @@
                                                         class="bi-calendar-week"></i></span>
                                                 </div>
                                                 <input type="text" name="start_date" class="js-flatpickr form-control"
-                                                       placeholder="Select dates"
+                                                       placeholder="{{ __('Select dates') }}"
                                                        data-hs-flatpickr-options='{
                                                  "dateFormat": "d M Y H:i",
                                                  "enableTime": true
@@ -165,7 +165,7 @@
                                                         class="bi-calendar-week"></i></span>
                                             </div>
                                             <input type="text" name="end_date" class="js-flatpickr form-control"
-                                                   placeholder="Select dates"
+                                                   placeholder="{{ __('Select dates') }}"
                                                    data-hs-flatpickr-options='{
                                                  "dateFormat": "d M Y H:i",
                                                  "enableTime": true
@@ -204,7 +204,7 @@
                 <!-- Header -->
                 <div class="modal-close">
                     <button type="button" class="btn btn-ghost-secondary btn-icon btn-sm" data-bs-dismiss="modal"
-                            aria-label="Close">
+                            aria-label="{{ __('Close') }}">
                         <i class="bi-x-lg"></i>
                     </button>
                 </div>
@@ -220,11 +220,11 @@
                     <div class="d-flex">
                         <div class="flex-shrink-0">
                             <img class="avatar avatar-xl avatar-4x3"
-                                 src="{{asset('assets/admin/dark-oc-looking-for-answers.svg')}}" alt="Image Description"
+                                 src="{{asset('assets/admin/dark-oc-looking-for-answers.svg')}}" alt="{{ __('Image Description') }}"
                                  data-hs-theme-appearance="default">
                             <img class="avatar avatar-xl avatar-4x3"
                                  src="{{asset('assets/admin/light-oc-looking-for-answers.svg')}}"
-                                 alt="Image Description" data-hs-theme-appearance="dark">
+                                 alt="{{ __('Image Description') }}" data-hs-theme-appearance="dark">
                         </div>
 
                         <div class="flex-grow-1 ms-4">
@@ -238,7 +238,7 @@
 
                 <!-- Footer -->
                 <div class="modal-footer justify-content-center">
-                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal" aria-label="Close">Continue
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal" aria-label="{{ __('Close') }}">{{ __('Continue') }}
                     </button>
                 </div>
                 <!-- End Footer -->

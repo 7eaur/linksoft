@@ -24,7 +24,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->extend('translation.loader', fn ($loader, $app) => new \App\Translation\CatalogLoader($loader, $app->make(\App\Services\LocalizationService::class)));
     }
 
     /**
@@ -62,7 +62,8 @@ class AppServiceProvider extends ServiceProvider
                 $code = $lang->getCode();
                 $defaultLanguage = $languages->where('short_name', $code)->first();
 
-                $contentDetails = \Cache::get("manage_content");
+                $cacheKey = "manage_content_" . app()->getLocale();
+                $contentDetails = \Cache::get($cacheKey);
                 if(!$contentDetails || empty($languages)){
                     $contentDetails = ContentDetails::with('content')
                         ->whereIn('content_id', Content::whereIn('name', ['cookie', 'footer'])->pluck('id'))
@@ -70,7 +71,7 @@ class AppServiceProvider extends ServiceProvider
                         ->groupBy(function ($item) {
                             return $item->content->name;
                         });
-                    \Cache::put('manage_content', $contentDetails);
+                    \Cache::put($cacheKey, $contentDetails, now()->addMinutes(30));
                 }
 
                 $footerData = $this->prepareContentData($contentDetails->get('footer'), $defaultLanguage, 'footer', $languages);

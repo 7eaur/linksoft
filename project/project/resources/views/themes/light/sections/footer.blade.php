@@ -5,7 +5,7 @@
 @if(isset($footer))
     <section class="footer-section">
         <div class="container">
-            <div class="row gy-4 g-sm-5">
+            <div class="row gy-4 gx-sm-4 gy-sm-5">
                 <div class="col-lg-4 col-sm-6" data-aos="fade-up" data-aos-duration="500">
                     <div class="footer-widget footer-widget-1">
                         <div class="widget-logo">
@@ -51,7 +51,7 @@
                         <form class="newsletter-form" action="{{route('subscribe')}}" method="post">
                             @csrf
 
-                            <input type="text" class="form-control" placeholder="Your email" name="email">
+                            <input type="text" class="form-control" placeholder="{{ __('Your email') }}" name="email">
                             <button type="submit" class="subscribe-btn"><i
                                     class="fa-regular fa-paper-plane"></i></button>
                         </form>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ session('rtl', app()->getLocale() === 'ar') ? 'rtl' : 'ltr' }}" class="{{ session('rtl', app()->getLocale() === 'ar') ? 'rtl' : '' }}">
 
 <head>
     <meta charset="utf-8">
@@ -25,7 +25,6 @@
     <link rel="stylesheet" href="{{ asset(template(true) . 'css/swiper-bundle.min.css')}}">
     <link rel="stylesheet" href="{{ asset(template(true) . 'css/select2.min.css')}}">>
     <link rel="stylesheet" href="{{ asset(template(true) . 'css/aos.css')}}">
-    <link rel="stylesheet" href="{{ asset(template(true) . 'css/slick-theme.css')}}">
     <link rel="stylesheet" href="{{ asset(template(true) . 'css/intlTelInput.min.css')}}">
     <link rel="stylesheet" href="{{ asset(template(true) . 'css/ion.rangeSlider.min.css')}}">
     <link rel="stylesheet" href="{{ asset(template(true) . 'css/jquery-ui.structure.min.css')}}">
@@ -39,6 +38,7 @@
     <script src="{{ asset('assets/global/js/axios.min.js') }}"></script>
     <script src="{{ asset('assets/global/js/notiflix-aio-3.2.6.min.js') }}"></script>
 
+    @include('layouts.locale-styles')
 </head>
 
 <body>

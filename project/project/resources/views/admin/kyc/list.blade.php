@@ -5,7 +5,7 @@
         <div class="page-header">
             <div class="row align-items-end">
                 <div class="col-sm mb-2 mb-sm-0">
-                    <nav aria-label="breadcrumb">
+                    <nav aria-label="{{ __('breadcrumb') }}">
                         <ol class="breadcrumb breadcrumb-no-gutter">
                             <li class="breadcrumb-item">
                                 <a class="breadcrumb-link" href="javascript:void(0)">
@@ -59,8 +59,8 @@
                         </tr>
                     @empty
                         <tr class="odd"><td valign="top" colspan="8" class="dataTables_empty"><div class="text-center p-4">
-                                    <img class="mb-3 dataTables-image" src="{{ asset('assets/admin/img/oc-error.svg') }}" alt="Image Description" data-hs-theme-appearance="default">
-                                    <img class="mb-3 dataTables-image" src="{{ asset('assets/admin/img/oc-error-light.svg') }}" alt="Image Description" data-hs-theme-appearance="dark">
+                                    <img class="mb-3 dataTables-image" src="{{ asset('assets/admin/img/oc-error.svg') }}" alt="{{ __('Image Description') }}" data-hs-theme-appearance="default">
+                                    <img class="mb-3 dataTables-image" src="{{ asset('assets/admin/img/oc-error-light.svg') }}" alt="{{ __('Image Description') }}" data-hs-theme-appearance="dark">
                                     <p class="mb-0">@lang("No data to show")</p>
                                 </div></td>
                         </tr>
@@ -144,16 +144,16 @@
                 success: function(data) {
                     if (data.success) {
                         let newStatus = currentStatus === 1 ? 0 : 1;
-                        Notiflix.Notify.success('KYC Mandatory setting updated successfully.');
+                        Notiflix.Notify.success({{ Js::from(__('KYC Mandatory setting updated successfully.')) }});
                         setTimeout(function() {
                             location.reload();
                         }, 1500);
                     } else {
-                        Notiflix.Notify.failure('Failed to update KYC Mandatory setting.');
+                        Notiflix.Notify.failure({{ Js::from(__('Failed to update KYC Mandatory setting.')) }});
                     }
                 },
                 error: function(xhr, status, error) {
-                    Notiflix.Notify.failure('An error occurred: ' + xhr.responseText);
+                    Notiflix.Notify.failure({{ Js::from(__('An error occurred. Please try again.')) }});
                 }
             });
         });

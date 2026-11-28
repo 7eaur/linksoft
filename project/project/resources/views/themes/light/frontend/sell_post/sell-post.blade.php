@@ -4,14 +4,14 @@
 @section('content')
     <section class="products-section">
         <div class="container">
-            <div class="row g-4 g-xxl-5">
+            <div class="row g-4 gx-xxl-4 gy-xxl-5">
                 <div class="col-lg-4">
                     <div class="d-none d-lg-block">
                         <form action="{{route('buy')}}" method="get">
                             <div class="sidebar-widget-area">
                                 <h5 class="widget-title">@lang('Search')</h5>
                                 <div class="search-box">
-                                    <input type="text" class="form-control" placeholder="Search here..." name="search"
+                                    <input type="text" class="form-control" placeholder="{{ __('Search here...') }}" name="search"
                                            value="{{old('search',request()->search)}}">
                                     <button type="submit" class="search-btn"><i class="far fa-search"></i></button>
                                 </div>

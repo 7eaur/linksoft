@@ -5,7 +5,7 @@
         <div class="page-header">
             <div class="row align-items-end">
                 <div class="col-sm">
-                    <nav aria-label="breadcrumb">
+                    <nav aria-label="{{ __('breadcrumb') }}">
                         <ol class="breadcrumb breadcrumb-no-gutter">
                             <li class="breadcrumb-item"><a class="breadcrumb-link"
                                                            href="javascript:void(0)">@lang('Dashboard')</a></li>
@@ -56,9 +56,9 @@
                                         <div class="mb-4">
                                             <input type="text" class="form-control" id="editLinkText"
                                                    name="link_text[{{ $language->id }}]"
-                                                   placeholder="Link Text"
+                                                   placeholder="{{ __('Link Text') }}"
                                                    value="{{ old('link_text'.'.'.$language->id, isset($customPages[$language->id]) ? @$customPages[$language->id][0]->name : '') }}"
-                                                   aria-label="Link Text">
+                                                   aria-label="{{ __('Link Text') }}">
                                             @error('link_text'.'.'.$language->id)
                                             <span class="invalid-feedback d-block">{{ $message }}</span>
                                             @enderror
@@ -116,9 +116,9 @@
                 language: {
                     zeroRecords: `
                         <div class="text-center p-4">
-                          <img class="dataTables-image mb-3" src="{{ asset('assets/admin/img/oc-error.svg') }}" alt="Image Description" data-hs-theme-appearance="default">
-                          <img class="dataTables-image mb-3" src="{{ asset('assets/admin/img/oc-error-light.svg') }}" alt="Image Description" data-hs-theme-appearance="dark">
-                            <p class="mb-0">No data to show</p>
+                          <img class="dataTables-image mb-3" src="{{ asset('assets/admin/img/oc-error.svg') }}" alt="{{ __('Image Description') }}" data-hs-theme-appearance="default">
+                          <img class="dataTables-image mb-3" src="{{ asset('assets/admin/img/oc-error-light.svg') }}" alt="{{ __('Image Description') }}" data-hs-theme-appearance="dark">
+                            <p class="mb-0">{{ __('No data to show') }}</p>
                         </div>`
                 }
             });

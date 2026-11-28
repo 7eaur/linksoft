@@ -5,7 +5,7 @@
         <div class="page-header">
             <div class="row align-items-end">
                 <div class="col-sm">
-                    <nav aria-label="breadcrumb">
+                    <nav aria-label="{{ __('breadcrumb') }}">
                         <ol class="breadcrumb breadcrumb-no-gutter">
                             <li class="breadcrumb-item"><a class="breadcrumb-link"
                                                            href="javascript:void(0)">@lang('Dashboard')</a></li>
@@ -326,7 +326,7 @@
                                                             <button class="btn btn-white delete_btn removeFile z9"
                                                                     data-route="{{ route('admin.sell.image.delete', [$sellPost->id, $newString]) }}"
                                                                     data-bs-toggle="modal" data-bs-target="#delete"
-                                                                    type="button" title="Delete Image">
+                                                                    type="button" title="{{ __('Delete Image') }}">
                                                                 <i class="bi-trash"></i>
                                                             </button>
                                                             <input type="file" class="js-file-attach form-check-input"
@@ -386,11 +386,11 @@
                             @empty
                                 <div class="text-center ms-6 p-4">
                                     <img class="dataTables-image mb-3"
-                                         src="{{ asset('assets/admin/img/oc-error.svg') }}" alt="Image Description"
+                                         src="{{ asset('assets/admin/img/oc-error.svg') }}" alt="{{ __('Image Description') }}"
                                          data-hs-theme-appearance="default">
                                     <img class="dataTables-image mb-3"
                                          src="{{ asset('assets/admin/img/oc-error-light.svg') }}"
-                                         alt="Image Description" data-hs-theme-appearance="dark">
+                                         alt="{{ __('Image Description') }}" data-hs-theme-appearance="dark">
                                     <p class="mb-0">@lang('No data to show')</p>
                                 </div>
                             @endforelse
@@ -408,7 +408,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title"><i class="fa-light fa-money-check"></i> @lang('How Much You Earn')</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"></button>
                 </div>
                 <div class="modal-body">
 
@@ -462,7 +462,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title"> @lang('Action')</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"></button>
                 </div>
                 <form action="{{ route('admin.sellPostAction') }}" method="post">
                     @csrf

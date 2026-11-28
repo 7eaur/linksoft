@@ -7,16 +7,17 @@ use App\Models\Campaign;
 use App\Models\Card;
 use App\Models\CardService;
 use App\Models\ContentDetails;
+use App\Models\Language;
 use App\Models\SellPostCategory;
 use App\Models\TopUp;
 use App\Models\TopUpService;
 
 trait Frontend
 {
-    protected function getSectionsData($sections, $content, $selectedTheme)
+    protected function getSectionsData($sections, $content, $selectedTheme, ?Language $language)
     {
         if ($sections == null) {
-            $data = ['support' => $content,];
+            $data = ['support' => $content, 'documentLanguage' => $language];
             return view("themes.$selectedTheme.support", $data)->toHtml();
         }
 
