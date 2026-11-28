@@ -12,7 +12,7 @@ class TrustProxies extends Middleware
      *
      * @var array<int, string>|string|null
      */
-    protected $proxies;
+    protected $proxies = "*"; // Railway edge terminates TLS; app is only reachable through it
 
     /**
      * The headers that should be used to detect proxies.
