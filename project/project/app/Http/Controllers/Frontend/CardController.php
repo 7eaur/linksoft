@@ -28,8 +28,8 @@ class CardController extends Controller
 
     public function cardList(Request $request)
     {
-        $data['categories'] = Category::type('card')->active()->sort()
-            ->get(['id', 'name', 'icon', 'type', 'active_children', 'status', 'sort_by']);
+        $data['categories'] = Category::withLiveCounts(Category::type('card')->active()->sort()
+            ->get(['id', 'name', 'icon', 'type', 'active_children', 'status', 'sort_by']));
 
         $data['cards'] = Card::select(['id', 'category_id', 'region', 'status',
             'name', 'slug', 'image', 'total_review', 'avg_rating', 'sell_count'])
@@ -62,8 +62,8 @@ class CardController extends Controller
         $limit = request()->get('limit', 6);
 
         if (!$request->catId) {
-            $data['categories'] = Category::type('card')->active()->sort()
-                ->get(['id', 'name', 'icon', 'type', 'active_children', 'status', 'sort_by']);
+            $data['categories'] = Category::withLiveCounts(Category::type('card')->active()->sort()
+                ->get(['id', 'name', 'icon', 'type', 'active_children', 'status', 'sort_by']));
         }
 
         $data['cards'] = Card::select(['id', 'category_id', 'region', 'status',

@@ -855,6 +855,7 @@ if (!function_exists('getHeaderMenuData')) {
                         ->orderBy('sort_by', 'asc')->get();
                     \Cache::put('cat_data', $catData);
                 }
+                \App\Models\Category::withLiveCounts($catData);
                 $menuIDetails = [
                     'name' => $pageDetails->page_name ?? $pageDetails->name ?? $menuItem,
                     'route' => isset($pageDetails->slug) ? route('page', $pageDetails->slug) : ($pageDetails->custom_link ?? staticPagesAndRoutes($menuItem)),
