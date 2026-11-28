@@ -17,7 +17,6 @@ fi
 tables=$(mysql_cmd -N -e 'SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE()')
 [ "$tables" -ge 59 ] || { echo "Database incomplete; refusing to serve"; exit 1; }
 echo "Database tables: $tables"
-unset MYSQL_PWD
 if [ -d /data ]; then
   mkdir -p /data/uploads /data/storage
   if [ ! -e /data/.seeded ]; then
@@ -38,6 +37,35 @@ if [ -d /data ]; then
 fi
 mkdir -p /app/storage/framework/cache/data /app/storage/framework/sessions /app/storage/framework/views /app/storage/logs
 chown -R www-data:www-data /app/storage/ /app/bootstrap/cache
+# Apply only the localization changes to databases installed from install.sql.
+locale_migration=2026_11_28_000000_enable_arabic_locale
+catalog_migration=2026_11_29_000000_create_language_catalog_overrides
+applied=0
+migration_table=$(mysql_cmd -N -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name='migrations'")
+if [ "$migration_table" = "1" ]; then
+  applied=$(mysql_cmd -N -e "SELECT COUNT(DISTINCT migration) FROM migrations WHERE migration IN ('$locale_migration', '$catalog_migration')")
+fi
+if [ "$applied" != "2" ]; then
+  [ -d /data ] || { echo "Localization requires a persistent database backup location"; exit 1; }
+  backup_dir=/data/backups/localization
+  mkdir -p "$backup_dir"
+  chmod 700 "$backup_dir"
+  backup=$(mktemp "$backup_dir/pre-localization-$(date -u +%Y%m%dT%H%M%SZ).XXXXXX")
+  if ! mariadb-dump --protocol=TCP -h "$DB_HOST" -P "${DB_PORT:-3306}" -u "$DB_USERNAME" \
+    --single-transaction --quick --no-tablespaces "$DB_DATABASE" > "$backup" || [ ! -s "$backup" ]; then
+    rm -f "$backup"
+    echo "Localization database backup failed; migration was not started"
+    exit 1
+  fi
+  mv "$backup" "$backup.sql"
+  echo "Pre-localization database backup completed"
+  php artisan migrate --force \
+    --path="database/migrations/$locale_migration.php" \
+    --path="database/migrations/$catalog_migration.php"
+  php artisan cache:forget language
+  echo "Localization migrations completed"
+fi
+unset MYSQL_PWD
 sed -i 's/^Listen 80$/Listen 8080/' /etc/apache2/ports.conf
 rm -f /etc/apache2/mods-enabled/mpm_event.* /etc/apache2/mods-enabled/mpm_worker.*
 [ -e /etc/apache2/mods-enabled/mpm_prefork.load ] || a2enmod mpm_prefork >/dev/null
