@@ -1,0 +1,2 @@
+<?php echo $__env->make(template().'errors.404', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
+<?php /**PATH D:\server\htdocs\gamers-4\gameshop\resources\views/errors/404.blade.php ENDPATH**/ ?>

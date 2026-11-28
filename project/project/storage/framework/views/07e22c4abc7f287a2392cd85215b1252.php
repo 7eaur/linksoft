@@ -1,0 +1,18 @@
+<script src="<?php echo e(asset(template(true) . 'js/jquery-3.7.1.min.js')); ?>"></script>
+<script src="<?php echo e(asset(template(true) . 'js/bootstrap.bundle.min.js')); ?>"></script>
+<?php echo $__env->yieldPushContent('js-lib'); ?>
+<script src="<?php echo e(asset(template(true) . 'js/owl.carousel.min.js')); ?>"></script>
+<script src="<?php echo e(asset(template(true) . 'js/circle-progress.min.js')); ?>"></script>
+<script src="<?php echo e(asset(template(true) . 'js/swiper-bundle.min.js')); ?>"></script>
+<script src="<?php echo e(asset(template(true) . 'js/select2.min.js')); ?>"></script>
+<script src="<?php echo e(asset(template(true) . 'js/jquery.countdown.min.js')); ?>"></script>
+<script src="<?php echo e(asset(template(true) . 'js/jquery.meanmenu.min.js')); ?>"></script>
+<script src="<?php echo e(asset(template(true) . 'js/aos.js')); ?>"></script>
+<script src="<?php echo e(asset(template(true) . 'js/jquery.nice-select.min.js')); ?>"></script>
+
+<script src="<?php echo e(asset(template(true) . 'js/main.js')); ?>"></script>
+
+<script src="<?php echo e(asset('assets/global/js/pusher.min.js')); ?>"></script>
+<script src="<?php echo e(asset('assets/global/js/vue.min.js')); ?>"></script>
+<?php echo $__env->yieldPushContent('script'); ?>
+<?php /**PATH D:\server\htdocs\gamers-4\gameshop\resources\views/themes/light/partials/script.blade.php ENDPATH**/ ?>
