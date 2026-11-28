@@ -19,7 +19,7 @@
                 <div class="mb-4">
                     <label class="form-label" for="resetPasswordSrEmail" tabindex="0">{{ __('Your email') }}</label>
                     <input type="email" class="form-control form-control-lg" name="email" id="resetPasswordSrEmail"
-                           tabindex="1" placeholder="Enter your email address" aria-label="Enter your email address"
+                           tabindex="1" placeholder="{{ __('Enter your email address') }}" aria-label="{{ __('Enter your email address') }}"
                            required value="{{ $email ?? null }}">
                     <span class="invalid-feedback">Please enter a valid email address.</span>
                     @error('email')

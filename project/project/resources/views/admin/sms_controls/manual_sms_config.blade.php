@@ -91,7 +91,7 @@
                                         <input type="url"
                                                class="form-control  @error('actionUrl') is-invalid @enderror"
                                                name="actionUrl" id="urlLabel"
-                                               placeholder="URl" aria-label="URL"
+                                               placeholder="URl" aria-label="{{ __('URL') }}"
                                                value="{{ old('actionUrl',$manualSMSMethod->action_url) }}">
                                         @error('actionUrl')
                                         <span class="invalid-feedback">{{ $message }}</span>

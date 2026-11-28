@@ -3,7 +3,7 @@
 @section('content')
     <section class="cart-section" id="chartArea">
         <div class="container">
-            <div class="row g-4 g-sm-5">
+            <div class="row g-4 gx-sm-4 gy-sm-5">
                 <div class="col-lg-8">
                     <div class="cart-table">
                         <div class="table-responsive">

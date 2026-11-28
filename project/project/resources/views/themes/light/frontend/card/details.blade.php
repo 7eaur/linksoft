@@ -3,11 +3,11 @@
 @section('content')
     <section class="product-details-section">
         <div class="container">
-            <div class="row g-4 g-xl-5">
+            <div class="row g-4 gx-xl-4 gy-xl-5">
                 <div class="col-lg-8">
                     <div class="product-details-header mb-50">
                         <div class="img-box">
-                            <img src="{{ getFile($card->image->image_driver,$card->image->image) }}" alt="{{$card->name}}">
+                            <img src="{{ getFile($card->image->image_driver ?? null, $card->image->image ?? null) }}" alt="{{$card->name}}">
                         </div>
                         <div class="text-box">
                             <h4 class="mb-10">{{ $card->name }}</h4>

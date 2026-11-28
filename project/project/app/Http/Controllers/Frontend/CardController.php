@@ -21,11 +21,6 @@ class CardController extends Controller
 {
     use MakeOrder, PaymentValidationCheck, Rating;
 
-    public function __construct()
-    {
-        $this->theme = template();
-    }
-
     public function cardList(Request $request)
     {
         $data['categories'] = Category::type('card')->active()->sort()
@@ -101,7 +96,7 @@ class CardController extends Controller
             'meta_image' => getFile($data['card']->meta_image_driver, $data['card']->meta_image),
         ];
 
-        return view($this->theme . 'frontend.card.details', $data);
+        return view(template() . 'frontend.card.details', $data);
     }
 
     public function singleOrder(Request $request)

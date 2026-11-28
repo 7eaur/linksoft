@@ -42,7 +42,7 @@
                                                class="form-control color-form-input @error('app_color') is-invalid @enderror"
                                                name="app_color"
                                                id="AppColor"
-                                               placeholder="App Color" aria-label="App Color"
+                                               placeholder="{{ __('App Color') }}" aria-label="{{ __('App Color') }}"
                                                value="{{ old('app_color',$basicControl->app_color) }}">
                                         @error('app_color')
                                         <span class="invalid-feedback">{{ $message }}</span>
@@ -58,7 +58,7 @@
                                                class="form-control color-form-input @error('app_version') is-invalid @enderror"
                                                name="app_version"
                                                id="AppVersion"
-                                               placeholder="App Version" aria-label="App Version"
+                                               placeholder="{{ __('App Version') }}" aria-label="{{ __('App Version') }}"
                                                value="{{ old('app_version',$basicControl->app_version) }}">
                                         @error('app_version')
                                         <span class="invalid-feedback">{{ $message }}</span>
@@ -74,7 +74,7 @@
                                                class="form-control color-form-input @error('app_build') is-invalid @enderror"
                                                name="app_build"
                                                id="AppBuild"
-                                               placeholder="App Build" aria-label="App Build"
+                                               placeholder="{{ __('App Build') }}" aria-label="{{ __('App Build') }}"
                                                value="{{ old('app_build',$basicControl->app_build) }}">
                                         @error('app_build')
                                         <span class="invalid-feedback">{{ $message }}</span>

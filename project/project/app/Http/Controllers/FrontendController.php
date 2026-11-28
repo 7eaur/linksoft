@@ -47,7 +47,7 @@ class FrontendController extends Controller
                 })->first();
 
             $pageSeo = [
-                'page_title' => optional($pageDetails->page)->page_title,
+                'page_title' => optional($pageDetails->page)->page_title ?? $pageDetails->name,
                 'meta_title' => optional($pageDetails->page)->meta_title,
                 'meta_keywords' => implode(',', optional($pageDetails->page)->meta_keywords ?? []),
                 'meta_description' => optional($pageDetails->page)->meta_description,

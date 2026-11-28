@@ -17,7 +17,7 @@
                  data-hs-theme-appearance="default">
             <img class="navbar-brand-logo-mini"
                  src="{{ getFile($basicControl->admin_logo_driver, $basicControl->admin_logo, true) }}"
-                 alt="Logo"
+                 alt="{{ __('Logo') }}"
                  data-hs-theme-appearance="dark">
         </a>
 

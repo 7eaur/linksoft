@@ -4,7 +4,7 @@
 @section('content')
     <section class="products-section">
         <div class="container">
-            <div class="row g-4 g-xxl-5">
+            <div class="row g-4 gx-xxl-4 gy-xxl-5">
                 <div class="col-lg-4">
                     <div class="d-none d-lg-block">
                         <form action="{{route('buy')}}" method="get">

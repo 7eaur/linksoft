@@ -127,7 +127,7 @@
                                         <input type="text"
                                                class="form-control  @error('project_id') is-invalid @enderror"
                                                name="project_id" id="projectIdLabel"
-                                               placeholder="Project Id" aria-label="Project Id"
+                                               placeholder="{{ __('Project Id') }}" aria-label="{{ __('Project Id') }}"
                                                value="{{ old('project_id', $firebaseNotify['projectId']) }}">
                                         @error('project_id')
                                         <span class="invalid-feedback">{{ $message }}</span>
@@ -142,7 +142,7 @@
                                         <input type="text"
                                                class="form-control  @error('storage_bucket') is-invalid @enderror"
                                                name="storage_bucket" id="storageBucketLabel"
-                                               placeholder="Storage Bucket" aria-label="Storage Bucket"
+                                               placeholder="{{ __('Storage Bucket') }}" aria-label="{{ __('Storage Bucket') }}"
                                                value="{{ old('storage_bucket', $firebaseNotify['storageBucket']) }}">
                                         @error('storage_bucket')
                                         <span class="invalid-feedback">{{ $message }}</span>
@@ -155,7 +155,7 @@
                                         <input type="text"
                                                class="form-control  @error('messaging_sender_id') is-invalid @enderror"
                                                name="messaging_sender_id" id="messagingSenderIdLabel"
-                                               placeholder="Messaging Sender Id" aria-label="Messaging Sender Id"
+                                               placeholder="{{ __('Messaging Sender Id') }}" aria-label="{{ __('Messaging Sender Id') }}"
                                                value="{{ old('messaging_sender_id', $firebaseNotify['messagingSenderId']) }}">
                                         @error('messaging_sender_id')
                                         <span class="invalid-feedback">{{ $message }}</span>
@@ -183,7 +183,7 @@
                                         <input type="text"
                                                class="form-control  @error('measurement_id') is-invalid @enderror"
                                                name="measurement_id" id="MeasurementId"
-                                               placeholder="Measurement Id" aria-label="Measurement Id"
+                                               placeholder="{{ __('Measurement Id') }}" aria-label="{{ __('Measurement Id') }}"
                                                value="{{ old('measurement_id', $firebaseNotify['measurementId']) }}">
                                         @error('measurement_id')
                                         <span class="invalid-feedback">{{ $message }}</span>

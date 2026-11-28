@@ -2,7 +2,7 @@
 @if(isset($light_testimonial))
     <section class="testimonial-section">
         <div class="container">
-            <div class="row g-4 g-xxl-5 align-items-center justify-content-between">
+            <div class="row g-4 gx-xxl-4 gy-xxl-5 align-items-center justify-content-between">
                 <div class="col-lg-6" data-aos="fade-up" data-aos-duration="900">
                     <div class="img-box"><img src="{{ getFile($light_testimonial['single']['media']->image->driver, $light_testimonial['single']['media']->image->path) }}" alt="@lang('Testimonial Image')"></div>
                 </div>

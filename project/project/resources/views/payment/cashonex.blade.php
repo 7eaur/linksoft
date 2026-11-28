@@ -49,7 +49,7 @@
                                                 <label><strong>@lang("CARD NAME")</strong></label>
                                                 <div class="input-group input-box">
                                                     <input type="text" class="form-control white" name="name"
-                                                           placeholder="Card Name" autocomplete="off" required>
+                                                           placeholder="{{ __('Card Name') }}" autocomplete="off" required>
                                                     <span class="input-group-addon modal-input-addon"></span>
 
                                                     <div class="input-group-append">

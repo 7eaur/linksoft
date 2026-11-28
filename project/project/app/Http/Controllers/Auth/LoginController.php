@@ -46,7 +46,6 @@ class LoginController extends Controller
      */
     public function __construct()
     {
-        $this->theme = template();
         $this->middleware('guest')->except('logout');
     }
 
@@ -55,7 +54,7 @@ class LoginController extends Controller
         $template = ContentDetails::whereHas('content', function ($query) {
             $query->whereIn('name', ['authentication']);
         })->get()->groupBy('content.name');
-        return view($this->theme . 'auth/login', compact('template'));
+        return view(template() . 'auth/login', compact('template'));
     }
 
     protected function validateLogin(Request $request)

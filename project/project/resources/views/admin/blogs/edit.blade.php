@@ -73,7 +73,7 @@
                                                       "placeholder": "Select a category",
                                                       "hideSearch": true
                                                     }'>
-                                                <option value="">Select a category</option>
+                                                <option value="">{{ __('Select a category') }}</option>
                                                 @foreach($blogCategory as $category)
                                                     <option
                                                         value="{{ $category->id }}" {{ $blog->category_id == $category->id ? 'selected' : '' }}>{{ $category->name }}</option>

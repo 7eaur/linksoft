@@ -3,7 +3,7 @@
 @section('content')
     <section class="blog-details-section">
         <div class="container">
-            <div class="row g-4 g-sm-5">
+            <div class="row g-4 gx-sm-4 gy-sm-5">
                 <div class="col-lg-7">
                     <div class="blog-box-large">
                         <div class="thumbs-area">

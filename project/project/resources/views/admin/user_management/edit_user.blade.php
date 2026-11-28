@@ -200,7 +200,7 @@
                                                        placeholder="{{ __('City') }}" aria-label="{{ __('City') }}"
                                                        value="{{ old('city', $user->city) }}" autocomplete="off">
                                                 <input type="text" class="form-control" name="state" id="stateLabel"
-                                                       placeholder="State" aria-label="State"
+                                                       placeholder="{{ __('State') }}" aria-label="{{ __('State') }}"
                                                        value="{{ old('state', $user->state) }}">
 
                                                 <input type="text" class="js-input-mask form-control" name="zipCode"

@@ -22,7 +22,7 @@
                      data-hs-theme-appearance="default">
                 <img class="navbar-brand-logo-mini"
                      src="{{ getFile($basicControl->favicon_driver, $basicControl->favicon, true) }}"
-                     alt="Logo"
+                     alt="{{ __('Logo') }}"
                      data-hs-theme-appearance="dark">
             </a>
             <!-- End Logo -->

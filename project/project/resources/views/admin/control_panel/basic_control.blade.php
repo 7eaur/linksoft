@@ -140,7 +140,7 @@
                                         <label for="paginateLabel" class="form-label">@lang('Paginate')</label>
                                         <input type="text" class="form-control @error('paginate') is-invalid @enderror"
                                                name="paginate" id="paginateLabel"
-                                               placeholder="Paginate" aria-label="Paginate" autocomplete="off"
+                                               placeholder="{{ __('Paginate') }}" aria-label="{{ __('Paginate') }}" autocomplete="off"
                                                value="{{ old('paginate',$basicControl->paginate) }}">
                                         @error('paginate')
                                         <span class="invalid-feedback">{{ $message }}</span>
@@ -221,7 +221,7 @@
                                         <input type="text"
                                                class="form-control @error('contact_number') is-invalid @enderror"
                                                name="contact_number" id="contactNumberLabel"
-                                               placeholder=" e.g. +1 252256 25522" aria-label="Contact Number"
+                                               placeholder=" e.g. +1 252256 25522" aria-label="{{ __('Contact Number') }}"
                                                autocomplete="off"
                                                value="{{ old('contact_number',$basicControl->contact_number) }}">
                                         @error('contact_number')

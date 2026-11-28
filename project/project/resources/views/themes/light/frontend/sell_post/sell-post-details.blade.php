@@ -4,7 +4,7 @@
 @section('content')
     <section class="sell-post-details-section">
         <div class="container">
-            <div class="row g-4 g-xxl-5">
+            <div class="row g-4 gx-xxl-4 gy-xxl-5">
                 <div class="col-lg-7">
                     <div class="product-box3">
                         <div class="img-box owl-carousel owl-theme img-carousel">

@@ -8,7 +8,7 @@
             <div class="row g-4 g-xxl-5">
                 <div class="col-lg-3 col-md-4">
                     <div class="img-box">
-                        <img src="{{ getFile($card->image->image_driver,$card->image->image) }}" alt="{{$card->name}}">
+                        <img src="{{ getFile($card->image->image_driver ?? null, $card->image->image ?? null) }}" alt="{{$card->name}}">
                     </div>
                 </div>
                 <div class="col-lg-9 col-md-8">

@@ -42,7 +42,7 @@
                                         <input type="text"
                                                class="form-control @error('MEASUREMENT_ID') is-invalid @enderror"
                                                name="MEASUREMENT_ID" id="MEASUREMENT_ID"
-                                               placeholder="MEASUREMENT ID"
+                                               placeholder="{{ __('MEASUREMENT ID') }}"
                                                value="{{ old('MEASUREMENT_ID',$basicControl->measurement_id) }}" autocomplete="off">
                                         @error('MEASUREMENT_ID')
                                         <span class="invalid-feedback">{{ $message }}</span>

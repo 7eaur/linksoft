@@ -163,10 +163,10 @@
                                                                         data-option-template='<span class="d-flex align-items-center"><span class="legend-indicator bg-secondary"></span>{{ __('All Status') }}</span>'>
                                                                 </option>
                                                                 <option value="1"
-                                                                        data-option-template='<span class="d-flex align-items-center"><span class="legend-indicator bg-success"></span>Released</span>'>
+                                                                        data-option-template='<span class="d-flex align-items-center"><span class="legend-indicator bg-success"></span>{{ __('Released') }}</span>'>
                                                                 </option>
                                                                 <option value="0"
-                                                                        data-option-template='<span class="d-flex align-items-center"><span class="legend-indicator bg-warning"></span>Upcoming</span>'>
+                                                                        data-option-template='<span class="d-flex align-items-center"><span class="legend-indicator bg-warning"></span>{{ __('Upcoming') }}</span>'>
                                                                 </option>
                                                                 <option value="2"
                                                                         data-option-template='<span class="d-flex align-items-center"><span class="legend-indicator bg-danger"></span>{{ __('Hold') }}</span>'>
