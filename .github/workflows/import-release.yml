@@ -1,0 +1,52 @@
+name: Import original release archive
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and safely unpack archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/original.zip"
+          gh release download v1.0.0 --repo "$GITHUB_REPOSITORY" --pattern 'gamers-arena-digital-online-game-store-game-top-up-voucher-gamer-id-selling-tools.zip' --output "$archive"
+          echo "64d170dfb373cd990837f0d3cf35289c74cb013d6d9100682fde04c8082559aa  $archive" | sha256sum -c -
+          python - "$archive" <<'PY'
+          import pathlib, stat, sys, zipfile, shutil
+          root = pathlib.Path("project").resolve()
+          if root.exists():
+              raise SystemExit("project directory already exists; refusing to overwrite.")
+          root.mkdir()
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              for item in z.infolist():
+                  p = pathlib.PurePosixPath(item.filename)
+                  if p.is_absolute() or ".." in p.parts or ".git" in p.parts or "\\" in item.filename or stat.S_ISLNK(item.external_attr >> 16):
+                      raise SystemExit("Unsafe ZIP entry; no import committed.")
+                  target = root.joinpath(*p.parts)
+                  if item.is_dir():
+                      target.mkdir(parents=True, exist_ok=True)
+                  else:
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      with z.open(item) as src, target.open("wb") as dst:
+                          shutil.copyfileobj(src, dst)
+          print("Extracted", sum(p.is_file() for p in root.rglob("*")), "files")
+          PY
+          find project -type f -size +99M -print
+          if find project -type f -size +99M -print -quit | grep -q .; then
+            echo 'At least one file needs separate handling; no files committed.'
+            exit 1
+          fi
+      - name: Commit and push extracted files
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- project
+          git commit -m 'Import original Gamers Arena project archive'
+          git push origin HEAD:main
