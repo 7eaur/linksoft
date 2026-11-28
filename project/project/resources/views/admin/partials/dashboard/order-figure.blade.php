@@ -49,8 +49,8 @@
                 curve: 'smooth'
             },
             title: {
-                text: 'Order Movement',
-                align: 'left'
+                text: {{ Js::from(__('Order Movement')) }},
+                align: {{ Js::from(session('rtl') ? 'right' : 'left') }}
             },
             grid: {
                 borderColor: '#e7e7e7',
@@ -63,21 +63,21 @@
                 size: 1
             },
             xaxis: {
-                categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                categories: {{ Js::from(array_map(fn ($month) => \Carbon\CarbonImmutable::create(2000, $month, 1)->locale(app()->getLocale())->isoFormat('MMM'), range(1, 12))) }},
                 title: {
-                    text: 'Month'
+                    text: {{ Js::from(__('Month')) }}
                 }
             },
             yaxis: {
                 title: {
-                    text: 'Count'
+                    text: {{ Js::from(__('Count')) }}
                 },
                 min: 5,
                 max: 40
             },
             legend: {
                 position: 'top',
-                horizontalAlign: 'right',
+                horizontalAlign: {{ Js::from(session('rtl') ? 'left' : 'right') }},
                 floating: true,
                 offsetY: -25,
                 offsetX: -5

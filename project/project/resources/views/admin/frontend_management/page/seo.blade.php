@@ -1,5 +1,5 @@
 @extends('admin.layouts.app')
-@section('page_title', __(optional($page->details)->name ?? ucfirst($page->name) . ' Page SEO'))
+@section('page_title', __(':page SEO settings', ['page' => optional($page->details)->name ?? ucfirst($page->name)]))
 @section('content')
     <div class="content container-fluid">
         <div class="page-header">
@@ -13,10 +13,10 @@
                             <li class="breadcrumb-item">
                                 <a class="breadcrumb-link" href="{{ route('admin.page.index', basicControl()->theme) }}">@lang('Pages')</a>
                             </li>
-                            <li class="breadcrumb-item active" aria-current="page">@lang(optional($page->details)->name ??  ucfirst($page->name) . ' Page SEO')</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __(':page SEO settings', ['page' => optional($page->details)->name ??  ucfirst($page->name)]) }}</li>
                         </ol>
                     </nav>
-                    <h1 class="page-header-title">@lang(optional($page->details)->name ?? ucfirst($page->name) . ' Page SEO')</h1>
+                    <h1 class="page-header-title">{{ __(':page SEO settings', ['page' => optional($page->details)->name ?? ucfirst($page->name)]) }}</h1>
                 </div>
             </div>
         </div>
@@ -26,7 +26,7 @@
                 <div class="d-grid gap-3 gap-lg-5">
                     <div class="card">
                         <div class="card-header">
-                            <h2 class="card-title h4">@lang(optional($page->details)->name ?? ucfirst($page->name) . ' Page SEO')</h2>
+                            <h2 class="card-title h4">{{ __(':page SEO settings', ['page' => optional($page->details)->name ?? ucfirst($page->name)]) }}</h2>
                         </div>
                         <div class="card-body">
                             <form action="{{ route('admin.page.seo.update', $page->id) }}" method="post"

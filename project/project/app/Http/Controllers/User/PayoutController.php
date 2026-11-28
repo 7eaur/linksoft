@@ -254,7 +254,7 @@ class PayoutController extends Controller
                                     'type' => $inVal->type,
                                 ];
                             } catch (\Exception $exp) {
-                                session()->flash('error', 'Could not upload your ' . $inKey);
+                                session()->flash('error', __('Could not upload :field.', ['field' => __($inKey)]));
                                 return back()->withInput();
                             }
                         } else {
@@ -369,7 +369,7 @@ class PayoutController extends Controller
                                 'type' => $inVal->type,
                             ];
                         } catch (\Exception $exp) {
-                            session()->flash('error', 'Could not upload your ' . $inKey);
+                            session()->flash('error', __('Could not upload :field.', ['field' => __($inKey)]));
                             return back()->withInput();
                         }
                     } else {

@@ -20,7 +20,8 @@
     <!-- Start Icons Navigation -->
     <nav class="header-nav ms-auto">
         <ul class="nav-icons">
-                <li class="nav-item locale-switch-item">@include('components.locale-switch')</li>
+                <li class="nav-item locale-switch-item">@include('components.locale-switch', ['compactOnMobile' => true, 'iconClass' => 'fa-regular fa-language'])</li>
+                @include('themes.dark.partials.user.mobile-theme-toggle')
 
             @include(template().'partials.user.pushNotify')
 

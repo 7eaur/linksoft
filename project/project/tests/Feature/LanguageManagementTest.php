@@ -58,6 +58,15 @@ class LanguageManagementTest extends TestCase
         $this->assertSame($bundledBefore, hash_file('sha256', lang_path('ar.json')));
     }
 
+    public function test_explicit_language_preference_survives_an_older_session_save(): void
+    {
+        $this->get(route('language', 'en'))->assertRedirect()->assertCookie('site_locale', 'en');
+
+        // The session can still contain the old locale when an earlier request finishes last.
+        $this->withCookie('site_locale', 'en')->withSession(['lang' => 'ar', 'rtl' => 1])
+            ->get('/')->assertOk()->assertSee('lang="en" dir="ltr"', false);
+    }
+
     public function test_keywords_are_merged_and_used_by_laravel_and_api(): void
     {
         $this->signIn();

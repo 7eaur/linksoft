@@ -93,14 +93,14 @@ class SupportTicketController extends Controller
                         foreach ($images as $img) {
                             $ext = strtolower($img->getClientOriginalExtension());
                             if (($img->getSize() / 1000000) > 2) {
-                                throw ValidationException::withMessages(['attachments' => "Images MAX  10MB ALLOW!"]);
+                                throw ValidationException::withMessages(['attachments' => __('Images MAX  10MB ALLOW!')]);
                             }
                             if (!in_array($ext, $allowedExtensions)) {
-                                throw ValidationException::withMessages(['attachments' => "Only png, jpg, jpeg, pdf images are allowed"]);
+                                throw ValidationException::withMessages(['attachments' => __('Only png, jpg, jpeg, pdf images are allowed')]);
                             }
                         }
                         if (count($images) > 5) {
-                            throw ValidationException::withMessages(['attachments' => "Maximum 5 images can be uploaded"]);
+                            throw ValidationException::withMessages(['attachments' => __('Maximum 5 images can be uploaded')]);
                         }
                     },
                 ],
@@ -178,14 +178,14 @@ class SupportTicketController extends Controller
                     foreach ($images as $img) {
                         $ext = strtolower($img->getClientOriginalExtension());
                         if (($img->getSize() / 1000000) > 2) {
-                            throw ValidationException::withMessages(['attachments' => "Images MAX  10MB ALLOW!"]);
+                            throw ValidationException::withMessages(['attachments' => __('Images MAX  10MB ALLOW!')]);
                         }
                         if (!in_array($ext, $allowedExtension)) {
-                            throw ValidationException::withMessages(['attachments' => "Only png, jpg, jpeg, pdf images are allowed"]);
+                            throw ValidationException::withMessages(['attachments' => __('Only png, jpg, jpeg, pdf images are allowed')]);
                         }
                     }
                     if (count($images) > 5) {
-                        throw ValidationException::withMessages(['attachments' => "Maximum 5 images can be uploaded"]);
+                        throw ValidationException::withMessages(['attachments' => __('Maximum 5 images can be uploaded')]);
                     }
                 },
             ],

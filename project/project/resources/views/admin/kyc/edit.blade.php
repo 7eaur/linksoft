@@ -14,7 +14,7 @@
                             <li class="breadcrumb-item active" aria-current="page">@lang('Edit KYC Form')</li>
                         </ol>
                     </nav>
-                    <h1 class="page-header-title">@lang('Edit ' . $kyc->name. ' Form')</h1>
+                    <h1 class="page-header-title">{{ __('Edit :name form', ['name' => $kyc->name]) }}</h1>
                 </div>
             </div>
         </div>
@@ -24,7 +24,7 @@
                 <div class="d-grid gap-3 gap-lg-5">
                     <div class="card">
                         <div class="card-header d-flex justify-content-between">
-                            <h3 class="card-title mt-2">@lang('Edit ' . $kyc->name. ' Form')</h3>
+                            <h3 class="card-title mt-2">{{ __('Edit :name form', ['name' => $kyc->name]) }}</h3>
                         </div>
                         <div class="card-body mt-2">
                             <form action="{{ route('admin.kyc.update', $kyc->id) }}" method="post"

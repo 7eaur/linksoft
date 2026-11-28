@@ -27,7 +27,7 @@
                         <div class="input-group-prepend input-group-text">
                             <i class="bi-search"></i>
                         </div>
-                        <input id="datatableSearch" type="search" class="form-control" placeholder="Search activity"
+                        <input id="datatableSearch" type="search" class="form-control" placeholder="{{ __('Search activity') }}"
                                aria-label="{{ __('Search users') }}" autocomplete="off">
                     </div>
                 </div>

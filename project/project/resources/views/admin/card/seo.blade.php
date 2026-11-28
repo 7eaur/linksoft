@@ -22,7 +22,7 @@
                 <div class="d-grid gap-3 gap-lg-5">
                     <div class="card">
                         <div class="card-header">
-                            <h2 class="card-title h4">@lang($card->name . ' Page SEO')</h2>
+                            <h2 class="card-title h4">{{ __(':page SEO settings', ['page' => $card->name]) }}</h2>
                         </div>
                         <div class="card-body">
                             <form action="{{ route('admin.card.seo', $card->id) }}" method="post"

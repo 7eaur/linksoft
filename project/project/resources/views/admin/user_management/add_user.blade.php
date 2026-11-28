@@ -143,8 +143,8 @@
                                            class="col-sm-3 col-form-label form-label">@lang('Phone Code')</label>
                                     <div class="col-sm-9">
                                         <input type="text" class="js-input-mask form-control" name="phone_code"
-                                               id="codeLabel" placeholder="Phone Code"
-                                               aria-label="Phone Code" value="{{ old('phone_code') }}"
+                                               id="codeLabel" placeholder="{{ __('Phone Code') }}"
+                                               aria-label="{{ __('Phone Code') }}" value="{{ old('phone_code') }}"
                                                autocomplete="off">
                                         @error('phone_code')
                                         <span class="invalid-feedback d-block">{{ $message }}</span>

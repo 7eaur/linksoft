@@ -15,7 +15,7 @@
                             <li class="breadcrumb-item active" aria-current="page">@lang('Edit User')</li>
                         </ol>
                     </nav>
-                    <h1 class="page-header-title">@lang('Edit @'. $user->username . ' Profile')</h1>
+                    <h1 class="page-header-title">{{ __('Edit profile for :username', ['username' => '@' . $user->username]) }}</h1>
                 </div>
                 <div class="col-sm-auto">
                     <a class="btn btn-primary" href="{{ route('admin.user.view.profile', $user->id) }}">
@@ -31,7 +31,7 @@
                 <div class="navbar-expand-lg navbar-vertical mb-3 mb-lg-5">
                     <div class="d-grid">
                         <button type="button" class="navbar-toggler btn btn-white mb-3" data-bs-toggle="collapse"
-                                data-bs-target="#navbarVerticalNavMenu" aria-label="Toggle navigation"
+                                data-bs-target="#navbarVerticalNavMenu" aria-label="{{ __('Toggle navigation') }}"
                                 aria-expanded="false" aria-controls="navbarVerticalNavMenu">
                                 <span class="d-flex justify-content-between align-items-center">
                                   <span class="text-dark">@lang('Menu')</span>
@@ -226,7 +226,7 @@
                                         @lang('Address line 1')</label>
                                     <div class="col-sm-9">
                                         <input type="text" class="form-control" name="addressOne"
-                                               id="addressLine1Label" placeholder="Address One"
+                                               id="addressLine1Label" placeholder="{{ __('Address One') }}"
                                                aria-label="{{ __('Your address') }}"
                                                value="{{ old('addressOne', $user->address_one) }}" autocomplete="off">
                                         @error('addressOne')

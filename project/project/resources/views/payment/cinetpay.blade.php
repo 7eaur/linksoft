@@ -98,11 +98,11 @@
             });
             CinetPay.waitResponse(function (data) {
                 if (data.status == "REFUSED") {
-                    if (alert("Votre paiement a échoué")) {
+                    if (alert({{ Js::from(__('The payment failed.')) }})) {
                         window.location.reload();
                     }
                 } else if (data.status == "ACCEPTED") {
-                    if (alert("Votre paiement a été effectué avec succès")) {
+                    if (alert({{ Js::from(__('The payment was completed successfully.')) }})) {
                         window.location.reload();
                     }
                 }

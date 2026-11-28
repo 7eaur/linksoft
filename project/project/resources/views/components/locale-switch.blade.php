@@ -4,7 +4,7 @@
    dir="{{ $english ? 'rtl' : 'ltr' }}"
    aria-label="{{ __('Switch language') }} · {{ $english ? 'العربية' : 'English' }}">
     @if($compactOnMobile ?? false)
-        <i class="bi bi-translate d-sm-none" aria-hidden="true"></i>
+        <i class="{{ $iconClass ?? 'bi bi-translate' }} d-sm-none" aria-hidden="true"></i>
         <span class="d-none d-sm-inline">{{ $english ? 'العربية' : 'English' }}</span>
     @else
         {{ $english ? 'العربية' : 'English' }}

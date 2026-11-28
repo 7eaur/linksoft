@@ -1,4 +1,4 @@
-<div class="custom-sidebar">
+<div class="custom-sidebar" id="dashboard-theme-panel">
     <div class="radio-input">
         <label class="label">
             <input type="radio" id="value-1" {{ (auth()->user()->active_dashboard == 'daybreak') ? 'checked' : '' }} name="dashboard" value="daybreak" />
@@ -9,7 +9,8 @@
             <p class="text">@lang('Nightfall')</p>
         </label>
     </div>
-    <button type="button" class="toggle-theme-button">
+    <button type="button" class="toggle-theme-button js-dashboard-theme-toggle d-none d-sm-flex"
+            aria-label="{{ __('Dashboard appearance') }}" aria-controls="dashboard-theme-panel" aria-expanded="false">
         <i class="fa-regular fa-gear"></i>
     </button>
 </div>
@@ -134,17 +135,30 @@
 
 </style>
 <script>
-    const customSidebar = document.querySelector('.custom-sidebar');
-    const toggleSidebarBtn = document.querySelector('.toggle-theme-button');
+    const customSidebar = document.getElementById('dashboard-theme-panel');
+    const appearanceButtons = document.querySelectorAll('.js-dashboard-theme-toggle');
+    let appearanceTrigger;
 
-    toggleSidebarBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        customSidebar.classList.toggle('active');
+    function setDashboardAppearanceOpen(open) {
+        customSidebar.classList.toggle('active', open);
+        appearanceButtons.forEach(button => button.setAttribute('aria-expanded', String(open)));
+    }
+
+    appearanceButtons.forEach(button => button.addEventListener('click', () => {
+        appearanceTrigger = button;
+        setDashboardAppearanceOpen(!customSidebar.classList.contains('active'));
+    }));
+
+    window.addEventListener('click', event => {
+        if (!customSidebar.contains(event.target) && !event.target.closest('.js-dashboard-theme-toggle')) {
+            setDashboardAppearanceOpen(false);
+        }
     });
 
-    window.addEventListener('click', (e) => {
-        if (!customSidebar.contains(e.target) && !toggleSidebarBtn.contains(e.target)) {
-            customSidebar.classList.remove('active');
+    window.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && customSidebar.classList.contains('active')) {
+            setDashboardAppearanceOpen(false);
+            appearanceTrigger?.focus();
         }
     });
 
@@ -159,7 +173,7 @@
                     window.location.reload();
                 })
                 .catch(error => {
-                    Notiflix.Notify.failure('Failed to update dashboard preference.');
+                    Notiflix.Notify.failure({{ Js::from(__('Failed to update dashboard preference.')) }});
                 });
         });
     });

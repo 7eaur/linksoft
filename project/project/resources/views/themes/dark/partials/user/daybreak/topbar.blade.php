@@ -27,7 +27,8 @@
                         </a>
                     </div>
                     <ul class="nav-icons">
-                <li class="nav-item locale-switch-item">@include('components.locale-switch')</li>
+                <li class="nav-item locale-switch-item">@include('components.locale-switch', ['compactOnMobile' => true, 'iconClass' => 'fa-regular fa-language'])</li>
+                @include('themes.dark.partials.user.mobile-theme-toggle')
                         <li class="nav-item">
                             <a id="toggle-btn" class="nav-link d-flex toggle-btn">
                                 <i class="fa-light fa-moon" id="moon"></i>

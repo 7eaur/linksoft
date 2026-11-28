@@ -555,7 +555,7 @@
                                            href="{{ route('admin.manage.content', $name) }}">@lang(stringToTitle(str_replace($basicControl->theme,'', $name)))</a>
                                         <button class="btn btn-white btn-sm sidebarContentImage contentImage"
                                                 data-image="{{ json_encode($contentImage) }}"
-                                                data-bs-toggle="tooltip" title="Section Style">
+                                                data-bs-toggle="tooltip" title="{{ __('Section Style') }}">
                                             <i class="fa-regular fa-eye"></i>
                                         </button>
                                     </div>
@@ -624,18 +624,18 @@
                                        data-value="auto">
                                         <i class="bi-moon-stars me-2"></i>
                                         <span class="text-truncate"
-                                              title="Auto (system default)">@lang("Default")</span>
+                                              title="{{ __('Auto (system default)') }}">@lang("Default")</span>
                                     </a>
                                     <a class="dropdown-item" href="javascript:void(0)" data-icon="bi-brightness-high"
                                        data-value="default">
                                         <i class="bi-brightness-high me-2"></i>
                                         <span class="text-truncate"
-                                              title="Default (light mode)">@lang("Light Mode")</span>
+                                              title="{{ __('Default (light mode)') }}">@lang("Light Mode")</span>
                                     </a>
                                     <a class="dropdown-item active" href="javascript:void(0)" data-icon="bi-moon"
                                        data-value="dark">
                                         <i class="bi-moon me-2"></i>
-                                        <span class="text-truncate" title="Dark">@lang("Dark Mode")</span>
+                                        <span class="text-truncate" title="{{ __('Dark') }}">@lang("Dark Mode")</span>
                                     </a>
                                 </div>
                             </div>

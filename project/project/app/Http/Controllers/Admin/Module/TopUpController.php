@@ -217,7 +217,7 @@ class TopUpController extends Controller
                 $topUp->status = 0;
             }
             $topUp->save();
-            return back()->with('success', 'Status ' . ucfirst($request->status) . ' Successfully');
+            return back()->with('success', __('Status updated to :status.', ['status' => __(ucfirst($request->status))]));
         } catch (\Exception $e) {
             return back()->with('error', $e->getMessage());
         }

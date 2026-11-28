@@ -181,7 +181,7 @@
         document.execCommand('copy');
 
         window.getSelection().removeAllRanges();
-        Notiflix.Notify.success("Copied Successfully");
+        Notiflix.Notify.success({{ Js::from(__('Copied Successfully')) }});
     });
 
     document.addEventListener("DOMContentLoaded", function () {

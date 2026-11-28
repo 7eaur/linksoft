@@ -17,7 +17,7 @@
                                 <h4>@lang('Pay') {{getAmount($data->amount)}} {{$data->currency}}</h4>
                             </div>
                         </div>
-                        <p>@lang('TO:') <span id="myParagraph">{{ $data->sendto }}</span></p>
+                        <p>@lang('TO:') <bdi id="myParagraph" dir="ltr">{{ $data->sendto }}</bdi></p>
                         <img class="w-100" style="width: 235px" src="{{$data->img}}" alt="..">
                         <button class="btn-custom mt-2 w-100" onclick="copyText()"
                                 id="btn-confirm">@lang('Copy')</button>
@@ -39,7 +39,7 @@
             tempInput.select();
             document.execCommand("copy");
             document.body.removeChild(tempInput);
-            Notiflix.Notify.success("Text copied to clipboard: " + textToCopy);
+            Notiflix.Notify.success({{ Js::from(__('Text copied to clipboard:')) }} + ' ' + textToCopy);
         }
     </script>
 @endpush

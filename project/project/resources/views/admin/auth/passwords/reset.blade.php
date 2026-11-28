@@ -8,7 +8,7 @@
                 @csrf
                 <div class="text-center">
                     <div class="mb-5">
-                        <h1 class="display-5">Reset password</h1>
+                        <h1 class="display-5">{{ __('Reset password') }}</h1>
                         <p>
                             Enter the email address you used when you joined and we'll send you instructions to reset your password.
                         </p>

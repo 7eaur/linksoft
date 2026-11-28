@@ -118,7 +118,7 @@
                                                                    readonly>
                                                             <a class="js-clipboard input-group-append input-group-text"
                                                                href="javascript:void(0);" data-bs-toggle="tooltip"
-                                                               title="Copy to clipboard!"
+                                                               title="{{ __('Copy to clipboard!') }}"
                                                                data-hs-clipboard-options='{
                                                                "type": "tooltip",
                                                                "successText": "Copied!",

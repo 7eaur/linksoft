@@ -175,7 +175,7 @@
                                                                   "dropdownWidth": "10rem"
                                                                 }'>
                                                                 <option value="all"
-                                                                        data-option-template='<span class="d-flex align-items-center"><span class="legend-indicator bg-secondary"></span>All Rating</span>'>
+                                                                        data-option-template='<span class="d-flex align-items-center"><span class="legend-indicator bg-secondary"></span>{{ __("All Rating") }}</span>'>
                                                                 </option>
                                                                 <option value="5"
                                                                         data-option-template='<span class="d-flex align-items-center"><span class="legend-indicator bg-success"></span>5 Star</span>'>

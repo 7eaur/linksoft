@@ -305,7 +305,7 @@
                                                 <a class="h5 d-block">${detail.name}</a>
 
                                                 <div class="fs-6 text-body">
-                                                    <span>Category:</span>
+                                                    <span>{{ __('Category:') }}</span>
                                                     <span class="fw-semibold">${detail.detailable.card.name}</span>
                                                 </div>
                                             </div>

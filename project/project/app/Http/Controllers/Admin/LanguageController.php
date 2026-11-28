@@ -98,7 +98,7 @@ class LanguageController extends Controller
         }
 
         if (session('lang') === $oldCode && $data['status']) {
-            session(['lang' => $data['short_name']]);
+            app(\App\Http\Middleware\Language::class)->setPreference($data['short_name']);
         }
         $this->forgetLanguageLists();
         return back()->with('success', __('Language updated.'));

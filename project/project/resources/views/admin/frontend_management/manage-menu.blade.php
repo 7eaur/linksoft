@@ -281,8 +281,8 @@
                     <div class="modal-body">
                         <div class="mb-4">
                             <input type="text" class="form-control" id="linkText" name="link_text"
-                                   placeholder="Button Name" autocomplete="off"
-                                   aria-label="Button Name">
+                                   placeholder="{{ __('Button Name') }}" autocomplete="off"
+                                   aria-label="{{ __('Button Name') }}">
                             @error("link_text")
                             <span class="invalid-feedback d-block">{{ $message }}</span>
                             @enderror
@@ -298,7 +298,7 @@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-white" data-bs-dismiss="modal">{{ __('Close') }}</button>
-                        <button type="submit" class="btn btn-primary">Add Links</button>
+                        <button type="submit" class="btn btn-primary">{{ __('Add Links') }}</button>
                     </div>
                 </form>
             </div>

@@ -360,7 +360,7 @@
                     <div class="card-header d-flex align-items-center justify-content-between">
                         <h2 class="card-title h4 mt-2">@lang("Service File") <i
                                 class="bi-question-circle text-body ms-1" data-bs-toggle="tooltip"
-                                data-bs-placement="top" aria-label="You can find your code in a postal address."
+                                data-bs-placement="top" aria-label="{{ __('You can find your code in a postal address.') }}"
                                 data-bs-original-title="@lang('Upload Firebase Service Configuration Json File')"></i>
                         </h2>
                         <a class="text-body" href="{{route('admin.firebase.config.file.download')}}">

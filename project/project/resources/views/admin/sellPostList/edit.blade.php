@@ -326,7 +326,7 @@
                                                             <button class="btn btn-white delete_btn removeFile z9"
                                                                     data-route="{{ route('admin.sell.image.delete', [$sellPost->id, $newString]) }}"
                                                                     data-bs-toggle="modal" data-bs-target="#delete"
-                                                                    type="button" title="Delete Image">
+                                                                    type="button" title="{{ __('Delete Image') }}">
                                                                 <i class="bi-trash"></i>
                                                             </button>
                                                             <input type="file" class="js-file-attach form-check-input"

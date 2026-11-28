@@ -144,16 +144,16 @@
                 success: function(data) {
                     if (data.success) {
                         let newStatus = currentStatus === 1 ? 0 : 1;
-                        Notiflix.Notify.success('KYC Mandatory setting updated successfully.');
+                        Notiflix.Notify.success({{ Js::from(__('KYC Mandatory setting updated successfully.')) }});
                         setTimeout(function() {
                             location.reload();
                         }, 1500);
                     } else {
-                        Notiflix.Notify.failure('Failed to update KYC Mandatory setting.');
+                        Notiflix.Notify.failure({{ Js::from(__('Failed to update KYC Mandatory setting.')) }});
                     }
                 },
                 error: function(xhr, status, error) {
-                    Notiflix.Notify.failure('An error occurred: ' + xhr.responseText);
+                    Notiflix.Notify.failure({{ Js::from(__('An error occurred. Please try again.')) }});
                 }
             });
         });

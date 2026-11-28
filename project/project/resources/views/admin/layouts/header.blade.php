@@ -221,8 +221,8 @@
                                             <h5 class="mb-0">{{ Auth::guard('admin')->user()->name }}</h5>
                                             <p class="card-text text-body">{{ Auth::guard('admin')->user()->email }}</p>
                                         @else
-                                            <h5 class="mb-0">Guest</h5>
-                                            <p class="card-text text-body">Please log in to see your details.</p>
+                                            <h5 class="mb-0">{{ __('Guest') }}</h5>
+                                            <p class="card-text text-body">{{ __('Please log in to see your details.') }}</p>
                                         @endif
                                     </div>
                                 </div>
