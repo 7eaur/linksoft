@@ -19,6 +19,7 @@ class DepositController extends Controller
     public function supportedCurrency(Request $request)
     {
         $gateway = Gateway::where('id', $request->gateway)->first();
+        abort_if(!$gateway, 404);
         return response([
             'success' => true,
             'data' => $gateway->supported_currency,

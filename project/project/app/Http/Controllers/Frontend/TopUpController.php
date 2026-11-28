@@ -32,7 +32,7 @@ class TopUpController extends Controller
 
     public function topupList(Request $request)
     {
-        $data['categories'] = Category::where('type', 'top_up')->where('status', 1)->get();
+        $data['categories'] = Category::withLiveCounts(Category::where('type', 'top_up')->where('status', 1)->get());
         list($min, $max) = array_pad(explode(';', $request->my_range, 2), 2, 0);
 
         $valueRange = TopUpService::selectRaw('MAX(price) as highValue, MIN(price) as lowValue')->first();
@@ -43,6 +43,7 @@ class TopUpController extends Controller
 
 
         $data['topUp'] = TopUp::where('status', 1)
+            ->whereHas('activeServices')
             ->when(isset($request->search) && !empty($request->search), function ($query) use ($request) {
                 $query->where('name', 'LIKE', "%{$request->search}%");
             })
@@ -72,10 +73,10 @@ class TopUpController extends Controller
         $limit = request()->get('limit', 16);
 
         if (!$request->catId) {
-            $data['categories'] = Category::type('top_up')
+            $data['categories'] = Category::withLiveCounts(Category::type('top_up')
                 ->active()
                 ->sort()
-                ->get(['id', 'name', 'icon', 'type', 'active_children', 'status', 'sort_by']);
+                ->get(['id', 'name', 'icon', 'type', 'active_children', 'status', 'sort_by']));
         }
 
         $data['topUps'] = TopUp::select(['id', 'category_id', 'status', 'name', 'slug', 'image'])

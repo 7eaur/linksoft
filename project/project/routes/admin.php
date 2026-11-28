@@ -85,6 +85,10 @@ Route::group(['prefix' => $adminPrefix, 'as' => 'admin.'], function () {
 
     /*== Authentication Routes ==*/
     Route::get('/', [LoginController::class, 'showLoginForm'])->name('login')->middleware('guest:admin');
+    // Accept bookmarked and directly opened admin login URLs without changing the POST endpoint.
+    Route::get('login', function () {
+        return redirect()->route('admin.login');
+    })->name('login.redirect');
     Route::post('login', [LoginController::class, 'login'])->name('login.submit');
     Route::get('password/reset', [ForgotPasswordController::class, 'showLinkRequestForm'])->name('password.request')
         ->middleware('guest:admin');
