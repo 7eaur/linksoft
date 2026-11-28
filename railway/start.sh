@@ -25,6 +25,12 @@ if [ -d /data ]; then
     cp -an /app/storage/. /data/storage/
     touch /data/.seeded
   fi
+  if [ ! -e /data/.demo-cache-purged ]; then
+    # Earlier seeding copied the vendor's demo cache/sessions (stale categories, "Live Streaming (4)" etc.) into the volume.
+    rm -rf /data/storage/framework/cache/data /data/storage/framework/cache/facade-*.php /data/storage/framework/cache/laravel-excel /data/storage/framework/views/*.php /data/storage/logs/laravel-2025-*.log /data/storage/main-cedar-391910-cd7c5ebfdd8b.json
+    rm -f /data/storage/framework/sessions/6DjncjDLNEPx7ocpUIMONIqpWCSvMF3YZbYPAnoJ /data/storage/framework/sessions/PwLIGEWZqs00ZvA3rHJSKXRu1DSbRnNy0D7sqdbL /data/storage/framework/sessions/Qe0FXQ4nHYhCL0wlkvVuRyg64FCGOD1biaLlGPmx
+    touch /data/.demo-cache-purged
+  fi
   rm -rf /app/assets/upload /app/storage
   ln -s /data/uploads /app/assets/upload
   ln -s /data/storage /app/storage
