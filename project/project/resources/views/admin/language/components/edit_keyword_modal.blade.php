@@ -18,11 +18,13 @@
                             <input type="text" class="form-control edit-value input-field" name="value"
                                    placeholder="{{ __('Value') }}" aria-label="{{ __('Value') }}"
                                    aria-describedby="basic-addon2">
-                            <button type="button" class="input-group-text translate_btn"
+                            @if($canTranslate)
+                            <button type="button" class="input-group-text translate_btn" aria-label="{{ __('Preview translation') }}"
                                     data-route="{{ route('admin.single.keyword.translate') }}"
                                     id="basic-addon2">
                                 <i class="fa-sharp fa-light fa-language"></i>
                             </button>
+                            @endif
                         </div>
                         <span class="text-danger value-error"></span>
                     </div>

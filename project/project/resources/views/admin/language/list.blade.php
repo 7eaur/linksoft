@@ -2,6 +2,9 @@
 @section('page_title', __('Language Setting'))
 @section('content')
     <div class="content container-fluid">
+        @if ($errors->any())
+            <div class="alert alert-danger" role="alert">{{ $errors->first() }}</div>
+        @endif
         <div class="page-header">
             <div class="row align-items-end">
                 <div class="col-sm mb-2 mb-sm-0">
@@ -60,7 +63,7 @@
                                             <span
                                                 class="badge bg-soft-{{ $language->getStatusClass() }} text-{{ $language->getStatusClass() }}">
                                                 <span
-                                                    class="legend-indicator bg-{{ $language->getStatusClass() }}"></span>{{ $language->status ? __('Active') : 'Inactive' }}
+                                                    class="legend-indicator bg-{{ $language->getStatusClass() }}"></span>{{ $language->status ? __('Active') : __('Inactive') }}
                                             </span>
                                         </td>
                                         <td>
@@ -81,7 +84,7 @@
                                                            class="dropdown-item">
                                                             <i class="fas fa-code dropdown-item-icon"></i> @lang('Keywords')
                                                         </a>
-                                                        @if(!$language->default_status)
+                                                        @if(!$language->default_status && !in_array($language->short_name, ['ar', 'en'], true))
                                                             <a href=""
                                                                class="dropdown-item status-change"
                                                                data-bs-toggle="modal"

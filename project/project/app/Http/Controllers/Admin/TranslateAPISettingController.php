@@ -3,76 +3,39 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use Facades\App\Services\BasicService;
-use App\Traits\Upload;
+use App\Services\Translate\BaseTranslateService;
 
 class TranslateAPISettingController extends Controller
 {
-
-    use Upload;
+    public function __construct(private BaseTranslateService $translator)
+    {
+    }
 
     public function translateAPISetting()
     {
-        $translateMethod = Config('translateconfig.translate_method');
-        $activeMethod = Config('translateconfig.default');
-        return view('admin.translate_controls.index', compact('translateMethod', 'activeMethod'));
+        return view('admin.translate_controls.index', ['configured' => $this->translator->isConfigured()]);
     }
 
     public function translateAPISettingEdit($method)
     {
-        try {
-            $data['basicControl'] = basicControl();
-            $translateControlMethod = config('translateconfig.translate_method');
-            $translateMethodParameters = $translateControlMethod[$method] ?? null;
-
-            return view('admin.translate_controls.translate_api_config', $data, compact('translateMethodParameters', 'method'));
-        } catch (\Exception $e) {
-            return back()->with('error', $e->getMessage());
-        }
+        abort_unless($method === 'azure', 404);
+        return view('admin.translate_controls.translate_api_config', ['configured' => $this->translator->isConfigured()]);
     }
 
-    public function translateAPISettingUpdate(Request $request, $method)
+    public function translateAPISettingUpdate($method)
     {
-        $rules = [];
-        $translateControlMethod = config('translateconfig.translate_method');
-        $translateMethodParameters = $translateControlMethod[$method] ?? null;
-
-        foreach ($request->except('_token', '_method') as $key => $value) {
-            if (array_key_exists($key, $translateMethodParameters)) {
-                $rules[$key] = 'required|max:191';
-            }
-        }
-
-        $request->validate($rules);
-
-        try {
-            $env = [
-                'END_POINT_URL' => $request->end_point_url ?? $translateControlMethod['azure']['end_point_url']['value'],
-                'SUBSCRIPTION_KEY' => $request->subscription_key ?? $translateControlMethod['azure']['subscription_key']['value'],
-                'SUBSCRIPTION_REGION' => $request->subscription_region ?? $translateControlMethod['azure']['subscription_region']['value'],
-            ];
-
-            BasicService::setEnv($env);
-
-            return back()->with('success', 'Translate Configuration has been updated successfully.');
-
-        } catch (\Exception $e) {
-            return back()->with('error', $e->getMessage());
-        }
-
+        return $this->externalConfiguration($method);
     }
 
     public function translateSetAsDefault($method)
     {
-        $env = [
-            'TRANSLATE_METHOD' => $method
-        ];
-
-        BasicService::setEnv($env);
-
-        return back()->with('success', 'Translate method set as default successfully.');
+        return $this->externalConfiguration($method);
     }
 
-
+    private function externalConfiguration(string $method)
+    {
+        abort_unless($method === 'azure', 404);
+        return redirect()->route('admin.translate.api.config.edit', $method)
+            ->with('warning', __('Translation settings are managed by hosting environment variables.'));
+    }
 }

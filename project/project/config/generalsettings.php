@@ -63,7 +63,7 @@ return [
         'translate_api' => [
             'route' => 'admin.translate.api.setting',
             'icon' => 'fa-sharp fa-light fa-language',
-            'short_description' => 'Translate API service for google sheet, drive and others.',
+            'short_description' => 'Translate interface keywords with Azure Translator.',
         ],
         'plugin' => [
             'route' => 'admin.plugin.config',

@@ -22,7 +22,10 @@ class Language
 
     public function getCode(): string
     {
-        $locale = session('lang', self::DEFAULT_LOCALE);
+        $locale = session('lang');
+        if ($locale === null && LanguageModel::where('short_name', self::DEFAULT_LOCALE)->exists()) {
+            $locale = LanguageModel::where('status', 1)->where('default_status', 1)->value('short_name');
+        }
 
         if (!is_string($locale)) {
             return self::DEFAULT_LOCALE;

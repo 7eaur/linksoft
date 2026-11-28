@@ -120,3 +120,15 @@ html[dir="rtl"].admin-locale .table-responsive { overflow-x: auto; }
         margin-right: var(--admin-sidebar-width);
     }
 }
+
+html[dir="rtl"].admin-locale #header .navbar-nav-wrap-content-end {
+    margin-left: 0;
+    margin-inline-start: auto;
+}
+
+@media (max-width: 575.98px) {
+    .admin-locale #header .navbar-nav-wrap { flex-wrap: nowrap; }
+    .admin-locale #header .navbar-brand { margin-inline-end: .25rem; }
+    .admin-locale #header .navbar-brand-logo { max-width: 5rem; }
+    .admin-locale #header .locale-switch-item { padding-inline: .375rem; }
+}

@@ -2,22 +2,29 @@
 
 namespace App\Services\Translate;
 
-Class BaseTranslateService {
-    public function textTranslate($shortName)
+use Illuminate\Validation\ValidationException;
+
+class BaseTranslateService
+{
+    public function __construct(private AzureTranslateService $azure)
     {
-
-        $translateObj = 'Facades\\App\\Services\\Translate\\' . ucfirst(config('translateconfig.default')) . 'TranslateService';
-        $textTranslated = $translateObj::allKeywordTranslate($shortName);
-
-        return $textTranslated;
-
     }
 
-    public function singleKeywordTranslated($shortName, $key)
+    public function isConfigured(): bool
     {
-        $translateObj = 'Facades\\App\\Services\\Translate\\' . ucfirst(config('translateconfig.default')) . 'TranslateService';
-        $singleKeywordTranslated = $translateObj::singleKeywordTranslate($shortName, $key);
+        return config('translateconfig.default') === 'azure' && $this->azure->isConfigured();
+    }
 
-        return $singleKeywordTranslated;
+    public function translate(string $locale, array $source): array
+    {
+        if ($locale === 'en' || !preg_match('/^[a-z]{2,3}$/D', $locale)) {
+            throw ValidationException::withMessages(['translation' => __('Choose a supported target language other than English.')]);
+        }
+
+        if (!$this->isConfigured()) {
+            throw ValidationException::withMessages(['translation' => __('Configure Azure in the hosting environment to translate keywords.')]);
+        }
+
+        return $this->azure->translate($locale, $source);
     }
 }

@@ -24,7 +24,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->extend('translation.loader', fn ($loader, $app) => new \App\Translation\CatalogLoader($loader, $app->make(\App\Services\LocalizationService::class)));
     }
 
     /**

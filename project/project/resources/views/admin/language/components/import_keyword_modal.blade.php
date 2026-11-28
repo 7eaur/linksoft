@@ -27,8 +27,11 @@
                                 @endforeach
                             </select>
                         </div>
-                        <small
-                            class="text-info">@lang("If you import keywords from another language, Your present `$language->name` all keywords will remove.")</small>
+                    <p class="mt-2">{{ __('Import adds missing keywords and keeps existing values.') }}</p>
+                    <label class="form-check-label">
+                        <input type="checkbox" name="overwrite" value="1" class="form-check-input">
+                        {{ __('Replace existing values') }}
+                    </label>
                     </div>
                 </div>
                 <div class="modal-footer">

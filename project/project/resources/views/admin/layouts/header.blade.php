@@ -107,7 +107,7 @@
         <!-- Notification -->
         <div class="navbar-nav-wrap-content-end" id="pushNotificationArea">
             <ul class="navbar-nav">
-                <li class="nav-item locale-switch-item">@include('components.locale-switch')</li>
+                <li class="nav-item locale-switch-item">@include('components.locale-switch', ['compactOnMobile' => true])</li>
                 <li class="nav-item">
                     <a href="{{route('page')}}" class="btn btn-ghost-secondary btn-icon rounded-circle">
                         <i class="bi bi-globe2"></i>

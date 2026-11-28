@@ -12,7 +12,11 @@
             <form action="{{ route('admin.all.keyword.translate', $language->short_name) }}" method="post">
                 @csrf
                 <div class="modal-body">
-                    <span>@lang('Would you like to automatically translate all the keywords?')</span>
+                    <p class="mt-2">{{ __('Translate missing keywords and keep manual translations.') }}</p>
+                    <label class="form-check-label">
+                        <input type="checkbox" name="overwrite" value="1" class="form-check-input">
+                        {{ __('Replace existing values') }}
+                    </label>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-white" data-bs-dismiss="modal">{{ __('Close') }}</button>

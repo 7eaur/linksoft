@@ -35,7 +35,7 @@
                     <a class="nav-link {{ isMenuActive($setting['route']) }}"
                        href="{{ getRoute($setting['route'], $setting['route_segment'] ?? null) }}">
                         <i class="{{ $setting['icon'] }} nav-icon"></i>
-                        {{ __(getTitle($key.' '.$suffix)) }}
+                        {{ __(getTitle(trim($key.' '.$suffix))) }}
                     </a>
                 </li>
             @endforeach

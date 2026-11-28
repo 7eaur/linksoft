@@ -127,7 +127,7 @@
                                                                         type="checkbox"
                                                                         name="status"
                                                                         id="status"
-                                                                        value="1" {{ old('rtl', $language->status) == 1 ? 'checked' : ''}}>
+                                                                        value="1" {{ old('status', $language->status) == 1 ? 'checked' : ''}}>
                                                                     <label class="form-check-label"
                                                                            for="status"></label>
                                                                     @error('status')
