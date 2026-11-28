@@ -1,0 +1,587 @@
+# سجل التعديلات الهندسي التفصيلي — Linksoft
+
+**المرجع المركزي:** هذا الملف في فرع `docs/change-history`. يُحدّث بعد كل تعديل، سواء نفذه ChatGPT أو Railway Agent أو Work أو المطور. التاريخ UTC، والأرقام داخل @@ من Git نفسه. المسارات بالنسبة لجذر المستودع. لا تُنسخ كلمات مرور أو مفاتيح أو بيانات عملاء هنا. لا يُعد اختبارٌ ناجحًا إلا بدليل. هذا سجل تغييرات، لا تحليل هندسي شامل.
+
+## قواعد إلزامية للتحديث
+
+- رقم متسلسل وتاريخ UTC، المنفذ الفعلي (لا يُستنتج من حساب Git وحده)، سبب التعديل، الفرع، الالتزام والأب، أسماء الملفات، شرح كل كتلة وأسطرها، الفرق قبل/بعد حرفيًا مع حجب أي أسرار، أثر البيانات والواجهة والأمان، اختبار ونتيجة، نشر أو عدم نشر، مخاطر وخطة تراجع.
+- للمهمات الكبيرة: أضف كل commit لا ملخصًا عامًا، وسجل العمليات خارج Git (إعدادات Railway/DB ونتائجها) مع أسماء المتغيرات فقط. سجل المحاولات الفاشلة والقرارات والقيود. لا تعِد كتابة التاريخ؛ أضف تصحيحًا جديدًا. اربط تقرير المهمة بمدخل السجل. لا تعتبر وجود الخطة تنفيذًا.
+- قبل إغلاق كل مهمة، اقرأ أحدث سجل وأضف المدخل، ثم ادفع commit توثيق إلى هذا الفرع دون دمج تلقائي إلى الإنتاج. لا تحذف عمل الآخرين. عند تعارض الكتابة أعد قراءة السجل. روابط Git هي المرجع للفرق الأصلي؛ لا تضف التزام التوثيق ذاته مرارًا بلا نهاية.
+- التراجع: راجع الأثر، واعكس الالتزام المحدد على فرعه بعد اختبار التبعيات؛ للبيانات والإعدادات استخدم نسخة احتياطية وخطة استرجاع منفصلة. لا تستخدم force push أو استيراد SQL فوق بيانات حية.
+
+## 00 — المصدر الأساسي
+
+- 2026-11-28: الالتزام الأول 13673488a898a0e89bad8534da695c8617348651. الأصل التجاري Gamers Arena مرفوع في Release v1.0.0. حجم ZIP 188852675 بايت، SHA-256 `64d170dfb373cd990837f0d3cf35289c74cb013d6d9100682fde04c8082559aa`.
+- الاستيراد في [953056b](https://github.com/7eaur/linksoft/commit/953056b3cd9f4019e8f3847be2dc175994b5c830)، 2026-11-28 19:27:21 UTC، المنفذ GitHub Actions بتوجيه ChatGPT. 54,227 ملفًا بحسب سجل المهمة؛ المصدر في project/project وSQL في project/SQL/install.sql. هذا استيراد الملفات الأصلية وليس تعديلًا يدويًا لكل سطر. لا يُعاد نسخ عشرات آلاف الملفات هنا؛ الفرق الكامل في الالتزام نفسه. الأصل باقٍ في Release. المستودع عام؛ يجب معالجة مخاطر نشر المصدر والاعتمادات الأصلية قبل الإنتاج، وعزل الملف من Docker ليس حذفًا من Git.
+
+## التعديلات البرمجية الموثقة
+
+### 01 — إنشاء أداة استيراد الإصدار
+
+- التاريخ: 2026-11-28T19:26:36Z
+- المنفذ: ChatGPT
+- الفرع: `main`
+- الالتزام: [d1877a8](https://github.com/7eaur/linksoft/commit/d1877a8878ac3a66b76a1b6726f173f13bb89cc1)؛ الأب: `13673488a898a0e89bad8534da695c8617348651`
+- شرح الأسطر: الأسطر 1–10: تعريف Workflow يدوي بصلاحية كتابة محتوى GitHub، Ubuntu ومهلة 20 دقيقة. 11–18: تنزيل ZIP من Release v1.0.0 والتحقق من SHA-256. 19–38: منع الكتابة فوق project وفحص المسارات المطلقة و.. و.git والروابط الرمزية ثم استخراج الملفات. 39–43: رفض الملفات فوق الحد الوقائي. 44–52: إعداد هوية GitHub Actions وإضافة الملفات قسريًا والرفع إلى main.
+- نتيجة الاختبار/الحالة: نُفذ الاستيراد بعد تعديل الالتزام التالي؛ لا يوجد تشغيل ناجح مستقل لهذا الالتزام.
+- التراجع: عكس هذا الالتزام على فرعه بعد تقييم أثر الالتزامات اللاحقة؛ لا إعادة استيراد قاعدة البيانات.
+
+#### `.github/workflows/import-release.yml`
+
+الحالة: added؛ إضافة 52، حذف 0. `@@` يحدد موضع الأسطر قبل وبعد. `+` إضافة و`-` حذف والأسطر الأخرى سياق.
+
+````diff
+@@ -0,0 +1,52 @@
++name: Import original release archive
++on:
++  workflow_dispatch:
++permissions:
++  contents: write
++jobs:
++  import:
++    runs-on: ubuntu-latest
++    timeout-minutes: 20
++    steps:
++      - uses: actions/checkout@v4
++      - name: Download and safely unpack archive
++        env:
++          GH_TOKEN: ${{ github.token }}
++        run: |
++          set -euo pipefail
++          archive="$RUNNER_TEMP/original.zip"
++          gh release download v1.0.0 --repo "$GITHUB_REPOSITORY" --pattern 'gamers-arena-digital-online-game-store-game-top-up-voucher-gamer-id-selling-tools.zip' --output "$archive"
++          echo "64d170dfb373cd990837f0d3cf35289c74cb013d6d9100682fde04c8082559aa  $archive" | sha256sum -c -
++          python - "$archive" <<'PY'
++          import pathlib, stat, sys, zipfile, shutil
++          root = pathlib.Path("project").resolve()
++          if root.exists():
++              raise SystemExit("project directory already exists; refusing to overwrite.")
++          root.mkdir()
++          with zipfile.ZipFile(sys.argv[1]) as z:
++              for item in z.infolist():
++                  p = pathlib.PurePosixPath(item.filename)
++                  if p.is_absolute() or ".." in p.parts or ".git" in p.parts or "\\" in item.filename or stat.S_ISLNK(item.external_attr >> 16):
++                      raise SystemExit("Unsafe ZIP entry; no import committed.")
++                  target = root.joinpath(*p.parts)
++                  if item.is_dir():
++                      target.mkdir(parents=True, exist_ok=True)
++                  else:
++                      target.parent.mkdir(parents=True, exist_ok=True)
++                      with z.open(item) as src, target.open("wb") as dst:
++                          shutil.copyfileobj(src, dst)
++          print("Extracted", sum(p.is_file() for p in root.rglob("*")), "files")
++          PY
++          find project -type f -size +99M -print
++          if find project -type f -size +99M -print -quit | grep -q .; then
++            echo 'At least one file needs separate handling; no files committed.'
++            exit 1
++          fi
++      - name: Commit and push extracted files
++        run: |
++          set -euo pipefail
++          git config user.name 'github-actions[bot]'
++          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
++          git add -f -- project
++          git commit -m 'Import original Gamers Arena project archive'
++          git push origin HEAD:main
+````
+
+### 02 — تشغيل الاستيراد وتوسيع الأرشيفات المتداخلة
+
+- التاريخ: 2026-11-28T19:26:55Z
+- المنفذ: ChatGPT
+- الفرع: `main`
+- الالتزام: [5630059](https://github.com/7eaur/linksoft/commit/5630059a0b898ca1a859e4ae6a1e5f57ff591c1e)؛ الأب: `d1877a8878ac3a66b76a1b6726f173f13bb89cc1`
+- شرح الأسطر: الأسطر الجديدة 4–6: تشغيل تلقائي عند تغيير ملف Workflow على main. 26–39: نقل فك الضغط إلى دالة extract قابلة لإعادة الاستخدام مع الإبقاء على فحص السلامة. 40–59: توسيع ملفات ZIP المتداخلة حتى ثلاث دورات وبعمق مسار محدود؛ تخطي المجلدات المستخرجة وحذف النسخة المتداخلة من شجرة الاستيراد فقط إذا تجاوزت حد GitHub، مع الاحتفاظ بأصل الإصدار. بقية السطور تستمر في التحقق ثم الرفع.
+- نتيجة الاختبار/الحالة: GitHub Actions run 46181227312 نجح، وأنتج استيراد المصدر في الالتزام 953056b.
+- التراجع: عكس هذا الالتزام على فرعه بعد تقييم أثر الالتزامات اللاحقة؛ لا إعادة استيراد قاعدة البيانات.
+
+#### `.github/workflows/import-release.yml`
+
+الحالة: modified؛ إضافة 24، حذف 1. `@@` يحدد موضع الأسطر قبل وبعد. `+` إضافة و`-` حذف والأسطر الأخرى سياق.
+
+````diff
+@@ -1,6 +1,9 @@
+ name: Import original release archive
+ on:
+   workflow_dispatch:
++  push:
++    branches: [main]
++    paths: ['.github/workflows/import-release.yml']
+ permissions:
+   contents: write
+ jobs:
+@@ -23,7 +26,9 @@ jobs:
+           if root.exists():
+               raise SystemExit("project directory already exists; refusing to overwrite.")
+           root.mkdir()
+-          with zipfile.ZipFile(sys.argv[1]) as z:
++          def extract(archive, root):
++            root.mkdir(parents=True, exist_ok=True)
++            with zipfile.ZipFile(archive) as z:
+               for item in z.infolist():
+                   p = pathlib.PurePosixPath(item.filename)
+                   if p.is_absolute() or ".." in p.parts or ".git" in p.parts or "\\" in item.filename or stat.S_ISLNK(item.external_attr >> 16):
+@@ -35,6 +40,24 @@ jobs:
+                       target.parent.mkdir(parents=True, exist_ok=True)
+                       with z.open(item) as src, target.open("wb") as dst:
+                           shutil.copyfileobj(src, dst)
++          extract(sys.argv[1], root)
++          # Distribution ZIPs sometimes contain additional source archives.
++          # Preserve original nested ZIPs unless they exceed GitHub's file limit.
++          for depth in range(3):
++              candidates = [p for p in root.rglob("*") if p.is_file() and p.suffix.lower() == ".zip" and len(p.relative_to(root).parts) <= 4]
++              if not candidates:
++                  break
++              expanded = 0
++              for p in candidates:
++                  dest = p.with_name(p.stem + "_extracted")
++                  if dest.exists():
++                      continue
++                  extract(p, dest)
++                  if p.stat().st_size >= 100 * 1024 * 1024:
++                      p.unlink()
++                  expanded += 1
++              if not expanded:
++                  break
+           print("Extracted", sum(p.is_file() for p in root.rglob("*")), "files")
+           PY
+           find project -type f -size +99M -print
+````
+
+### 03 — تهيئة تشغيل Laravel على Railway
+
+- التاريخ: 2026-11-28T19:51:31Z
+- المنفذ: ChatGPT
+- الفرع: `railway-deployment`
+- الالتزام: [ad3d685](https://github.com/7eaur/linksoft/commit/ad3d6854febe5f5c1e68cab5fdf057027f113901)؛ الأب: `953056b3cd9f4019e8f3847be2dc175994b5c830`
+- شرح الأسطر: ‎.dockerignore (1–8): عزل Git ووثائق الحزمة وملفات بيئة/اعتمادات محددة وسجلات من صورة Docker، دون حذفها من المستودع. Dockerfile: 1–2 صورة PHP 8.2 Apache وإضافات ومكتبات النظام وrewrite/headers؛ 3–8 نسخ Composer والمصدر وSQL وإعداد Apache وسكربت البدء؛ 9 إنشاء جذر ويب محدود، ملفات healthz وواجهة index، روابط الأصول، تنظيف كاش الإعدادات وفحص توافق Composer؛ 10–12 منفذ 8080 وأمر البدء. apache.conf: 1–13 جذر ويب محدود ومصادقة معاينة ومنع الملفات المخفية ومسار النسخ؛ 14–17 تمرير الطلبات الديناميكية لـLaravel؛ 18–24 منع امتدادات حساسة؛ 25–30 healthz عام ومنع الفهرسة وسجلات. start.sh: 1–10 تحقق متغيرات الاتصال وانتظار DB؛ 11–18 استيراد مرة واحدة عند صفر جداول فقط وتعيين كلمة إدارة من متغير بيئي وتعطيل بوابات الدفع والسحب والتسجيل والتنبيهات ثم التحقق من 59 جدولًا على الأقل؛ 19–31 تخزين دائم ونسخ البذور أول مرة وروابط رمزية وملكية؛ 32–39 مجلدات Laravel ومصادقة المعاينة ومنفذ Apache والتشغيل.
+- نتيجة الاختبار/الحالة: أول نشر فشل في تجميع xmlreader؛ لا يُعد الإصدار ناجحًا بمفرده. ملاحظة: تحقق 59 جدولًا حد أدنى وليس مطابقة بنيوية كاملة.
+- التراجع: عكس هذا الالتزام على فرعه بعد تقييم أثر الالتزامات اللاحقة؛ لا إعادة استيراد قاعدة البيانات.
+
+#### `.dockerignore`
+
+الحالة: added؛ إضافة 8، حذف 0. `@@` يحدد موضع الأسطر قبل وبعد. `+` إضافة و`-` حذف والأسطر الأخرى سياق.
+
+````diff
+@@ -0,0 +1,8 @@
++.git
++.github
++project/Documentation
++project/project/.env
++project/project/firebase-service.json
++project/project/main-cedar-391910-cd7c5ebfdd8b.json
++project/project/assets/main-cedar-391910-cd7c5ebfdd8b.json
++project/project/storage/logs/*
+````
+
+#### `Dockerfile`
+
+الحالة: added؛ إضافة 12، حذف 0. `@@` يحدد موضع الأسطر قبل وبعد. `+` إضافة و`-` حذف والأسطر الأخرى سياق.
+
+````diff
+@@ -0,0 +1,12 @@
++FROM php:8.2-apache
++RUN apt-get update && apt-get install -y --no-install-recommends libfreetype6-dev libjpeg62-turbo-dev libpng-dev libzip-dev libonig-dev libxml2-dev libcurl4-openssl-dev libicu-dev default-mysql-client apache2-utils ca-certificates unzip && docker-php-ext-configure gd --with-freetype --with-jpeg && docker-php-ext-install -j2 pdo_mysql gd zip mbstring bcmath intl curl xml simplexml xmlreader xmlwriter dom soap ftp exif pcntl && a2enmod rewrite headers && rm -rf /var/lib/apt/lists/*
++COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
++WORKDIR /app
++COPY project/project/ /app/
++COPY project/SQL/install.sql /opt/linksoft/install.sql
++COPY railway/apache.conf /etc/apache2/sites-available/000-default.conf
++COPY railway/start.sh /usr/local/bin/linksoft-start
++RUN chmod +x /usr/local/bin/linksoft-start && rm -f /app/.env /app/firebase-service.json /app/main-cedar-391910-cd7c5ebfdd8b.json /app/assets/main-cedar-391910-cd7c5ebfdd8b.json /app/bootstrap/cache/config.php /app/bootstrap/cache/routes*.php && mkdir -p /app/storage/framework/{cache,sessions,views} /app/storage/logs /app/bootstrap/cache /var/www/linksoft-public && mkdir -p /app/storage/framework/cache/data /app/storage/framework/sessions /app/storage/framework/views && cp -a /app/assets/upload /opt/linksoft/upload-seed && ln -s /app/assets /var/www/linksoft-public/assets && ln -s /app/firebase-messaging-sw.js /var/www/linksoft-public/firebase-messaging-sw.js && printf '%s\n' '<?php require "/app/index.php";' > /var/www/linksoft-public/index.php && printf 'ok\n' > /var/www/linksoft-public/healthz && chown -R www-data:www-data /app/storage /app/bootstrap/cache /app/assets/upload && composer check-platform-reqs --no-dev
++ENV PORT=8080
++EXPOSE 8080
++CMD ["/usr/local/bin/linksoft-start"]
+````
+
+#### `railway/apache.conf`
+
+الحالة: added؛ إضافة 31، حذف 0. `@@` يحدد موضع الأسطر قبل وبعد. `+` إضافة و`-` حذف والأسطر الأخرى سياق.
+
+````diff
+@@ -0,0 +1,31 @@
++<VirtualHost *:8080>
++    DocumentRoot /var/www/linksoft-public
++    DirectoryIndex index.php
++    <Directory /var/www/linksoft-public>
++        Options -Indexes +FollowSymLinks
++        AllowOverride None
++        AuthType Basic
++        AuthName "Linksoft private test"
++        AuthUserFile /etc/apache2/linksoft.htpasswd
++        Require valid-user
++        RewriteEngine On
++        RewriteRule "(^|/)\." - [F,L]
++        RewriteRule "^download-database(?:/|$)" - [F,L,NC]
++        RewriteCond %{REQUEST_FILENAME} !-f
++        RewriteCond %{REQUEST_FILENAME} !-d
++        RewriteRule ^ index.php [L]
++    </Directory>
++    <Directory /var/www/linksoft-public/assets>
++        Options -Indexes +FollowSymLinks
++        AllowOverride None
++        <FilesMatch "(?i)\.(?:php[0-9]*|phtml|phar|cgi|pl|sh|env|json|sql|log|ini|bak|zip|tar|gz|yml|yaml|pem|key|txt|csv)$">
++            Require all denied
++        </FilesMatch>
++    </Directory>
++    <LocationMatch "^/healthz$">
++        Require all granted
++    </LocationMatch>
++    Header always set X-Robots-Tag "noindex, nofollow"
++    ErrorLog /dev/stderr
++    CustomLog /dev/stdout combined
++</VirtualHost>
+````
+
+#### `railway/start.sh`
+
+الحالة: added؛ إضافة 39، حذف 0. `@@` يحدد موضع الأسطر قبل وبعد. `+` إضافة و`-` حذف والأسطر الأخرى سياق.
+
+````diff
+@@ -0,0 +1,39 @@
++#!/bin/sh
++set -eu
++cd /app
++: "${DB_HOST:?}" "${DB_DATABASE:?}" "${DB_USERNAME:?}" "${DB_PASSWORD:?}" "${APP_KEY:?}" "${PREVIEW_PASSWORD:?}" "${INITIAL_ADMIN_PASSWORD:?}"
++export MYSQL_PWD="$DB_PASSWORD"
++mysql_cmd() { mysql --protocol=TCP -h "$DB_HOST" -P "${DB_PORT:-3306}" -u "$DB_USERNAME" "$DB_DATABASE" "$@"; }
++i=0
++until mysql_cmd -N -e 'SELECT 1' >/dev/null 2>&1; do
++  i=$((i+1)); [ "$i" -lt 60 ] || { echo "Database connection timeout"; exit 1; }; sleep 2
++done
++tables=$(mysql_cmd -N -e 'SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE()')
++if [ "$tables" = "0" ]; then
++  mysql_cmd < /opt/linksoft/install.sql
++  php -r '$pdo=new PDO("mysql:host=".getenv("DB_HOST").";port=".getenv("DB_PORT").";dbname=".getenv("DB_DATABASE"),getenv("DB_USERNAME"),getenv("DB_PASSWORD"),[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]); $pdo->prepare("UPDATE admins SET password=?, remember_token=NULL")->execute([password_hash(getenv("INITIAL_ADMIN_PASSWORD"), PASSWORD_BCRYPT)]); $pdo->exec("UPDATE gateways SET status=0"); $pdo->exec("UPDATE payout_methods SET is_active=0"); $pdo->exec("UPDATE basic_controls SET registration=0,push_notification=0,email_notification=0,sms_notification=0");'
++  echo "Initial database imported; demo admin passwords reset and external payments disabled."
++fi
++tables=$(mysql_cmd -N -e 'SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE()')
++[ "$tables" -ge 59 ] || { echo "Database incomplete; refusing to serve"; exit 1; }
++echo "Database tables: $tables"
++unset MYSQL_PWD
++if [ -d /data ]; then
++  mkdir -p /data/uploads /data/storage
++  if [ ! -e /data/.seeded ]; then
++    cp -an /opt/linksoft/upload-seed/. /data/uploads/
++    cp -an /app/storage/. /data/storage/
++    touch /data/.seeded
++  fi
++  rm -rf /app/assets/upload /app/storage
++  ln -s /data/uploads /app/assets/upload
++  ln -s /data/storage /app/storage
++  chown -R www-data:www-data /data/uploads /data/storage
++fi
++mkdir -p /app/storage/framework/cache/data /app/storage/framework/sessions /app/storage/framework/views /app/storage/logs
++chown -R www-data:www-data /app/storage/ /app/bootstrap/cache
++printf '%s\n' "$PREVIEW_PASSWORD" | htpasswd -ciB /etc/apache2/linksoft.htpasswd preview >/dev/null
++chmod 640 /etc/apache2/linksoft.htpasswd
++chgrp www-data /etc/apache2/linksoft.htpasswd
++sed -i 's/^Listen 80$/Listen 8080/' /etc/apache2/ports.conf
++exec apache2-foreground
+````
+
+### 04 — إصلاح بناء إضافات PHP
+
+- التاريخ: 2026-11-28T20:16:50Z
+- المنفذ: Railway Agent
+- الفرع: `railway-deployment`
+- الالتزام: [a62837d](https://github.com/7eaur/linksoft/commit/a62837d6a0879f5c64b48d0ea72ced415015e1d6)؛ الأب: `ad3d6854febe5f5c1e68cab5fdf057027f113901`
+- شرح الأسطر: Dockerfile السطر 2: حذف إعادة تجميع curl/xml/simplexml/xmlreader/xmlwriter/dom الموجودة مسبقًا في الصورة؛ الإبقاء على ftp وبقية الإضافات اللازمة. السبب خطأ ext/dom/dom_ce.h أثناء تجميع xmlreader.
+- نتيجة الاختبار/الحالة: نجح البناء وفحص Composer وفق تقرير الوكيل، ثم تعطل التشغيل بسبب تعارض Apache MPM.
+- التراجع: عكس هذا الالتزام على فرعه بعد تقييم أثر الالتزامات اللاحقة؛ لا إعادة استيراد قاعدة البيانات.
+
+#### `Dockerfile`
+
+الحالة: modified؛ إضافة 1، حذف 1. `@@` يحدد موضع الأسطر قبل وبعد. `+` إضافة و`-` حذف والأسطر الأخرى سياق.
+
+````diff
+@@ -1,5 +1,5 @@
+ FROM php:8.2-apache
+-RUN apt-get update && apt-get install -y --no-install-recommends libfreetype6-dev libjpeg62-turbo-dev libpng-dev libzip-dev libonig-dev libxml2-dev libcurl4-openssl-dev libicu-dev default-mysql-client apache2-utils ca-certificates unzip && docker-php-ext-configure gd --with-freetype --with-jpeg && docker-php-ext-install -j2 pdo_mysql gd zip mbstring bcmath intl curl xml simplexml xmlreader xmlwriter dom soap ftp exif pcntl && a2enmod rewrite headers && rm -rf /var/lib/apt/lists/*
++RUN apt-get update && apt-get install -y --no-install-recommends libfreetype6-dev libjpeg62-turbo-dev libpng-dev libzip-dev libonig-dev libxml2-dev libcurl4-openssl-dev libicu-dev default-mysql-client apache2-utils ca-certificates unzip && docker-php-ext-configure gd --with-freetype --with-jpeg && docker-php-ext-install -j2 pdo_mysql gd zip mbstring bcmath intl soap ftp exif pcntl && a2enmod rewrite headers && rm -rf /var/lib/apt/lists/*
+ COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
+ WORKDIR /app
+ COPY project/project/ /app/
+````
+
+### 05 — إصلاح تعارض Apache MPM
+
+- التاريخ: 2026-11-28T20:23:21Z
+- المنفذ: Railway Agent
+- الفرع: `railway-deployment`
+- الالتزام: [e0e3254](https://github.com/7eaur/linksoft/commit/e0e3254a0217d098ab412c339ee89b971b5b172c)؛ الأب: `a62837d6a0879f5c64b48d0ea72ced415015e1d6`
+- شرح الأسطر: railway/start.sh الأسطر المضافة 39–43: حذف روابط تفعيل mpm_event وmpm_worker، تفعيل mpm_prefork عند غيابه، تسجيل الوحدات ومسارات تعريفها، تنفيذ apache2ctl -t قبل بدء الخادم. لم يغير قاعدة البيانات أو التصميم.
+- نتيجة الاختبار/الحالة: نجاح deployment b643d4ed-4c37-467b-8fab-02308aaf9b2f، Syntax OK وhealthz 200؛ المعاينة محمية آنذاك ولم يُختبر الدخول.
+- التراجع: عكس هذا الالتزام على فرعه بعد تقييم أثر الالتزامات اللاحقة؛ لا إعادة استيراد قاعدة البيانات.
+
+#### `railway/start.sh`
+
+الحالة: modified؛ إضافة 5، حذف 0. `@@` يحدد موضع الأسطر قبل وبعد. `+` إضافة و`-` حذف والأسطر الأخرى سياق.
+
+````diff
+@@ -36,4 +36,9 @@ printf '%s\n' "$PREVIEW_PASSWORD" | htpasswd -ciB /etc/apache2/linksoft.htpasswd
+ chmod 640 /etc/apache2/linksoft.htpasswd
+ chgrp www-data /etc/apache2/linksoft.htpasswd
+ sed -i 's/^Listen 80$/Listen 8080/' /etc/apache2/ports.conf
++rm -f /etc/apache2/mods-enabled/mpm_event.* /etc/apache2/mods-enabled/mpm_worker.*
++[ -e /etc/apache2/mods-enabled/mpm_prefork.load ] || a2enmod mpm_prefork >/dev/null
++echo "Apache MPMs enabled: $(ls /etc/apache2/mods-enabled | grep '^mpm_.*load' | tr '\n' ' ')"
++grep -rIl 'LoadModule mpm_' /etc/apache2 2>/dev/null | tr '\n' ' '; echo
++apache2ctl -t
+ exec apache2-foreground
+````
+
+### 06 — إلغاء كلمة مرور المعاينة وحماية تنزيل قاعدة البيانات
+
+- التاريخ: 2026-11-28T20:28:45Z
+- المنفذ: ChatGPT
+- الفرع: `railway-deployment`
+- الالتزام: [d375d87](https://github.com/7eaur/linksoft/commit/d375d8707c6aa8ace2f8e210c2f5eff62db0443a)؛ الأب: `e0e3254a0217d098ab412c339ee89b971b5b172c`
+- شرح الأسطر: routes/web.php: استبدال مسار تصدير SQL الذي ينفذ mysqldump ويعيد ملفًا بمسار abort(404) دفاعًا على مستوى التطبيق. apache.conf: حذف AuthType/AuthName/AuthUserFile/Require valid-user ووضع Require all granted؛ بقاء قواعد حجب الملفات والمسار الحساس. start.sh: إزالة اشتراط PREVIEW_PASSWORD وأوامر إنشاء htpasswd وتعديل ملكيته. مصادقة Laravel العادية لم تتغير.
+- نتيجة الاختبار/الحالة: نجح النشر وGET / أعاد 200؛ ظهرت مشكلة تنسيق بسبب HTTP للأصول. لم تُحذف قيمة المتغير القديم من Railway في هذا الالتزام.
+- التراجع: عكس هذا الالتزام على فرعه بعد تقييم أثر الالتزامات اللاحقة؛ لا إعادة استيراد قاعدة البيانات.
+
+#### `project/project/routes/web.php`
+
+الحالة: modified؛ إضافة 2، حذف 14. `@@` يحدد موضع الأسطر قبل وبعد. `+` إضافة و`-` حذف والأسطر الأخرى سياق.
+
+````diff
+@@ -37,21 +37,9 @@
+ |
+ */
+ 
++// Database backups are managed privately on the hosting platform.
+ Route::get('/download-database', function () {
+-    $databaseName = env('DB_DATABASE');
+-    $username = env('DB_USERNAME');
+-    $password = env('DB_PASSWORD');
+-
+-    // Path to save the dump
+-    $fileName = 'backup-' . date('Y-m-d-H-i-s') . '.sql';
+-    $filePath = storage_path('app/' . $fileName);
+-
+-    // Run mysqldump command
+-    $command = "mysqldump -u{$username} -p{$password} {$databaseName} > {$filePath}";
+-    system($command);
+-
+-    // Return file as download
+-    return response()->download($filePath)->deleteFileAfterSend(true);
++    abort(404);
+ });
+ 
+ 
+````
+
+#### `railway/apache.conf`
+
+الحالة: modified؛ إضافة 1، حذف 4. `@@` يحدد موضع الأسطر قبل وبعد. `+` إضافة و`-` حذف والأسطر الأخرى سياق.
+
+````diff
+@@ -4,10 +4,7 @@
+     <Directory /var/www/linksoft-public>
+         Options -Indexes +FollowSymLinks
+         AllowOverride None
+-        AuthType Basic
+-        AuthName "Linksoft private test"
+-        AuthUserFile /etc/apache2/linksoft.htpasswd
+-        Require valid-user
++        Require all granted
+         RewriteEngine On
+         RewriteRule "(^|/)\." - [F,L]
+         RewriteRule "^download-database(?:/|$)" - [F,L,NC]
+````
+
+#### `railway/start.sh`
+
+الحالة: modified؛ إضافة 1، حذف 4. `@@` يحدد موضع الأسطر قبل وبعد. `+` إضافة و`-` حذف والأسطر الأخرى سياق.
+
+````diff
+@@ -1,7 +1,7 @@
+ #!/bin/sh
+ set -eu
+ cd /app
+-: "${DB_HOST:?}" "${DB_DATABASE:?}" "${DB_USERNAME:?}" "${DB_PASSWORD:?}" "${APP_KEY:?}" "${PREVIEW_PASSWORD:?}" "${INITIAL_ADMIN_PASSWORD:?}"
++: "${DB_HOST:?}" "${DB_DATABASE:?}" "${DB_USERNAME:?}" "${DB_PASSWORD:?}" "${APP_KEY:?}" "${INITIAL_ADMIN_PASSWORD:?}"
+ export MYSQL_PWD="$DB_PASSWORD"
+ mysql_cmd() { mysql --protocol=TCP -h "$DB_HOST" -P "${DB_PORT:-3306}" -u "$DB_USERNAME" "$DB_DATABASE" "$@"; }
+ i=0
+@@ -32,9 +32,6 @@ if [ -d /data ]; then
+ fi
+ mkdir -p /app/storage/framework/cache/data /app/storage/framework/sessions /app/storage/framework/views /app/storage/logs
+ chown -R www-data:www-data /app/storage/ /app/bootstrap/cache
+-printf '%s\n' "$PREVIEW_PASSWORD" | htpasswd -ciB /etc/apache2/linksoft.htpasswd preview >/dev/null
+-chmod 640 /etc/apache2/linksoft.htpasswd
+-chgrp www-data /etc/apache2/linksoft.htpasswd
+ sed -i 's/^Listen 80$/Listen 8080/' /etc/apache2/ports.conf
+ rm -f /etc/apache2/mods-enabled/mpm_event.* /etc/apache2/mods-enabled/mpm_worker.*
+ [ -e /etc/apache2/mods-enabled/mpm_prefork.load ] || a2enmod mpm_prefork >/dev/null
+````
+
+### 07 — إصلاح الروابط غير الآمنة للملفات والتصميم
+
+- التاريخ: 2026-11-28T20:31:28Z
+- المنفذ: Railway Agent
+- الفرع: `railway-deployment`
+- الالتزام: [3b51b50](https://github.com/7eaur/linksoft/commit/3b51b50390aa4bbfa81173f8580ea7f0b2c9fdc5)؛ الأب: `d375d8707c6aa8ace2f8e210c2f5eff62db0443a`
+- شرح الأسطر: TrustProxies.php السطر 15 تقريبًا (رقم دقيق في فرق Git): استبدال protected $proxies; بقيمة '*' لقبول ترويسات بروكسي Railway والتعرف على HTTPS عند توليد روابط الأصول. القرار مبني على مرور التطبيق عبر الحافة؛ يجب مراجعة حدود الثقة قبل توسيع وصول الشبكة.
+- نتيجة الاختبار/الحالة: نجاح النشر 3992bdce-d369-4782-9f9b-740b6a1846a5. وفق الوكيل 34 أصلًا على الرئيسية و11 في صفحة الإدارة أعادت 200 وMIME صحيح؛ صفر روابط HTTP في الصفحتين. لم يُثبت فحص بصري كامل أو تسجيل دخول.
+- التراجع: عكس هذا الالتزام على فرعه بعد تقييم أثر الالتزامات اللاحقة؛ لا إعادة استيراد قاعدة البيانات.
+
+#### `project/project/app/Http/Middleware/TrustProxies.php`
+
+الحالة: modified؛ إضافة 1، حذف 1. `@@` يحدد موضع الأسطر قبل وبعد. `+` إضافة و`-` حذف والأسطر الأخرى سياق.
+
+````diff
+@@ -12,7 +12,7 @@ class TrustProxies extends Middleware
+      *
+      * @var array<int, string>|string|null
+      */
+-    protected $proxies;
++    protected $proxies = "*"; // Railway edge terminates TLS; app is only reachable through it
+ 
+     /**
+      * The headers that should be used to detect proxies.
+````
+
+### 08 — إعداد خطة التعريب والتحليل اللاحق
+
+- التاريخ: 2026-11-28T20:40:51Z
+- المنفذ: ChatGPT
+- الفرع: `work/ar-localization`
+- الالتزام: [8b6216c](https://github.com/7eaur/linksoft/commit/8b6216c49816e624ef13283df1106384ae15d245)؛ الأب: `3b51b50390aa4bbfa81173f8580ea7f0b2c9fdc5`
+- شرح الأسطر: إضافة docs/README.md (9 أسطر) لتحديد ترتيب العمل، docs/01-localization-task.md (26 سطرًا) لنطاق التعريب الثنائي وRTL/LTR والاختبارات والقبول، docs/02-architecture-plan.md (18 سطرًا) لخطة توثيق المعمارية والملفات بعد قبول التعريب. لا تعديل وظيفي في هذا الالتزام.
+- نتيجة الاختبار/الحالة: فرع العمل مستقل؛ لم يُنشر التعريب ولم يُنجز بهذه الإضافة.
+- التراجع: عكس هذا الالتزام على فرعه بعد تقييم أثر الالتزامات اللاحقة؛ لا إعادة استيراد قاعدة البيانات.
+
+#### `docs/01-localization-task.md`
+
+الحالة: added؛ إضافة 26، حذف 0. `@@` يحدد موضع الأسطر قبل وبعد. `+` إضافة و`-` حذف والأسطر الأخرى سياق.
+
+````diff
+@@ -0,0 +1,26 @@
++# مهمة Work: التعريب الشامل ودعم اللغتين
++
++## الهدف
++تحويل التطبيق الأصلي Gamers Arena إلى متجر عربي افتراضي يدعم الإنجليزية كاملة، مع RTL/LTR حقيقيين، دون إعادة تصميم أو تغيير منطق الأعمال. المستودع 7eaur/linksoft، فرع العمل work/ar-localization، جذر التطبيق project/project، قاعدة البيانات MySQL. لا تعدل main أو railway-deployment مباشرة. راجع آخر إصلاحات النشر قبل البدء وادمج أي إصلاحات لازمة دون إلغاء الحماية.
++
++## 1. الاستكشاف والتخطيط قبل التعديل
++- افحص آلية Laravel localization، ملفات lang وresources/lang إن وجدت، JSON وPHP، helpers، middleware اللغة، نموذج Language وجداول المحتوى وبيانات الإعدادات. لا تفترض مواقع الملفات. افحص قوالب Blade للوضع الداكن والفاتح، واجهة الإدارة والعميل وواجهات المصادقة، JS وقواعد CSS وخطوط وأصول المشروع. افحص مسارات API ورسائلها القابلة للعرض مع إبقاء عقود API ثابتة.
++- سجل جرد الشاشات والمفاتيح والنصوص الصلبة والمحتوى المخزن وقوالب الإشعارات، وما يدعم RTL بالفعل، وحدد خطة التنفيذ حسب الأولوية. لا تترجم vendor أو المكتبات الخارجية أو المعرفات التقنية أو مفاتيح JSON أو أسماء المسارات أو الحقول.
++- أنشئ docs/localization/inventory.md وglossary.md وprogress.md وسجل الاختبارات أثناء العمل.
++
++## 2. تنفيذ التعريب
++- ترجمة بشرية المعنى إلى العربية الفصحى السهلة لمتجر شحن ألعاب وبطاقات وخدمات رقمية. مصطلحات موحدة: شحن الألعاب، معرّف اللاعب، بطاقات رقمية، المحفظة، الرصيد، الطلبات، استرداد المبلغ، تذاكر الدعم. احتفظ بالأسماء التجارية ومعرّفات المستخدمين والرموز المالية وأكواد القسائم كما هي.
++- غطِّ جميع النصوص المرئية في واجهات المتجر والعميل والإدارة: الرئيسية، الأقسام والبحث والمنتجات وتفاصيلها، التسجيل والدخول واستعادة كلمة المرور، السلة/الشراء والدفع حسب الموجود، المحفظة والمعاملات، إدارة الطلبات والمنتجات والمزودين والمستخدمين والتقارير والإعدادات والصلاحيات والدعم، أخطاء التحقق ورسائل النظام والإشعارات وقوالب البريد، الصفحات القانونية والمدونة والبيانات الوصفية SEO الموجودة. لا تخترع وظائف غير موجودة؛ صنفها غير منطبقة. استخرج النصوص الصلبة إلى نظام الترجمة المعتمد، وحافظ على placeholders وpluralization والترميز.
++- دعم المحتوى الديناميكي المخزن في قاعدة البيانات لكل لغة باستخدام البنية الحالية أولاً؛ لا تستبدل المحتوى الإنجليزي أو تمسح بيانات العملاء. استخدم migrations/seeders تكرارية آمنة عند الحاجة، مع نسخة احتياطية قبل أي تغيير بيانات، ولا تشغّلها على production قبل الموافقة. لا تترجم بيانات المستخدمين أو الأكواد أو أسماء العلامات تلقائياً. افصل المحتوى الذي يتطلب مراجعة بشرية.
++- العربية الافتراضية للزائر الجديد، الإنجليزية متاحة، حفظ الاختيار عبر الجلسة/تفضيل المستخدم وفق المعمارية، fallback واضح. اضبط lang/dir ديناميكياً لكل layout بما فيها الإدارة والعميل والوضعين. لا تغير أسماء مسارات أو مفاتيح API أو منطق المعاملات أو الترخيص.
++- RTL فعلي: CSS logical properties أو طبقة RTL متوافقة، القوائم الجانبية، الشبكات، النوافذ، التنقل، الجداول، الرسوم، حقول النماذج، القوائم المنسدلة، carousel، الأسهم الاتجاهية، التلميحات، النصوص الطويلة، الموبايل. لا تعكس الشعارات أو الأيقونات غير الاتجاهية. أبقِ أرقام الهاتف والإيميل والمعرّفات والأكواد في اتجاه مناسب. استخدم خطاً عربياً مرخصاً مناسباً دون تعطيل الإنجليزية أو أداء التحميل. حافظ على التصميم الأصلي.
++- لا تغير إعدادات الدفع أو المزودين أو التسجيل المعطلة لأغراض المعاينة، ولا تُرسل معاملات أو رسائل حقيقية. لا تضع أسرار في GitHub أو السجلات. احتفظ بمنع تنزيل قاعدة البيانات وحماية الملفات الحساسة وإصلاح HTTPS.
++
++## 3. الاختبار ومعايير القبول
++- تحقق من تطابق مفاتيح ar/en وعدم فقد placeholders أو نصوص إنجليزية غير مقصودة في العربية. أدرج قائمة الاستثناءات المبررة (علامات تجارية، بيانات المستخدم، إلخ).
++- اختبر العربية والإنجليزية في كل شاشة موجودة، سطح المكتب والهاتف، الداكن والفاتح، قبل/بعد تغيير اللغة، روابط CSS/JS والصور، و404/validation. استخدم متصفحاً ولقطات فعلية حيث تتاح البيئة. تحقق من عدم وجود قص أو تداخل أو تمرير أفقي غير مقصود ومن سلامة التنقل والنماذج. اختبر وظائف العميل والإدارة ببيانات تجريبية وعزل المعاملات الخارجية.
++- نفذ الاختبارات المناسبة وPHP lint وroute/view checks في بيئة اختبار، وسجل أوامر الاختبار والنتائج والقيود. لا تدّعِ اختباراً لم ينفذ. لا تنشر الفرع على production تلقائياً؛ جهز تقرير قبول وPR للمراجعة ثم اطلب الموافقة على النشر.
++- سلّم كوداً كاملاً منظماً على فرع العمل، مع التزام مرحلي واضح، وتقرير docs/localization/report.md يتضمن الملفات المعدلة، المفاتيح والتغطية، نتائج الاختبارات، لقطات أو روابط معاينة عند توفرها، المتبقي والمخاطر وخطة rollback. لا تعتبر المهمة مكتملة إذا بقيت أجزاء غير معربة أو RTL غير مختبر.
++
++## 4. المرحلة التالية
++لا تبدأ التحليل الشامل لكل الملفات قبل قبول التعريب. بعد القبول اتبع docs/02-architecture-plan.md.
+````
+
+#### `docs/02-architecture-plan.md`
+
+الحالة: added؛ إضافة 18، حذف 0. `@@` يحدد موضع الأسطر قبل وبعد. `+` إضافة و`-` حذف والأسطر الأخرى سياق.
+
+````diff
+@@ -0,0 +1,18 @@
++# المرحلة الثانية: التحليل الهندسي الشامل (بعد التعريب)
++
++الحالة: مخطط فقط، لا يمثل نتائج تحليل فعلي. بعد قبول التعريب، افحص النسخة النهائية من الكود ودوّن الأدلة بالمسارات وأسماء الكلاسات والدوال والمسارات HTTP والجداول، دون نسخ الأسرار أو بيانات المستخدمين.
++
++## هيكل التوثيق المطلوب
++- architecture/overview.md: المعمارية والتقنيات والاعتماديات وحدود الوحدات وتدفق الطلب.
++- architecture/directory-map.md: خريطة المجلدات والملفات المملوكة للمشروع؛ وثّق كل ملف مصدر ودوره وعلاقاته، وجمّع vendor والأصول المولدة والصور حسب النوع والحزمة بدلاً من توثيق عشرات آلاف الملفات الخارجية سطراً بسطر.
++- architecture/file-index.md: فهرس ملف/دوره/الكلاسات والدوال الرئيسية/ما يستدعيه/ما يعتمد عليه/أين نعدل/المخاطر. قسّم الفهرس حسب الوحدة إن كبر.
++- architecture/routes-and-middleware.md: HTTP/API، المصادقة والصلاحيات والتحقق والـ middleware.
++- architecture/database.md: مخطط الجداول والحقول والعلاقات والفهارس والموديلات والترحيلات؛ ERD مبني على البنية الفعلية، لا بيانات شخصية.
++- modules/: ملفات منفصلة حسب الوحدات الموجودة بالفعل: المتجر، المنتجات، الشحن المباشر، البطاقات، الطلبات، الدفع، الرصيد، المستخدمون، الإدارة، الدعم، الترجمة، التكاملات والمهام المجدولة. وثّق مسار كل عملية من الواجهة إلى قاعدة البيانات، نقطة التعديل والاختبار.
++- frontend/: قوالب Blade، CSS/JS، الأصول والهوية، الوضعان الفاتح والداكن، دعم RTL/LTR، أماكن تعديل الصفحات.
++- operations/: Docker/Railway، متغيرات البيئة (أسماء فقط)، التخزين، النسخ الاحتياطي والاستعادة، jobs/cron، النشر والتراجع، ملاحظات الأمان والأداء.
++- change-guide.md: دليل عملي أين نعدل عند إضافة خدمة أو مزود أو تغيير صفحة أو سياسة أو ترجمة، مع مسارات دقيقة وخطوات تحقق.
++- audit/: قائمة المشكلات التقنية والملفات المكررة والديون والمخاطر حسب الأثر مع أدلة، دون حذف أو إعادة هيكلة أو تغيير السلوك أثناء مرحلة التوثيق.
++
++## منهجية العمل
++ابدأ بخريطة الملفات وتصنيف الكود المملوك مقابل الاعتماديات والأصول. ثم تتبع الوحدات والعمليات الفعلية، واربط الوثائق بالملفات والدوال والجداول. افصل بين الملاحظة المؤكدة والاستنتاج وما يحتاج تحقق. اختم بمصفوفة تغطية ونسخة commit الموثقة وأولوية التطوير. لا تُجر تغييرات وظيفية قبل موافقة المستخدم.
+````
+
+#### `docs/README.md`
+
+الحالة: added؛ إضافة 9، حذف 0. `@@` يحدد موضع الأسطر قبل وبعد. `+` إضافة و`-` حذف والأسطر الأخرى سياق.
+
+````diff
+@@ -0,0 +1,9 @@
++# توثيق مشروع Linksoft (Gamers Arena)
++
++هذا المجلد نقطة البداية للتوثيق الهندسي. لم يُنجز بعد تحليل الملفات أو التعريب. المصدر Laravel 10 في project/project، وملف قاعدة البيانات الأصلية project/SQL/install.sql. فرع النشر railway-deployment؛ فرع التعريب work/ar-localization.
++
++## ترتيب العمل
++1. تنفيذ مهمة التعريب الواردة في [01-localization-task.md](01-localization-task.md) واختبارها.
++2. بعد قبول التعريب، بدء [02-architecture-plan.md](02-architecture-plan.md) وتوثيق المشروع الفعلي.
++
++لا تُسجل أسرار أو مفاتيح أو بيانات مستخدمين في التوثيق. لا تخلط الحقائق المستخرجة من الكود مع الافتراضات. حدّث حالة الإنجاز بالأدلة والاختبارات.
+````
+
+### 09 — إصلاح فتح رابط admin/login مباشرة (405)
+
+- التاريخ: 2026-11-28T20:51:10Z
+- المنفذ: ChatGPT
+- الفرع: `railway-deployment`
+- الالتزام: [9fd5ee2](https://github.com/7eaur/linksoft/commit/9fd5ee24a719e2a190285ac5b9b6a3d1ac2fcdaa)؛ الأب: `3b51b50390aa4bbfa81173f8580ea7f0b2c9fdc5`
+- شرح الأسطر: routes/admin.php: إضافة GET login يعيد التوجيه إلى admin.login مع إبقاء POST login ومسار المصادقة دون تغيير. الفرق يحدد الأسطر الدقيقة.
+- نتيجة الاختبار/الحالة: رفع الالتزام ونجح النشر بحسب سجل لاحق. أبلغ المستخدم عن 419 بعد إرسال نموذج الدخول؛ لا يُعد تسجيل الدخول مختبرًا بنجاح.
+- التراجع: عكس هذا الالتزام على فرعه بعد تقييم أثر الالتزامات اللاحقة؛ لا إعادة استيراد قاعدة البيانات.
+
+#### `project/project/routes/admin.php`
+
+الحالة: modified؛ إضافة 4، حذف 0. `@@` يحدد موضع الأسطر قبل وبعد. `+` إضافة و`-` حذف والأسطر الأخرى سياق.
+
+````diff
+@@ -85,6 +85,10 @@
+ 
+     /*== Authentication Routes ==*/
+     Route::get('/', [LoginController::class, 'showLoginForm'])->name('login')->middleware('guest:admin');
++    // Accept bookmarked and directly opened admin login URLs without changing the POST endpoint.
++    Route::get('login', function () {
++        return redirect()->route('admin.login');
++    })->name('login.redirect');
+     Route::post('login', [LoginController::class, 'login'])->name('login.submit');
+     Route::get('password/reset', [ForgotPasswordController::class, 'showLinkRequestForm'])->name('password.request')
+         ->middleware('guest:admin');
+````
+
+## سجل العمليات خارج Git (Railway، تسلسل زمني)
+
+| رقم | التاريخ UTC | المنفذ | الإجراء والسبب | النتيجة والقيود |
+|---|---|---|---|---|
+| R01 | 2026-11-28 19:50 تقريبًا | ChatGPT | إنشاء مشروع linksoft في الحساب المتصل «متجر» ومساحة سامي؛ environment production | project 2f3b4d0f-9d7d-4d1c-8146-dc146b02c681؛ لم تُعدل مشاريع أخرى |
+| R02 | 19:50 | ChatGPT | إنشاء MySQL من قالب Railway، volume 500MB على /var/lib/mysql | SUCCESS؛ استيراد 59 جدولًا في بدء تشغيل التطبيق؛ لا استيراد متكرر فوق قاعدة غير فارغة |
+| R03 | 19:51–19:52 | ChatGPT | إنشاء linksoft-web وربطه بفرع railway-deployment، منفذ 8080، healthcheck /healthz ومهلة 240 ثانية، volume 500MB على /data، نطاق linksoft-web-production.up.railway.app | أول build فشل في xmlreader؛ لاحقًا نجح بعد إصلاحات الوكيل |
+| R04 | 19:52 تقريبًا | ChatGPT | إعداد APP_NAME/APP_ENV/APP_DEBUG/APP_KEY/APP_URL/PORT وDB_* بمراجع MySQL وCACHE_DRIVER=file وSESSION_DRIVER=file وSESSION_SECURE_COOKIE=true وQUEUE_CONNECTION=database وFILESYSTEM_DRIVER/DISK=local وMAIL_MAILER=log وBROADCAST_DRIVER=log وLOG_CHANNEL=stderr وPREVIEW_PASSWORD وINITIAL_ADMIN_PASSWORD | لا تسجل القيم السرية؛ لا worker/scheduler مستقل؛ التحقق الحالي من قيم المتغيرات مقيد بصلاحيات OAuth |
+| R05 | 20:00 تقريبًا | المستخدم ثم Railway Agent | تفعيل Railway Agent Dashboard وبدء إصلاح Docker/Apache | اكتمل الإصلاح في a62837d وe0e3254؛ نجح healthz |
+| R06 | 20:28–20:31 | ChatGPT ثم Railway Agent | إزالة مصادقة المعاينة وتصحيح HTTPS | واجهة عامة 200؛ نجاح تحميل CSS/JS وفق الاختبار الشبكي؛ لا اختبار بصري كامل أو دخول |
+| R07 | 20:40 | ChatGPT | إنشاء فرع work/ar-localization وخطط docs | لم يبدأ التعريب ضمن هذا الالتزام؛ لا نشر إنتاجي |
+| R08 | 20:48 تقريبًا | المستخدم ثم ChatGPT | تفعيل Database Agent Tools وفحص صحة MySQL دون تغيير البيانات | MySQL 8.4.13؛ 0 اتصالات فاشلة و0 أقفال و0 استعلامات بطيئة مسجلة؛ حجم 184.3/500MB؛ لا جدول نسخ احتياطي؛ فحص الأعداد جزئي وتقديري |
+| R09 | 20:48–20:50 | Railway Agent | فحص اكتمال التثبيت قراءة فقط ومقارنة dump في DB اختبار محلية | لا صلاحية SQL مباشرة للوكيل؛ 59 جدولًا في dump، الكتالوج والعملات والمخزون فارغة أصلًا، لم يجد seed إضافيًا لها؛ /top-ups صفحة 404 بمظهر 200؛ مسارات صيانة عامة تحتاج حماية، لم تُستدعَ |
+| R10 | 20:51–20:53 | ChatGPT ثم Railway Agent | إصلاح GET admin/login؛ المستخدم أبلغ 419 عند POST، تكليف الوكيل بفحص Cookie/CSRF والجلسات | إصلاح 405 مرفوع؛ 419 قيد التحقيق وقت كتابة السجل، لا تعطيل CSRF ولا تغيير كلمة مرور أو بيانات؛ لا يُعد الدخول ناجحًا حتى التحقق |
+
+## النواقص المفتوحة وقت إعداد السجل
+
+- إصلاح 419 واختبار دخول الإدارة والعملاء فعليًا، دون تعطيل الأمان. أضف التزام الوكيل وتقرير الاختبار عند ظهوره.
+- تأمين مسارات الصيانة العامة، ومراجعة حماية الملفات ومفاتيح التكاملات، وتقييم مخاطر المستودع العام. لم تُنفذ هذه الإصلاحات بعد في السجل الحالي.
+- استكمال فحص /top-ups وصفحات 404 وحالات HTTP الصحيحة. التحقق من الكتالوج والعملات وإعدادها بموافقة المستخدم، وعدم اختراع بيانات إنتاجية أو استبدال الأصل.
+- نسخ احتياطية مجدولة، queue/scheduler آمنان، وتحقق الإعدادات الحية. قاعدة البيانات تعمل لكن لا يوجد ضمان اكتمال كل الوظائف.
+- قبول التعريب أولًا قبل التحليل الهندسي الشامل. لا يوجد ادعاء بأن خطة التعريب تعني تنفيذه.
+
+## قالب المدخل التالي
+
+رقم / التاريخ UTC / المنفذ / المهمة / الفرع / commit والأب / ملفات وأسطر قبل وبعد / فرق Git / السبب / أثر الوظائف والبيانات والأمان / الاختبار (أمر ونتيجة ودليل) / النشر / المخاطر والتراجع / الحالة.
