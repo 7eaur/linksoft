@@ -1092,3 +1092,111 @@ modified، +1 / -1. مواضع الأسطر في @@؛ الفرق الأصلي:
 | `project/project/resources/views/admin/translate_controls/translate_api_config.blade.php` | `-2 +2, -5,18 +5,2, -26,85 +10,11, -115 +24,0, -117,20 +25,0` |
 | `project/project/resources/views/components/locale-switch.blade.php` | `-6 +6,6` |
 | `project/project/tests/Feature/LanguageManagementTest.php` | `-0,0 +1,194` |
+
+## R17 — تعريب الرسائل والتبديل بين RTL وLTR على الشاشات الضيقة
+
+- وقت التوثيق 2026-11-28T22:26:50Z، المنفذ Codex في Work. الفرع `work/ar-localization` والأب `29b5150acf4ee726872be1f273b913714c2de29c`.
+- [التعديل المصدر](https://github.com/7eaur/linksoft/commit/83179dfcb945d677bee39a198475aa6fb5587708) · [الفرق الكامل قبل وبعد](https://github.com/7eaur/linksoft/commit/83179dfcb945d677bee39a198475aa6fb5587708.diff) · [التقرير واللقطات](https://github.com/7eaur/linksoft/blob/83179dfcb945d677bee39a198475aa6fb5587708/docs/localization/report.md).
+- السبب: بقيت رسائل مركبة ونصوص JavaScript خارج القاموس. رصد Chromium استرجاع اللغة القديمة عند تبديل اللغة أثناء نشاط الصفحة. عند 320 بكسل خرج زر اللغة في ترويسة الإدارة بالإنجليزية وغطّى زر المظهر العائم نص لوحة العميل.
+
+| المساحة | التغيير |
+| --- | --- |
+| سياق اللغة | يكتب `app/Http/Middleware/Language.php` تفضيل اللغة الصريح في ملف تعريف ارتباط يعامله Laravel كملف مشفّر ومحجوب عن JavaScript وبمدة الجلسة. يأخذ الطلب الجديد به قبل قراءة الجلسة إذا كانت اللغة صالحة. يستخدم `Admin/LanguageController.php` الآلية نفسها عند إعادة تسمية لغة مختارة. |
+| قواميس الواجهة | أُضيفت 199 عبارة إلى كل من `resources/lang/ar.json` و`en.json`، فبلغت 2,350 مفتاحًا، منها رسائل الإعدادات والأدوار والطلبات والسحب وحساب العميل والشراء والتحقق وتذاكر الدعم وSEO التجريبي. بقي المفتاحان `lang` و`dir` في HTML مرتبطين باللغة، وعقود API على حالها. |
+| الرسائل المركّبة | استخدمت متحكمات الإدارة والعميل والدفع متغيرات `:status` و`:field` و`:time` بدل تركيب جمل إنجليزية. استخدمت شاشات SEO وKYC وملف المستخدم متغيرات للأسماء. رُبطت رسائل النماذج بالكتالوج من موضع الإنشاء. |
+| واجهة المتجر والدفع | عُرّبت تنبيهات تفاصيل البطاقة ونسخ توثيق API في القالبين ورسائل الدفع في CinetPay ونسخ عنوان الدفع الرقمي. استُخدم `Js::from` لتمرير تنبيهات القوالب إلى JavaScript. عُزل اتجاه عنوان الدفع الرقمي. لم تتغير حالات المعاملة أو إعدادات بوابات الدفع. |
+| الإدارة | عُرّبت عناوين الحقول والمساعدة والتنقل والفلاتر وحركة الطلبات. تتبع أسماء الشهور لغة العرض، وتتحرك محاذاة عنوان الرسم ووسيلة الإيضاح حسب اتجاهه. يحمل `layouts/locale-styles.blade.php` ملف التخطيط في الاتجاهين بعد أن كان تحميله مقتصرًا على RTL. يضغط `localization.css` الترويسة عند أقل من 576 بكسل ويضبط حشوات ومسافات العناصر دون إلغاء زر اللغة. صُحح اتجاه فاصل مسار التنقل في العربية وموضع زر القائمة الجانبية على الهاتف. |
+| حساب العميل | أصبحت أيقونة اللغة مدمجة على الهاتف. نُقل زر المظهر إلى شريط الإجراءات بعرض صغير، وأصبح موضع اللوحة يتبع اتجاه الصفحة. يغلق المفتاح Escape اللوحة ويعيد التركيز إلى الزر. ضُبط التفاف القيم الطويلة وعرض القوائم. |
+| المقالات | تهيئة `ArabicDemoArticleSeeder` اختيارية. تضيف ملفات العرض العربية عند مطابقة بصمة عنوان ومحتوى من قاعدة المصدر. تفحص وجود سجل عربي مسبقًا ولا تكتب فوقه. ملفات المحتوى لا تُرسل إلى أي مزود. |
+| الأدلة | أُضيف اختبار يحاكي جلسة قديمة بعد اختيار الإنجليزية. وثّق `docs/localization/{report,progress}.md` الفحوص والقيود ولقطات 320 بكسل. |
+
+أمثلة من الفرق الحرفي (يحتوي رابط الفرق على سائر الكتل):
+
+```diff
+-        $locale = session('lang');
++        $preference = Cookie::queued(self::PREFERENCE_COOKIE)?->getValue() ?? request()->cookie(self::PREFERENCE_COOKIE);
++        $locale = is_string($preference) && $this->canSelect($preference) ? $preference : session('lang');
+-        Notiflix.Notify.success("@lang(session('success'))");
++        Notiflix.Notify.success({{ Js::from(__(session('success'))) }});
+```
+
+التحقق على PHP 8.2.32 وApache وMariaDB وChromium. فُحصت 633 مسارًا ونجحت حزمة PHPUnit كاملة بـ17 اختبارًا و2,840 تحققًا. تكررت تهيئة المقالات وبقي عدد الترجمات العربية 6. نجح 240 عرضًا في Chromium على 320 و390 و1,440 بكسل باللغتين والقوالب المسجلة. نجح التبديل من عناصر الموقع في المتجر والإدارة وحساب العميل واختبار إغلاق لوحة المظهر بـEscape. لم تظهر أخطاء تحميل أصول أو أخطاء JavaScript أو تمدد أفقي في مصفوفة الاختبار.
+
+تعذر بدء إحدى دورات Apache بسبب ملف PID بقي من عملية الاختبار؛ عُزلت ملفات PID لأداة الاختبار لكل تشغيل. تتضمن قاعدة التثبيت سياسات تجريبية تحمل أسماء جهات مختلفة. بقي اعتماد محتوى السياسات والمحتوى المخصص واختبار بوابات الدفع الفعلية في بيئتها المصرح بها. لم تُطبّق التهيئة على الاستضافة الرئيسية. يمكن عكس الالتزام مع الإبقاء على مقالات الاختبار بالعربية. تُراجع قاعدة البيئة قبل حذف أي سجل أضيف بالتهيئة.
+
+### مواقع الكتل بحسب Git
+
+| مسار المستودع | أسطر قبل وبعد |
+| --- | --- |
+| `docs/localization/progress.md` | `-8 +8, -12 +12,3` |
+| `docs/localization/report.md` | `-3 +3, -12 +12, -73,0 +74,16, -76,2 +92,2, -88,0 +105` |
+| `docs/localization/screenshots/r17-admin-ar-320.webp` | `WebP` |
+| `docs/localization/screenshots/r17-admin-en-320.webp` | `WebP` |
+| `docs/localization/screenshots/r17-customer-ar-320.webp` | `WebP` |
+| `docs/localization/screenshots/r17-store-ar-320.webp` | `WebP` |
+| `docs/localization/screenshots/r17-store-en-320.webp` | `WebP` |
+| `project/project/app/Http/Controllers/Admin/CurrencyController.php` | `-164 +164` |
+| `project/project/app/Http/Controllers/Admin/LanguageController.php` | `-101 +101` |
+| `project/project/app/Http/Controllers/Admin/Module/CardController.php` | `-248 +248` |
+| `project/project/app/Http/Controllers/Admin/Module/CardServiceController.php` | `-208 +208` |
+| `project/project/app/Http/Controllers/Admin/Module/CategoryController.php` | `-190 +190` |
+| `project/project/app/Http/Controllers/Admin/Module/TopUpController.php` | `-220 +220` |
+| `project/project/app/Http/Controllers/Admin/Module/TopUpServiceController.php` | `-198 +198` |
+| `project/project/app/Http/Controllers/PaymentController.php` | `-177 +177` |
+| `project/project/app/Http/Controllers/User/HomeController.php` | `-191 +191` |
+| `project/project/app/Http/Controllers/User/KycVerificationController.php` | `-85 +85` |
+| `project/project/app/Http/Controllers/User/PayoutController.php` | `-257 +257, -372 +372` |
+| `project/project/app/Http/Controllers/User/SupportTicketController.php` | `-96 +96, -99 +99, -103 +103, -181 +181, -184 +184, -188 +188` |
+| `project/project/app/Http/Controllers/User/VerificationController.php` | `-79 +79, -101 +101, -112 +112, -142 +142, -155 +155, -163 +163, -173 +173` |
+| `project/project/app/Http/Middleware/Language.php` | `-7,0 +8, -12,0 +14,2, -25 +28,3, -51,0 +57` |
+| `project/project/assets/global/css/localization.css` | `-60,0 +61,11, -128,0 +140,8, -129,0 +149, -131,3 +151,70` |
+| `project/project/database/seeders/ArabicDemoArticleSeeder.php` | `-0,0 +1,44` |
+| `project/project/resources/lang/ar.json` | `-2152 +2152,200` |
+| `project/project/resources/lang/ar/demo-articles.php` | `-0,0 +1,100` |
+| `project/project/resources/lang/en.json` | `-2152 +2152,200` |
+| `project/project/resources/views/admin/auth/login.blade.php` | `-85 +85` |
+| `project/project/resources/views/admin/auth/passwords/reset.blade.php` | `-11 +11` |
+| `project/project/resources/views/admin/card/order/index.blade.php` | `-380 +380` |
+| `project/project/resources/views/admin/card/seo.blade.php` | `-25 +25` |
+| `project/project/resources/views/admin/control_panel/components/sidebar.blade.php` | `-6 +6` |
+| `project/project/resources/views/admin/control_panel/firebase_config.blade.php` | `-363 +363` |
+| `project/project/resources/views/admin/frontend_management/manage-menu.blade.php` | `-284,2 +284,2, -301 +301` |
+| `project/project/resources/views/admin/frontend_management/page/seo.blade.php` | `-2 +2, -16 +16, -19 +19, -29 +29` |
+| `project/project/resources/views/admin/kyc/edit.blade.php` | `-17 +17, -27 +27` |
+| `project/project/resources/views/admin/kyc/list.blade.php` | `-147 +147, -152 +152, -156 +156` |
+| `project/project/resources/views/admin/layouts/app.blade.php` | `-203 +203, -209 +209, -215 +215` |
+| `project/project/resources/views/admin/layouts/header.blade.php` | `-224,2 +224,2` |
+| `project/project/resources/views/admin/layouts/sidebar.blade.php` | `-558 +558, -627 +627, -633 +633, -638 +638` |
+| `project/project/resources/views/admin/partials/dashboard/order-figure.blade.php` | `-52,2 +52,2, -66 +66, -68 +68, -73 +73, -80 +80` |
+| `project/project/resources/views/admin/payment_methods/edit.blade.php` | `-121 +121` |
+| `project/project/resources/views/admin/review/index.blade.php` | `-178 +178` |
+| `project/project/resources/views/admin/sellPostList/edit.blade.php` | `-329 +329` |
+| `project/project/resources/views/admin/topUp/order/index.blade.php` | `-382 +382` |
+| `project/project/resources/views/admin/topUp/seo.blade.php` | `-25 +25` |
+| `project/project/resources/views/admin/user_management/add_user.blade.php` | `-146,2 +146,2` |
+| `project/project/resources/views/admin/user_management/card-order.blade.php` | `-308 +308` |
+| `project/project/resources/views/admin/user_management/components/preferences_section.blade.php` | `-14,2 +14,2` |
+| `project/project/resources/views/admin/user_management/edit_user.blade.php` | `-18 +18, -34 +34, -229 +229` |
+| `project/project/resources/views/admin/user_management/topUp-order.blade.php` | `-312 +312` |
+| `project/project/resources/views/admin/user_management/user_activity.blade.php` | `-30 +30` |
+| `project/project/resources/views/components/locale-switch.blade.php` | `-7 +7` |
+| `project/project/resources/views/failed.blade.php` | `-24 +24` |
+| `project/project/resources/views/layouts/locale-styles.blade.php` | `-1,3 +1` |
+| `project/project/resources/views/mobile-payment/crypto.blade.php` | `-20 +20, -42 +42` |
+| `project/project/resources/views/mobile-payment/layout.blade.php` | `-72 +72, -78 +78, -84 +84` |
+| `project/project/resources/views/payment/cinetpay.blade.php` | `-101 +101, -105 +105` |
+| `project/project/resources/views/themes/dark/frontend/card/details.blade.php` | `-180 +180, -192 +192, -205 +205` |
+| `project/project/resources/views/themes/dark/partials/docx/sidebar.blade.php` | `-184 +184` |
+| `project/project/resources/views/themes/dark/partials/flash-message.blade.php` | `-3 +3, -9 +9, -15 +15` |
+| `project/project/resources/views/themes/dark/partials/user/customSidebar.blade.php` | `-1 +1, -12 +12,2, -137,2 +138,3, -140,3 +142,14, -145,3 +158,4, -162 +176` |
+| `project/project/resources/views/themes/dark/partials/user/daybreak/flash-message.blade.php` | `-4 +4, -10 +10, -16 +16` |
+| `project/project/resources/views/themes/dark/partials/user/daybreak/topbar.blade.php` | `-30 +30,2` |
+| `project/project/resources/views/themes/dark/partials/user/mobile-theme-toggle.blade.php` | `-0,0 +1,6` |
+| `project/project/resources/views/themes/dark/partials/user/nightfall/flash-message.blade.php` | `-4 +4, -10 +10, -16 +16` |
+| `project/project/resources/views/themes/dark/partials/user/nightfall/topbar.blade.php` | `-23 +23,2` |
+| `project/project/resources/views/themes/dark/user/daybreak/api-key.blade.php` | `-98 +98, -113 +113` |
+| `project/project/resources/views/themes/dark/user/nightfall/api-key.blade.php` | `-84 +84, -98 +98` |
+| `project/project/resources/views/themes/light/frontend/card/details.blade.php` | `-151 +151, -162 +162, -175 +175` |
+| `project/project/resources/views/themes/light/partials/docx/sidebar.blade.php` | `-184 +184` |
+| `project/project/resources/views/themes/light/partials/flash-message.blade.php` | `-3 +3, -9 +9, -15 +15` |
+| `project/project/tests/Feature/LanguageManagementTest.php` | `-60,0 +61,9` |
