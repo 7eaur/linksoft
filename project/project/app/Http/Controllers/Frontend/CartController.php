@@ -56,7 +56,7 @@ class CartController extends Controller
         $service = CardService::where('status', 1)->find($request->serviceId);
 
         if (!$service) {
-            return response()->json(['status' => false, 'message' => 'Service not found']);
+            return response()->json(['status' => false, 'message' => __('Service not found')]);
         }
 
         $cart = session()->get('cart', []);
@@ -80,7 +80,7 @@ class CartController extends Controller
 
         session()->put('cart', $cart);
         return response()->json(['status' => true, 'cartCount' => count(session()->get('cart')),
-            'message' => 'Product added to cart successfully!']);
+            'message' => __('Product added to cart successfully!')]);
     }
 
 
@@ -92,7 +92,7 @@ class CartController extends Controller
             session()->put('cart', $cart);
             return response()->json(['status' => true]);
         }
-        return response()->json(['status' => false, 'message', 'Something went wrong']);
+        return response()->json(['status' => false, 'message', __('Something went wrong')]);
     }
 
     public function remove(Request $request)
@@ -105,7 +105,7 @@ class CartController extends Controller
                 return response()->json(['status' => true]);
             }
         }
-        return response()->json(['status' => false, 'message', 'Something went wrong']);
+        return response()->json(['status' => false, 'message', __('Something went wrong')]);
     }
 
     public function cartCount()

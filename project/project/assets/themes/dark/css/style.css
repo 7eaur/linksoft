@@ -4883,7 +4883,12 @@ Bottom Mobile, Tab nav end
   }
 }
 .rtl .slider-box::after {
-  transform: rotateY(180deg);
+  background-position: left bottom;
+}
+@media (max-width: 767px) {
+  .rtl .slider-box::after {
+    opacity: 0.5;
+  }
 }
 .rtl .hero-swiper .autoplay-progress {
   right: auto;
