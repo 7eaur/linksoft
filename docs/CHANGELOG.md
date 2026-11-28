@@ -608,3 +608,406 @@
 - بلاغ المستخدم: قائمة Top Up تعرض (4) لكل قسم بينما صفحة العرض تعرض No data found.
 - دليل الكود: helpers.php 836–865 يقرأ الأقسام من Cache cat_data ويوجهها إلى top-up أو cards مع category؛ 975–979 يطبع active_children المخزن. UpdateChildCountJob.php ينفذ ShouldQueue ويحسب العناصر الفعالة ذات الخدمات الفعالة؛ عامل queue مستقل لم يجهز في النشر الأول. topupList في TopUpController لا يشترط activeServices بخلاف getDirectTopUp، وCardController يشترطه في العرض وJSON. هذه فجوة اتساق مؤكدة في الكود، لكن سبب الرقم 4 الحي يحتاج فحص سجلات/JSON. لا تفترض أن الجداول الحية فارغة اعتمادًا على dump فقط.
 - المهمة e70de8a5-94b3-474f-be7d-6242519e8152 أُرسلت إلى الوكيل بعد مهمة الجلسات؛ الحالة عند الإرسال pending. نطاقها فحص تكامل GET/POST/AJAX/API/DB وعرض وأمان وصلاحيات وحالات HTTP، مع اختبارات مالية محلية معزولة فقط وعدم تغيير بيانات حية أو فرع التعريب. لا إصلاحات كتالوج جديدة موثقة حتى الآن. أضف النتائج والفروق الحقيقية عند الإنجاز.
+
+## R12 — نتائج التحقق من إصلاح 419
+
+تقرير الوكيل النهائي: GET /admin يعيد XSRF-TOKEN وlinksoft_session مع Secure وSameSite=Lax، والجلسة HttpOnly؛ POST بكلمة خاطئة أعاد 302 ووصل للتحقق من الاعتماد، وPOST دون رمز أعاد 419. دخول إدارة صحيح في قاعدة محلية مؤقتة أعاد 302 إلى dashboard ثم 200. دخول عميل خاطئ عبر الموقع أعاد 302 دون 419. لم يُختبر دخول صحيح بحساب الإدارة أو العميل الحي. لا بيانات أو مفاتيح تغيرت.
+
+## 11 — Purge vendor demo cache/sessions/logs shipped in storage (stale 'cat_data' showed categories that do not exist)
+
+- المنفذ Railway Agent؛ التاريخ 2026-11-28T21:05:50Z؛ الفرع railway-deployment؛ [الالتزام 6d094a6](https://github.com/7eaur/linksoft/commit/6d094a62c714a002fe8b94929a0cf1b76368617e)؛ الأب e20c272d1927407fe0a3819de9d95d5a5e8bd713.
+- السبب والأثر: حذف Cache التجريبي المرفق والجلسات والسجلات من صورة Docker وتنظيفها مرة واحدة داخل /data؛ يزيل فئات وهمية غير موجودة في البيانات المرئية. لا تعديل لجداول DB.
+- نتيجة الاختبار: تقرير الوكيل 8 اختبارات Feature و17 assertion على MySQL محلي مؤقت؛ لم يثبت فشل الاختبارات قبل الإصلاح. النشر 82ece133-b0e3-4faf-8822-4b779f9ec32f SUCCESS، القوائم الحية JSON فارغة و/ top-ups (بدون المسافة) و/cards يعيدان 200؛ لا دخول حقيقي أو اختبار بصري كامل. التراجع بعكس الالتزام بعد اختبار تبعياته دون إعادة استيراد البيانات.
+
+### `Dockerfile`
+
+modified، +1 / -1. مواضع الأسطر في @@؛ الفرق الأصلي:
+
+```diff
+@@ -6,7 +6,7 @@ COPY project/project/ /app/
+ COPY project/SQL/install.sql /opt/linksoft/install.sql
+ COPY railway/apache.conf /etc/apache2/sites-available/000-default.conf
+ COPY railway/start.sh /usr/local/bin/linksoft-start
+-RUN chmod +x /usr/local/bin/linksoft-start && rm -f /app/.env /app/firebase-service.json /app/main-cedar-391910-cd7c5ebfdd8b.json /app/assets/main-cedar-391910-cd7c5ebfdd8b.json /app/bootstrap/cache/config.php /app/bootstrap/cache/routes*.php && mkdir -p /app/storage/framework/{cache,sessions,views} /app/storage/logs /app/bootstrap/cache /var/www/linksoft-public && mkdir -p /app/storage/framework/cache/data /app/storage/framework/sessions /app/storage/framework/views && cp -a /app/assets/upload /opt/linksoft/upload-seed && ln -s /app/assets /var/www/linksoft-public/assets && ln -s /app/firebase-messaging-sw.js /var/www/linksoft-public/firebase-messaging-sw.js && printf '%s\n' '<?php require "/app/index.php";' > /var/www/linksoft-public/index.php && printf 'ok\n' > /var/www/linksoft-public/healthz && chown -R www-data:www-data /app/storage /app/bootstrap/cache /app/assets/upload && composer check-platform-reqs --no-dev
++RUN chmod +x /usr/local/bin/linksoft-start && rm -rf /app/storage/framework/cache/data /app/storage/framework/cache/facade-*.php /app/storage/framework/cache/laravel-excel /app/storage/framework/sessions/* /app/storage/framework/views/*.php /app/storage/logs/* /app/storage/main-cedar-391910-cd7c5ebfdd8b.json && rm -f /app/.env /app/firebase-service.json /app/main-cedar-391910-cd7c5ebfdd8b.json /app/assets/main-cedar-391910-cd7c5ebfdd8b.json /app/bootstrap/cache/config.php /app/bootstrap/cache/routes*.php && mkdir -p /app/storage/framework/{cache,sessions,views} /app/storage/logs /app/bootstrap/cache /var/www/linksoft-public && mkdir -p /app/storage/framework/cache/data /app/storage/framework/sessions /app/storage/framework/views && cp -a /app/assets/upload /opt/linksoft/upload-seed && ln -s /app/assets /var/www/linksoft-public/assets && ln -s /app/firebase-messaging-sw.js /var/www/linksoft-public/firebase-messaging-sw.js && printf '%s\n' '<?php require "/app/index.php";' > /var/www/linksoft-public/index.php && printf 'ok\n' > /var/www/linksoft-public/healthz && chown -R www-data:www-data /app/storage /app/bootstrap/cache /app/assets/upload && composer check-platform-reqs --no-dev
+ ENV PORT=8080
+ EXPOSE 8080
+ CMD ["/usr/local/bin/linksoft-start"]
+```
+
+### `railway/start.sh`
+
+modified، +6 / -0. مواضع الأسطر في @@؛ الفرق الأصلي:
+
+```diff
+@@ -25,6 +25,12 @@ if [ -d /data ]; then
+     cp -an /app/storage/. /data/storage/
+     touch /data/.seeded
+   fi
++  if [ ! -e /data/.demo-cache-purged ]; then
++    # Earlier seeding copied the vendor's demo cache/sessions (stale categories, "Live Streaming (4)" etc.) into the volume.
++    rm -rf /data/storage/framework/cache/data /data/storage/framework/cache/facade-*.php /data/storage/framework/cache/laravel-excel /data/storage/framework/views/*.php /data/storage/logs/laravel-2025-*.log /data/storage/main-cedar-391910-cd7c5ebfdd8b.json
++    rm -f /data/storage/framework/sessions/6DjncjDLNEPx7ocpUIMONIqpWCSvMF3YZbYPAnoJ /data/storage/framework/sessions/PwLIGEWZqs00ZvA3rHJSKXRu1DSbRnNy0D7sqdbL /data/storage/framework/sessions/Qe0FXQ4nHYhCL0wlkvVuRyg64FCGOD1biaLlGPmx
++    touch /data/.demo-cache-purged
++  fi
+   rm -rf /app/assets/upload /app/storage
+   ln -s /data/uploads /app/assets/upload
+   ln -s /data/storage /app/storage
+```
+
+## 12 — Menu, list pages and JSON show live visible-product counts; hide top-ups without active services; drop category cache on change
+
+- المنفذ Railway Agent؛ التاريخ 2026-11-28T21:06:42Z؛ الفرع railway-deployment؛ [الالتزام 7774d51](https://github.com/7eaur/linksoft/commit/7774d51e6510a36f3db65ca3406e862c8668d003)؛ الأب 6d094a62c714a002fe8b94929a0cf1b76368617e.
+- السبب والأثر: توحيد عد المنتجات المتاحة بين القائمة والعرض وJSON، واحتساب المنتجات النشطة ذات خدمة فعالة، وإبطال cache الأقسام عند تغييرها؛ إضافة اختبارات محلية.
+- نتيجة الاختبار: تقرير الوكيل 8 اختبارات Feature و17 assertion على MySQL محلي مؤقت؛ لم يثبت فشل الاختبارات قبل الإصلاح. النشر 82ece133-b0e3-4faf-8822-4b779f9ec32f SUCCESS، القوائم الحية JSON فارغة و/ top-ups (بدون المسافة) و/cards يعيدان 200؛ لا دخول حقيقي أو اختبار بصري كامل. التراجع بعكس الالتزام بعد اختبار تبعياته دون إعادة استيراد البيانات.
+
+### `project/project/.phpunit.result.cache`
+
+modified، +1 / -1. مواضع الأسطر في @@؛ الفرق الأصلي:
+
+```diff
+@@ -1 +1 @@
+-{"version":1,"defects":[],"times":{"Tests\\Unit\\ExampleTest::test_that_true_is_true":0.194,"Tests\\Feature\\ExampleTest::test_the_application_returns_a_successful_response":0.279}}
+\ No newline at end of file
++{"version":1,"defects":[],"times":{"Tests\\Unit\\ExampleTest::test_that_true_is_true":0.194,"Tests\\Feature\\ExampleTest::test_the_application_returns_a_successful_response":0.279,"Tests\\Feature\\CategoryLiveCountTest::test_live_counts_override_stale_stored_counts":0.109,"Tests\\Feature\\CategoryLiveCountTest::test_card_json_and_pages_agree":0.557,"Tests\\Feature\\CategoryLiveCountTest::test_header_menu_shows_live_count":0.123,"Tests\\Feature\\CategoryLiveCountTest::test_category_cache_is_dropped_on_change":0.019}}
+\ No newline at end of file
+```
+
+### `project/project/app/Helpers/helpers.php`
+
+modified، +1 / -0. مواضع الأسطر في @@؛ الفرق الأصلي:
+
+```diff
+@@ -855,6 +855,7 @@ function getHeaderMenuData()
+                         ->orderBy('sort_by', 'asc')->get();
+                     \Cache::put('cat_data', $catData);
+                 }
++                \App\Models\Category::withLiveCounts($catData);
+                 $menuIDetails = [
+                     'name' => $pageDetails->page_name ?? $pageDetails->name ?? $menuItem,
+                     'route' => isset($pageDetails->slug) ? route('page', $pageDetails->slug) : ($pageDetails->custom_link ?? staticPagesAndRoutes($menuItem)),
+```
+
+### `project/project/app/Http/Controllers/Frontend/CardController.php`
+
+modified، +4 / -4. مواضع الأسطر في @@؛ الفرق الأصلي:
+
+```diff
+@@ -28,8 +28,8 @@ public function __construct()
+ 
+     public function cardList(Request $request)
+     {
+-        $data['categories'] = Category::type('card')->active()->sort()
+-            ->get(['id', 'name', 'icon', 'type', 'active_children', 'status', 'sort_by']);
++        $data['categories'] = Category::withLiveCounts(Category::type('card')->active()->sort()
++            ->get(['id', 'name', 'icon', 'type', 'active_children', 'status', 'sort_by']));
+ 
+         $data['cards'] = Card::select(['id', 'category_id', 'region', 'status',
+             'name', 'slug', 'image', 'total_review', 'avg_rating', 'sell_count'])
+@@ -62,8 +62,8 @@ public function getCard(Request $request)
+         $limit = request()->get('limit', 6);
+ 
+         if (!$request->catId) {
+-            $data['categories'] = Category::type('card')->active()->sort()
+-                ->get(['id', 'name', 'icon', 'type', 'active_children', 'status', 'sort_by']);
++            $data['categories'] = Category::withLiveCounts(Category::type('card')->active()->sort()
++                ->get(['id', 'name', 'icon', 'type', 'active_children', 'status', 'sort_by']));
+         }
+ 
+         $data['cards'] = Card::select(['id', 'category_id', 'region', 'status',
+```
+
+### `project/project/app/Http/Controllers/Frontend/TopUpController.php`
+
+modified، +4 / -3. مواضع الأسطر في @@؛ الفرق الأصلي:
+
+```diff
+@@ -32,7 +32,7 @@ public function __construct()
+ 
+     public function topupList(Request $request)
+     {
+-        $data['categories'] = Category::where('type', 'top_up')->where('status', 1)->get();
++        $data['categories'] = Category::withLiveCounts(Category::where('type', 'top_up')->where('status', 1)->get());
+         list($min, $max) = array_pad(explode(';', $request->my_range, 2), 2, 0);
+ 
+         $valueRange = TopUpService::selectRaw('MAX(price) as highValue, MIN(price) as lowValue')->first();
+@@ -43,6 +43,7 @@ public function topupList(Request $request)
+ 
+ 
+         $data['topUp'] = TopUp::where('status', 1)
++            ->whereHas('activeServices')
+             ->when(isset($request->search) && !empty($request->search), function ($query) use ($request) {
+                 $query->where('name', 'LIKE', "%{$request->search}%");
+             })
+@@ -72,10 +73,10 @@ public function getDirectTopUp(Request $request)
+         $limit = request()->get('limit', 16);
+ 
+         if (!$request->catId) {
+-            $data['categories'] = Category::type('top_up')
++            $data['categories'] = Category::withLiveCounts(Category::type('top_up')
+                 ->active()
+                 ->sort()
+-                ->get(['id', 'name', 'icon', 'type', 'active_children', 'status', 'sort_by']);
++                ->get(['id', 'name', 'icon', 'type', 'active_children', 'status', 'sort_by']));
+         }
+ 
+         $data['topUps'] = TopUp::select(['id', 'category_id', 'status', 'name', 'slug', 'image'])
+```
+
+### `project/project/app/Models/Category.php`
+
+modified، +28 / -0. مواضع الأسطر في @@؛ الفرق الأصلي:
+
+```diff
+@@ -13,6 +13,34 @@ class Category extends Model
+ 
+     protected $guarded = ['id'];
+ 
++    protected static function booted()
++    {
++        // The header menu caches the category list; drop it whenever categories change.
++        $forget = fn() => \Cache::forget('cat_data');
++        static::saved($forget);
++        static::deleted($forget);
++        static::restored($forget);
++    }
++
++    /**
++     * Overwrite the stored (queue-maintained, possibly stale) active_children
++     * with the number of products that are actually visible on the storefront:
++     * status = 1 and at least one active service.
++     */
++    public static function withLiveCounts($categories)
++    {
++        $counts = [
++            'card' => Card::where('status', 1)->whereHas('activeServices')
++                ->selectRaw('category_id, COUNT(*) as c')->groupBy('category_id')->pluck('c', 'category_id'),
++            'top_up' => TopUp::where('status', 1)->whereHas('activeServices')
++                ->selectRaw('category_id, COUNT(*) as c')->groupBy('category_id')->pluck('c', 'category_id'),
++        ];
++        foreach ($categories as $category) {
++            $category->active_children = (int)($counts[$category->type][$category->id] ?? 0);
++        }
++        return $categories;
++    }
++
+     public function scopeActive($query)
+     {
+         return $query->where('status', 1);
+```
+
+### `project/project/tests/Feature/CategoryLiveCountTest.php`
+
+added، +78 / -0. مواضع الأسطر في @@؛ الفرق الأصلي:
+
+```diff
+@@ -0,0 +1,78 @@
++<?php
++
++namespace Tests\Feature;
++
++use App\Models\Category;
++use Illuminate\Foundation\Testing\DatabaseTransactions;
++use Illuminate\Support\Facades\DB;
++use Tests\TestCase;
++
++/**
++ * Regression: categories.active_children is maintained by a queued job and can be
++ * stale (live menu showed "(4)" while every list page said "No data found").
++ * Menu, list pages and JSON must report the number of products actually visible.
++ * Rows are written with the query builder so model events (and the job) do not run.
++ */
++class CategoryLiveCountTest extends TestCase
++{
++    use DatabaseTransactions;
++
++    private function seedFixture(): array
++    {
++        $now = now();
++        $cat = fn($name, $type) => DB::table('categories')->insertGetId([
++            'name' => $name, 'type' => $type, 'icon' => 'fa-solid fa-gamepad', 'status' => 1,
++            'sort_by' => 1, 'active_children' => 4, 'created_at' => $now, 'updated_at' => $now,
++        ]);
++        $c1 = $cat('Fixture Card Cat', 'card');
++        $c2 = $cat('Fixture TopUp Cat', 'top_up');
++
++        $cardVisible = DB::table('cards')->insertGetId(['category_id' => $c1, 'name' => 'Vis Card', 'slug' => 'vis-card', 'status' => 1, 'created_at' => $now, 'updated_at' => $now]);
++        DB::table('card_services')->insert(['card_id' => $cardVisible, 'name' => 'S', 'status' => 1, 'created_at' => $now, 'updated_at' => $now]);
++        DB::table('cards')->insert(['category_id' => $c1, 'name' => 'NoSvc Card', 'slug' => 'nosvc-card', 'status' => 1, 'created_at' => $now, 'updated_at' => $now]);
++
++        $tu = DB::table('top_ups')->insertGetId(['category_id' => $c2, 'name' => 'NoSvc TopUp', 'slug' => 'nosvc-topup', 'status' => 1, 'created_at' => $now, 'updated_at' => $now]);
++
++        return [$c1, $c2];
++    }
++
++    public function test_live_counts_override_stale_stored_counts(): void
++    {
++        [$c1, $c2] = $this->seedFixture();
++        $cats = Category::withLiveCounts(Category::whereIn('id', [$c1, $c2])->orderBy('id')->get());
++        $this->assertSame(1, $cats[0]->active_children);
++        $this->assertSame(0, $cats[1]->active_children);
++    }
++
++    public function test_card_json_and_pages_agree(): void
++    {
++        [$c1, $c2] = $this->seedFixture();
++        $json = $this->getJson('/card/list/' . $c1);
++        $json->assertOk();
++        $this->assertCount(1, $json->json('cards'));
++
++        $all = $this->getJson('/card/list')->json('categories');
++        $byId = collect($all)->keyBy('id');
++        $this->assertSame(1, $byId[$c1]['active_children']);
++
++        $html = $this->get('/top-ups?category=' . $c2)->assertOk()->getContent();
++        $this->assertStringContainsString('No data found', $html);
++        $this->assertStringNotContainsString('NoSvc TopUp', $html);
++    }
++
++    public function test_header_menu_shows_live_count(): void
++    {
++        [$c1, $c2] = $this->seedFixture();
++        \Cache::forget('cat_data');
++        $html = $this->get('/')->assertOk()->getContent();
++        $this->assertMatchesRegularExpression('/Fixture TopUp Cat<span>\(0\)<\/span>/', $html);
++        $this->assertDoesNotMatchRegularExpression('/Fixture TopUp Cat<span>\(4\)<\/span>/', $html);
++    }
++
++    public function test_category_cache_is_dropped_on_change(): void
++    {
++        \Cache::put('cat_data', 'stale');
++        Category::create(['name' => 'Cache Probe', 'type' => 'card', 'icon' => 'x', 'status' => 1, 'sort_by' => 1]);
++        $this->assertNull(\Cache::get('cat_data'));
++    }
++}
+```
+
+## 13 — Return 404 instead of 500 for blog-details without slug and unknown gateway in supported-currency
+
+- المنفذ Railway Agent؛ التاريخ 2026-11-28T21:07:11Z؛ الفرع railway-deployment؛ [الالتزام 67e8c25](https://github.com/7eaur/linksoft/commit/67e8c251f990836a8dd4b44a0a43a0e867e5f83e)؛ الأب 7774d51e6510a36f3db65ca3406e862c8668d003.
+- السبب والأثر: تصحيح استجابة المسارات العامة عند عدم وجود المقال أو بوابة الدفع؛ إضافة اختبارات لحالات الخطأ.
+- نتيجة الاختبار: تقرير الوكيل 8 اختبارات Feature و17 assertion على MySQL محلي مؤقت؛ لم يثبت فشل الاختبارات قبل الإصلاح. النشر 82ece133-b0e3-4faf-8822-4b779f9ec32f SUCCESS، القوائم الحية JSON فارغة و/ top-ups (بدون المسافة) و/cards يعيدان 200؛ لا دخول حقيقي أو اختبار بصري كامل. التراجع بعكس الالتزام بعد اختبار تبعياته دون إعادة استيراد البيانات.
+
+### `project/project/.phpunit.result.cache`
+
+modified، +1 / -1. مواضع الأسطر في @@؛ الفرق الأصلي:
+
+```diff
+@@ -1 +1 @@
+-{"version":1,"defects":[],"times":{"Tests\\Unit\\ExampleTest::test_that_true_is_true":0.194,"Tests\\Feature\\ExampleTest::test_the_application_returns_a_successful_response":0.279,"Tests\\Feature\\CategoryLiveCountTest::test_live_counts_override_stale_stored_counts":0.109,"Tests\\Feature\\CategoryLiveCountTest::test_card_json_and_pages_agree":0.557,"Tests\\Feature\\CategoryLiveCountTest::test_header_menu_shows_live_count":0.123,"Tests\\Feature\\CategoryLiveCountTest::test_category_cache_is_dropped_on_change":0.019}}
+\ No newline at end of file
++{"version":1,"defects":{"Tests\\Feature\\PublicEdgeStatusTest::test_post_without_csrf_is_419_and_admin_requires_login":7},"times":{"Tests\\Unit\\ExampleTest::test_that_true_is_true":0.194,"Tests\\Feature\\ExampleTest::test_the_application_returns_a_successful_response":0.09,"Tests\\Feature\\CategoryLiveCountTest::test_live_counts_override_stale_stored_counts":0.017,"Tests\\Feature\\CategoryLiveCountTest::test_card_json_and_pages_agree":0.248,"Tests\\Feature\\CategoryLiveCountTest::test_header_menu_shows_live_count":0.099,"Tests\\Feature\\CategoryLiveCountTest::test_category_cache_is_dropped_on_change":0.006,"Tests\\Feature\\PublicEdgeStatusTest::test_blog_details_without_slug_is_404":0.032,"Tests\\Feature\\PublicEdgeStatusTest::test_supported_currency_unknown_gateway_is_404":0.014,"Tests\\Feature\\PublicEdgeStatusTest::test_post_without_csrf_is_419_and_admin_requires_login":0.272,"Tests\\Feature\\PublicEdgeStatusTest::test_admin_dashboard_requires_login":0.009}}
+\ No newline at end of file
+```
+
+### `project/project/app/Http/Controllers/Frontend/BlogController.php`
+
+modified، +2 / -1. مواضع الأسطر في @@؛ الفرق الأصلي:
+
+```diff
+@@ -48,8 +48,9 @@ public function blog(Request $request, $slug = null)
+         return view(template() . 'blog', $data);
+     }
+ 
+-    public function blogDetails(Request $request, $slug)
++    public function blogDetails(Request $request, $slug = null)
+     {
++        abort_if(!$slug, 404);
+         $data['pageSeo']['page_title'] = 'Blog Details';
+         $data['blogDetails'] = BlogDetails::with('blog')
+             ->whereHas('blog', function ($query) use($slug) {
+```
+
+### `project/project/app/Http/Controllers/User/DepositController.php`
+
+modified، +1 / -0. مواضع الأسطر في @@؛ الفرق الأصلي:
+
+```diff
+@@ -19,6 +19,7 @@ class DepositController extends Controller
+     public function supportedCurrency(Request $request)
+     {
+         $gateway = Gateway::where('id', $request->gateway)->first();
++        abort_if(!$gateway, 404);
+         return response([
+             'success' => true,
+             'data' => $gateway->supported_currency,
+```
+
+### `project/project/tests/Feature/PublicEdgeStatusTest.php`
+
+added، +23 / -0. مواضع الأسطر في @@؛ الفرق الأصلي:
+
+```diff
+@@ -0,0 +1,23 @@
++<?php
++
++namespace Tests\Feature;
++
++use Tests\TestCase;
++
++class PublicEdgeStatusTest extends TestCase
++{
++    public function test_blog_details_without_slug_is_404(): void
++    {
++        $this->get('/blog-details')->assertNotFound();
++    }
++
++    public function test_supported_currency_unknown_gateway_is_404(): void
++    {
++        $this->get('/supported-currency?gateway=999999')->assertNotFound();
++    }
++
++    public function test_admin_dashboard_requires_login(): void
++    {
++        $this->get('/admin/dashboard')->assertRedirect('/admin');
++    }
++}
+```
+
+## 14 — Record change history; restore tracked phpunit cache file
+
+- المنفذ Railway Agent؛ التاريخ 2026-11-28T21:07:26Z؛ الفرع railway-deployment؛ [الالتزام b8e08d0](https://github.com/7eaur/linksoft/commit/b8e08d03def0a2c1b4d478aaa7c5f9f740b56fbd)؛ الأب 67e8c251f990836a8dd4b44a0a43a0e867e5f83e.
+- السبب والأثر: توثيق مختصر على فرع النشر واستعادة ملف نتيجة PHPUnit المتعقب؛ هذا ليس تعديلًا وظيفيًا.
+- نتيجة الاختبار: تقرير الوكيل 8 اختبارات Feature و17 assertion على MySQL محلي مؤقت؛ لم يثبت فشل الاختبارات قبل الإصلاح. النشر 82ece133-b0e3-4faf-8822-4b779f9ec32f SUCCESS، القوائم الحية JSON فارغة و/ top-ups (بدون المسافة) و/cards يعيدان 200؛ لا دخول حقيقي أو اختبار بصري كامل. التراجع بعكس الالتزام بعد اختبار تبعياته دون إعادة استيراد البيانات.
+
+### `docs/CHANGELOG.md`
+
+added، +18 / -0. مواضع الأسطر في @@؛ الفرق الأصلي:
+
+```diff
+@@ -0,0 +1,18 @@
++# Change history (railway-deployment)
++
++Entries are appended newest last. The e20c272 (419 login) entry is recorded separately by the project owner and is intentionally not duplicated here. Exact patch for each entry: `git show <commit>`.
++
++## 6d094a62 - Purge vendor demo cache/sessions/logs from storage
++- Actor: Railway agent. Reason: the header menu showed "Live Streaming (4)", "China Direct (4)" etc. while every list page and `/direct-topup/list`, `/card/list` returned empty data. The repository ships a file cache (`storage/framework/cache/data/34/78/3478...`, expiry 9999999999) containing a serialized `cat_data` Category collection; `start.sh` copied it into the `/data` volume and `getHeaderMenuData` read it instead of the database (live categories table has none of these rows).
++- Patch ranges: `Dockerfile` line 9 (purge cache/sessions/views/logs and the Firebase JSON from the image); `railway/start.sh` lines 28-33 (one-time purge of the same files inside `/data/storage`, guarded by `/data/.demo-cache-purged`). No database change.
++- Tests: image builds; start.sh passes `sh -n`; live verification below.
++
++## 7774d51e - Live visible-product counts; consistent top-up predicate; cache invalidation
++- Actor: Railway agent. Reason: `categories.active_children` is maintained by a queued job (`QUEUE_CONNECTION=database`, no worker) so it can be stale.
++- Patch ranges: `app/Models/Category.php` 16-43 (`booted()` forgets `cat_data`; `withLiveCounts()`); `app/Helpers/helpers.php` 858; `CardController.php` 31-32 and 65-66; `TopUpController.php` 35, 46 (`whereHas('activeServices')`, same predicate as `getDirectTopUp`), 76, 79.
++- Tests: `tests/Feature/CategoryLiveCountTest.php` (4 tests, local MySQL with install.sql, stale count 4 vs live 0/1).
++
++## 67e8c251 - 404 instead of 500 on two public routes
++- Actor: Railway agent. Reason: route sweep returned 500 for `GET /blog-details` (no slug) and `GET /supported-currency?gateway=<unknown>`.
++- Patch ranges: `Frontend/BlogController.php` 51-53; `User/DepositController.php` 22.
++- Tests: `tests/Feature/PublicEdgeStatusTest.php`; full `tests/Feature` 8 tests / 17 assertions OK.
+```
+
+### `project/project/.phpunit.result.cache`
+
+modified، +1 / -1. مواضع الأسطر في @@؛ الفرق الأصلي:
+
+```diff
+@@ -1 +1 @@
+-{"version":1,"defects":{"Tests\\Feature\\PublicEdgeStatusTest::test_post_without_csrf_is_419_and_admin_requires_login":7},"times":{"Tests\\Unit\\ExampleTest::test_that_true_is_true":0.194,"Tests\\Feature\\ExampleTest::test_the_application_returns_a_successful_response":0.09,"Tests\\Feature\\CategoryLiveCountTest::test_live_counts_override_stale_stored_counts":0.017,"Tests\\Feature\\CategoryLiveCountTest::test_card_json_and_pages_agree":0.248,"Tests\\Feature\\CategoryLiveCountTest::test_header_menu_shows_live_count":0.099,"Tests\\Feature\\CategoryLiveCountTest::test_category_cache_is_dropped_on_change":0.006,"Tests\\Feature\\PublicEdgeStatusTest::test_blog_details_without_slug_is_404":0.032,"Tests\\Feature\\PublicEdgeStatusTest::test_supported_currency_unknown_gateway_is_404":0.014,"Tests\\Feature\\PublicEdgeStatusTest::test_post_without_csrf_is_419_and_admin_requires_login":0.272,"Tests\\Feature\\PublicEdgeStatusTest::test_admin_dashboard_requires_login":0.009}}
+\ No newline at end of file
++{"version":1,"defects":[],"times":{"Tests\\Unit\\ExampleTest::test_that_true_is_true":0.194,"Tests\\Feature\\ExampleTest::test_the_application_returns_a_successful_response":0.279}}
+\ No newline at end of file
+```
+
+## R13 — تثبيت سجل المخاطر وخريطة العمل
+
+تمت مراجعة المهام المجدولة والخلفية من المصدر عند b8e08d03def0a2c1b4d478aaa7c5f9f740b56fbd وتسجيل الأدلة والفرضيات في [KNOWN-ISSUES.md](KNOWN-ISSUES.md) وخارطة المراحل في [PROJECT-ROADMAP.md](PROJECT-ROADMAP.md). هذه ملاحظات وليست إصلاحات. طلب تكليف الوكيل بتجهيز worker/scheduler رُفض بسبب Agent usage limit reached؛ لا زيادة للحد أو خطة الحساب، ولم تُشغل الخدمات الجديدة. لا تغيير في كود الإنتاج من هذا التحديث التوثيقي.
