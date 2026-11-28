@@ -1200,3 +1200,57 @@ modified، +1 / -1. مواضع الأسطر في @@؛ الفرق الأصلي:
 | `project/project/resources/views/themes/light/partials/docx/sidebar.blade.php` | `-184 +184` |
 | `project/project/resources/views/themes/light/partials/flash-message.blade.php` | `-3 +3, -9 +9, -15 +15` |
 | `project/project/tests/Feature/LanguageManagementTest.php` | `-60,0 +61,9` |
+
+## R18 — سياسات المعاينة وتعريب حركة المحفظة
+
+- وقت التوثيق 2026-11-28T22:36:40Z، المنفذ Codex في Work. الفرع `work/ar-localization` والأب `83179dfcb945d677bee39a198475aa6fb5587708`.
+- [التعديل المصدر](https://github.com/7eaur/linksoft/commit/ab36a597d1dd0aa7a89dac0202af1e11f5a1967e) · [الفرق الحرفي الكامل](https://github.com/7eaur/linksoft/commit/ab36a597d1dd0aa7a89dac0202af1e11f5a1967e.diff) · [التقرير واللقطات](https://github.com/7eaur/linksoft/blob/ab36a597d1dd0aa7a89dac0202af1e11f5a1967e/docs/localization/report.md).
+- مراجعة المنشور: أظهرت قراءة حالة Railway أن آخر إصدار ناجح لخدمة تطبيق Linksoft هو `b8e08d03` على `railway-deployment`. موجود في تاريخ فرع العمل، لذلك لم يلزم دمج أو نشر.
+
+| المساحة | التغيير |
+| --- | --- |
+| المحتوى | أضاف `ArabicDemoPolicySeeder.php` ترجمات ست نسخ من ثلاث صفحات مرفقة في القالبين. تُقبل بصمة عنوان ومحتوى معروفة من مصدر التثبيت للغة الإنجليزية فقط. يُقفل سجل العربية أثناء العمل ولا يُحدّث أي صف عربي موجود. ملف `demo-policies.php` يحفظ صياغات المعاينة وأسماء الجهات والحقول غير المعبأة من المصدر. لا ترحيل للمخطط. |
+| عرض المستند | يحمل `FrontendController.php` علاقة لغة تفاصيل الصفحة. تمرر `Frontend.php` اللغة إلى قالبَي `support.blade.php`. يطابق المستند لغة النص واتجاهه عند الرجوع للإنجليزية. تعزل قواعد `localization.css` عرض الصور والوسائط والقوائم والنصوص الطويلة. يترجم إشعار ملفات الارتباط في القالبين قبل اختصار النص. |
+| المعاملات | يترجم `Transaction::localizedRemarks()` صيغ الدفع القديمة المعروفة عبر مفاتيح الطلب ووسيلة الدفع، مع دعم رد المبلغ وتعديلات رصيد المحفظة. يحافظ على أسماء بوابات الدفع وملاحظات السجلات الأصلية. استخدمته جداول الإدارة وحساب العميل ودالة ملف المستخدم، وخرجت خانة الوصف في DataTables من أعمدة HTML الخام. بقي عقد API والتخزين والبحث عن نص السجل قائمًا. |
+| شراء البطاقة والسلة | أعاد `Frontend/CardController.php` رسائل الطلب الفردي المترجمة، وصحح `Frontend/CartController.php` حقل `message` في استجابتي فشل تعديل السلة والحذف. زاد القاموسان ستة مفاتيح إلى 2,356 مفتاحًا لكل لغة. |
+| الاختبارات والوثائق | غطى `LocalizationAcceptanceTest.php` حفظ صياغة سياسة مخصصة وتكرار التهيئة والرجوع إلى الإنجليزية، وتفعيل نموذج التسجيل مؤقتًا داخل معاملة معزولة، ورفض الرصيد غير الكافي، والدفع من المحفظة، ورفض الاسترداد للدور المحدود وإتاحته لمسؤول الطلبات. يوثق التقرير ونسختا لقطة الهاتف اللغات والقيود. |
+
+أمثلة من الفرق الحرفي، وسائر الكتل في رابط الالتزام:
+
+```diff
+-        return response()->json(['status' => false, 'message', __('Something went wrong')]);
++        return response()->json(['status' => false, 'message' => __('Something went wrong')]);
+-                return $item->remarks;
++                return $item->localizedRemarks();
+```
+
+نجحت حزمة PHP 8.2.32 على MariaDB بـ20 اختبارًا و2,904 تحققات. نجح 36 عرضًا في Chromium على خادم Apache عبر اللغتين والقالبين وعروض 320 و390 و1,440 بكسل. كانت إحدى المحاولات الأولى لفحص الإنجليزية تعتمد وسم عنوان لا يستخدمه نص سياسة ملفات تعريف الارتباط الأصلي. اعتمدت الإعادة النص الظاهر للمستند مع استمرار فحص اللغة والاتجاه والعرض. لم تُجرَ مدفوعات خارجية أو إرسال إشعارات، ولم تُعدّل قاعدة بيانات Railway أو إعدادات النشر. بقي اعتماد سياسات المتجر الفعلية والتحقق من بواباته في بيئة الاختبار المناسبة. يعكس الالتزام الكود، وتُراجع الصفوف المُضافة بالتهيئة المعزولة قبل حذف أي بيانات.
+
+### مواقع الكتل بحسب Git
+
+| مسار المستودع | أسطر قبل وبعد |
+| --- | --- |
+| `docs/localization/progress.md` | `-8 +8, -13,0 +14` |
+| `docs/localization/report.md` | `-3 +3, -12 +12, -89,0 +90,13, -93,2 +106,2, -105,0 +119, -116,0 +131,2` |
+| `docs/localization/screenshots/r18-privacy-ar-320.webp` | `WebP` |
+| `docs/localization/screenshots/r18-privacy-en-320.webp` | `WebP` |
+| `project/project/app/Http/Controllers/Admin/TransactionLogController.php` | `-93 +93, -98 +98` |
+| `project/project/app/Http/Controllers/Admin/UsersController.php` | `-695 +695, -700 +700` |
+| `project/project/app/Http/Controllers/Frontend/CardController.php` | `-107 +107, -123 +123` |
+| `project/project/app/Http/Controllers/Frontend/CartController.php` | `-95 +95, -108 +108` |
+| `project/project/app/Http/Controllers/FrontendController.php` | `-44 +44, -61 +61` |
+| `project/project/app/Models/Transaction.php` | `-15,0 +16,15` |
+| `project/project/app/Traits/Frontend.php` | `-9,0 +10, -16 +17, -19 +20` |
+| `project/project/assets/global/css/localization.css` | `-221,0 +222,21` |
+| `project/project/database/seeders/ArabicDemoPolicySeeder.php` | `-0,0 +1,53` |
+| `project/project/resources/lang/ar.json` | `-2351 +2351,7` |
+| `project/project/resources/lang/ar/demo-policies.php` | `-0,0 +1,149` |
+| `project/project/resources/lang/en.json` | `-2351 +2351,7` |
+| `project/project/resources/views/admin/user_management/user_view_profile.blade.php` | `-122 +122` |
+| `project/project/resources/views/themes/dark/partials/cookie.blade.php` | `-8 +8` |
+| `project/project/resources/views/themes/dark/support.blade.php` | `-7 +7,4` |
+| `project/project/resources/views/themes/dark/user/daybreak/transaction/index.blade.php` | `-68 +68` |
+| `project/project/resources/views/themes/dark/user/nightfall/transaction/index.blade.php` | `-66 +66` |
+| `project/project/resources/views/themes/light/partials/cookie.blade.php` | `-8 +8` |
+| `project/project/resources/views/themes/light/support.blade.php` | `-7 +7,4` |
+| `project/project/tests/Feature/LocalizationAcceptanceTest.php` | `-0,0 +1,128` |
