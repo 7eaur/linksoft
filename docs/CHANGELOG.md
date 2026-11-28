@@ -1019,3 +1019,76 @@ modified، +1 / -1. مواضع الأسطر في @@؛ الفرق الأصلي:
 ## R15 — تتبع إعدادات اللغة وترجمة API
 
 مراجعة قراءة فقط لنسخة railway-deployment عند b8e08d03def0a2c1b4d478aaa7c5f9f740b56fbd؛ وثقت نتائجها في [LOCALIZATION-SYSTEM.md](LOCALIZATION-SYSTEM.md). تبين أن ملف en.json الأصلي يحوي مفتاحين فقط، وإضافة اللغة تنسخ JSON دون ترجمة DB، وAzure هو المزود المسجل، بينما Google غير مكتمل. توجد مخاطر صلاحيات واستمرارية JSON وإعداد .env في Railway واتجاه القوالب واختيار اللغة في الكاش. لم تُجر اتصالات API أو إضافة لغة أو تعديل كود الإنتاج أو فرع التعريب.
+
+## R16 — استكمال إدارة اللغات والترجمة في فرع التعريب
+
+- وقت التوثيق 2026-11-28T22:01:36Z، المنفذ Codex في Work.
+- الفرع `work/ar-localization`، الأساس `f5e47f59022b477455ca7f89559eefb0786434d5`، [التعديل المصدر](https://github.com/7eaur/linksoft/commit/29b5150acf4ee726872be1f273b913714c2de29c)، [تقرير القبول](https://github.com/7eaur/linksoft/blob/29b5150acf4ee726872be1f273b913714c2de29c/docs/localization/report.md)، [طلب المراجعة](https://github.com/7eaur/linksoft/pull/1).
+- السبب كانت الإدارة تنسخ وتعدّل ملفات JSON داخل الحاوية وتكتب الإعدادات في `.env`، ما يخاطر بفقد التعديلات عند استبدال الحاوية. لم يكن مسار الاستيراد الآلي يتحقق من نجاح الترجمة كاملة أو يحمي القيم اليدوية.
+
+| الملف، تحت `project/project` ما لم يُذكر | سبب التغيير وأثره |
+| --- | --- |
+| `database/migrations/2026_11_29_000000_create_language_catalog_overrides.php` | أضاف جدولًا دائمًا، بصف JSON لكل معرف لغة ومفتاح خارجي يحذف قيمها مع حذفها. |
+| `app/Services/LocalizationService.php` | دمج القاموس المرفق وتعديلات قاعدة البيانات، مع دعم لغات قديمة لها ملفات أساس محلية، والتحقق من المفاتيح والمتغيرات والوسوم، وحفظ الفروق فقط. تمنع أقفال الصفوف والتأكد من نسخة القاموس الكتابة فوق التعديلات المتزامنة. |
+| `app/Translation/CatalogLoader.php`، `app/Providers/AppServiceProvider.php` | ربط دمج قاموس JSON بمحمّل Laravel مع الحفاظ على قواميس PHP والمورّد. يظل القاموس المرفق قابلًا للقراءة قبل ترحيل الجدول. |
+| `app/Http/Controllers/Admin/LanguageController.php` | نفّذ إنشاء اللغات وتعيين الافتراضية وتغيير الإعلامات وإعادة تسمية لغة إضافية داخل معاملات، وحافظ على قوالب الإشعارات عند تغيير الرمز. حمى العربية والإنجليزية، ورفض حذف لغة افتراضية أو مرتبطة ببيانات. أضاف حفظ الكلمات الفردي، واستعادة القيمة المرفقة، واستيراد الناقص والاستبدال الصريح، وفعّل معالج المسار القديم لإضافة المفتاح. |
+| `app/Http/Controllers/Api/HomeController.php`، `app/Http/Middleware/Language.php`، `app/Http/Middleware/ValidateRequestData.php` | أتاح القاموس الفعلي عبر API مع شكل الاستجابة السابق، واستخدم الافتراضية النشطة للزيارات الجديدة بعد تهيئة العربية، وحافظ على قيم حقول القاموس في المسارات الخاصة بها لتتحقق منها الخدمة بدل تعديلها قبل التحقق. |
+| `app/Services/Translate/BaseTranslateService.php`، `app/Services/Translate/AzureTranslateService.php` | ربط المزود بتهيئة الخادم، وحدّ حجم الدفعات والمهل، وحمى المتغيرات والوسوم. تحقق من اكتمال النتيجة ولغة الهدف وأجرى الحفظ بعد نجاح كل الدفعات. بقيت ترجمة كلمة واحدة معاينة قبل قرار الحفظ. |
+| `app/Http/Controllers/Admin/TranslateAPISettingController.php`، `config/generalsettings.php`، `resources/views/admin/translate_controls/{index,translate_api_config}.blade.php` | استبدل تحرير `.env` من اللوحة بفحص حالة الإعداد وعرض متغيرات الاستضافة المطلوبة دون كشف قيمها. أُبقي مسار POST السابق برسالة إرشاد. بقي Google خارج خيارات التشغيل. |
+| `resources/views/admin/language/{list,edit,keywords}.blade.php` | حماية إجراءات اللغات الأساسية، إصلاح قراءة حالة اللغة، تصحيح بحث جدول الكلمات وقراءة بيانات التعديل دون تحويل نوعها، وإصلاح استدعاء Notiflix بعد نجاح الحفظ. |
+| `resources/views/admin/language/components/{auto_translate_keyword_modal,delete_keyword_modal,edit_keyword_modal,import_keyword_modal}.blade.php` | استخدام روابط الصف المولّدة وترميز مفاتيح الترجمة ذات الرموز الخاصة، وتوضيح إجراءات المعاينة والاستبدال والاستعادة والأخطاء في النوافذ. |
+| `resources/lang/{ar,en}.json`، `resources/views/admin/control_panel/components/sidebar.blade.php` | أكمل الصياغات المكتشفة في Blade، وشملت التوثيق وإدارة اللغة، وأضاف التسميات والأوصاف المولّدة من إعدادات لوحة الإدارة وضبط المفتاح عند غياب اللاحقة. كلا القاموسين يضم 2,151 مفتاحًا. |
+| `assets/global/css/localization.css`، `resources/views/admin/layouts/header.blade.php`، `resources/views/components/locale-switch.blade.php` | صحّح المحاذاة المنطقية لقسم إجراءات ترويسة الإدارة وأبقى زر اللغة داخل الترويسة على الهاتف بأيقونة ذات تسمية وصول. |
+| `tests/Feature/LanguageManagementTest.php` | أضاف خمسة اختبارات تغطي صلاحيات الإدارة ودورة اللغة والافتراضية والارتباطات والقاموس عبر API والاستيراد وحماية القيم اليدوية، مع فشل دفعة Azure واستعادة متغيرات النص واختبار مصدر إصدار جديد إلى جانب تعديل محفوظ. |
+| `docs/localization/{progress,report}.md` ولقطتا `language-keywords-ar-desktop.webp` و`language-provider-ar-mobile.webp` | وثّق التنفيذ والتهيئة والترحيل والرجوع وحالات الاختبار والمتبقي للقبول وأرفق دليل Chromium. |
+
+نجحت حزمة PHPUnit كاملة بـ16 اختبارًا و2,612 تحققًا. التحقق المحلي شمل PHP 8.2.32 وMariaDB وApache وChromium. اختُبرت إدارة الكلمات على الحاسوب وإعدادات Azure على الهاتف، وأُعيدت قراءة تعديل محفوظ من API عبر عملية Apache جديدة ومجلد عام منفصل. اختُبرت استجابة Azure وهميًا، ومنها فشل 429 في الدفعة الثانية مع بقاء القاموس كما كان. لم تُستخدم مفاتيح مزود حقيقي أو مدفوعات فعلية. لم يُنفذ أي نشر أو تغيير إعدادات Railway. بقي التحقق من صورة Docker ومراجعة المحتوى التحريري المخزن وإكمال المرور على جميع الصلاحيات وتدفقات الدفع والاسترداد.
+
+ترحيل جدول التعديلات منفصل. يمكن التراجع عن الكود مع إبقاء الجدول. يُصدَّر قبل تنفيذ التراجع عن ترحيله. لا يقرأ الترحيل تغييرات JSON من حاويات سابقة، فتحتاج ملفاتها المعدلة إلى نسخة ومقارنة قبل إيقافها.
+
+### الفرق ومواضع الأسطر
+
+يعرض [فرق Git الكامل](https://github.com/7eaur/linksoft/commit/29b5150acf4ee726872be1f273b913714c2de29c.diff) النص الحرفي قبل التعديل وبعده لجميع الكتل. الأمثلة التالية توضح ثلاثة مواضع ترتبط مباشرة بمشكلات التسليم.
+
+```diff
+-            BasicService::setEnv($env);
+-        BasicService::setEnv($env);
++        $this->app->extend('translation.loader', fn ($loader, $app) => new \App\Translation\CatalogLoader($loader, $app->make(\App\Services\LocalizationService::class)));
+-                        Notiflix.Block.Remove('.pulse-loader');
++                        Notiflix.Block.remove('.pulse-loader');
+```
+
+| مسار المستودع | مواضع Git قبل وبعد |
+| --- | --- |
+| `docs/localization/progress.md` | `-8 +8, -12 +12` |
+| `docs/localization/report.md` | `-3 +3, -12 +12, -46,0 +47,27, -49 +76, -52 +79, -70,0 +98,2` |
+| `docs/localization/screenshots/language-keywords-ar-desktop.webp` | WebP |
+| `docs/localization/screenshots/language-provider-ar-mobile.webp` | WebP |
+| `project/project/app/Http/Controllers/Admin/LanguageController.php` | `-7 +7,2, -9,3 +10,5, -16,0 +20,4, -19,2 +26, -25,2 +31, -31,9 +36,2, -41,31 +39,11, -73,3 +51 … -295,6 +303,4, -303 +309, -305,8 +311` |
+| `project/project/app/Http/Controllers/Admin/TranslateAPISettingController.php` | `-6,3 +6, -12,2 +10,3, -17,3 +16, -24,9 +21,2, -35 +25, -37,27 +27, -68,7 +32, -77 +35,6` |
+| `project/project/app/Http/Controllers/Api/HomeController.php` | `-47,7 +47` |
+| `project/project/app/Http/Middleware/Language.php` | `-25 +25,4` |
+| `project/project/app/Http/Middleware/ValidateRequestData.php` | `-20,0 +21,4` |
+| `project/project/app/Providers/AppServiceProvider.php` | `-27 +27` |
+| `project/project/app/Services/LocalizationService.php` | `-5 +5,4, -9,13 +12,6, -23 +19,6, -26 +27, -28,4 +29,3, -33,2 +33,7, -36 +41,2, -39 +45 … -67 +165,9, -69,5 +175,2, -75 +178,38` |
+| `project/project/app/Services/Translate/AzureTranslateService.php` | `-4,4 +3,0, -8,0 +5,4, -10 +10,3, -11,0 +14, -13,4 +16,10, -18,3 +27,19, -23,6 +48,12, -30,13 +61,2 … -76 +110,2, -77,0 +113,12, -79,0 +127,4` |
+| `project/project/app/Services/Translate/BaseTranslateService.php` | `-5,6 +5, -12 +7,5, -13,0 +13,3, -16 +18, -18,2 +20,7, -21 +28` |
+| `project/project/app/Translation/CatalogLoader.php` | `-0,0 +1,37` |
+| `project/project/assets/global/css/localization.css` | `-122,0 +123,12` |
+| `project/project/config/generalsettings.php` | `-66 +66` |
+| `project/project/database/migrations/2026_11_29_000000_create_language_catalog_overrides.php` | `-0,0 +1,22` |
+| `project/project/resources/lang/ar.json` | `-1771 +1771,382` |
+| `project/project/resources/lang/en.json` | `-1771 +1771,382` |
+| `project/project/resources/views/admin/control_panel/components/sidebar.blade.php` | `-38 +38` |
+| `project/project/resources/views/admin/language/components/auto_translate_keyword_modal.blade.php` | `-15 +15,5` |
+| `project/project/resources/views/admin/language/components/delete_keyword_modal.blade.php` | `-12 +12, -14 +14, -18,2 +17,0, -21 +19` |
+| `project/project/resources/views/admin/language/components/edit_keyword_modal.blade.php` | `-21 +21,2, -25,0 +27` |
+| `project/project/resources/views/admin/language/components/import_keyword_modal.blade.php` | `-30,2 +30,5` |
+| `project/project/resources/views/admin/language/edit.blade.php` | `-130 +130` |
+| `project/project/resources/views/admin/language/keywords.blade.php` | `-17 +17, -26,0 +27,3, -30 +33, -42,0 +46, -46,0 +51,2, -50,0 +57, -60 +67, -88 +95,2 … -275,0 +277, -286 +288, -290 +292,2` |
+| `project/project/resources/views/admin/language/list.blade.php` | `-4,0 +5,3, -63 +66, -84 +87` |
+| `project/project/resources/views/admin/layouts/header.blade.php` | `-110 +110` |
+| `project/project/resources/views/admin/translate_controls/index.blade.php` | `-2 +2, -5,20 +5,2, -29,85 +11,4, -115,11 +15,0, -129 +18,0, -131,15 +19,0` |
+| `project/project/resources/views/admin/translate_controls/translate_api_config.blade.php` | `-2 +2, -5,18 +5,2, -26,85 +10,11, -115 +24,0, -117,20 +25,0` |
+| `project/project/resources/views/components/locale-switch.blade.php` | `-6 +6,6` |
+| `project/project/tests/Feature/LanguageManagementTest.php` | `-0,0 +1,194` |
