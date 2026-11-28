@@ -9,10 +9,10 @@
                     <div class="flex-shrink-0">
                         <img class="avatar avatar-xl"
                              src="{{ asset('assets/admin/img/oc-megaphone.svg') }}"
-                             alt="Image Description" data-hs-theme-appearance="default">
+                             alt="{{ __('Image Description') }}" data-hs-theme-appearance="default">
                         <img class="avatar avatar-xl"
                              src="{{ asset('assets/admin/img/oc-megaphone-light.svg') }}"
-                             alt="Image Description" data-hs-theme-appearance="dark">
+                             alt="{{ __('Image Description') }}" data-hs-theme-appearance="dark">
                     </div>
 
                     <div class="flex-grow-1 ms-3">
@@ -26,7 +26,7 @@
                     </div>
                     <button type="button" class="btn-close"
                             @click.prevent="skipNotification" data-bs-dismiss="alert"
-                            aria-label="Close">
+                            aria-label="{{ __('Close') }}">
                     </button>
                 </div>
             </div>
@@ -36,10 +36,10 @@
                     <div class="flex-shrink-0">
                         <img class="avatar avatar-xl"
                              src="{{ asset('assets/admin/img/oc-megaphone.svg') }}"
-                             alt="Image Description" data-hs-theme-appearance="default">
+                             alt="{{ __('Image Description') }}" data-hs-theme-appearance="default">
                         <img class="avatar avatar-xl"
                              src="{{ asset('assets/admin/img/oc-megaphone-light.svg') }}"
-                             alt="Image Description" data-hs-theme-appearance="dark">
+                             alt="{{ __('Image Description') }}" data-hs-theme-appearance="dark">
                     </div>
 
                     <div class="flex-grow-1 ms-3">
@@ -50,7 +50,7 @@
                         </div>
                     </div>
                     <button type="button" class="btn-close" @click.prevent="skipNotification" data-bs-dismiss="alert"
-                            aria-label="Close"></button>
+                            aria-label="{{ __('Close') }}"></button>
                 </div>
             </div>
         </div>
@@ -58,8 +58,8 @@
         @if(!adminAccessRoute('Dashboard') && !adminAccessRoute('User Management'))
             <div class="row justify-content-sm-center text-center py-10">
                 <div class="col-sm-7 col-md-5">
-                    <img class="img-fluid mb-5" src="{{asset('assets/admin/dark-oc-collaboration.svg')}}" alt="Image Description" data-hs-theme-appearance="default">
-                    <img class="img-fluid mb-5" src="{{asset('assets/admin/oc-collaboration.svg')}}" alt="Image Description" data-hs-theme-appearance="dark">
+                    <img class="img-fluid mb-5" src="{{asset('assets/admin/dark-oc-collaboration.svg')}}" alt="{{ __('Image Description') }}" data-hs-theme-appearance="default">
+                    <img class="img-fluid mb-5" src="{{asset('assets/admin/oc-collaboration.svg')}}" alt="{{ __('Image Description') }}" data-hs-theme-appearance="dark">
 
                     <h1>@lang("Hello,") {{auth()->user()->name}} @lang("nice to see you!")</h1>
                 </div>
@@ -203,10 +203,10 @@
                                 <div class="text-center p-4">
                                     <img class="dataTables-image mb-3"
                                          src="{{ asset('assets/admin/img/oc-error.svg') }}"
-                                         alt="Image Description" data-hs-theme-appearance="default">
+                                         alt="{{ __('Image Description') }}" data-hs-theme-appearance="default">
                                     <img class="dataTables-image mb-3"
                                          src="{{ asset('assets/admin/img/oc-error-light.svg') }}"
-                                         alt="Image Description"
+                                         alt="{{ __('Image Description') }}"
                                          data-hs-theme-appearance="dark">
                                     <p class="mb-0">@lang("No data to show")</p>
                                 </div>
@@ -231,19 +231,19 @@
                     <div class="modal-header">
                         <h5 class="modal-title" id="staticBackdropLabel"><i class="fal fa-info-circle"></i>
                             @lang('Cron Job Set Up Instruction')</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"></button>
                     </div>
                     <div class="modal-body">
                         <div class="row">
                             <div class="col-md-12">
                                 <p class="bg-orange text-white p-2">
-                                    <i>@lang('**To sending emails and manage records automatically you need to setup cron job in your server. Make sure your job is running properly. We insist to set the cron job time as minimum as possible.**')</i>
+                                    <i>@lang('Set up cron on your server to send email and manage records automatically. Check that it runs at the configured interval.')</i>
                                 </p>
                             </div>
                             <div class="col-md-12 form-group">
                                 <label><strong>@lang('Command for Email')</strong></label>
                                 <div class="input-group mb-3">
-                                    <input type="text" class="form-control copyText"
+                                    <input type="text" class="form-control copyText" dir="ltr"
                                            value="curl -s {{ route('queue.work') }}" disabled>
                                     <button class="input-group-text bg-primary btn btn-primary text-white copy-btn"
                                             id="button-addon2">
@@ -254,7 +254,7 @@
                             <div class="col-md-12 form-group">
                                 <label><strong>@lang('Command for Cron Job')</strong></label>
                                 <div class="input-group mb-3">
-                                    <input type="text" class="form-control copyText"
+                                    <input type="text" class="form-control copyText" dir="ltr"
                                            value="curl -s {{ route('schedule:run') }}"
                                            disabled>
                                     <button class="input-group-text bg-primary btn btn-primary text-white copy-btn"
@@ -264,10 +264,10 @@
                             </div>
                             <div class="col-md-12 text-center">
                                 <p class="bg-dark text-white p-2">
-                                    @lang('*To turn off this pop up go to ')
+                                    @lang('To hide this dialog, go to ')
                                     <a href="{{route('admin.basic.control')}}"
                                        class="text-danger">@lang('Basic control')</a>
-                                    @lang(' and disable `Cron Set Up Pop Up`.*')
+                                    @lang(' and turn off the cron setup notice.')
                                 </p>
                             </div>
 

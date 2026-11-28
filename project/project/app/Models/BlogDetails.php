@@ -10,6 +10,8 @@ class BlogDetails extends Model
 {
     use HasFactory, Translatable;
 
+    protected string $translationParentKey = 'blog_id';
+
     protected $guarded = ['id'];
 
     public function blog(){

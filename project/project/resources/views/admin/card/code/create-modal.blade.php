@@ -7,7 +7,7 @@
                 @csrf
                 <div class="modal-header">
                     <h3>@lang('Add Codes')</h3>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"></button>
                 </div>
                 <div class="modal-body">
                     <label class="form-label">@lang('Pass Code')</label>

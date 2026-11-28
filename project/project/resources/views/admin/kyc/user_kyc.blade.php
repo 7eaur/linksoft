@@ -161,15 +161,15 @@
                                                                   "dropdownWidth": "10rem"
                                                                 }'>
                                                                 <option value="0"
-                                                                        data-option-template='<span class="d-flex align-items-center"><span class="legend-indicator bg-warning"></span>Pending</span>'>
+                                                                        data-option-template='<span class="d-flex align-items-center"><span class="legend-indicator bg-warning"></span>{{ __('Pending') }}</span>'>
                                                                     @lang('Pending')
                                                                 </option>
                                                                 <option value="1"
-                                                                        data-option-template='<span class="d-flex align-items-center"><span class="legend-indicator bg-success"></span>Success</span>'>
+                                                                        data-option-template='<span class="d-flex align-items-center"><span class="legend-indicator bg-success"></span>{{ __('Success') }}</span>'>
                                                                     @lang('Verified')
                                                                 </option>
                                                                 <option value="2"
-                                                                        data-option-template='<span class="d-flex align-items-center"><span class="legend-indicator bg-danger"></span>Cancel</span>'>
+                                                                        data-option-template='<span class="d-flex align-items-center"><span class="legend-indicator bg-danger"></span>{{ __('Cancel') }}</span>'>
                                                                     @lang('Rejected')
                                                                 </option>
                                                             </select>
@@ -184,7 +184,7 @@
                                                         <input type="text"
                                                                class="js-flatpickr form-control flatpickr-custom"
                                                                id="date_range"
-                                                               placeholder="Select dates"
+                                                               placeholder="{{ __('Select dates') }}"
                                                                data-hs-flatpickr-options='{
                                                                          "dateFormat": "d/m/Y",
                                                                          "mode": "range"
@@ -281,7 +281,7 @@
 
                             <div class="col-sm-auto">
                                 <div class="d-flex  justify-content-center justify-content-sm-end">
-                                    <nav id="datatablePagination" aria-label="Activity pagination"></nav>
+                                    <nav id="datatablePagination" aria-label="{{ __('Activity pagination') }}"></nav>
                                 </div>
                             </div>
                         </div>
@@ -331,9 +331,9 @@
                 ],
                 language: {
                     zeroRecords: `<div class="text-center p-4">
-                    <img class="dataTables-image mb-3" src="{{ asset('assets/admin/img/oc-error.svg') }}" alt="Image Description" data-hs-theme-appearance="default">
-                    <img class="dataTables-image mb-3" src="{{ asset('assets/admin/img/oc-error-light.svg') }}" alt="Image Description" data-hs-theme-appearance="dark">
-                    <p class="mb-0">No data to show</p>
+                    <img class="dataTables-image mb-3" src="{{ asset('assets/admin/img/oc-error.svg') }}" alt="{{ __('Image Description') }}" data-hs-theme-appearance="default">
+                    <img class="dataTables-image mb-3" src="{{ asset('assets/admin/img/oc-error-light.svg') }}" alt="{{ __('Image Description') }}" data-hs-theme-appearance="dark">
+                    <p class="mb-0">{{ __('No data to show') }}</p>
                     </div>`,
                     processing: `<div><div></div><div></div><div></div><div></div></div>`
                 },

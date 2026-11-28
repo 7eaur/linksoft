@@ -111,7 +111,7 @@ class RegisterController extends Controller
 
         return Validator::make($data, $validateData, [
             'name.required' => 'Full Name field is required',
-            'g-recaptcha-response.required' => 'The reCAPTCHA field is required',
+            'g-recaptcha-response.required' => __('The reCAPTCHA field is required.'),
         ]);
     }
 
@@ -137,7 +137,7 @@ class RegisterController extends Controller
             'password' => Hash::make($data['password']),
             'email_verification' => ($basic->email_verification) ? 0 : 1,
             'sms_verification' => ($basic->sms_verification) ? 0 : 1,
-            'language_id' => Language::where('default_status', 1)->first()->id ?? null
+            'language_id' => Language::preferredId()
         ]);
     }
 

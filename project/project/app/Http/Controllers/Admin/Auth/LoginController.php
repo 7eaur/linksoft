@@ -64,7 +64,7 @@ class LoginController extends Controller
             $rules['g-recaptcha-response'] = 'sometimes|required';
         }
 
-        $message['captcha.confirmed'] = "The captcha does not match.";
+        $message['captcha.confirmed'] = __("The captcha does not match.");
         $validator = Validator::make($request->all(), $rules, $message);
         if ($validator->fails()) {
             return back()->withErrors($validator)->withInput();

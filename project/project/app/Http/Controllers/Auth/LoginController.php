@@ -78,8 +78,8 @@ class LoginController extends Controller
             ];
         }
 
-        $message['captcha.confirmed'] = "The captcha does not match.";
-        $message['g-recaptcha-response.required'] = 'The reCAPTCHA field is required.';
+        $message['captcha.confirmed'] = __("The captcha does not match.");
+        $message['g-recaptcha-response.required'] = __('The reCAPTCHA field is required.');
 
         $request->validate($rules, $message);
     }
@@ -109,7 +109,7 @@ class LoginController extends Controller
             $rules['g-recaptcha-response'] = 'sometimes|required';
         }
 
-        $message['captcha.confirmed'] = "The captcha does not match.";
+        $message['captcha.confirmed'] = __("The captcha does not match.");
         $validator = Validator::make($request->all(), $rules, $message);
         if ($validator->fails()) {
             return back()->withErrors($validator)->withInput();

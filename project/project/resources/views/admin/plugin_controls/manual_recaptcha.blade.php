@@ -5,7 +5,7 @@
         <div class="page-header">
             <div class="row align-items-end">
                 <div class="col-sm mb-2 mb-sm-0">
-                    <nav aria-label="breadcrumb">
+                    <nav aria-label="{{ __('breadcrumb') }}">
                         <ol class="breadcrumb breadcrumb-no-gutter">
                             <li class="breadcrumb-item"><a class="breadcrumb-link"
                                                            href="javascript:void(0)">@lang('Dashboard')</a>
@@ -38,7 +38,7 @@
                                     <div class="list-group-item">
                                         <div class="d-flex">
                                             <div class="flex-shrink-0">
-                                                <img class="avatar avatar-xs" src="{{ asset('assets/admin/img/user-login.svg') }}" alt="Image Description">
+                                                <img class="avatar avatar-xs" src="{{ asset('assets/admin/img/user-login.svg') }}" alt="{{ __('Image Description') }}">
                                             </div>
                                             <div class="flex-grow-1 ms-3">
                                                 <div class="row align-items-center">
@@ -66,7 +66,7 @@
                                     <div class="list-group-item">
                                         <div class="d-flex">
                                             <div class="flex-shrink-0">
-                                                <img class="avatar avatar-xs" src="{{ asset('assets/admin/img/user-login.svg') }}" alt="Image Description">
+                                                <img class="avatar avatar-xs" src="{{ asset('assets/admin/img/user-login.svg') }}" alt="{{ __('Image Description') }}">
                                             </div>
                                             <div class="flex-grow-1 ms-3">
                                                 <div class="row align-items-center">
@@ -93,7 +93,7 @@
                                     <div class="list-group-item">
                                         <div class="d-flex">
                                             <div class="flex-shrink-0">
-                                                <img class="avatar avatar-xs" src="{{ asset('assets/admin/img/user-login.svg') }}" alt="Image Description">
+                                                <img class="avatar avatar-xs" src="{{ asset('assets/admin/img/user-login.svg') }}" alt="{{ __('Image Description') }}">
                                             </div>
                                             <div class="flex-grow-1 ms-3">
                                                 <div class="row align-items-center">

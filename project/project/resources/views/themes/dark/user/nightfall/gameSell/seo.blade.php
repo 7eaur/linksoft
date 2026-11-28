@@ -60,7 +60,7 @@
                                         name="meta_description"
                                         id="exampleFormControlTextarea1"
                                         rows="5"
-                                        placeholder="Meta Description"
+                                        placeholder="{{ __('Meta Description') }}"
                                     >{{old('details',$sellPost->meta_description)}}</textarea>
                                     @if($errors->has('meta_description'))
                                         <div
@@ -75,7 +75,7 @@
                                         name="og_description"
                                         id="exampleFormControlTextarea1"
                                         rows="5"
-                                        placeholder="OG Description"
+                                        placeholder="{{ __('OG Description') }}"
                                     >{{old('details',$sellPost->og_description)}}</textarea>
                                     @if($errors->has('og_description'))
                                         <div

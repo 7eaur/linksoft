@@ -5,7 +5,7 @@
         <div class="page-header">
             <div class="row align-items-end">
                 <div class="col-sm mb-2 mb-sm-0">
-                    <nav aria-label="breadcrumb">
+                    <nav aria-label="{{ __('breadcrumb') }}">
                         <ol class="breadcrumb breadcrumb-no-gutter">
                             <li class="breadcrumb-item"><a class="breadcrumb-link"
                                                            href="javascript:void(0)">@lang('Dashboard')</a>
@@ -274,7 +274,7 @@
                 <div class="modal-header">
                     <h4 class="modal-title" id="addCustomLinkModalLabel"><i class="bi bi-box-arrow-up-right"></i> Custom
                         Links</h4>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"></button>
                 </div>
                 <form action="{{ route("admin.add.custom.link") }}" method="post" enctype="multipart/form-data">
                     @csrf
@@ -297,7 +297,7 @@
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-white" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-white" data-bs-dismiss="modal">{{ __('Close') }}</button>
                         <button type="submit" class="btn btn-primary">Add Links</button>
                     </div>
                 </form>
@@ -316,7 +316,7 @@
                     <h4 class="modal-title" id="editCustomLinkModalLabel"><i class="bi bi-box-arrow-up-right"></i>
                         Custom
                         Links</h4>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"></button>
                 </div>
 
 
@@ -353,9 +353,9 @@
                                             <div class="mb-4">
                                                 <input type="text" class="form-control editLinkText"
                                                        name="link_text[{{ $language->id }}]"
-                                                       placeholder="Link Text"
+                                                       placeholder="{{ __('Link Text') }}"
                                                        value="{{ old('link_text'.'.'.$language->id) }}"
-                                                       aria-label="Link Text">
+                                                       aria-label="{{ __('Link Text') }}">
                                                 @error('link_text'.'.'.$language->id)
                                                 <span class="invalid-feedback d-block">{{ $message }}</span>
                                                 @enderror
@@ -372,7 +372,7 @@
                                             </div>
                                             <div class="d-flex justify-content-end align-items-center mt-3">
                                                 <button type="button" class="btn btn-white me-2"
-                                                        data-bs-dismiss="modal">Close
+                                                        data-bs-dismiss="modal">{{ __('Close') }}
                                                 </button>
                                                 <button type="submit"
                                                         class="btn btn-primary">@lang('Edit Link')</button>
@@ -398,7 +398,7 @@
                 <div class="modal-header">
                     <h4 class="modal-title" id="accountAddCardModalLabel"><i
                             class="bi bi-check2-square"></i> @lang("Confirmation")</h4>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"></button>
                 </div>
                 <form action="" method="post" class="setRoute">
                     @csrf

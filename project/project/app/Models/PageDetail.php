@@ -11,6 +11,8 @@ class PageDetail extends Model
 {
     use HasFactory, Translatable;
 
+    protected string $translationParentKey = 'page_id';
+
     protected $fillable = ['page_id', 'language_id', 'name', 'content', 'sections'];
 
     protected $casts = ['sections' => 'array'];

@@ -19,6 +19,12 @@ class Language extends Model
         'default_status',
     ];
 
+    public static function preferredId(): ?int
+    {
+        return static::query()->where('status', 1)->where('short_name', app()->getLocale())->value('id')
+            ?? static::query()->where('default_status', 1)->value('id');
+    }
+
     public function setNameAttribute($value)
     {
         $this->attributes['name'] = ucwords($value);

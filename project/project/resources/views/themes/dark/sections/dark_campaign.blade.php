@@ -23,10 +23,10 @@
                                             if ($('.countdown').length) {
                                                 $('.countdown').countdown(endDate, function (event) {
                                                     $(this).html(event.strftime(
-                                                        '<div class="single-countdown"><h5>%D</h5><span>Days</span></div>' +
-                                                        '<div class="single-countdown"><h5>%H</h5><span>Hours</span></div>' +
-                                                        '<div class="single-countdown"><h5>%M</h5><span>Minutes</span></div>' +
-                                                        '<div class="single-countdown"><h5>%S</h5><span>Seconds</span></div>'
+                                                        '<div class="single-countdown"><h5>%D</h5><span>{{ __('Days') }}</span></div>' +
+                                                        '<div class="single-countdown"><h5>%H</h5><span>{{ __('Hours') }}</span></div>' +
+                                                        '<div class="single-countdown"><h5>%M</h5><span>{{ __('Minutes') }}</span></div>' +
+                                                        '<div class="single-countdown"><h5>%S</h5><span>{{ __('Seconds') }}</span></div>'
                                                     ));
                                                 });
                                             }

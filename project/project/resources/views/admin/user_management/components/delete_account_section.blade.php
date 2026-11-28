@@ -32,7 +32,7 @@
             <div class="modal-header">
                 <h3 class="modal-title" id="deleteModalLabel"><i
                         class="fa-light fa-square-check"></i> @lang('Confirmation')</h3>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"></button>
             </div>
             <form action="{{ route('admin.user.delete', $user->id) }}" method="post">
                 @csrf

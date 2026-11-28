@@ -6,7 +6,7 @@
             <div class="row align-items-end">
                 <div class="col-sm mb-2 mb-sm-0">
                     <h1 class="page-header-title">@lang('Cookie Policy Settings')</h1>
-                    <nav aria-label="breadcrumb">
+                    <nav aria-label="{{ __('breadcrumb') }}">
                         <ol class="breadcrumb breadcrumb-no-gutter">
                             <li class="breadcrumb-item"><a class="breadcrumb-link" href="{{ route('admin.dashboard') }}">
                                     @lang('Dashboard')
@@ -97,11 +97,11 @@
                                             <img id="contentImg"
                                                  class="avatar avatar-xl avatar-4x3 avatar-centered h-100 mb-2"
                                                  src="{{ getFile(basicControl()->cookie_image_driver, basicControl()->cookie_image) }}"
-                                                 alt="Image Description" data-hs-theme-appearance="default">
+                                                 alt="{{ __('Image Description') }}" data-hs-theme-appearance="default">
                                             <img id="contentImg"
                                                  class="avatar avatar-xl avatar-4x3 avatar-centered h-100 mb-2"
                                                  src="{{ getFile(basicControl()->cookie_image_driver, basicControl()->cookie_image) }}"
-                                                 alt="Image Description" data-hs-theme-appearance="dark">
+                                                 alt="{{ __('Image Description') }}" data-hs-theme-appearance="dark">
                                             <span class="d-block">@lang("Browse your file here")</span>
                                             <input type="file" name="cookie_image" class="js-file-attach form-check-input @error('cookie_image') is-invalid @enderror"
                                                    id="logoUploader" data-hs-file-attach-options='{

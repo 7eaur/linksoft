@@ -132,7 +132,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title" id="staticBackdropLabel">@lang('Confirmation !')</h4>
-                    <button type="button" class="cmn-btn-close" data-bs-dismiss="modal" aria-label="Close">
+                    <button type="button" class="cmn-btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}">
                         <i class="fa-light fa-xmark"></i>
                     </button>
                 </div>
@@ -160,7 +160,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title" id="staticBackdropLabel">@lang("Files")</h4>
-                    <button type="button" class="cmn-btn-close" data-bs-dismiss="modal" aria-label="Close">
+                    <button type="button" class="cmn-btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}">
                         <i class="fa-light fa-xmark"></i>
                     </button>
                 </div>

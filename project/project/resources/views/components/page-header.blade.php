@@ -1,7 +1,7 @@
 <div class="page-header">
     <div class="row align-items-center">
         <div class="col-sm mb-2 mb-sm-0">
-            <nav aria-label="breadcrumb">
+            <nav aria-label="{{ __('breadcrumb') }}">
                 <ol class="breadcrumb breadcrumb-no-gutter">
                     <li class="breadcrumb-item">
                         <a class="breadcrumb-link" href="{{route('user.dashboard')}}">@lang("Dashboard")</a>

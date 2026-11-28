@@ -5,7 +5,7 @@
         <div class="page-header">
             <div class="row align-items-end">
                 <div class="col-sm mb-2 mb-sm-0">
-                    <nav aria-label="breadcrumb">
+                    <nav aria-label="{{ __('breadcrumb') }}">
                         <ol class="breadcrumb breadcrumb-no-gutter">
                             <li class="breadcrumb-item"><a class="breadcrumb-link"
                                                            href="javascript:void(0)">@lang('Dashboard')</a>
@@ -35,7 +35,7 @@
                                         <div class="flex-shrink-0">
                                             <img class="avatar avatar-xs avatar-4x3 list-group-icon"
                                                  src="{{ asset('assets/admin/google.png') }}"
-                                                 alt="Plugin Image">
+                                                 alt="{{ __('Plugin Image') }}">
                                         </div>
                                         <div class="flex-grow-1 ms-3">
                                             <div class="row align-items-center">
@@ -60,7 +60,7 @@
                                         <div class="flex-shrink-0">
                                             <img class="avatar avatar-xs avatar-4x3 list-group-icon"
                                                  src="{{ asset('assets/admin/facebook.png') }}"
-                                                 alt="Plugin Image">
+                                                 alt="{{ __('Plugin Image') }}">
                                         </div>
                                         <div class="flex-grow-1 ms-3">
                                             <div class="row align-items-center">
@@ -85,7 +85,7 @@
                                         <div class="flex-shrink-0">
                                             <img class="avatar avatar-xs avatar-4x3 list-group-icon"
                                                  src="{{ asset('assets/admin/github.png') }}"
-                                                 alt="Plugin Image">
+                                                 alt="{{ __('Plugin Image') }}">
                                         </div>
                                         <div class="flex-grow-1 ms-3">
                                             <div class="row align-items-center">

@@ -56,26 +56,26 @@
 
                             <div class="row">
                                 <div class="mb-3 col-md-6">
-                                    <input type="text" class="form-control" placeholder="Your Name" name="name" value="{{ old('name') }}">
+                                    <input type="text" class="form-control" placeholder="{{ __('Your Name') }}" name="name" value="{{ old('name') }}">
                                     @error('name')
                                     <span class="text-danger">{{$message}}</span>
                                     @enderror
                                 </div>
                                 <div class="mb-3 col-md-6">
-                                    <input type="email" class="form-control" placeholder="E-mail Address" name="email" value="{{ old('email') }}">
+                                    <input type="email" class="form-control" placeholder="{{ __('E-mail Address') }}" name="email" value="{{ old('email') }}">
                                     @error('email')
                                     <span class="text-danger">{{$message}}</span>
                                     @enderror
                                 </div>
                                 <div class="mb-3 col-md-12">
-                                    <input type="text" class="form-control" placeholder="Your Subject" name="subject" value="{{ old('subject') }}">
+                                    <input type="text" class="form-control" placeholder="{{ __('Your Subject') }}" name="subject" value="{{ old('subject') }}">
                                     @error('subject')
                                     <span class="text-danger">{{$message}}</span>
                                     @enderror
                                 </div>
                                 <div class="mb  -3 col-12">
                                     <textarea class="form-control" id="exampleFormControlTextarea1" rows="5"
-                                              placeholder="Your Massage" name="message">{{ old('message') }}</textarea>
+                                              placeholder="{{ __('Your Massage') }}" name="message">{{ old('message') }}</textarea>
                                     @error('message')
                                     <span class="text-danger">{{$message}}</span>
                                     @enderror

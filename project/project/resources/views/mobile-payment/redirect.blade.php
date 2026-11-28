@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ session('rtl', app()->getLocale() === 'ar') ? 'rtl' : 'ltr' }}" class="{{ session('rtl', app()->getLocale() === 'ar') ? 'rtl' : '' }}">
 <head>
     <meta charset="UTF-8">
     <title>{{ basicControl()->site_title }}</title>
+    @include('layouts.locale-styles')
 </head>
 
 <body>

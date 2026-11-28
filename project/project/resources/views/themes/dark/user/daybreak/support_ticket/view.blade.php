@@ -106,7 +106,7 @@
                                         <div class="chat-box-bottom">
                                             <div class="cmn-btn-group2 d-flex justify-content-sm-end">
                                                 <button type="button" data-bs-toggle="tooltip" data-bs-placement="top"
-                                                        data-bs-title="Attach your file" class="single-btn2" id="uploadBtn">
+                                                        data-bs-title="{{ __('Attach your file') }}" class="single-btn2" id="uploadBtn">
                                                     <i class="fa-light fa-image"></i>
                                                 </button>
                                                 <input type="file" id="fileInput" class="d-none" name="attachments[]" multiple />
@@ -136,7 +136,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title" id="staticBackdropLabel">@lang('Confirmation !')</h4>
-                    <button type="button" class="cmn-btn-close" data-bs-dismiss="modal" aria-label="Close">
+                    <button type="button" class="cmn-btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}">
                         <i class="fa-light fa-xmark"></i>
                     </button>
                 </div>
@@ -164,7 +164,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title" id="staticBackdropLabel">@lang("Files")</h4>
-                    <button type="button" class="cmn-btn-close" data-bs-dismiss="modal" aria-label="Close">
+                    <button type="button" class="cmn-btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}">
                         <i class="fa-light fa-xmark"></i>
                     </button>
                 </div>

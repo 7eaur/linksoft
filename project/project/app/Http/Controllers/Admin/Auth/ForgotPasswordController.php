@@ -76,11 +76,11 @@ class ForgotPasswordController extends Controller
         }
         $token = $passwordReset->token;
         $resetUrl = url(basicControl()->admin_prefix.'/password/reset', rawurlencode($token)) . '?email='.$userEmail;
-        $message = 'Your Password Recovery Link: <a href="' . $resetUrl . '" target="_blank">Click To Reset Password</a>';
+        $message = e(__('Your Password Recovery Link:')) . ' <a href="' . e($resetUrl) . '" target="_blank">' . e(__('Click To Reset Password')) . '</a>';
         $emailFrom = basicControl()->sender_email;
 
         try {
-            Mail::to($userEmail)->send(new SendMail($emailFrom, 'Password Recovery', $message));
+            Mail::to($userEmail)->send(new SendMail($emailFrom, __('Password Recovery'), $message));
         } catch (\Exception $e) {
             return back()->with('error','Failed to send the password reset email. Please try again later.');
         }

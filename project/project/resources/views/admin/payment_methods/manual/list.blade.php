@@ -5,7 +5,7 @@
         <div class="page-header">
             <div class="row align-items-end">
                 <div class="col-sm mb-2 mb-sm-0">
-                    <nav aria-label="breadcrumb">
+                    <nav aria-label="{{ __('breadcrumb') }}">
                         <ol class="breadcrumb breadcrumb-no-gutter">
                             <li class="breadcrumb-item"><a class="breadcrumb-link"
                                                            href="javascript:void(0)">@lang("Dashboard")</a>
@@ -51,7 +51,7 @@
                                                         <div class="avatar avatar-circle">
                                                             <img class="avatar-img"
                                                                  src="{{ getFile($method->driver, $method->image) }}"
-                                                                 alt="Image Description">
+                                                                 alt="{{ __('Image Description') }}">
                                                         </div>
                                                     </div>
                                                     <div class="flex-grow-1 ms-3">
@@ -125,7 +125,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="paymentMethodModalLabel">@lang('Confirmation')</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"></button>
                 </div>
 
                 <form action="{{ route('admin.payment.methods.deactivate') }}" method="POST">

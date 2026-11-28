@@ -7,7 +7,7 @@
             <div class="modal-header">
                 <h4 class="modal-title" id="setAsDefaultModalLabel"><i
                         class="fas fa-plus"></i> @lang("Add Currency")</h4>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"></button>
             </div>
             <form action="{{route('admin.currencyCreate')}}" method="post">
                 @csrf
@@ -73,7 +73,7 @@
             <div class="modal-header">
                 <h4 class="modal-title" id="setAsDefaultModalLabel"><i
                         class="fas fa-edit"></i> @lang("Update Currency")</h4>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"></button>
             </div>
             <form action="" method="post" class="editRoute">
                 @csrf

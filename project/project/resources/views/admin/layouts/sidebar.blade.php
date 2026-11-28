@@ -33,14 +33,14 @@
                    data-bs-template='<div class="tooltip d-none d-md-block" role="tooltip"><div class="arrow"></div><div class="tooltip-inner"></div></div>'
                    data-bs-toggle="tooltip"
                    data-bs-placement="right"
-                   title="Collapse">
+                   title="{{ __('Collapse') }}">
                 </i>
                 <i
                     class="bi-arrow-bar-right navbar-toggler-full-align"
                     data-bs-template='<div class="tooltip d-none d-md-block" role="tooltip"><div class="arrow"></div><div class="tooltip-inner"></div></div>'
                     data-bs-toggle="tooltip"
                     data-bs-placement="right"
-                    title="Expand"
+                    title="{{ __('Expand') }}"
                 ></i>
             </button>
             <!-- End Navbar Vertical Toggle -->

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ session('rtl', app()->getLocale() === 'ar') ? 'rtl' : 'ltr' }}" class="{{ session('rtl', app()->getLocale() === 'ar') ? 'rtl' : '' }} admin-locale">
 <head>
     <!-- Required Meta Tags Always Come First -->
     <meta charset="utf-8">
@@ -68,7 +68,7 @@
                     }, "font": "Inter"
                 }
             },
-            "languageDirection": {"lang": "en"},
+            "languageDirection": {"lang": @json(app()->getLocale())},
             "minifyCSSFiles": ["assets/css/theme.css", "assets/css/theme-dark.css"],
             "copyDependencies": {
                 "dist": {"*assets/js/theme-custom.js": ""},
@@ -90,6 +90,7 @@
         }
 
     </script>
+    @include('layouts.locale-styles')
 </head>
 
 <body class="has-navbar-vertical-aside navbar-vertical-aside-show-xl footer-offset {{ env('IS_DEMO') == true ? 'demo' : '' }}">

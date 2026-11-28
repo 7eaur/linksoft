@@ -4,7 +4,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="deleteModalHeader">@lang('Delete Confirmation!')</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"></button>
             </div>
             <div class="modal-body">
                 <p id="deleteModalBody">@lang('Are you certain you want to proceed with the deletion?')</p>
@@ -29,7 +29,7 @@
             <div class="modal-header">
                 <h3 class="modal-title" id="userDeleteMultipleModalLabel"><i
                         class="fa-light fa-square-check"></i> @lang('Confirmation')</h3>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"></button>
             </div>
             <form action="" method="post">
                 @csrf
@@ -55,7 +55,7 @@
             <div class="modal-header">
                 <h3 class="modal-title" id="userStatusMultipleModalLabel"><i
                         class="fa-light fa-square-check"></i> @lang('Confirmation')</h3>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"></button>
             </div>
             <form action="" method="post">
                 @csrf
@@ -81,7 +81,7 @@
             <div class="modal-header">
                 <h3 class="modal-title" id="userStatusMultipleModalLabel"><i
                         class="fa-light fa-square-check"></i> @lang('Confirmation')</h3>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"></button>
             </div>
             <form action="" method="post">
                 @csrf
@@ -107,7 +107,7 @@
             <div class="modal-header">
                 <h3 class="modal-title" id="userStatusMultipleModalLabel"><i
                         class="fa-light fa-square-check"></i> @lang('Confirmation')</h3>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"></button>
             </div>
             <form action="" method="post">
                 @csrf
@@ -133,7 +133,7 @@
             <div class="modal-header">
                 <h3 class="modal-title" id="userRateMultipleModalLabel"><i
                         class="fa-light fa-square-check"></i> @lang('Confirmation')</h3>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"></button>
             </div>
             <form action="" method="post">
                 @csrf
@@ -156,7 +156,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="trendingModalHeader">@lang('Trending Confirmation!')</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"></button>
             </div>
             <div class="modal-body">
                 <p>@lang('Are you sure you want to mark this as trending?')</p>
@@ -181,7 +181,7 @@
             <div class="modal-header">
                 <h3 class="modal-title" id="multipleTrendingChangeModalLabel"><i
                         class="fa-light fa-square-check"></i> @lang('Confirmation')</h3>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"></button>
             </div>
             <form action="" method="post">
                 @csrf

@@ -5,7 +5,7 @@
         <div class="page-header">
             <div class="row align-items-end">
                 <div class="col-sm mb-2 mb-sm-0">
-                    <nav aria-label="breadcrumb">
+                    <nav aria-label="{{ __('breadcrumb') }}">
                         <ol class="breadcrumb breadcrumb-no-gutter">
                             <li class="breadcrumb-item">
                                 <a class="breadcrumb-link" href="javascript:void(0)">
@@ -121,11 +121,11 @@
                             <td valign="top" colspan="8" class="dataTables_empty">
                                 <div class="text-center p-4">
                                     <img class="mb-3 dataTables-image"
-                                         src="{{ asset('assets/admin/img/oc-error.svg') }}" alt="Image Description"
+                                         src="{{ asset('assets/admin/img/oc-error.svg') }}" alt="{{ __('Image Description') }}"
                                          data-hs-theme-appearance="default">
                                     <img class="mb-3 dataTables-image"
                                          src="{{ asset('assets/admin/img/oc-error-light.svg') }}"
-                                         alt="Image Description" data-hs-theme-appearance="dark">
+                                         alt="{{ __('Image Description') }}" data-hs-theme-appearance="dark">
                                     <p class="mb-0">@lang("No data to show")</p>
                                 </div>
                             </td>
@@ -145,7 +145,7 @@
                 <div class="modal-header">
                     <h4 class="modal-title" id="statusModalLabel"><i
                             class="bi bi-check2-square"></i> @lang('Confirmation')</h4>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"></button>
                 </div>
                 <form action="" method="get" class="setStatusRoute">
                     @method('get')
@@ -169,7 +169,7 @@
                 <div class="modal-header">
                     <h4 class="modal-title" id="deleteModalLabel"><i
                             class="bi bi-check2-square"></i> @lang("Confirmation")</h4>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"></button>
                 </div>
                 <form action="" method="post" class="setRoute">
                     @csrf

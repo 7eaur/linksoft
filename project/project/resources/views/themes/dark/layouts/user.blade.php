@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" @if(session()->get('rtl') == 1) dir="rtl" @endif />
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ session('rtl', app()->getLocale() === 'ar') ? 'rtl' : 'ltr' }}" class="{{ session('rtl', app()->getLocale() === 'ar') ? 'rtl' : '' }} dashboard-locale">
     <head>
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -10,7 +10,8 @@
         <link href="{{ getFile($basicControl->favicon_driver, $basicControl->favicon) }}" rel="icon">
         <title>@yield('title') | {{basicControl()->site_title}}</title>
         @include('themes.dark.partials.user.'.getDash().'.style')
-    </head>
+        @include('layouts.locale-styles')
+</head>
     <body onload="preloaderFunction()" class="">
         <div class="dashboard-wrapper">
             @include(template() . 'partials.preloader')

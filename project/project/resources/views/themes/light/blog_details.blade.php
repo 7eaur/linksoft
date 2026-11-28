@@ -35,9 +35,9 @@
                     <div class="blog-sidebar">
                         <form action="{{route('blog')}}" method="get">
                             <div class="sidebar-widget-area">
-                                <h4 class="widget-title">Search</h4>
+                                <h4 class="widget-title">{{ __('Search') }}</h4>
                                 <div class="search-box">
-                                    <input type="text" class="form-control" name="search" value="{{ @request()->title }}" placeholder="Search here...">
+                                    <input type="text" class="form-control" name="search" value="{{ @request()->title }}" placeholder="{{ __('Search here...') }}">
                                     <button type="submit" class="search-btn"><i class="far fa-search"></i></button>
                                 </div>
                             </div>

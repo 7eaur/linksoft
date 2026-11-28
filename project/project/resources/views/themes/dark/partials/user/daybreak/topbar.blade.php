@@ -8,7 +8,7 @@
                         <form class="search-form d-flex align-items-center">
                             <input type="search" class="form-control global-search" id="search-input" name="query" placeholder="@lang('Search')"
                                    title="@lang('Enter search keyword')">
-                            <span class="search-icon" title="Search"><i class="fa-regular fa-magnifying-glass"></i></span>
+                            <span class="search-icon" title="{{ __('Search') }}"><i class="fa-regular fa-magnifying-glass"></i></span>
                             <div class="search-result d-none">
                                 <div class="search-header">
                                     @lang('Result')
@@ -27,6 +27,7 @@
                         </a>
                     </div>
                     <ul class="nav-icons">
+                <li class="nav-item locale-switch-item">@include('components.locale-switch')</li>
                         <li class="nav-item">
                             <a id="toggle-btn" class="nav-link d-flex toggle-btn">
                                 <i class="fa-light fa-moon" id="moon"></i>

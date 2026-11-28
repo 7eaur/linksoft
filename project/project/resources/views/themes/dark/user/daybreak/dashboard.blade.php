@@ -290,7 +290,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title" id="staticBackdropLabel">@lang('Delete Confirm')</h4>
-                    <button type="button" class="cmn-btn-close" data-bs-dismiss="modal" aria-label="Close">
+                    <button type="button" class="cmn-btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}">
                         <i class="fa-light fa-xmark"></i>
                     </button>
                 </div>
@@ -316,7 +316,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title" id="offerAcceptLabel">@lang('Accept Offer')</h4>
-                    <button type="button" class="cmn-btn-close" data-bs-dismiss="modal" aria-label="Close">
+                    <button type="button" class="cmn-btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}">
                         <i class="fa-light fa-xmark"></i>
                     </button>
                 </div>
@@ -349,7 +349,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title" id="offerRemoveLabel">@lang('Remove Offer')</h4>
-                    <button type="button" class="cmn-btn-close" data-bs-dismiss="modal" aria-label="Close">
+                    <button type="button" class="cmn-btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}">
                         <i class="fa-light fa-xmark"></i>
                     </button>
                 </div>
@@ -376,7 +376,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title" id="offerRejectLabel">@lang('Reject Offer')</h4>
-                    <button type="button" class="cmn-btn-close" data-bs-dismiss="modal" aria-label="Close">
+                    <button type="button" class="cmn-btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}">
                         <i class="fa-light fa-xmark"></i>
                     </button>
                 </div>
@@ -412,11 +412,11 @@
         document.addEventListener("DOMContentLoaded", function () {
             var options = {
                 series: [{
-                    name: 'Top Up',
+                    name: @json(__('Top Up')),
                     color: '#567eae',
                     data: []
                 }, {
-                    name: 'Card',
+                    name: @json(__('Card')),
                     color: '#32c36c',
                     data: []
                 }],
@@ -441,7 +441,7 @@
                     colors: ['transparent']
                 },
                 xaxis: {
-                    categories: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+                    categories: Array.from({ length: 12 }, (_, month) => new Intl.DateTimeFormat(document.documentElement.lang, { month: 'long' }).format(new Date(2024, month, 1))),
                     labels: {
                         style: {
                             colors: '#555151',
@@ -451,7 +451,7 @@
                 },
                 yaxis: {
                     title: {
-                        text: 'Order Count',
+                        text: @json(__('Order Count')),
                         style: {
                             color: '#555151'
                         }

@@ -5,7 +5,7 @@
         <div class="page-header">
             <div class="row align-items-end">
                 <div class="col-sm mb-2 mb-sm-0">
-                    <nav aria-label="breadcrumb">
+                    <nav aria-label="{{ __('breadcrumb') }}">
                         <ol class="breadcrumb breadcrumb-no-gutter">
                             <li class="breadcrumb-item">
                                 <a class="breadcrumb-link" href="{{ route('admin.dashboard') }}">@lang("Dashboard")</a>
@@ -170,7 +170,7 @@
                                         <input type="text"
                                                class="form-control  @error('app_id') is-invalid @enderror"
                                                name="app_id" id="appIdLabel"
-                                               placeholder="App Id" aria-label="App Id"
+                                               placeholder="{{ __('App Id') }}" aria-label="{{ __('App Id') }}"
                                                value="{{ old('app_id', $firebaseNotify['appId']) }}">
                                         @error('app_id')
                                         <span class="invalid-feedback">{{ $message }}</span>

@@ -17,7 +17,7 @@
 
                 <input type="hidden" name="token" value="{{ $token }}">
                 <div class="mb-4">
-                    <label class="form-label" for="resetPasswordSrEmail" tabindex="0">Your email</label>
+                    <label class="form-label" for="resetPasswordSrEmail" tabindex="0">{{ __('Your email') }}</label>
                     <input type="email" class="form-control form-control-lg" name="email" id="resetPasswordSrEmail"
                            tabindex="1" placeholder="Enter your email address" aria-label="Enter your email address"
                            required value="{{ $email ?? null }}">
@@ -30,7 +30,7 @@
                 <div class="input-group input-group-merge" data-hs-validation-validate-class>
                     <input type="password"
                            class="js-toggle-password form-control form-control-lg @error('password') is-invalid @enderror"
-                           name="password" id="signupSrPassword" placeholder="Enter Password"
+                           name="password" id="signupSrPassword" placeholder="{{ __('Enter Password') }}"
                            data-hs-toggle-password-options='
                                {
                                 "target": "#changePassTarget",
@@ -65,7 +65,7 @@
                 </div>
 
                 <div class="d-grid gap-2 mt-3">
-                    <button type="submit" class="btn btn-primary btn-lg">Submit</button>
+                    <button type="submit" class="btn btn-primary btn-lg">{{ __('Submit') }}</button>
                     <div class="text-center">
                         <a class="btn btn-link" href="{{ route('admin.login') }}">
                             <i class="bi-chevron-left"></i> Back to Sign in

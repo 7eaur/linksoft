@@ -102,10 +102,10 @@
                                                             <a href="javascript:void(0)">@lang('SL-'){{++$key}}</a>
                                                             @if(isset($topUpService->topUp->reviewByReviewer))
                                                                 @for($i=0;$i < $topUpService->topUp->reviewByReviewer->rating;$i++)
-                                                                    <img src="{{asset('assets/admin/img/star.svg')}}" alt="Review rating" width="14">
+                                                                    <img src="{{asset('assets/admin/img/star.svg')}}" alt="{{ __('Review rating') }}" width="14">
                                                                 @endfor
                                                                 @for($i=0; $i < (5 - $topUpService->topUp->reviewByReviewer->rating); $i++)
-                                                                    <img src="{{asset('assets/admin/img/star_unfilled.png')}}" alt="Review rating" width="14">
+                                                                    <img src="{{asset('assets/admin/img/star_unfilled.png')}}" alt="{{ __('Review rating') }}" width="14">
                                                                 @endfor
                                                             @endif
                                                         </div>

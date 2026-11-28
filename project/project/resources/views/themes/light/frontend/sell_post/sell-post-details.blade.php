@@ -78,7 +78,7 @@
                                                 <a href="javascript:void(0)"
                                                    title="{{optional($row->user)->username}}">
                                                     <img src="{{ getFile(auth()->user()->image_driver, auth()->user()->image) }}" class="rounded-circle"
-                                                         width="35" height="35" alt="Sample Image">
+                                                         width="35" height="35" alt="{{ __('Sample Image') }}">
                                                 </a>
                                             </div>
 
@@ -187,7 +187,7 @@
                                     <div class="row g-4">
                                         <div class="col-12">
                                             <label class="form-label" for="Amount">@lang('Amount')</label>
-                                            <input type="number" class="form-control" id="Amount" placeholder="Enter Amount" name="amount" required>
+                                            <input type="number" class="form-control" id="Amount" placeholder="{{ __('Enter Amount') }}" name="amount" required>
 
                                             @error('amount')
                                             <span class="text-danger">{{ $message }}</span>

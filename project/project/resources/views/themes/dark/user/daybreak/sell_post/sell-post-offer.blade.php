@@ -97,7 +97,7 @@
                                        title="{{optional($row->user)->username}}" class="position-relative">
                                         <img src="{{getFile(optional($row->user)->image_driver, optional($row->user)->image)}}"
                                              class="rounded-circle"
-                                             width="35" height="35" alt="Sample Image">
+                                             width="35" height="35" alt="{{ __('Sample Image') }}">
                                         <i class="active-light position-absolute fa fa-circle text-{{(optional($row->user)->LastSeenActivity == true) ?trans('success'):trans('warning') }} font-12"
                                            title="{{(optional($row->user)->LastSeenActivity == true) ?trans('Online'):trans('Away') }}"></i>
                                     </a>
@@ -247,7 +247,7 @@
     <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
         <div class="offcanvas-header">
             <h5 class="offcanvas-title" id="offcanvasExampleLabel">@lang('Offer List Search')</h5>
-            <button type="button" class="cmn-btn-close" data-bs-dismiss="offcanvas" aria-label="Close">
+            <button type="button" class="cmn-btn-close" data-bs-dismiss="offcanvas" aria-label="{{ __('Close') }}">
                 <i class="fa-light fa-arrow-right"></i>
             </button>
         </div>
@@ -293,7 +293,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title" id="offerAcceptLabel">@lang('Accept Offer')</h4>
-                    <button type="button" class="cmn-btn-close" data-bs-dismiss="modal" aria-label="Close">
+                    <button type="button" class="cmn-btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}">
                         <i class="fa-light fa-xmark"></i>
                     </button>
                 </div>
@@ -326,7 +326,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title" id="offerRemoveLabel">@lang('Remove Offer')</h4>
-                    <button type="button" class="cmn-btn-close" data-bs-dismiss="modal" aria-label="Close">
+                    <button type="button" class="cmn-btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}">
                         <i class="fa-light fa-xmark"></i>
                     </button>
                 </div>
@@ -353,7 +353,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title" id="offerRejectLabel">@lang('Reject Offer')</h4>
-                    <button type="button" class="cmn-btn-close" data-bs-dismiss="modal" aria-label="Close">
+                    <button type="button" class="cmn-btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}">
                         <i class="fa-light fa-xmark"></i>
                     </button>
                 </div>

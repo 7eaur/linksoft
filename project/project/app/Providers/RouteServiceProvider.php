@@ -47,6 +47,10 @@ class RouteServiceProvider extends ServiceProvider
                 ->group(base_path('routes/module/user-module.php'));
             Route::middleware('web')
                 ->group(base_path('routes/module/frontend-module.php'));
+
+            Route::fallback(static function () {
+                abort(404);
+            })->middleware('web')->where('fallbackPlaceholder', '(?!api(?:/|$)).*');
         });
     }
 }

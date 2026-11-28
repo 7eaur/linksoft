@@ -83,7 +83,7 @@
                             <div class="modal-content">
                                 <div class="modal-header">
                                     <h4 class="modal-title" id="staticBackdropLabel">@lang('Payment')</h4>
-                                    <button type="button" class="cmn-btn-close text-light" data-bs-dismiss="modal" aria-label="Close">
+                                    <button type="button" class="cmn-btn-close text-light" data-bs-dismiss="modal" aria-label="{{ __('Close') }}">
                                         <i class="fas fa-times text-light"></i>
                                     </button>
                                 </div>
@@ -262,7 +262,7 @@
                         $('#supported_currency').append(markup);
                     }
 
-                    let markup = '<option value="">Selected Currency</option>';
+                    let markup = '<option value="">{{ __('Selected Currency') }}</option>';
                     $('#supported_currency').append(markup);
                     let res = data.data;
                     $(res).each(function (index, value) {

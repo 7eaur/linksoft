@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" @if(session()->get('rtl') == 1) dir="rtl" @endif>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ session('rtl', app()->getLocale() === 'ar') ? 'rtl' : 'ltr' }}" class="{{ session('rtl', app()->getLocale() === 'ar') ? 'rtl' : '' }}">
 <head>
     <meta charset="utf-8"/>
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
@@ -7,6 +7,7 @@
     <title>@lang('Maintenance')</title>
     <link rel="shortcut icon" href="{{ getFile(basicControl()->favicon_driver, basicControl()->favicon) }}"
           type="image/x-icon">
+    @include('layouts.locale-styles')
 </head>
 <body>
 

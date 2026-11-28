@@ -1,7 +1,7 @@
 <div class="profile-cover">
     <div class="profile-cover-img-wrapper">
         <img id="profileCoverImg" class="profile-cover-img" src="{{ asset('assets/admin/img/img1.jpg') }}"
-             alt="Image Description"/>
+             alt="{{ __('Image Description') }}"/>
     </div>
 </div>
 
@@ -9,7 +9,7 @@
     <label class="avatar avatar-xxl avatar-circle avatar-uploader profile-cover-avatar"
            for="editAvatarUploaderModal">
         <img id="editAvatarImgModal" class="avatar-img"
-             src="{{ getFile($user->image_driver, $user->image) }}" alt="Image Description"/>
+             src="{{ getFile($user->image_driver, $user->image) }}" alt="{{ __('Image Description') }}"/>
     </label>
 
     <h1 class="page-header-title">

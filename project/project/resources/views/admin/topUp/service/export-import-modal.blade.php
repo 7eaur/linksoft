@@ -4,14 +4,14 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title" id="exportProductsModalLabel">@lang('Export Service')</h4>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"></button>
             </div>
             <div class="modal-body">
                 <p>@lang('This CSV file provides detailed information on top-up services, including relevant data for each service offered.')</p>
 
                 <div class="modal-footer gap-3">
                     <button type="button" class="btn btn-white" data-bs-dismiss="modal"
-                            aria-label="Close">@lang('Cancel')
+                            aria-label="{{ __('Close') }}">@lang('Cancel')
                     </button>
                     <a href="{{route('admin.topUpService.export').'?topUp='.$topUp->id}}"
                        class="btn btn-primary">@lang('Export Service')</a>
@@ -30,7 +30,7 @@
             <!-- Header -->
             <div class="modal-header">
                 <h4 class="modal-title" id="importProductsModalLabel">@lang('Import services by CSV')</h4>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"></button>
             </div>
             <form action="{{route('admin.topUpService.import').'?topUp='.$topUp->id}}" method="POST"
                   enctype="multipart/form-data">
@@ -69,7 +69,7 @@
 
                 <div class="modal-footer">
                     <button type="button" class="btn btn-white" data-bs-dismiss="modal"
-                            aria-label="Close">@lang('Cancel')
+                            aria-label="{{ __('Close') }}">@lang('Cancel')
                     </button>
                     <button type="submit" class="btn btn-primary">@lang('Upload and continue')</button>
                 </div>

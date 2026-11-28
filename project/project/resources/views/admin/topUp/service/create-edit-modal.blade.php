@@ -7,7 +7,7 @@
                 @csrf
                 <div class="modal-header">
                     <h3>@lang('Create Service')</h3>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"></button>
                 </div>
                 <div class="modal-body">
                     <div class="row">
@@ -44,7 +44,7 @@
                                 <input type="number" name="discount" step="0.001" min="0" value="{{old('discount')}}"
                                        class="form-control"
                                        placeholder="@lang('2')"
-                                       aria-label="Recipient's username" aria-describedby="basic-addon2">
+                                       aria-label="{{ __('Recipient\'s username') }}" aria-describedby="basic-addon2">
                                 <select class="form-select input-group-text" name="discount_type" id="basic-addon2">
                                     <option
                                         value="percentage" {{old('discount_type') == 'percentage' ? 'selected':''}}>@lang('Percentage')</option>
@@ -109,7 +109,7 @@
                 @csrf
                 <div class="modal-header">
                     <h3>@lang('Update Service')</h3>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"></button>
                 </div>
                 <div class="modal-body">
                     <div class="row">
@@ -146,7 +146,7 @@
                                 <input type="number" name="discount" step="0.001" min="0" value=""
                                        class="form-control editDiscount"
                                        placeholder="@lang('2')"
-                                       aria-label="Recipient's username" aria-describedby="basic-addon2">
+                                       aria-label="{{ __('Recipient\'s username') }}" aria-describedby="basic-addon2">
                                 <select class="form-select input-group-text editDiscountType" name="discount_type"
                                         id="basic-addon2">
                                     <option

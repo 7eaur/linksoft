@@ -5,7 +5,7 @@
         <div class="page-header d-print-none">
             <div class="row align-items-center">
                 <div class="col-sm mb-2 mb-sm-0">
-                    <nav aria-label="breadcrumb">
+                    <nav aria-label="{{ __('breadcrumb') }}">
                         <ol class="breadcrumb breadcrumb-no-gutter">
                             <li class="breadcrumb-item"><a class="breadcrumb-link"
                                                            href="{{route('admin.orderTopUp.view')}}">@lang('Orders')</a>
@@ -96,7 +96,7 @@
                                     <div class="flex-shrink-0">
                                         <div class="avatar avatar-xl">
                                             <img class="img-fluid" src="{{$topUpService->imagePath()}}"
-                                                 alt="Image Description">
+                                                 alt="{{ __('Image Description') }}">
                                         </div>
                                     </div>
 
@@ -161,7 +161,7 @@
                                             <a class="js-clipboard input-group-append input-group-text"
                                                onclick="copyFunction('referralsKeyCode{{$key}}')"
                                                href="javascript:void(0)"
-                                               title="Copy to clipboard">
+                                               title="{{ __('Copy to clipboard') }}">
                                                 <i id="referralsKeyCodeIcon{{$key}}" class="bi-clipboard"></i>
                                             </a>
                                         </div>
@@ -189,7 +189,7 @@
                                     <div class="avatar avatar-circle">
                                         <img class="avatar-img"
                                              src="{{getFile($order->user?->image_driver,$order->user?->image)}}"
-                                             alt="Image Description">
+                                             alt="{{ __('Image Description') }}">
                                     </div>
                                     <div class="flex-grow-1 ms-3">
                                         <span class="text-body text-inherit">{{$order->user?->fullname}}</span>
@@ -270,7 +270,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="ModalHeader">@lang('Delete Confirmation!')</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"></button>
                 </div>
                 <div class="modal-body">
                     <p id="ModalBody">@lang('Are you certain you want to proceed with the deletion?')</p>

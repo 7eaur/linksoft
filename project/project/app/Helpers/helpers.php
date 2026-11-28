@@ -933,18 +933,13 @@ if (!function_exists('getPageDetails')) {
         try {
             DB::connection()->getPdo();
 
-            $sessionLang = session('lang') ?? auth()->user()->language_id;
+            $locale = app()->getLocale();
 
-            return \Cache::remember("page_details_{$name}", now()->addMinutes(30), function () use ($name) {
-                $lang = session('lang');
+            return \Cache::remember("page_details_{$locale}_{$name}", now()->addMinutes(30), function () use ($name) {
                 return Page::select('id', 'name', 'slug', 'custom_link', 'type', 'slug')
                     ->where('name', $name)
                     ->addSelect([
-                        'page_name' => PageDetail::with('language')
-                            ->select('name')
-                            ->whereHas('language', function ($query) use ($lang) {
-                                $query->where('short_name', $lang);
-                            })
+                        'page_name' => PageDetail::select('name')
                             ->whereColumn('page_id', 'pages.id')
                             ->limit(1)
                     ])
@@ -967,7 +962,7 @@ if (!function_exists('renderHeaderMenu')) {
             if (isset($menuItem['categories']) && count($menuItem['categories']) > 0) {
                 echo '<li class="nav-item with-mega-menu">';
                 echo '<a href="' . $menuItem['route'] . '" class="nav-link ' . ($isActive ? 'active' : '') . '">';
-                echo $menuItem['name'];
+                echo e(__($menuItem['name']));
                 echo ' <i class="fa-solid fa-chevron-down headerIconCheev"></i>';
                 echo '</a>';
                 echo '<div class="mega-menu">';
@@ -986,14 +981,14 @@ if (!function_exists('renderHeaderMenu')) {
             } elseif (isset($menuItem['child']) && count($menuItem['child']) > 0) {
                 echo '<li class="dropdown hover-dropdown p_relative">';
                 echo '<a href="javascript:void(0);" class="' . ($isActive ? 'active' : '') . '">';
-                echo $menuItem['name'];
+                echo e(__($menuItem['name']));
                 echo '</a>';
                 echo '<ul>';
                 renderHeaderMenu($menuItem['child']);
                 echo '</ul>';
             } else {
                 echo '<li class="nav-item">';
-                echo '<a class="nav-link ' . ($isActive ? 'active' : '') . '" href="' . $menuItem['route'] . '">' . $menuItem['name'] . '</a>';
+                echo '<a class="nav-link ' . ($isActive ? 'active' : '') . '" href="' . $menuItem['route'] . '">' . e(__($menuItem['name'])) . '</a>';
             }
             echo '</li>';
         }
@@ -1032,7 +1027,7 @@ if (!function_exists('getFooterMenuData')) {
             foreach ($menuData as $item) {
 
                 $isActive = request()->url() == $item['route'] ? 'active ' : '';
-                $che = '<li><a class="widget-link ' . $isActive . '" href="' . $item['route'] . '">' . $item['name'] . '</a></li>';
+                $che = '<li><a class="widget-link ' . $isActive . '" href="' . $item['route'] . '">' . e(__($item['name'])) . '</a></li>';
                 $flattenedMenuData[] = $che;
             }
 
@@ -1047,10 +1042,10 @@ function getPageName($name)
 {
     try {
         DB::connection()->getPdo();
-        $defaultLanguage = Language::where('default_status', true)->first();
-        $pageDetails = PageDetail::with(['page'])->select('id', 'page_id', 'name')
+        $pageDetails = PageDetail::select('id', 'page_id', 'name')
             ->with('page:id,name,slug')
-            ->where('language_id', $defaultLanguage->id)
+            ->whereHas('language', fn($query) => $query->whereIn('short_name', [app()->getLocale(), 'en']))
+            ->orderByRaw('CASE WHEN language_id IN (SELECT id FROM languages WHERE short_name = ?) THEN 0 ELSE 1 END', [app()->getLocale()])
             ->whereHas('page', function ($query) use ($name) {
                 $query->where('name', $name);
             })
@@ -1315,7 +1310,8 @@ if (!function_exists('footerData')) {
         $code = $language->getCode();
         $defaultLanguage = $languages->where('short_name', $code)->first();
 
-        $contentDetails = \Cache::get("footer_content");
+        $cacheKey = "footer_content_" . app()->getLocale();
+        $contentDetails = \Cache::get($cacheKey);
         if (!$contentDetails || $contentDetails->isEmpty()) {
             $contentDetails = ContentDetails::with('content')
                 ->whereIn('content_id', Content::whereIn('name', ['footer'])->pluck('id'))
@@ -1324,7 +1320,7 @@ if (!function_exists('footerData')) {
                     return $item->content->name;
                 });
 
-            \Cache::put('footer_content', $contentDetails);
+            \Cache::put($cacheKey, $contentDetails, now()->addMinutes(30));
         }
 
         return prepareContentData($contentDetails->get('footer'), $languages, $defaultLanguage);

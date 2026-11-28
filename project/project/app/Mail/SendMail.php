@@ -28,6 +28,7 @@ class SendMail extends Mailable
 		$this->site_title = ($fromName) ?: $basic->site_title;
 		$this->subject = $subject;
 		$this->message = $message;
+		$this->locale(app()->getLocale());
 	}
 
 

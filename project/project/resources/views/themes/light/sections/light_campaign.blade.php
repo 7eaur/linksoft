@@ -14,10 +14,10 @@
                                     if ($('.countdown').length) {
                                         $('.countdown').countdown(endDate, function (event) {
                                             $(this).html(event.strftime(
-                                                '<div class="single-countdown"><h5>%D</h5><span>Days</span></div>' +
-                                                '<div class="single-countdown"><h5>%H</h5><span>Hours</span></div>' +
-                                                '<div class="single-countdown"><h5>%M</h5><span>Minutes</span></div>' +
-                                                '<div class="single-countdown"><h5>%S</h5><span>Seconds</span></div>'
+                                                '<div class="single-countdown"><h5>%D</h5><span>{{ __('Days') }}</span></div>' +
+                                                '<div class="single-countdown"><h5>%H</h5><span>{{ __('Hours') }}</span></div>' +
+                                                '<div class="single-countdown"><h5>%M</h5><span>{{ __('Minutes') }}</span></div>' +
+                                                '<div class="single-countdown"><h5>%S</h5><span>{{ __('Seconds') }}</span></div>'
                                             ));
                                         });
                                     }
@@ -26,12 +26,12 @@
                                 }
                             });
                         </script>
-                        <div class="flash-product-box mt-20" data-aos="fade-up" data-aos-duration="700">
-                            <a href="{{ $light_campaign['trendingFirstItem']['topUp']['top_up_detail_route'] ?? '#' }}"
-                               class="img-box">
-                                <img src="{{ $light_campaign['trendingFirstItem']['topUp']['preview_image'] }}" alt="">
-                            </a>
-                            @if(isset($light_campaign['trendingFirstItem']))
+                        @if(isset($light_campaign['trendingFirstItem']))
+                            <div class="flash-product-box mt-20" data-aos="fade-up" data-aos-duration="700">
+                                <a href="{{ $light_campaign['trendingFirstItem']['topUp']['top_up_detail_route'] ?? '#' }}"
+                                   class="img-box">
+                                    <img src="{{ $light_campaign['trendingFirstItem']['topUp']['preview_image'] }}" alt="">
+                                </a>
                                 <div class="text-box mt-30">
                                     <a href="{{ $light_campaign['trendingFirstItem']['topUp']['top_up_detail_route'] ?? '#' }}"
                                        class="title">{{ $light_campaign['trendingFirstItem']['name'] }}</a>
@@ -50,8 +50,8 @@
                                     <div class="discount">@lang('Save')
                                         : {{ ($light_campaign['trendingFirstItem']['discount_type'] == 'percentage') ? '-'.$light_campaign['trendingFirstItem']['discount'].'%' : userCurrencyPosition($light_campaign['trendingFirstItem']['discount']) }}</div>
                                 </div>
-                            @endif
-                        </div>
+                            </div>
+                        @endif
                     </div>
                 </div>
                 <div class="col-lg-8" data-aos="fade-up" data-aos-duration="700">

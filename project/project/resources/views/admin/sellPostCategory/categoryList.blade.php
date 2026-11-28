@@ -5,7 +5,7 @@
         <div class="page-header">
             <div class="row align-items-end">
                 <div class="col-sm">
-                    <nav aria-label="breadcrumb">
+                    <nav aria-label="{{ __('breadcrumb') }}">
                         <ol class="breadcrumb breadcrumb-no-gutter">
                             <li class="breadcrumb-item"><a class="breadcrumb-link"
                                                            href="javascript:void(0)">@lang('Dashboard')</a></li>
@@ -52,7 +52,7 @@
                                         <i class="bi-search"></i>
                                     </div>
                                     <input id="datatableWithSearchInput" type="search" class="form-control"
-                                           placeholder="@lang('Search Category')" aria-label="Search Category">
+                                           placeholder="@lang('Search Category')" aria-label="{{ __('Search Category') }}">
                                 </div>
                                 <!-- End Search -->
                             </form>
@@ -145,11 +145,11 @@
                             <td colspan="100%">
                                 <div class="text-center p-4">
                                     <img class="dataTables-image mb-3"
-                                         src="{{ asset('assets/admin/img/oc-error.svg') }}" alt="Image Description"
+                                         src="{{ asset('assets/admin/img/oc-error.svg') }}" alt="{{ __('Image Description') }}"
                                          data-hs-theme-appearance="default">
                                     <img class="dataTables-image mb-3"
                                          src="{{ asset('assets/admin/img/oc-error-light.svg') }}"
-                                         alt="Image Description" data-hs-theme-appearance="dark">
+                                         alt="{{ __('Image Description') }}" data-hs-theme-appearance="dark">
                                     <p class="mb-0">@lang('No data to show')</p>
                                 </div>
                             </td>
@@ -164,7 +164,7 @@
             <div class="card-footer">
                 <!-- Pagination -->
                 <div class="d-flex justify-content-center justify-content-sm-end">
-                    <nav id="datatableWithSearchPagination" aria-label="Activity pagination"></nav>
+                    <nav id="datatableWithSearchPagination" aria-label="{{ __('Activity pagination') }}"></nav>
                 </div>
                 <!-- End Pagination -->
             </div>

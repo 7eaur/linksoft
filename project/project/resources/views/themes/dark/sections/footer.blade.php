@@ -17,7 +17,7 @@
                             <form class="newsletter-form" action="{{route('subscribe')}}" method="post">
                                 @csrf
 
-                                <input type="text" class="form-control" placeholder="Enter your mail" name="email">
+                                <input type="text" class="form-control" placeholder="{{ __('Enter your mail') }}" name="email">
                                 <button type="submit" class="subscribe-btn">{{ @$footer['single']['newsletter_button'] }}</button>
                             </form>
                             @error('email')

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ session('rtl', app()->getLocale() === 'ar') ? 'rtl' : 'ltr' }}" class="{{ session('rtl', app()->getLocale() === 'ar') ? 'rtl' : '' }}">
 
 <head>
     <meta charset="utf-8">
@@ -38,6 +38,7 @@
 
 
 
+    @include('layouts.locale-styles')
 </head>
 
 <body>

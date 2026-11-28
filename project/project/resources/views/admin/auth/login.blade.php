@@ -5,8 +5,8 @@
         <div class="card-body">
             @if(Session::has('error'))
                 <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                    <span class="fw-semibold">{{ Session::get('error') }}</span>
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    <span class="fw-semibold">{{ __(Session::get('error')) }}</span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ __('Close') }}"></button>
                 </div>
             @endif
             <form method="post" action="{{ route('admin.login.submit') }}" class="js-validate needs-validation"
@@ -24,7 +24,7 @@
                            class="form-control form-control-lg @error('username') is-invalid @enderror @error('email') is-invalid @enderror"
                            name="username" value="{{ old('username', config('demo.IS_DEMO') ? (request()->username ?? 'admin') : '') }}" id="signinSrEmail"
                            autocomplete="off"
-                           tabindex="0" placeholder="Enter Email or Username" required>
+                           tabindex="0" placeholder="{{ __('Enter Email or Username') }}" required>
                     @error('username')
                     <span class="invalid-feedback">{{ $message }}</span>
                     @enderror
@@ -44,7 +44,7 @@
                                tabindex="1"
                                class="js-toggle-password form-control form-control-lg @error('password') is-invalid @enderror"
                                name="password" value="{{ old('password', config('demo.IS_DEMO') ? (request()->password ?? 'admin') : '') }}" id="signupSrPassword"
-                               placeholder="Enter Password"
+                               placeholder="{{ __('Enter Password') }}"
                                data-hs-toggle-password-options='
                                {
                                 "target": "#changePassTarget",

@@ -5,7 +5,7 @@
         <div class="page-header d-print-none">
             <div class="row align-items-center">
                 <div class="col-sm mb-2 mb-sm-0">
-                    <nav aria-label="breadcrumb">
+                    <nav aria-label="{{ __('breadcrumb') }}">
                         <ol class="breadcrumb breadcrumb-no-gutter">
                             <li class="breadcrumb-item"><a class="breadcrumb-link"
                                                            href="{{route('admin.orderCard.view')}}">@lang('Orders')</a>
@@ -96,7 +96,7 @@
                                     <div class="flex-shrink-0">
                                         <div class="avatar avatar-xl">
                                             <img class="img-fluid" src="{{$cardService->imagePath()}}"
-                                                 alt="Image Description">
+                                                 alt="{{ __('Image Description') }}">
                                         </div>
                                     </div>
 
@@ -162,7 +162,7 @@
                                     <div class="avatar avatar-circle">
                                         <img class="avatar-img"
                                              src="{{getFile($order->user?->image_driver,$order->user?->image)}}"
-                                             alt="Image Description">
+                                             alt="{{ __('Image Description') }}">
                                     </div>
                                     <div class="flex-grow-1 ms-3">
                                         <span class="text-body text-inherit">{{$order->user?->fullname}}</span>
@@ -247,7 +247,7 @@
                     <input type="hidden" name="orderDetailsId" value="">
                     <div class="modal-header">
                         <h3>@lang('Code List')</h3>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"></button>
                     </div>
                     <div class="modal-body">
                         <p class="text-danger" id="message"></p>
@@ -273,7 +273,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="ModalHeader"></h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"></button>
                 </div>
                 <div class="modal-body">
                     <p id="ModalBody"></p>
@@ -346,7 +346,7 @@
                                     <input id="${element}" type="text" name="passcode[]" class="form-control"
                                            value="${codes[i]}" placeholder="${placeholder}">
                                     <a class="js-clipboard input-group-append input-group-text" onclick="copyFunction('${element}')"
-                                       title="Copy to clipboard">
+                                       title="{{ __('Copy to clipboard') }}">
                                         <i id="referralsKeyCodeIcon${i}" class="bi-clipboard" style="cursor: pointer"></i>
                                     </a>
                                 </div>

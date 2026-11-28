@@ -25,10 +25,10 @@
             <button type="button" class="js-navbar-vertical-aside-toggle-invoker navbar-aside-toggler">
                 <i class="bi-arrow-bar-left navbar-toggler-short-align"
                    data-bs-template='<div class="tooltip d-none d-md-block" role="tooltip"><div class="arrow"></div><div class="tooltip-inner"></div></div>'
-                   data-bs-toggle="tooltip" data-bs-placement="right" title="Collapse"></i>
+                   data-bs-toggle="tooltip" data-bs-placement="right" title="{{ __('Collapse') }}"></i>
                 <i class="bi-arrow-bar-right navbar-toggler-full-align"
                    data-bs-template='<div class="tooltip d-none d-md-block" role="tooltip"><div class="arrow"></div><div class="tooltip-inner"></div></div>'
-                   data-bs-toggle="tooltip" data-bs-placement="right" title="Expand"></i>
+                   data-bs-toggle="tooltip" data-bs-placement="right" title="{{ __('Expand') }}"></i>
             </button>
 
 
@@ -107,6 +107,7 @@
         <!-- Notification -->
         <div class="navbar-nav-wrap-content-end" id="pushNotificationArea">
             <ul class="navbar-nav">
+                <li class="nav-item locale-switch-item">@include('components.locale-switch')</li>
                 <li class="nav-item">
                     <a href="{{route('page')}}" class="btn btn-ghost-secondary btn-icon rounded-circle">
                         <i class="bi bi-globe2"></i>
@@ -154,7 +155,7 @@
                                                                 <div class="avatar avatar-sm avatar-circle">
                                                                     <img class="avatar-img"
                                                                          :src="item.description.image"
-                                                                         alt="Image Description">
+                                                                         alt="{{ __('Image Description') }}">
                                                                 </div>
 
                                                             </div>
@@ -172,10 +173,10 @@
                                             <div class="text-center p-4" v-if="items.length < 1">
                                                 <img class="dataTables-image mb-3"
                                                      src="{{ asset('assets/admin/img/oc-error.svg') }}"
-                                                     alt="Image Description" data-hs-theme-appearance="default">
+                                                     alt="{{ __('Image Description') }}" data-hs-theme-appearance="default">
                                                 <img class="dataTables-image mb-3"
                                                      src="{{ asset('assets/admin/img/oc-error-light.svg') }}"
-                                                     alt="Image Description" data-hs-theme-appearance="dark">
+                                                     alt="{{ __('Image Description') }}" data-hs-theme-appearance="dark">
                                                 <p class="mb-0">@lang("No Notifications Found")</p>
                                             </div>
                                         </div>
@@ -200,7 +201,7 @@
                             <div class="avatar avatar-sm avatar-circle">
                                 <img class="avatar-img"
                                      src="{{getFile(Auth::guard('admin')->user()->image_driver, Auth::guard('admin')->user()->image)}}"
-                                     alt="Image Description">
+                                     alt="{{ __('Image Description') }}">
                                 <span class="avatar-status avatar-sm-status avatar-status-success"></span>
                             </div>
                         </a>
@@ -212,7 +213,7 @@
                                     <div class="avatar avatar-sm avatar-circle">
                                         <img class="avatar-img"
                                              src="{{getFile(Auth::guard('admin')->user()->image_driver, Auth::guard('admin')->user()->image)}}"
-                                             alt="Image Description">
+                                             alt="{{ __('Image Description') }}">
                                     </div>
 
                                     <div>

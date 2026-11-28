@@ -47,11 +47,11 @@
                                             <a class="d-flex align-items-center" href="#">
                                                 <div class="flex-shrink-0">
                                                     <div class="avatar avatar-sm avatar-circle">
-                                                        <img class="avatar-img" src="{{ getFile($log->gateway?->driver,$log->gateway?->image) }}" alt="Image Description">
+                                                        <img class="avatar-img" src="{{ getFile($log->gateway?->driver,$log->gateway?->image) }}" alt="{{ __('Image Description') }}">
                                                     </div>
                                                 </div>
                                                 <div class="flex-grow-1 ms-3">
-                                                    <h5 class="text-inherit mb-0 logMethodTitle">{{ $log->gateway?->name }} <i class="bi-patch-check-fill text-primary" data-bs-toggle="tooltip" data-bs-placement="top" aria-label="Top endorsed" data-bs-original-title="Top endorsed"></i></h5>
+                                                    <h5 class="text-inherit mb-0 logMethodTitle">{{ $log->gateway?->name }} <i class="bi-patch-check-fill text-primary" data-bs-toggle="tooltip" data-bs-placement="top" aria-label="{{ __('Top endorsed') }}" data-bs-original-title="{{ __('Top endorsed') }}"></i></h5>
                                                 </div>
                                             </a>
                                         </td>
@@ -125,7 +125,7 @@
          aria-labelledby="offcanvasRightLabel">
         <div class="offcanvas-header">
             <h5 class="offcanvas-title" id="offcanvasExampleLabel">@lang('Payment Log Filter')</h5>
-            <button type="button" class="cmn-btn-close" data-bs-dismiss="offcanvas" aria-label="Close">
+            <button type="button" class="cmn-btn-close" data-bs-dismiss="offcanvas" aria-label="{{ __('Close') }}">
                 <i class="fa-light fa-arrow-right"></i>
             </button>
         </div>
@@ -185,7 +185,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title" id="staticBackdropLabel">@lang("Payment Information")</h4>
-                    <button type="button" class="cmn-btn-close" data-bs-dismiss="modal" aria-label="Close">
+                    <button type="button" class="cmn-btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}">
                         <i class="fa-light fa-xmark"></i>
                     </button>
                 </div>
@@ -234,7 +234,7 @@
                     return `<li class="list-group-item">
                                     <div class="d-flex justify-content-between align-items-center">
                                         <span class="text-capitalize">${field_name_text}</span>
-                                        <a href="${field_value}" target="_blank"><img src="${field_value}" alt="Image Description" class="rounded-1" width="100"></a>
+                                        <a href="${field_value}" target="_blank"><img src="${field_value}" alt="{{ __('Image Description') }}" class="rounded-1" width="100"></a>
                                     </div>
                                 </li>`;
                 } else {

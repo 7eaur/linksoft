@@ -9,13 +9,13 @@
                 <li>
                     <a href="tel:{{ $socialData['single']->description->footer_phone ?? '' }}">
                         <i class="fa-regular fa-headphones"></i>
-                        <span>{{ $socialData['single']->description->footer_phone ?? '' }}</span>
+                        <bdi dir="ltr">{{ $socialData['single']->description->footer_phone ?? '' }}</bdi>
                     </a>
                 </li>
                 <li>
                     <a href="mailto:{{ $socialData['single']->description->footer_email ?? '' }}">
                         <i class="fa-regular fa-envelope-open"></i>
-                        <span>{{ $socialData['single']->description->footer_email ?? '' }}</span>
+                        <bdi dir="ltr">{{ $socialData['single']->description->footer_email ?? '' }}</bdi>
                     </a>
                 </li>
             </ul>
@@ -76,7 +76,7 @@
                 <ul class="custom-nav">
                     <li class="nav-item">
                         <div class="search-box2 headerSearch" id="search-box2">
-                            <input type="text" id="search-input" class="form-control" placeholder="Search here..."
+                            <input type="text" id="search-input" class="form-control" placeholder="{{ __('Search here...') }}"
                                    autocomplete="off">
                             <div class="search-btn2"><i class="far fa-search"></i></div>
                             <div class="search-result" id="search-result">
@@ -322,7 +322,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title" id="staticBackdropLabel">@lang('Select Language and Currency')</h4>
-                <button type="button" class="cmn-btn-close" data-bs-dismiss="modal" aria-label="Close">
+                <button type="button" class="cmn-btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}">
                     <i class="fa-light fa-xmark"></i>
                 </button>
             </div>
