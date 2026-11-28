@@ -1,0 +1,8 @@
+.git
+.github
+project/Documentation
+project/project/.env
+project/project/firebase-service.json
+project/project/main-cedar-391910-cd7c5ebfdd8b.json
+project/project/assets/main-cedar-391910-cd7c5ebfdd8b.json
+project/project/storage/logs/*
