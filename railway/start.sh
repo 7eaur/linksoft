@@ -36,4 +36,9 @@ printf '%s\n' "$PREVIEW_PASSWORD" | htpasswd -ciB /etc/apache2/linksoft.htpasswd
 chmod 640 /etc/apache2/linksoft.htpasswd
 chgrp www-data /etc/apache2/linksoft.htpasswd
 sed -i 's/^Listen 80$/Listen 8080/' /etc/apache2/ports.conf
+rm -f /etc/apache2/mods-enabled/mpm_event.* /etc/apache2/mods-enabled/mpm_worker.*
+[ -e /etc/apache2/mods-enabled/mpm_prefork.load ] || a2enmod mpm_prefork >/dev/null
+echo "Apache MPMs enabled: $(ls /etc/apache2/mods-enabled | grep '^mpm_.*load' | tr '\n' ' ')"
+grep -rIl 'LoadModule mpm_' /etc/apache2 2>/dev/null | tr '\n' ' '; echo
+apache2ctl -t
 exec apache2-foreground
