@@ -2,32 +2,35 @@
   "schema_version": 1,
   "task_id": "T3",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
-  "status": "RUNNING",
+  "status": "PARTIAL",
   "run_id": "T3-20261129T012017Z",
-  "lease_until_utc": "2026-11-29T02:20:17Z",
+  "lease_until_utc": null,
   "heartbeat_utc": "2026-11-29T01:20:17Z",
-  "last_saved_utc": null,
+  "last_saved_utc": "2026-11-29T01:20:17Z",
   "last_completed_item_id": null,
-  "next_item_id": null,
+  "next_item_id": "T3-VIEW:admin/auth/login.blade.php",
   "cursor": {
-    "source_path": null,
-    "line_start": null,
+    "source_path": "project/project/resources/views/admin/auth/login.blade.php",
+    "line_start": 1,
     "line_end": null,
     "symbol": null,
-    "subtree": null
+    "subtree": "resources/views"
   },
   "counts": {
-    "expected": null,
+    "expected": 433,
     "verified": 0,
     "excluded_with_reason": 0,
-    "partial": 0,
+    "partial": 14,
     "blocked": 0,
-    "pending": null,
+    "pending": 419,
     "unknown": null
   },
-  "blockers": [],
+  "blockers": [
+    "المقام للقوالب فقط؛ CSS/JS والأصول والرموز والحقول غير محصورة",
+    "لا اختبار بصري محلي"
+  ],
   "dependencies": [
     "T1"
   ],
-  "previous_verified_doc_commit": "12fdc7479e7aeb1d575f34f8ab0e1312d573dbfe"
+  "previous_verified_doc_commit": "291fa96f0f6e5e27d8ef1297d7f311091eb03e18"
 }
