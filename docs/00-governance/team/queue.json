@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
-  "updated_utc": "2026-11-29T21:32:03Z",
+  "updated_utc": "2026-11-29T21:36:40.652Z",
   "prerequisites": {
     "T1": [],
     "T2": [
@@ -36,8 +36,10 @@
           ]
         },
         "T3": {
-          "status": "PENDING",
-          "evidence": []
+          "status": "HANDED_OFF",
+          "evidence": [
+            "docs/05-pages/admin-card-code-list.md"
+          ]
         },
         "T4": {
           "status": "PENDING",

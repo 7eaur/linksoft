@@ -6,3 +6,6 @@
 
 ## T3-20261129T022642Z
 قراءة 6 قوالب مصادقة و4 controllers وroutes/admin.php:1–160؛ 20 PARTIAL و413 PENDING من 433؛ السابق 8ccf5503f284eea00d76e73dd395eebafe22b164؛ التالي T3-VIEW:admin/blog_category/create.blade.php. حفظ دفعة 02؛ لا اختبارات. lease محررة.
+
+## T3-20261129T213540Z-pilot
+- CARDS-STOCK-01: حُلل قالب قائمة الأكواد والبحث والفلاتر والجدول والاعتماديات على المصدر الثابت وحُفظ تسليم T3. قالب واحد انتقل من PENDING إلى PARTIAL والتغطية الحالية 21 جزئيًا من 433. يتبقى فحص المتصفح ومسار CARDS-STOCK-02. استمر cursor السابق للجرد العام.
