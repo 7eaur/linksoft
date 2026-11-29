@@ -115,3 +115,6 @@
 | T4-API-L61 | GET query type=email أو mobile؛ لا validator صريح | يتحقق من مهلة إعادة الإرسال، يحدث الرمز/وقت الإرسال ويحفظ ثم Notify::verifyToMail/Sms بقالب VERIFICATION_CODE؛ النوع غير المعروف يعيد failed؛ لا catch محلي | [116–148](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/app/Http/Controllers/Api/VerificationController.php#L116) |
 
 مثال اصطناعي لرد ناجح: `{"status":"success","message":"Verified Successfully."}`. مثال فشل: `{"status":"failed","message":"Wrong Verification Code."}`. لا بيانات حقيقية. helper checkValidCode (107–114) يقارن الرمز والوقت؛ سياسة الصلاحية تحتاج مراجعة دفاعية. User::boot (50–56) يمسح userRecord cache عند الحفظ. تفاصيل Notify وعميل الهاتف غير مفحوصة؛ لا يعتبر هذا قبولًا شاملًا للعقود.
+
+## عقود المصادقة — دفعة ثانية
+[AUTH.md](contracts/AUTH.md) يوثق سبعة handlers T4-API-L38/39/40/41/42/43/45 مع الحقول والاستجابات والتبعيات. الحالة PARTIAL حتى ربط العميل والحماية العامة والاختبارات.

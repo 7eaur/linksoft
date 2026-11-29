@@ -2,18 +2,18 @@
   "schema_version": 1,
   "task_id": "T4",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
-  "status": "RUNNING",
+  "status": "PARTIAL",
   "run_id": "T4-20261129T024048Z",
-  "lease_until_utc": "2026-11-29T03:40:48Z",
-  "heartbeat_utc": "2026-11-29T02:40:48Z",
-  "last_saved_utc": "2026-11-29T01:43:00Z",
+  "lease_until_utc": null,
+  "heartbeat_utc": "2026-11-29T02:44:00Z",
+  "last_saved_utc": "2026-11-29T02:44:00Z",
   "last_completed_item_id": null,
-  "next_item_id": "T4-API-L38",
+  "next_item_id": "T4-API-L49",
   "cursor": {
-    "source_path": "project/project/app/Http/Controllers/Api/AuthController.php",
+    "source_path": "project/project/app/Http/Controllers/Api/HomeController.php",
     "line_start": 1,
     "line_end": null,
-    "symbol": "registerUserForm",
+    "symbol": "language",
     "subtree": null
   },
   "counts": {
@@ -31,5 +31,5 @@
   "dependencies": [
     "T1"
   ],
-  "previous_verified_doc_commit": "550297f35d195d5220622b2a13e295d5d67e887f"
+  "previous_verified_doc_commit": "601826f4b7ecdcd719ef50f3cdf00ed26e83259b"
 }

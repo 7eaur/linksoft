@@ -3,3 +3,6 @@
 
 ## T4-20261129T013951Z
 2026-11-29T01:43:00Z | baseline d166a513988abce8b705de057665f63a3fe04e70 | previous 550297f35d195d5220622b2a13e295d5d67e887f. جرد 95 مسارًا API، تحليل 4 handlers للتحقق وطبقات الحماية و6 تعريفات جدولة. جميع العقود PARTIAL بسبب التبعيات والعميل والاختبارات. التالي AuthController::registerUserForm ثم بقية AuthController. لا تغيير للكود أو تشغيل خدمات.
+
+## T4-20261129T024048Z
+2026-11-29T02:44:00Z | baseline d166a513988abce8b705de057665f63a3fe04e70 | previous 601826f4b7ecdcd719ef50f3cdf00ed26e83259b. تحليل سبعة handlers للمصادقة من AuthController:24–264 وربط User وApiValidation. 95 endpoint PARTIAL، صفر مكتمل، المقام الشامل مجهول. التالي HomeController::language (L49)؛ L33 closure وjobs manifest وT5-G004/G005 لا تزال مفتوحة. NOT TESTED. lease released.
