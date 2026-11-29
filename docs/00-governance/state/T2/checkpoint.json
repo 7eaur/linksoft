@@ -2,10 +2,10 @@
   "schema_version": 1,
   "task_id": "T2",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
-  "status": "PARTIAL",
-  "run_id": "T2-20261129T031013Z",
-  "lease_until_utc": null,
-  "heartbeat_utc": "2026-11-29T03:10:13Z",
+  "status": "RUNNING",
+  "run_id": "T2-20261129T041329Z",
+  "lease_until_utc": "2026-11-29T05:13:29Z",
+  "heartbeat_utc": "2026-11-29T04:13:29Z",
   "last_saved_utc": "2026-11-29T03:10:13Z",
   "last_completed_item_id": null,
   "next_item_id": "T2-FILE-TopUpService",
@@ -29,5 +29,5 @@
   "dependencies": [
     "T1"
   ],
-  "previous_verified_doc_commit": "61fb4b3a055329b9bf75aa2d2b887a99bb5b9293"
+  "previous_verified_doc_commit": "e81d3aeae43819a837a5948985ae45a71450f872"
 }
