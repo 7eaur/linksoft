@@ -2,12 +2,12 @@
   "schema_version": 1,
   "task_id": "T4",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
-  "status": "RUNNING",
+  "status": "PARTIAL",
   "run_id": "T4-20261129T213730Z-pilot",
-  "lease_until_utc": "2026-11-29T22:37:30.516Z",
-  "heartbeat_utc": "2026-11-29T21:37:30.516Z",
-  "last_saved_utc": "2026-11-29T06:40:00Z",
-  "last_completed_item_id": null,
+  "lease_until_utc": null,
+  "heartbeat_utc": "2026-11-29T21:38:01.245Z",
+  "last_saved_utc": "2026-11-29T21:38:01.245Z",
+  "last_completed_item_id": "T4-ADMIN-PORT-CODE-L126",
   "next_item_id": "T4-API-L50",
   "cursor": {
     "source_path": "project/project/app/Http/Controllers/Api/HomeController.php",
@@ -20,7 +20,7 @@
     "expected": null,
     "verified": 0,
     "excluded_with_reason": 0,
-    "partial": 95,
+    "partial": 97,
     "blocked": 0,
     "pending": null,
     "unknown": null
@@ -31,5 +31,5 @@
   "dependencies": [
     "T1"
   ],
-  "previous_verified_doc_commit": "60debaf6eda2cf99807667325db01dc522960fc2"
+  "previous_verified_doc_commit": "bd378273c627f853ed4b72823d6d6e4349ab6def"
 }
