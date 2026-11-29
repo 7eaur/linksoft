@@ -1,8 +1,3 @@
-# البنية التحتية والخدمات والنطاقات والروابط والتخزين والنشر
-
-المالك: T1 | المصدر: d166a513988abce8b705de057665f63a3fe04e70 | الحالة: PREPARED — لا نتائج فحص حتى الآن.
-
-حقول السجل الإلزامية (بالإضافة لترويسة TEMPLATES): `service,version,environment,dependency,domain,storage,health,backup`.
-
-## السجلات الموثقة
-لا توجد سجلات بعد. أضف سجلات ثابتة المعرف مرتبطة بالمصدر وأرقام الأسطر والأدلة؛ استخدم ملفات تفصيلية عند طول السجل واربطها هنا. لا تستبدل معلومات أخرى أو تعتبر هذا القالب نتيجة.
+# INFRA-001 — التشغيل
+d166a513988abce8b705de057665f63a3fe04e70 | 2026-11-29T00:59:00Z | VERIFIED-SOURCE جزئي
+[Dockerfile](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/Dockerfile): PHP 8.2 Apache، نسخ التطبيق وSQL، تنظيف cache وملفات حساسة، document root منفصل، assets وservice worker وhealthz، composer check-platform-reqs؛ لا composer install في الملف. [start.sh](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/railway/start.sh#L4-L19): DB_HOST, DB_DATABASE, DB_USERNAME, DB_PASSWORD, APP_KEY, INITIAL_ADMIN_PASSWORD إلزامية؛ DB_PORT fallback في mysql_cmd. انتظار DB ثم استيراد SQL عند صفر جداول فقط، إعادة ضبط دخول الإدارة وتعطيل الدفع والإشعارات والتسجيل أول مرة؛ شرط 59 جدولًا لا يثبت schema. [L20-L39](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/railway/start.sh#L20-L39): /data/uploads و/data/storage مع symlinks وتهيئة مرة واحدة. [L40-L67](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/railway/start.sh#L40-L67): تفريغ منطقي قبل ترحيلي التعريب المحددين، الفشل يوقف التشغيل، cache:forget language. [L68-L75](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/railway/start.sh#L68-L75): Apache 8080 prefork وفحص config. [apache.conf](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/railway/apache.conf#L1-L28): منع directory listing وأنواع حساسة وnoindex. /healthz ثابت ولا يختبر DB. لا تحقق حي للنطاقات أو التخزين.

@@ -2,30 +2,30 @@
   "schema_version": 1,
   "task_id": "T1",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
-  "status": "RUNNING",
+  "status": "PARTIAL",
   "run_id": "T1-20261129T005529Z",
-  "lease_until_utc": "2026-11-29T01:55:29Z",
-  "heartbeat_utc": "2026-11-29T00:55:29Z",
-  "last_saved_utc": null,
+  "lease_until_utc": null,
+  "heartbeat_utc": "2026-11-29T00:59:00Z",
+  "last_saved_utc": "2026-11-29T00:59:00Z",
   "last_completed_item_id": null,
-  "next_item_id": null,
+  "next_item_id": "TREE:.github",
   "cursor": {
-    "source_path": null,
+    "source_path": ".github",
     "line_start": null,
     "line_end": null,
     "symbol": null,
-    "subtree": null
+    "subtree": "05e2f5f20e248e9baa7b2411c71959a01f74044d"
   },
   "counts": {
     "expected": null,
     "verified": 0,
     "excluded_with_reason": 0,
-    "partial": 0,
+    "partial": 6,
     "blocked": 0,
-    "pending": null,
+    "pending": 4,
     "unknown": null
   },
   "blockers": [],
   "dependencies": [],
-  "previous_verified_doc_commit": "ee322a920dc87215b56f272e9a113d8163d1c70a"
+  "previous_verified_doc_commit": "1729fb08b1fa7d46233ac297828f7b9e64390737"
 }

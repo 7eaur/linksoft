@@ -1,8 +1,3 @@
-# التقنيات والإصدارات والاعتماديات والتراخيص
-
-المالك: T1 | المصدر: d166a513988abce8b705de057665f63a3fe04e70 | الحالة: PREPARED — لا نتائج فحص حتى الآن.
-
-حقول السجل الإلزامية (بالإضافة لترويسة TEMPLATES): `technology,version,manifest,usage,license,source`.
-
-## السجلات الموثقة
-لا توجد سجلات بعد. أضف سجلات ثابتة المعرف مرتبطة بالمصدر وأرقام الأسطر والأدلة؛ استخدم ملفات تفصيلية عند طول السجل واربطها هنا. لا تستبدل معلومات أخرى أو تعتبر هذا القالب نتيجة.
+# TECH-001 — التقنيات
+d166a513988abce8b705de057665f63a3fe04e70 | 2026-11-29T00:59:00Z | VERIFIED-SOURCE جزئي
+[composer.json](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/composer.json) و[composer.lock](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/composer.lock): PHP ^8.1، Laravel v10.48.28، Sanctum v3.3.3، Socialite v5.18.0، Guzzle 7.9.2، DBAL 3.9.4، Excel 3.1.48، Predis v2.3.0. [فهرس الحزم](../17-indexes/inventory/composer-packages.csv) يضم 198 إنتاج و38 تطوير مع الإصدار والرخصة والقيد. وجود الحزمة لا يثبت استخدامها. Dockerfile: PHP 8.2 Apache، Composer 2، PDO MySQL. PSR-4 App/Factories/Seeders وhelpers.php. مصدر الموبايل وأدوات الواجهة غير محسومة.
