@@ -1,1 +1,4 @@
 item_id,type,source_path,symbol_or_range,priority,status,depends_on,doc_path,evidence_ref,exclusion_reason,last_run_id,next_step
+T2-FILE-Category,file,project/project/app/Models/Category.php,Category,1,PARTIAL,,docs/04-modules/models/catalog-category-topup.md,L1-L59,,T2-20261129T031013Z,حصر المستهلكين العكسيين
+T2-FILE-TopUp,file,project/project/app/Models/TopUp.php,TopUp,1,PARTIAL,,docs/04-modules/models/catalog-category-topup.md,L1-L81,,T2-20261129T031013Z,حصر المستهلكين العكسيين
+T2-FILE-TopUpService,file,project/project/app/Models/TopUpService.php,TopUpService,1,PENDING,,,,,,قراءة المصدر والتحقق من المسار

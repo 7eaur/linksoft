@@ -1,8 +1,6 @@
 # فهرس وثائق كل ملف خلفي ودالة وكتلة كود
+المالك T2 | المصدر d166a513988abce8b705de057665f63a3fe04e70 | 2026-11-29T03:10:13Z | PARTIAL
 
-المالك: T2 | المصدر: d166a513988abce8b705de057665f63a3fe04e70 | الحالة: PREPARED — لا نتائج فحص حتى الآن.
-
-حقول السجل الإلزامية (بالإضافة لترويسة TEMPLATES): `file_id,path,lines,symbols,doc_ref,source`.
-
-## السجلات الموثقة
-لا توجد سجلات بعد. أضف سجلات ثابتة المعرف مرتبطة بالمصدر وأرقام الأسطر والأدلة؛ استخدم ملفات تفصيلية عند طول السجل واربطها هنا. لا تستبدل معلومات أخرى أو تعتبر هذا القالب نتيجة.
+- T2-FILE-Category — project/project/app/Models/Category.php — 59 سطرًا — [التفاصيل](models/catalog-category-topup.md)
+- T2-FILE-TopUp — project/project/app/Models/TopUp.php — 81 سطرًا — [التفاصيل](models/catalog-category-topup.md)
+حصر الاستدعاءات العكسية غير مكتمل.
