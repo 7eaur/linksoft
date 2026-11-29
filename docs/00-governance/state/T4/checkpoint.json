@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "task_id": "T4",
+  "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
+  "status": "PREPARED",
+  "run_id": null,
+  "lease_until_utc": null,
+  "heartbeat_utc": null,
+  "last_saved_utc": null,
+  "last_completed_item_id": null,
+  "next_item_id": null,
+  "cursor": {
+    "source_path": null,
+    "line_start": null,
+    "line_end": null,
+    "symbol": null,
+    "subtree": null
+  },
+  "counts": {
+    "expected": null,
+    "verified": 0,
+    "excluded_with_reason": 0,
+    "partial": 0,
+    "blocked": 0,
+    "pending": null,
+    "unknown": null
+  },
+  "blockers": [],
+  "dependencies": [
+    "T1"
+  ],
+  "previous_verified_doc_commit": null
+}
