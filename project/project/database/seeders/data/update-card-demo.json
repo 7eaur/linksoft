@@ -1,0 +1,516 @@
+{
+  "source_repository": "7eaur/update_card",
+  "source_commit": "2d1e6aebaba3a12457ab4918508967ef10a068d6",
+  "source_catalog": "src/data/serviceCatalog.js",
+  "currency": "USD",
+  "prices": "Synthetic preview prices, not source prices or provider quotes.",
+  "categories": [
+    {
+      "key": "games",
+      "name": "شحن الألعاب",
+      "type": "top_up",
+      "products": [
+        {
+          "slug": "pubg-mobile",
+          "name": "ببجي موبايل",
+          "description": "شحن وخدمات رقمية للعبة PUBG Mobile حسب الحساب والمنطقة المتاحة.",
+          "image_key": "pubg-mobile",
+          "image": "top-up/update-card-demo/pubg-mobile.avif",
+          "source_image": "src/assets/media/subservices/games/pubg-mobile.avif",
+          "sha256": "5f21395541aa876b44e87a0c4a1feecc767db6c199be3b393a1e6c6e60e4a0e6",
+          "region": "حسب منطقة الحساب",
+          "variants": [
+            {
+              "name": "باقة أساسية",
+              "price": 4.99
+            },
+            {
+              "name": "باقة متوسطة",
+              "price": 9.99
+            },
+            {
+              "name": "باقة كبيرة",
+              "price": 24.99
+            }
+          ]
+        },
+        {
+          "slug": "free-fire",
+          "name": "فري فاير",
+          "description": "شحن وخدمات Free Fire حسب الحساب والمنطقة المدعومة.",
+          "image_key": "free-fire",
+          "image": "top-up/update-card-demo/free-fire.avif",
+          "source_image": "src/assets/media/subservices/games/free-fire.avif",
+          "sha256": "c97bf34026e4338da298c90bb4209465f066beca4d290127a06d263b3352d08f",
+          "region": "حسب منطقة الحساب",
+          "variants": [
+            {
+              "name": "باقة أساسية",
+              "price": 4.99
+            },
+            {
+              "name": "باقة متوسطة",
+              "price": 9.99
+            },
+            {
+              "name": "باقة كبيرة",
+              "price": 24.99
+            }
+          ]
+        },
+        {
+          "slug": "fc-mobile",
+          "name": "EA SPORTS FC Mobile",
+          "description": "شحن وخدمات رقمية للعبة FC Mobile حسب التوفر.",
+          "image_key": "fc-mobile",
+          "image": "top-up/update-card-demo/fc-mobile.avif",
+          "source_image": "src/assets/media/subservices/games/fc-mobile.avif",
+          "sha256": "cfd4d7e8bc465d22d8292b0d7c5c33be49fc4eb4aced5d61e6f0a989ee556eb6",
+          "region": "حسب منطقة الحساب",
+          "variants": [
+            {
+              "name": "باقة أساسية",
+              "price": 4.99
+            },
+            {
+              "name": "باقة متوسطة",
+              "price": 9.99
+            },
+            {
+              "name": "باقة كبيرة",
+              "price": 24.99
+            }
+          ]
+        },
+        {
+          "slug": "efootball",
+          "name": "eFootball",
+          "description": "خدمات وشحن eFootball للحسابات والمنصات المدعومة.",
+          "image_key": "efootball",
+          "image": "top-up/update-card-demo/efootball.avif",
+          "source_image": "src/assets/media/subservices/games/efootball.avif",
+          "sha256": "ce894f5d42b13469b409dbc2c61f44f016cd74caf394ba4caaa4081949b70525",
+          "region": "حسب منطقة الحساب",
+          "variants": [
+            {
+              "name": "باقة أساسية",
+              "price": 4.99
+            },
+            {
+              "name": "باقة متوسطة",
+              "price": 9.99
+            },
+            {
+              "name": "باقة كبيرة",
+              "price": 24.99
+            }
+          ]
+        },
+        {
+          "slug": "call-of-duty",
+          "name": "كول أوف ديوتي موبايل",
+          "description": "شحن وخدمات Call of Duty Mobile حسب الحساب والمنطقة.",
+          "image_key": "call-of-duty",
+          "image": "top-up/update-card-demo/call-of-duty.avif",
+          "source_image": "src/assets/media/subservices/games/call-of-duty.avif",
+          "sha256": "974d3083a9036d9521673468a9bfa616d6b5e5e2376ea49f5f5bd67114f6b3cf",
+          "region": "حسب منطقة الحساب",
+          "variants": [
+            {
+              "name": "باقة أساسية",
+              "price": 4.99
+            },
+            {
+              "name": "باقة متوسطة",
+              "price": 9.99
+            },
+            {
+              "name": "باقة كبيرة",
+              "price": 24.99
+            }
+          ]
+        },
+        {
+          "slug": "jawaker",
+          "name": "جواكر",
+          "description": "شحن وخدمات جواكر حسب الحساب والخدمة المتاحة.",
+          "image_key": "jawaker",
+          "image": "top-up/update-card-demo/jawaker.avif",
+          "source_image": "src/assets/media/subservices/games/jawaker.avif",
+          "sha256": "cdbe998a27cecd3ecac2e7aad11933e32bf85e1db9f241d6aef26428d7625233",
+          "region": "حسب منطقة الحساب",
+          "variants": [
+            {
+              "name": "باقة أساسية",
+              "price": 4.99
+            },
+            {
+              "name": "باقة متوسطة",
+              "price": 9.99
+            },
+            {
+              "name": "باقة كبيرة",
+              "price": 24.99
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "social-entertainment",
+      "name": "شحن التطبيقات الاجتماعية",
+      "type": "top_up",
+      "products": [
+        {
+          "slug": "tiktok",
+          "name": "تيك توك",
+          "description": "شحن وخدمات TikTok المتاحة حسب الحساب والمنطقة.",
+          "image_key": "tiktok",
+          "image": "top-up/update-card-demo/tiktok.avif",
+          "source_image": "src/assets/media/subservices/social-entertainment/tiktok.avif",
+          "sha256": "db837a095dfca6bf42d0ea1ec254c6b696e37e631fe0ecf9252b80b32cde3d27",
+          "region": "حسب منطقة الحساب",
+          "variants": [
+            {
+              "name": "باقة أساسية",
+              "price": 4.99
+            },
+            {
+              "name": "باقة متوسطة",
+              "price": 9.99
+            },
+            {
+              "name": "باقة كبيرة",
+              "price": 24.99
+            }
+          ]
+        },
+        {
+          "slug": "bigo-live",
+          "name": "بيجو لايف",
+          "description": "شحن وخدمات BIGO LIVE المتاحة حسب الحساب.",
+          "image_key": "bigo-live",
+          "image": "top-up/update-card-demo/bigo-live.avif",
+          "source_image": "src/assets/media/subservices/social-entertainment/bigo-live.avif",
+          "sha256": "acbaca444b7dab78c7edc658d41fd0ef749eb70dd347d7e774829c3a7e3d6982",
+          "region": "حسب منطقة الحساب",
+          "variants": [
+            {
+              "name": "باقة أساسية",
+              "price": 4.99
+            },
+            {
+              "name": "باقة متوسطة",
+              "price": 9.99
+            },
+            {
+              "name": "باقة كبيرة",
+              "price": 24.99
+            }
+          ]
+        },
+        {
+          "slug": "toptop",
+          "name": "توب توب",
+          "description": "شحن وخدمات TopTop المتاحة حسب الحساب والتوفر.",
+          "image_key": "toptop",
+          "image": "top-up/update-card-demo/toptop.avif",
+          "source_image": "src/assets/media/subservices/social-entertainment/toptop.avif",
+          "sha256": "a914d00ab98177355004b4e2ccbc5d4a8da130cb11ac809906ef34764d0ce086",
+          "region": "حسب منطقة الحساب",
+          "variants": [
+            {
+              "name": "باقة أساسية",
+              "price": 4.99
+            },
+            {
+              "name": "باقة متوسطة",
+              "price": 9.99
+            },
+            {
+              "name": "باقة كبيرة",
+              "price": 24.99
+            }
+          ]
+        },
+        {
+          "slug": "weplay",
+          "name": "وي بلاي",
+          "description": "شحن وخدمات WePlay حسب الحساب والخدمة المتاحة.",
+          "image_key": "weplay",
+          "image": "top-up/update-card-demo/weplay.avif",
+          "source_image": "src/assets/media/subservices/social-entertainment/weplay.avif",
+          "sha256": "972e2de06a1e34e6fe5a71aad59cbe53b022020ccd18c1c68e549b484646910a",
+          "region": "حسب منطقة الحساب",
+          "variants": [
+            {
+              "name": "باقة أساسية",
+              "price": 4.99
+            },
+            {
+              "name": "باقة متوسطة",
+              "price": 9.99
+            },
+            {
+              "name": "باقة كبيرة",
+              "price": 24.99
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "gift-cards",
+      "name": "البطاقات الرقمية",
+      "type": "card",
+      "products": [
+        {
+          "slug": "amazon",
+          "name": "بطاقات أمازون",
+          "description": "أمريكي، سعودي وإماراتي حسب منطقة الحساب والتوفر.",
+          "image_key": "amazon",
+          "image": "card/update-card-demo/amazon.avif",
+          "source_image": "src/assets/media/subservices/gift-cards/amazon.avif",
+          "sha256": "9e6f7c379cbb9795498ad264e5f4821a7723d08bc2708bd18cd05e5fbebebefd",
+          "region": "الولايات المتحدة",
+          "variants": [
+            {
+              "name": "بطاقة 10 دولار أمريكي",
+              "price": 10
+            },
+            {
+              "name": "بطاقة 25 دولار أمريكي",
+              "price": 25
+            },
+            {
+              "name": "بطاقة 50 دولار أمريكي",
+              "price": 50
+            }
+          ]
+        },
+        {
+          "slug": "apple-itunes",
+          "name": "بطاقات آبل / آيتونز",
+          "description": "بطاقات أمريكية لشحن رصيد Apple ID المتوافق مع منطقة الحساب.",
+          "image_key": "apple-itunes",
+          "image": "card/update-card-demo/apple-itunes.avif",
+          "source_image": "src/assets/media/subservices/gift-cards/apple-itunes.avif",
+          "sha256": "5fd7c0b6b4cb7df88acd63bd424bf8f078eaa2f49331675978c0e2512e22086e",
+          "region": "الولايات المتحدة",
+          "variants": [
+            {
+              "name": "بطاقة 10 دولار أمريكي",
+              "price": 10
+            },
+            {
+              "name": "بطاقة 25 دولار أمريكي",
+              "price": 25
+            },
+            {
+              "name": "بطاقة 50 دولار أمريكي",
+              "price": 50
+            }
+          ]
+        },
+        {
+          "slug": "google-play",
+          "name": "بطاقات Google Play",
+          "description": "بطاقات أمريكية لحسابات Google Play المتوافقة مع المنطقة.",
+          "image_key": "google-play",
+          "image": "card/update-card-demo/google-play.avif",
+          "source_image": "src/assets/media/subservices/gift-cards/google-play.avif",
+          "sha256": "657cdc1c49604368eb8d578a2673f86266d0286bfb604c6345a0281aeb82ab71",
+          "region": "الولايات المتحدة",
+          "variants": [
+            {
+              "name": "بطاقة 10 دولار أمريكي",
+              "price": 10
+            },
+            {
+              "name": "بطاقة 25 دولار أمريكي",
+              "price": 25
+            },
+            {
+              "name": "بطاقة 50 دولار أمريكي",
+              "price": 50
+            }
+          ]
+        },
+        {
+          "slug": "playstation",
+          "name": "بطاقات PlayStation",
+          "description": "أمريكي، سعودي وإماراتي حسب منطقة حساب PlayStation.",
+          "image_key": "playstation",
+          "image": "card/update-card-demo/playstation.avif",
+          "source_image": "src/assets/media/subservices/gift-cards/playstation.avif",
+          "sha256": "1328cbc6bde45ed5675f6c6c679a584579714fd0dbea4210137a7c16b5328b0d",
+          "region": "الولايات المتحدة",
+          "variants": [
+            {
+              "name": "بطاقة 10 دولار أمريكي",
+              "price": 10
+            },
+            {
+              "name": "بطاقة 25 دولار أمريكي",
+              "price": 25
+            },
+            {
+              "name": "بطاقة 50 دولار أمريكي",
+              "price": 50
+            }
+          ]
+        },
+        {
+          "slug": "xbox",
+          "name": "بطاقات Xbox",
+          "description": "لشحن الرصيد والألعاب والخدمات على الحسابات المدعومة.",
+          "image_key": "xbox",
+          "image": "card/update-card-demo/xbox.avif",
+          "source_image": "src/assets/media/subservices/gift-cards/xbox.avif",
+          "sha256": "5128572ac1222bbc14c43ad77ff4bbe27d6c47c37c8a2e65a845924f956de803",
+          "region": "الولايات المتحدة",
+          "variants": [
+            {
+              "name": "بطاقة 10 دولار أمريكي",
+              "price": 10
+            },
+            {
+              "name": "بطاقة 25 دولار أمريكي",
+              "price": 25
+            },
+            {
+              "name": "بطاقة 50 دولار أمريكي",
+              "price": 50
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "subscriptions",
+      "name": "الاشتراكات الرقمية",
+      "type": "top_up",
+      "products": [
+        {
+          "slug": "netflix",
+          "name": "نتفلكس",
+          "description": "اشتراكات Netflix ضمن الخطط والخيارات المتاحة.",
+          "image_key": "netflix",
+          "image": "top-up/update-card-demo/netflix.avif",
+          "source_image": "src/assets/media/subservices/subscriptions/netflix.avif",
+          "sha256": "0280f1ba25d2ec87f7ee093e1009bad51382f8fcc47e992e0a4afbc8f08b828f",
+          "region": "حسب منطقة الحساب",
+          "variants": [
+            {
+              "name": "اشتراك شهر واحد",
+              "price": 9.99
+            },
+            {
+              "name": "اشتراك 3 أشهر",
+              "price": 27.99
+            },
+            {
+              "name": "اشتراك 12 شهرًا",
+              "price": 89.99
+            }
+          ]
+        },
+        {
+          "slug": "shahid-vip",
+          "name": "شاهد VIP",
+          "description": "اشتراكات شاهد VIP حسب الخطة ومدة الاشتراك المتاحة.",
+          "image_key": "shahid-vip",
+          "image": "top-up/update-card-demo/shahid-vip.avif",
+          "source_image": "src/assets/media/subservices/subscriptions/shahid-vip.avif",
+          "sha256": "91413cb23708f3967cdbdcc380c03adca88c3405dd379b3f4fcf697f3c3edfe5",
+          "region": "حسب منطقة الحساب",
+          "variants": [
+            {
+              "name": "اشتراك شهر واحد",
+              "price": 9.99
+            },
+            {
+              "name": "اشتراك 3 أشهر",
+              "price": 27.99
+            },
+            {
+              "name": "اشتراك 12 شهرًا",
+              "price": 89.99
+            }
+          ]
+        },
+        {
+          "slug": "youtube-premium",
+          "name": "يوتيوب بريميوم",
+          "description": "اشتراك YouTube Premium حسب الخطة والمنطقة المتاحة.",
+          "image_key": "youtube-premium",
+          "image": "top-up/update-card-demo/youtube-premium.avif",
+          "source_image": "src/assets/media/subservices/subscriptions/youtube-premium.avif",
+          "sha256": "76f4921d382f7a58c80fcb358b4c973c7dfd5b1b164a022e0e31c25f800b7a43",
+          "region": "حسب منطقة الحساب",
+          "variants": [
+            {
+              "name": "اشتراك شهر واحد",
+              "price": 9.99
+            },
+            {
+              "name": "اشتراك 3 أشهر",
+              "price": 27.99
+            },
+            {
+              "name": "اشتراك 12 شهرًا",
+              "price": 89.99
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "software-licenses",
+      "name": "البرامج والتراخيص",
+      "type": "card",
+      "products": [
+        {
+          "slug": "windows-11",
+          "name": "Windows 11",
+          "description": "تراخيص وتفعيل Windows 11 حسب الإصدار المطلوب.",
+          "image_key": "windows-11",
+          "image": "card/update-card-demo/windows-11.avif",
+          "source_image": "src/assets/media/subservices/software-licenses/windows-11.avif",
+          "sha256": "baba9e49a448690301de738423cde1b6e8b47100f2e793d667c283d9c0e3b8ce",
+          "region": "حسب الإصدار المتوافق",
+          "variants": [
+            {
+              "name": "ترخيص جهاز واحد",
+              "price": 19.99
+            },
+            {
+              "name": "ترخيص جهازين",
+              "price": 34.99
+            }
+          ]
+        },
+        {
+          "slug": "microsoft-office",
+          "name": "Microsoft Office",
+          "description": "تراخيص Office حسب الإصدار والخطة المتاحة.",
+          "image_key": "microsoft-office",
+          "image": "card/update-card-demo/microsoft-office.avif",
+          "source_image": "src/assets/media/subservices/software-licenses/microsoft-office.avif",
+          "sha256": "dd4a08c2829fd82caf5cf18c6ff7e7c6f56e3c1afadfcca7a989f0c870aa46fa",
+          "region": "حسب الإصدار المتوافق",
+          "variants": [
+            {
+              "name": "ترخيص جهاز واحد",
+              "price": 19.99
+            },
+            {
+              "name": "ترخيص جهازين",
+              "price": 34.99
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
