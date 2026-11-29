@@ -1,8 +1,13 @@
-# كل job/cron وتوقيته ومدخلاته ومخرجاته وتبعياته وآثاره
+# المهام المجدولة — T4 / PARTIAL
+المصدر d166a513988abce8b705de057665f63a3fe04e70 | 2026-11-29 UTC. جرد ثابت من app/Console/Kernel.php:29–49؛ لا دليل على تشغيل scheduler في الإنتاج.
 
-المالك: T4 | المصدر: d166a513988abce8b705de057665f63a3fe04e70 | الحالة: PREPARED — لا نتائج فحص حتى الآن.
+| Command | Schedule | Handler / input | حالة |
+|---|---|---|---|
+| app:sell-post-payment-release | hourly | handler قيد الفحص | PARTIAL |
+| app:campaign-check | everyMinute | CampaignCheck (استيراد وتسجيل؛ signature يحتاج تحقق) | PARTIAL |
+| app:review-count | hourly | ReviewCount (signature يحتاج تحقق) | PARTIAL |
+| app:gateway-currency-update | ديناميكي | basicControl()->currency_layer_auto_update_at | PARTIAL |
+| payout-currency:update | ديناميكي | نفس الإعداد | PARTIAL |
+| model:prune | daily | --model Deposit, Order | PARTIAL |
 
-حقول السجل الإلزامية (بالإضافة لترويسة TEMPLATES): `job_id,trigger,schedule,queue,input,output,side_effects,retry,guard`.
-
-## السجلات الموثقة
-لا توجد سجلات بعد. أضف سجلات ثابتة المعرف مرتبطة بالمصدر وأرقام الأسطر والأدلة؛ استخدم ملفات تفصيلية عند طول السجل واربطها هنا. لا تستبدل معلومات أخرى أو تعتبر هذا القالب نتيجة.
+commands() يحمل Commands ويستدعي routes/console.php؛ الأخير يعرّف inspire فقط (17–19). لا تشغيل أو تعديل. التالي: signatures وhandlers وعمليات DB وretry/locking/timezone وإعدادات العامل.

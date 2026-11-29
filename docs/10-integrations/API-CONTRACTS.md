@@ -1,8 +1,117 @@
-# عقود بيانات التطبيق وWeb AJAX والطلبات والاستجابات
+# عقود API — T4
+المصدر d166a513988abce8b705de057665f63a3fe04e70 | 2026-11-29 UTC | PARTIAL | قراءة ثابتة فقط.
 
-المالك: T4 | المصدر: d166a513988abce8b705de057665f63a3fe04e70 | الحالة: PREPARED — لا نتائج فحص حتى الآن.
+## جرد routes/api.php
+95 تعريفًا صريحًا؛ ليست نتيجة route:list ولا جرد AJAX/webhooks. لا إصدار رقمي في prefix. RouteServiceProvider:29–36 يحدد /api و60 طلبًا/دقيقة حسب المستخدم أو IP. Http/Kernel:48–53 يطبق throttle وbindings وتنقية المدخلات؛ middleware جلسة Sanctum معلق. العميل المحمول غير متحقق. أسماء المسارات غير مصرح بها في هذه التعريفات.
 
-حقول السجل الإلزامية (بالإضافة لترويسة TEMPLATES): `endpoint_id,method,route,auth,headers,input_schema,output_schema,status,consumer`.
+| ID | Method | URI | Handler | Gate | حالة العقد |
+|---|---|---|---|---|---|
+| T4-API-L33 | GET | /api/user | Closure | Sanctum  | PARTIAL (route only) |
+| T4-API-L38 | GET | /api/register/form | AuthController::registerUserForm | public  | PARTIAL (route only) |
+| T4-API-L39 | POST | /api/register | AuthController::registerUser | public  | PARTIAL (route only) |
+| T4-API-L40 | POST | /api/login | AuthController::loginUser | public  | PARTIAL (route only) |
+| T4-API-L41 | POST | /api/recovery-pass/get-email | AuthController::getEmailForRecoverPass | public  | PARTIAL (route only) |
+| T4-API-L42 | POST | /api/recovery-pass/get-code | AuthController::getCodeForRecoverPass | public  | PARTIAL (route only) |
+| T4-API-L43 | POST | /api/update-pass | AuthController::updatePass | public  | PARTIAL (route only) |
+| T4-API-L45 | POST | /api/generate/authorization-token | AuthController::generateBearer | public  | PARTIAL (route only) |
+| T4-API-L49 | GET | /api/language/{id?} | HomeController::language | public  | PARTIAL (route only) |
+| T4-API-L50 | GET | /api/app/config | HomeController::appConfig | public  | PARTIAL (route only) |
+| T4-API-L51 | GET | /api/get/gateways | HomeController::getGateways | public  | PARTIAL (route only) |
+| T4-API-L52 | GET | /api/campaign | HomeController::campaign | public  | PARTIAL (route only) |
+| T4-API-L58 | POST | /api/twoFA-Verify | VerificationController::twoFAverify | Sanctum  | VERIFIED-SOURCE (handler) |
+| T4-API-L59 | POST | /api/mail-verify | VerificationController::mailVerify | Sanctum  | VERIFIED-SOURCE (handler) |
+| T4-API-L60 | POST | /api/sms-verify | VerificationController::smsVerify | Sanctum  | VERIFIED-SOURCE (handler) |
+| T4-API-L61 | GET | /api/resend-code | VerificationController::resendCode | Sanctum  | VERIFIED-SOURCE (handler) |
+| T4-API-L67 | POST | /api/profile/kyc/submit | ProfileController::kycSubmit | Sanctum CheckStatusApi  | PARTIAL (route only) |
+| T4-API-L68 | GET | /api/profile | ProfileController::profile | Sanctum CheckStatusApi  | PARTIAL (route only) |
+| T4-API-L69 | DELETE | /api/account/delete | ProfileController::accountDelete | Sanctum CheckStatusApi  | PARTIAL (route only) |
+| T4-API-L70 | POST | /api/firebase-token/save | ProfileController::firebaseTokenSave | Sanctum CheckStatusApi  | PARTIAL (route only) |
+| T4-API-L76 | GET | /api/pusher/config | HomeController::pusherConfig | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L77 | GET | /api/dashboard | HomeController::dashboard | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L79 | GET | /api/transaction | HomeController::transaction | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L80 | GET | /api/transaction/search | HomeController::transactionSearch | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L82 | GET | /api/payment-log | HomeController::paymentHistory | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L83 | GET | /api/payment-log/search | HomeController::paymentHistorySearch | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L85 | GET | /api/payout-history | HomeController::payoutHistory | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L86 | GET | /api/payout-history/search | HomeController::payoutHistorySearch | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L88 | GET | /api/api-key | HomeController::apiKey | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L89 | POST | /api/api-key | HomeController::apiKeyUpdate | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L93 | POST | /api/profile/image/upload | ProfileController::profileImageUpload | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L94 | POST | /api/profile/information/update | ProfileController::profileInfoUpdate | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L95 | POST | /api/profile/password/update | ProfileController::profilePassUpdate | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L99 | GET | /api/2FA-security | TwoFASecurityController::twoFASecurity | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L100 | POST | /api/2FA-security/enable | TwoFASecurityController::twoFASecurityEnable | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L101 | POST | /api/2FA-security/disable | TwoFASecurityController::twoFASecurityDisable | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L105 | GET | /api/support-ticket/list | SupportTicketController::ticketList | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L106 | POST | /api/support-ticket/create | SupportTicketController::ticketCreate | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L107 | GET | /api/support-ticket/view/{id} | SupportTicketController::ticketView | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L108 | POST | /api/support-ticket/reply | SupportTicketController::ticketReply | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L112 | GET | /api/topUp/order | MyOrderController::topUpOrder | Sanctum CheckStatusApi apiKYC ModuleApi:top_up | PARTIAL (route only) |
+| T4-API-L113 | GET | /api/card/order | MyOrderController::cardOrder | Sanctum CheckStatusApi apiKYC ModuleApi:card | PARTIAL (route only) |
+| T4-API-L118 | GET | /api/id/purchases | MyOrderController::idPurchase | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL (route only) |
+| T4-API-L119 | GET | /api/my/order | MyOrderController::myOrder | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL (route only) |
+| T4-API-L123 | GET | /api/sell-post/category | SellPostController::sellPostCategory | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL (route only) |
+| T4-API-L124 | POST | /api/sell-post/create | SellPostController::sellPostCreate | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL (route only) |
+| T4-API-L125 | GET | /api/sell-post/list | SellPostController::sellPostList | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL (route only) |
+| T4-API-L126 | GET | /api/sell-post/edit | SellPostController::sellPostEdit | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL (route only) |
+| T4-API-L127 | POST | /api/sell-post/update | SellPostController::sellPostUpdate | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL (route only) |
+| T4-API-L128 | DELETE | /api/sell-post/delete | SellPostController::sellPostDelete | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL (route only) |
+| T4-API-L130 | GET | /api/offer/list | SellPostController::offerList | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL (route only) |
+| T4-API-L131 | POST | /api/offer/accept | SellPostController::offerAccept | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL (route only) |
+| T4-API-L132 | POST | /api/offer/reject | SellPostController::offerReject | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL (route only) |
+| T4-API-L133 | POST | /api/offer/remove | SellPostController::offerRemove | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL (route only) |
+| T4-API-L134 | GET | /api/offer/conversation | SellPostController::offerConversation | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL (route only) |
+| T4-API-L135 | POST | /api/offer/new-message | SellPostController::offerNewMessage | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL (route only) |
+| T4-API-L137 | POST | /api/offer/payment-lock | SellPostController::paymentLock | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL (route only) |
+| T4-API-L143 | GET | /api/payout | PayoutController::payout | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L144 | POST | /api/payout/get-bank/list | PayoutController::payoutGetBankList | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L145 | POST | /api/payout/get-bank/from | PayoutController::payoutGetBankFrom | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L146 | POST | /api/payout/paystack/submit | PayoutController::payoutPaystackSubmit | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L147 | POST | /api/payout/flutterwave/submit | PayoutController::payoutFlutterwaveSubmit | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L148 | POST | /api/payout/submit/confirm | PayoutController::payoutSubmit | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L152 | GET | /api/top-up/list | ShopController::topUpList | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L153 | GET | /api/top-up/details | ShopController::topUpDetails | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L154 | GET | /api/top-up/categories | ShopController::topUpCategories | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L156 | POST | /api/top-up/make-order | ShopController::topUpOrder | Sanctum CheckStatusApi apiKYC ModuleApi:top_up | PARTIAL (route only) |
+| T4-API-L157 | POST | /api/top-up/make-payment | ShopController::topUpMakePayment | Sanctum CheckStatusApi apiKYC ModuleApi:top_up | PARTIAL (route only) |
+| T4-API-L158 | POST | /api/card/make-order | ShopController::cardOrder | Sanctum CheckStatusApi apiKYC ModuleApi:card | PARTIAL (route only) |
+| T4-API-L159 | POST | /api/card/make-payment | ShopController::cardMakePayment | Sanctum CheckStatusApi apiKYC ModuleApi:card | PARTIAL (route only) |
+| T4-API-L160 | POST | /api/add-fund | ShopController::addFund | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L162 | POST | /api/wallet-payment | ShopController::walletPayment | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L163 | POST | /api/payment-done | ShopController::paymentDone | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L164 | POST | /api/card-payment | ShopController::cardPayment | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L165 | POST | /api/show-other-payment | ShopController::showOtherPayment | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L166 | POST | /api/manual-payment | ShopController::manualPaymentSubmit | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L170 | GET | /api/coupons | CouponController::coupons | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L171 | POST | /api/apply-coupon | CouponController::couponApply | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L176 | GET | /api/topup/services | TopUpController::topUpServices | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L177 | GET | /api/topup/review | TopUpController::topUpReview | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L178 | POST | /api/topup/review | TopUpController::topUpReviewPost | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L179 | GET | /api/get-topup/orders | TopUpController::getTopUpOrder | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L183 | GET | /api/get-card | CardController::getCard | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L184 | GET | /api/card/categories | CardController::cardCategories | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L185 | GET | /api/card/details | CardController::cardDetails | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L186 | GET | /api/card/services | CardController::cardServices | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L187 | GET | /api/card/review | CardController::cardReview | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L188 | POST | /api/card/review | CardController::cardReviewPost | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L192 | GET | /api/buy/id | BuyController::buyList | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L193 | GET | /api/buy/id/details | BuyController::buyIdDetails | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL (route only) |
+| T4-API-L194 | POST | /api/buy/id/make-payment | BuyController::buyIdMakePayment | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL (route only) |
+| T4-API-L195 | POST | /api/make/offer | BuyController::makeOffer | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL (route only) |
+| T4-API-L199 | GET | /api/get-category | HomeController::getCategory | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L200 | GET | /api/get-campaign | HomeController::getCampaign | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L201 | POST | /api/make/payment | HomeController::makePayment | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
 
-## السجلات الموثقة
-لا توجد سجلات بعد. أضف سجلات ثابتة المعرف مرتبطة بالمصدر وأرقام الأسطر والأدلة؛ استخدم ملفات تفصيلية عند طول السجل واربطها هنا. لا تستبدل معلومات أخرى أو تعتبر هذا القالب نتيجة.
+[مصدر المسارات](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L33) · [تسجيل المسارات](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/app/Providers/RouteServiceProvider.php#L29) · [Kernel](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/app/Http/Kernel.php#L48)
+
+## عقود التحقق (T4-API-L58..61)
+جميعها auth:sanctum فقط على مستوى المسار؛ خارج CheckStatusApi وapiKYC لتسمح بإكمال التحقق. توقع Authorization Bearer لعميل token؛ إعداد guard الفعلي قيد الفحص. Accept: application/json مناسب؛ لا شرط صريح داخل handler. لا pagination. المستخدم من auth وليس من ID مرسل. ApiValidation:25–33 يعيد {status: failed/success, message: value}؛ الاستجابات الصريحة هنا HTTP 200 حتى أخطاء التحقق؛ أخطاء middleware منفصلة. message قد يكون collection/نصًا، لا schema ثابتًا. لا اختبار حي.
+
+| ID | Input | Output / side effect | Source |
+|---|---|---|---|
+| T4-API-L58 | POST code مطلوب فقط، النوع غير مقيد | تحقق Google2FA من السر المخزن؛ نجاح يكتب two_fa_verify=1 ويحفظ User؛ خطأ validation/رمز/exception يعيد failed | [18–46](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/app/Http/Controllers/Api/VerificationController.php#L18) |
+| T4-API-L59 | POST code مطلوب فقط | checkValidCode؛ نجاح email_verification=1 ومسح verify_code وsent_at وحفظ؛ فشل أو exception يعيد failed | [48–75](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/app/Http/Controllers/Api/VerificationController.php#L48) |
+| T4-API-L60 | POST code مطلوب فقط | نفس helper؛ نجاح sms_verification=1 ومسح حقول الرمز وحفظ؛ فشل يعيد failed | [77–105](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/app/Http/Controllers/Api/VerificationController.php#L77) |
+| T4-API-L61 | GET query type=email أو mobile؛ لا validator صريح | يتحقق من مهلة إعادة الإرسال، يحدث الرمز/وقت الإرسال ويحفظ ثم Notify::verifyToMail/Sms بقالب VERIFICATION_CODE؛ النوع غير المعروف يعيد failed؛ لا catch محلي | [116–148](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/app/Http/Controllers/Api/VerificationController.php#L116) |
+
+مثال اصطناعي لرد ناجح: `{"status":"success","message":"Verified Successfully."}`. مثال فشل: `{"status":"failed","message":"Wrong Verification Code."}`. لا بيانات حقيقية. helper checkValidCode (107–114) يقارن الرمز والوقت؛ سياسة الصلاحية تحتاج مراجعة دفاعية. User::boot (50–56) يمسح userRecord cache عند الحفظ. تفاصيل Notify وعميل الهاتف غير مفحوصة؛ لا يعتبر هذا قبولًا شاملًا للعقود.
