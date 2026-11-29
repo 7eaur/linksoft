@@ -2,10 +2,10 @@
   "schema_version": 1,
   "task_id": "T4",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
-  "status": "PREPARED",
-  "run_id": null,
-  "lease_until_utc": null,
-  "heartbeat_utc": null,
+  "status": "RUNNING",
+  "run_id": "T4-20261129T013951Z",
+  "lease_until_utc": "2026-11-29T02:39:51Z",
+  "heartbeat_utc": "2026-11-29T01:39:51Z",
   "last_saved_utc": null,
   "last_completed_item_id": null,
   "next_item_id": null,
@@ -29,5 +29,5 @@
   "dependencies": [
     "T1"
   ],
-  "previous_verified_doc_commit": null
+  "previous_verified_doc_commit": "5bf39375fac5e336a23f3670d3ff0e15ac30fb2a"
 }
