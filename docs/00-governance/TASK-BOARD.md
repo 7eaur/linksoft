@@ -7,3 +7,5 @@
 | T3 | [الواجهات والمكونات والإعدادات](tasks/03-frontend.md) | :24 | [checkpoint](state/T3/checkpoint.json) / [تقرير](results/T3.md) |
 | T4 | [API والتكاملات والأمان](tasks/04-contracts.md) | :36 | [checkpoint](state/T4/checkpoint.json) / [تقرير](results/T4.md) |
 | T5 | [المراجعة والتغطية والربط](tasks/05-acceptance.md) | :48 | [checkpoint](state/T5/checkpoint.json) / [تقرير](results/T5.md) |
+
+تنسيق الدفعات حسب [تشغيل الوحدات](TEAM-WORKFLOW.md) و[سجل التسليم](team/queue.json). أوقات المهام فرص تشغيل، وتحدد التسليمات المحفوظة الوحدة الجاهزة لكل دور.

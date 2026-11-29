@@ -4,3 +4,4 @@ T2-FILE-TopUp,file,d166a513988abce8b705de057665f63a3fe04e70,project/project/app/
 T2-FILE-TopUpService,file,d166a513988abce8b705de057665f63a3fe04e70,project/project/app/Models/TopUpService.php,TopUpService,T2,PARTIAL,docs/04-modules/models/topup-service.md,L1-L76,,2026-11-29T04:13:29Z,
 T2-FILE-Card,file,d166a513988abce8b705de057665f63a3fe04e70,project/project/app/Models/Card.php,Card,T2,PARTIAL,docs/04-modules/models/card.md,L1-L97,,2026-11-29T05:11:35Z,
 T2-FILE-CardService,file,d166a513988abce8b705de057665f63a3fe04e70,project/project/app/Models/CardService.php,CardService,T2,PARTIAL,docs/04-modules/models/card-service.md,L1-L80,,2026-11-29T06:08:36Z,
+T2-FILE-Code,file,d166a513988abce8b705de057665f63a3fe04e70,project/project/app/Models/Code.php,Code,T2,PARTIAL,docs/04-modules/models/card-code.md,L1-L24,CARDS-STOCK-01,2026-11-29T21:32:03Z,

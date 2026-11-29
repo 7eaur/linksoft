@@ -4,3 +4,6 @@
 
 ## T1-20261129T070000Z
 استعادة lease منتهية بعد مراجعة HEAD 096bc3784fa60b69cdf3cde34dfe15510a7da41a والسجل؛ جرد .github غير مبتور وتوثيق workflow واحد. manifest: 2 VERIFIED (شجرة وملف)، 6 PARTIAL، 3 PENDING؛ المقام الكلي مجهول. التالي TREE:docs. لا اختبار حي.
+
+## T1-MAINT-20261129T213411Z
+تسليم نطاق قائمة أكواد البطاقات والبحث في docs/00-governance/team/CARDS-STOCK-01.md. فُهرس نطاق واحد VERIFIED، ويبقى جرد ملفات المشروع PARTIAL عند TREE:docs. لا اختبار حي.

@@ -1,0 +1,379 @@
+{
+  "schema_version": 1,
+  "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
+  "updated_utc": "2026-11-29T21:32:03Z",
+  "prerequisites": {
+    "T1": [],
+    "T2": [
+      "T1"
+    ],
+    "T3": [
+      "T1"
+    ],
+    "T4": [
+      "T2",
+      "T3"
+    ],
+    "T5": [
+      "T4"
+    ]
+  },
+  "units": [
+    {
+      "id": "CARDS-STOCK-01",
+      "title": "قائمة أكواد البطاقات والبحث",
+      "roles": {
+        "T1": {
+          "status": "HANDED_OFF",
+          "evidence": [
+            "docs/00-governance/team/CARDS-STOCK-01.md"
+          ]
+        },
+        "T2": {
+          "status": "HANDED_OFF",
+          "evidence": [
+            "docs/04-modules/models/card-code.md"
+          ]
+        },
+        "T3": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T4": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T5": {
+          "status": "PENDING",
+          "evidence": []
+        }
+      },
+      "review": "PENDING",
+      "scope": "مسارا قائمة أكواد خدمة البطاقة والبحث في الإدارة"
+    },
+    {
+      "id": "CARDS-STOCK-02",
+      "title": "دورة الأكواد: إضافة واستيراد وتصدير وحالة وحذف",
+      "roles": {
+        "T1": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T2": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T3": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T4": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T5": {
+          "status": "PENDING",
+          "evidence": []
+        }
+      },
+      "review": "PENDING"
+    },
+    {
+      "id": "CARDS-CATALOG",
+      "title": "الأقسام والبطاقات والخدمات والعروض والأسعار",
+      "roles": {
+        "T1": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T2": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T3": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T4": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T5": {
+          "status": "PENDING",
+          "evidence": []
+        }
+      },
+      "review": "PENDING"
+    },
+    {
+      "id": "CARDS-ORDER",
+      "title": "طلب البطاقة وتسليم الرمز والاسترداد",
+      "roles": {
+        "T1": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T2": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T3": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T4": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T5": {
+          "status": "PENDING",
+          "evidence": []
+        }
+      },
+      "review": "PENDING"
+    },
+    {
+      "id": "TOPUP",
+      "title": "خدمات الشحن والمزودون والطلبات والإكمال",
+      "roles": {
+        "T1": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T2": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T3": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T4": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T5": {
+          "status": "PENDING",
+          "evidence": []
+        }
+      },
+      "review": "PENDING"
+    },
+    {
+      "id": "IDENTITY",
+      "title": "المصادقة والحساب والأدوار والصلاحيات",
+      "roles": {
+        "T1": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T2": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T3": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T4": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T5": {
+          "status": "PENDING",
+          "evidence": []
+        }
+      },
+      "review": "PENDING"
+    },
+    {
+      "id": "PAYMENTS",
+      "title": "السلة والدفع والمحفظة والسحب والمعاملات",
+      "roles": {
+        "T1": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T2": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T3": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T4": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T5": {
+          "status": "PENDING",
+          "evidence": []
+        }
+      },
+      "review": "PENDING"
+    },
+    {
+      "id": "CONTENT",
+      "title": "المحتوى والمقالات والقوائم والسياسات واللغة",
+      "roles": {
+        "T1": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T2": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T3": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T4": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T5": {
+          "status": "PENDING",
+          "evidence": []
+        }
+      },
+      "review": "PENDING"
+    },
+    {
+      "id": "COMMERCE",
+      "title": "سوق الحسابات والتسويق والقسائم والتقييمات",
+      "roles": {
+        "T1": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T2": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T3": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T4": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T5": {
+          "status": "PENDING",
+          "evidence": []
+        }
+      },
+      "review": "PENDING"
+    },
+    {
+      "id": "SUPPORT",
+      "title": "الدعم والإشعارات والبريد والرسائل",
+      "roles": {
+        "T1": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T2": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T3": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T4": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T5": {
+          "status": "PENDING",
+          "evidence": []
+        }
+      },
+      "review": "PENDING"
+    },
+    {
+      "id": "PLATFORM",
+      "title": "الإعدادات والتخزين والتشغيل والطوابير والجدولة",
+      "roles": {
+        "T1": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T2": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T3": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T4": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T5": {
+          "status": "PENDING",
+          "evidence": []
+        }
+      },
+      "review": "PENDING"
+    },
+    {
+      "id": "CROSS-CUTTING",
+      "title": "عقود التطبيق وAPI وAJAX وwebhooks وملفات الطرف الثالث وباقي عناصر الجرد",
+      "roles": {
+        "T1": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T2": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T3": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T4": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T5": {
+          "status": "PENDING",
+          "evidence": []
+        }
+      },
+      "review": "PENDING"
+    },
+    {
+      "id": "FINAL-COVERAGE",
+      "title": "مطابقة التغطية العامة ومعالجة ما خرج من تصنيف الدفعات والقبول النهائي",
+      "roles": {
+        "T1": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T2": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T3": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T4": {
+          "status": "PENDING",
+          "evidence": []
+        },
+        "T5": {
+          "status": "PENDING",
+          "evidence": []
+        }
+      },
+      "review": "PENDING"
+    }
+  ]
+}
