@@ -2,12 +2,12 @@
   "schema_version": 1,
   "task_id": "T1",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
-  "status": "RUNNING",
+  "status": "PARTIAL",
   "run_id": "T1-20261129T213927Z-pilot",
-  "lease_until_utc": "2026-11-29T22:39:27.202Z",
-  "heartbeat_utc": "2026-11-29T21:39:27.202Z",
-  "last_saved_utc": "2026-11-29T21:34:11Z",
-  "last_completed_item_id": "FILE:.github/workflows/import-release.yml",
+  "lease_until_utc": null,
+  "heartbeat_utc": "2026-11-29T21:39:48.848Z",
+  "last_saved_utc": "2026-11-29T21:39:48.848Z",
+  "last_completed_item_id": "SCOPE:CARDS-STOCK-02",
   "next_item_id": "TREE:docs",
   "cursor": {
     "source_path": "docs",
@@ -18,7 +18,7 @@
   },
   "counts": {
     "expected": null,
-    "verified": 3,
+    "verified": 4,
     "excluded_with_reason": 0,
     "partial": 6,
     "blocked": 0,
@@ -27,5 +27,5 @@
   },
   "blockers": [],
   "dependencies": [],
-  "previous_verified_doc_commit": "5a00354f6c68293c4510ce487f25f33787322ae9"
+  "previous_verified_doc_commit": "639e2311339676b939ca2414b835a92fb18b2ff4"
 }
