@@ -85,3 +85,10 @@
 
 ## سجل الحالة
 لم يتم إصلاح المخاطر المفتوحة في هذا الملف. لا تشغّل كامل queue أو schedule لمجرد وجودهما. عند الإصلاح أضف commit ودليل الاختبار وحالة النشر والتراجع إلى CHANGELOG، وحدّث حالة المعرف هنا دون حذف تاريخ الملاحظة. لا أذونات إضافية أو تكاليف أُقرت لمجرد كتابة هذه الوثائق.
+
+## هـ. تدقيق T5 — T5-20261129T015000Z-manual
+خط الأساس d166a513988abce8b705de057665f63a3fe04e70؛ إثبات ثابت لا اختبارات تشغيلية. IDs الأصلية محفوظة لتجنب التكرار.
+- T3-F001 [متوسطة، مفتوحة، دليل مصدر]: [seo.blade.php:15](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/resources/views/seo.blade.php#L15) يستخدم عنوان الصفحة لنوع twitter:card. يوصى بقيمة نوع صالحة واختبار معاينة؛ المالك T3. لا إصلاح.
+- T3-F002 [مشروطة، مفتوحة]: [page-header.blade.php:57–66](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/resources/views/components/page-header.blade.php#L57-L66) استعمال classList دون تحقق ظاهر من نتيجة البحث عن العنصر في هذا المقطع. تحقق من المستهلكين وحالة العنصر الغائب؛ المالك T3. لا عطل تشغيل مثبت.
+- T1-F001 [تشغيل، مفتوحة]: [Dockerfile:9](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/Dockerfile#L9) healthz ثابت ولا يثبت صحة DB. يرتبط A06؛ يوصى بفصل readiness عن liveness واختبار معزول. المالك T1.
+- T1-F002 مرتبط بـ D07/D09؛ لا ينشأ ID مركزي مكرر قبل مراجعة المصدر. ملاحظتا T4-F-001/002 قيد المراجعة المستقلة؛ لا اعتماد لنتيجة أمنية غير متحققة.

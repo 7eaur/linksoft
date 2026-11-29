@@ -2,35 +2,37 @@
   "schema_version": 1,
   "task_id": "T5",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
-  "status": "RUNNING",
+  "status": "PARTIAL",
   "run_id": "T5-20261129T015000Z-manual",
-  "lease_until_utc": "2026-11-29T02:50:00Z",
-  "heartbeat_utc": "2026-11-29T01:50:00Z",
-  "last_saved_utc": "2026-11-29T01:50:00Z",
-  "last_completed_item_id": null,
-  "next_item_id": "T5-COVERAGE-T1-T4",
+  "lease_until_utc": null,
+  "heartbeat_utc": "2026-11-29T01:53:05Z",
+  "last_saved_utc": "2026-11-29T01:53:05Z",
+  "last_completed_item_id": "T5-AUDIT-API-COUNT",
+  "next_item_id": "T5-AUDIT-API-ROWS",
   "cursor": {
-    "source_path": null,
-    "line_start": null,
+    "source_path": "project/project/routes/api.php",
+    "line_start": 33,
     "line_end": null,
-    "symbol": null,
+    "symbol": "per-line manifest reconciliation",
     "subtree": null
   },
   "counts": {
     "expected": null,
-    "verified": 0,
+    "verified": 2,
     "excluded_with_reason": 0,
-    "partial": 0,
+    "partial": 4,
     "blocked": 0,
-    "pending": null,
+    "pending": 2,
     "unknown": null
   },
-  "blockers": [],
+  "blockers": [
+    "T1–T4 غير مكتملة؛ المقامات العامة مجهولة؛ لا بيئة اختبار تشغيلية مثبتة"
+  ],
   "dependencies": [
     "T1",
     "T2",
     "T3",
     "T4"
   ],
-  "previous_verified_doc_commit": "5fabc1945143f8bafb2191d5c06aba87a52f19b1"
+  "previous_verified_doc_commit": "cb0d0f36c1ebfb01d9ba5abeaeeb7906659dbeee"
 }
