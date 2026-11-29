@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
-  "updated_utc": "2026-11-29T21:38:01.245Z",
+  "updated_utc": "2026-11-29T21:39:17.857Z",
   "prerequisites": {
     "T1": [],
     "T2": [
@@ -48,11 +48,13 @@
           ]
         },
         "T5": {
-          "status": "PENDING",
-          "evidence": []
+          "status": "HANDED_OFF",
+          "evidence": [
+            "docs/14-audit/CARDS-STOCK-01.md"
+          ]
         }
       },
-      "review": "PENDING",
+      "review": "ACCEPTED_SCOPE",
       "scope": "مسارا قائمة أكواد خدمة البطاقة والبحث في الإدارة"
     },
     {

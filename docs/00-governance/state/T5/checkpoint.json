@@ -2,12 +2,12 @@
   "schema_version": 1,
   "task_id": "T5",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
-  "status": "RUNNING",
+  "status": "PARTIAL",
   "run_id": "T5-20261129T213810Z-pilot",
-  "lease_until_utc": "2026-11-29T22:38:10.407Z",
-  "heartbeat_utc": "2026-11-29T21:38:10.407Z",
-  "last_saved_utc": "2026-11-29T01:53:05Z",
-  "last_completed_item_id": "T5-AUDIT-API-COUNT",
+  "lease_until_utc": null,
+  "heartbeat_utc": "2026-11-29T21:39:17.857Z",
+  "last_saved_utc": "2026-11-29T21:39:17.857Z",
+  "last_completed_item_id": "T5-AUDIT-CARDS-STOCK-01",
   "next_item_id": "T5-AUDIT-API-ROWS",
   "cursor": {
     "source_path": "project/project/routes/api.php",
@@ -18,7 +18,7 @@
   },
   "counts": {
     "expected": null,
-    "verified": 2,
+    "verified": 3,
     "excluded_with_reason": 0,
     "partial": 4,
     "blocked": 0,
@@ -34,5 +34,5 @@
     "T3",
     "T4"
   ],
-  "previous_verified_doc_commit": "cb0d0f36c1ebfb01d9ba5abeaeeb7906659dbeee"
+  "previous_verified_doc_commit": "9d741357777ab0b2b60eec2e85a4dcbac05c397c"
 }
