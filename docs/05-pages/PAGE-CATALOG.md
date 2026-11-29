@@ -9,3 +9,6 @@
 
 ## دفعة 01 — PARTIAL
 [نجاح وفشل الدفع والحظر وغياب المحتوى](../06-components/frontend/root-views-batch-01.md)؛ عقود المسارات معلقة.
+
+## دفعة 02 — PARTIAL
+[مصادقة الإدارة](admin-auth-batch-02.md): login/change/confirm/email/reset، الحقول والأحداث وعقود المسارات.

@@ -9,3 +9,6 @@
 
 ## دفعة 01 — PARTIAL
 [القوالب المشتركة والأغلفة](root-views-batch-01.md): seo/plugins/locale-styles ومستهلكوها المثبتون جزئيًا.
+
+## دفعة 02 — PARTIAL
+[غلاف مصادقة الإدارة](../../05-pages/admin-auth-batch-02.md): login/email/reset مستهلكون مثبتون؛ locale وtoggle وtheme.

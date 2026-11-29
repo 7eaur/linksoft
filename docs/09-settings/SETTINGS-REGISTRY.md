@@ -9,3 +9,6 @@
 
 ## دفعة 01 — PARTIAL
 [مستهلكو basicControl](../06-components/frontend/root-views-batch-01.md): site_title, favicon_driver, favicon, primary_color, light_primary_color, dark_primary_color, analytic_status, measurement_id, tawk_status, tawk_id, fb_messenger_status, fb_app_id, fb_page_id, sender_email, contact_number, theme. التخزين والتحقق وقابلية التعديل معلقة.
+
+## دفعة 02 — PARTIAL
+T3-SET-AUTH-GOOGLE: google_recaptcha + google_recaptcha_admin_login + GOOGLE_RECAPTCHA_SITE_KEY (اسم فقط)؛ T3-SET-AUTH-MANUAL: manual_recaptcha + manual_recaptcha_admin_login؛ T3-SET-AUTH-DEMO: config demo.IS_DEMO؛ T3-SET-AUTH-PREFIX: basicControl.admin_prefix fallback admin. [المستهلكون والشروط](../05-pages/admin-auth-batch-02.md). مصدر تعديل اللوحة والتخزين والـcache غير محسوم.

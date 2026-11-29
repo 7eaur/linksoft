@@ -2,15 +2,15 @@
   "schema_version": 1,
   "task_id": "T3",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
-  "status": "RUNNING",
+  "status": "PARTIAL",
   "run_id": "T3-20261129T022642Z",
-  "lease_until_utc": "2026-11-29T03:26:42Z",
+  "lease_until_utc": null,
   "heartbeat_utc": "2026-11-29T02:26:42Z",
-  "last_saved_utc": "2026-11-29T01:20:17Z",
+  "last_saved_utc": "2026-11-29T02:26:42Z",
   "last_completed_item_id": null,
-  "next_item_id": "T3-VIEW:admin/auth/login.blade.php",
+  "next_item_id": "T3-VIEW:admin/blog_category/create.blade.php",
   "cursor": {
-    "source_path": "project/project/resources/views/admin/auth/login.blade.php",
+    "source_path": "project/project/resources/views/admin/blog_category/create.blade.php",
     "line_start": 1,
     "line_end": null,
     "symbol": null,
@@ -20,9 +20,9 @@
     "expected": 433,
     "verified": 0,
     "excluded_with_reason": 0,
-    "partial": 14,
+    "partial": 20,
     "blocked": 0,
-    "pending": 419,
+    "pending": 413,
     "unknown": null
   },
   "blockers": [
@@ -32,5 +32,5 @@
   "dependencies": [
     "T1"
   ],
-  "previous_verified_doc_commit": "291fa96f0f6e5e27d8ef1297d7f311091eb03e18"
+  "previous_verified_doc_commit": "8ccf5503f284eea00d76e73dd395eebafe22b164"
 }

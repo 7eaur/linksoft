@@ -9,3 +9,6 @@
 
 ## دفعة 01 — PARTIAL
 [الأدلة](../../06-components/frontend/root-views-batch-01.md): locale-switch يرسل route(language,target)؛ page-header يبدل statsSection ويحفظ statsVisible محليًا؛ صفحات الدفع تعرض النتيجة ولا تنفذ الدفع.
+
+## دفعة 02 — PARTIAL
+T3-S-AUTH-01: guest → login → validation/guard → dashboard أو error. T3-S-AUTH-02: طلب الاستعادة → broker/mail → flash؛ T3-S-AUTH-03: token/email → reset → validation → login. [الأدلة والحالات](../../05-pages/admin-auth-batch-02.md).
