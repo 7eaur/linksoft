@@ -2,30 +2,30 @@
   "schema_version": 1,
   "task_id": "T1",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
-  "status": "RUNNING",
+  "status": "PARTIAL",
   "run_id": "T1-20261129T070000Z",
-  "lease_until_utc": "2026-11-29T08:00:00Z",
+  "lease_until_utc": null,
   "heartbeat_utc": "2026-11-29T07:00:00Z",
-  "last_saved_utc": "2026-11-29T00:59:00Z",
-  "last_completed_item_id": null,
-  "next_item_id": "TREE:.github",
+  "last_saved_utc": "2026-11-29T07:00:00Z",
+  "last_completed_item_id": "FILE:.github/workflows/import-release.yml",
+  "next_item_id": "TREE:docs",
   "cursor": {
-    "source_path": ".github",
+    "source_path": "docs",
     "line_start": null,
     "line_end": null,
     "symbol": null,
-    "subtree": "05e2f5f20e248e9baa7b2411c71959a01f74044d"
+    "subtree": "c582bfc11eff2fdc1cfb5805373b1999bc4893b1"
   },
   "counts": {
     "expected": null,
-    "verified": 0,
+    "verified": 2,
     "excluded_with_reason": 0,
     "partial": 6,
     "blocked": 0,
-    "pending": 4,
+    "pending": 3,
     "unknown": null
   },
   "blockers": [],
   "dependencies": [],
-  "previous_verified_doc_commit": "1729fb08b1fa7d46233ac297828f7b9e64390737"
+  "previous_verified_doc_commit": "d627b42ceb02949f00212c76e991f613455b3cdd"
 }
