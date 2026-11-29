@@ -24,6 +24,30 @@ use Facades\App\Services\SMS\BaseSmsService;
 
 trait Notify
 {
+    protected function renderNotificationText(?string $text, array $params): string
+    {
+        $replacements = [];
+        foreach ($params as $key => $value) {
+            $replacements['[[' . $key . ']]'] = (string) $value;
+            $replacements['{{' . $key . '}}'] = (string) $value;
+        }
+
+        return strtr($text ?? '', $replacements);
+    }
+
+    private function localizedEmailLayout(?string $html, ?NotificationTemplate $template): string
+    {
+        if ($template?->lang_code !== 'ar') {
+            return $html ?? '';
+        }
+
+        return strtr($html ?? '', [
+            'Hello [[name]],' => 'مرحبًا [[name]]،',
+            'Sincerely, Team&nbsp; Bug Finder' => 'مع التحية، فريق المتجر',
+            '2024 ©  All Right Reserved' => '© 2024 جميع الحقوق محفوظة',
+        ]);
+    }
+
     public function sendMailSms($user, $templateKey, $params = [], $subject = null, $requestMessage = null)
     {
 
@@ -49,12 +73,8 @@ trait Notify
                 return false;
             }
 
-            $email_body = $basic->email_description;
-
-            $templateObj = NotificationTemplate::where('template_key', $templateKey)->where('language_id', $user->language_id)->where('notify_for', 0)->first();
-            if (!$templateObj) {
-                $templateObj = NotificationTemplate::where('template_key', $templateKey)->where('notify_for', 0)->first();
-            }
+            $templateObj = NotificationTemplate::forRecipient($templateKey, 0, $user->language_id);
+            $email_body = $this->localizedEmailLayout($basic->email_description, $templateObj);
 
             $message = str_replace("[[name]]", $user->username, $email_body);
 
@@ -66,9 +86,7 @@ trait Notify
                     if (empty($message)) {
                         $message = $email_body;
                     }
-                    foreach ($params as $code => $value) {
-                        $message = str_replace('[[' . $code . ']]', $value, $message);
-                    }
+                    $message = $this->renderNotificationText($message, $params);
                 } else {
                     $message = str_replace("[[message]]", $requestMessage, $message);
                 }
@@ -77,7 +95,7 @@ trait Notify
             $subject = ($subject == null) ? $templateObj->subject : $subject;
             $email_from = $basic->sender_email;
 
-            Mail::to($user)->queue((new SendMail($email_from, $subject, $message))->locale($templateObj->lang_code ?: config('app.fallback_locale')));
+            Mail::to($user)->queue((new SendMail($email_from, $subject, $message))->locale($templateObj?->lang_code ?: config('app.fallback_locale')));
         } catch (\Exception $exception) {
             return true;
         }
@@ -103,10 +121,7 @@ trait Notify
 
         $smsControl = ManualSmsConfig::firstOrCreate();
 
-        $templateObj = NotificationTemplate::where('template_key', $templateKey)->where('language_id', $user->language_id)->where('notify_for', 0)->first();
-        if (!$templateObj) {
-            $templateObj = NotificationTemplate::where('template_key', $templateKey)->where('notify_for', 0)->first();
-        }
+        $templateObj = NotificationTemplate::forRecipient($templateKey, 0, $user->language_id);
         if (!$templateObj) {
             return 0;
         }
@@ -120,9 +135,7 @@ trait Notify
         } else {
             if ($templateObj) {
                 $template = $templateObj->sms;
-                foreach ($params as $code => $value) {
-                    $template = str_replace('[[' . $code . ']]', $value, $template);
-                }
+                $template = $this->renderNotificationText($template, $params);
             } else {
                 $template = $requestMessage;
             }
@@ -174,11 +187,8 @@ trait Notify
             return false;
         }
 
-        $email_body = $basic->email_description;
-        $templateObj = NotificationTemplate::where('template_key', $templateKey)->where('language_id', $user->language_id)->first();
-        if (!$templateObj) {
-            $templateObj = NotificationTemplate::where('template_key', $templateKey)->first();
-        }
+        $templateObj = NotificationTemplate::forRecipient($templateKey, 0, $user->language_id);
+        $email_body = $this->localizedEmailLayout($basic->email_description, $templateObj);
 
         if (!$templateObj) {
             return 0;
@@ -198,9 +208,7 @@ trait Notify
                 if (empty($message)) {
                     $message = $email_body;
                 }
-                foreach ($params as $code => $value) {
-                    $message = str_replace('[[' . $code . ']]', $value, $message);
-                }
+                $message = $this->renderNotificationText($message, $params);
             } else {
                 $message = str_replace("[[message]]", $requestMessage, $message);
             }
@@ -209,7 +217,7 @@ trait Notify
         $subject = ($subject == null) ? $templateObj->subject : $subject;
         $email_from = ($templateObj) ? $templateObj->email_from : $basic->sender_email;
 
-        Mail::to($user)->send((new SendMail($email_from, $subject, $message))->locale($templateObj->lang_code ?: config('app.fallback_locale')));
+        Mail::to($user)->send((new SendMail($email_from, $subject, $message))->locale($templateObj?->lang_code ?: config('app.fallback_locale')));
     }
 
     public function verifyToSms($user, $templateKey, $params = [], $requestMessage = null)
@@ -221,10 +229,7 @@ trait Notify
         }
 
         $smsControl = ManualSmsConfig::firstOrCreate(['id' => 1]);
-        $templateObj = NotificationTemplate::where('template_key', $templateKey)->where('language_id', $user->language_id)->where('notify_for', 0)->first();
-        if (!$templateObj) {
-            $templateObj = NotificationTemplate::where('template_key', $templateKey)->where('notify_for', 0)->first();
-        }
+        $templateObj = NotificationTemplate::forRecipient($templateKey, 0, $user->language_id);
 
 
         if (!$templateObj || $templateObj->status['sms'] == 0) {
@@ -237,9 +242,7 @@ trait Notify
         } else {
             if ($templateObj) {
                 $template = $templateObj->sms;
-                foreach ($params as $code => $value) {
-                    $template = str_replace('[[' . $code . ']]', $value, $template);
-                }
+                $template = $this->renderNotificationText($template, $params);
             } else {
                 $template = $requestMessage;
             }
@@ -308,28 +311,12 @@ trait Notify
 
 
 
-            $templateObj = NotificationTemplate::where('template_key', $templateKey)->where('language_id', $user->language_id)->first();
-            if ($templateObj && !$templateObj->status['push']) {
+            $templateObj = NotificationTemplate::forRecipient($templateKey, 0, $user->language_id);
+            if (!$templateObj || !$templateObj->status['push']) {
                 return false;
             }
 
-
-            if (!$templateObj) {
-                $templateObj = NotificationTemplate::where('template_key', $templateKey)->first();
-                if ($templateObj && !$templateObj->status['push']) {
-                    return false;
-                }
-            }
-
-
-
-            $template = '';
-            if ($templateObj) {
-                $template = $templateObj->push;
-                foreach ($params as $code => $value) {
-                    $template = str_replace('[[' . $code . ']]', $value, $template);
-                }
-            }
+            $template = $this->renderNotificationText($templateObj->push, $params);
             $users = FireBaseToken::where('tokenable_id', $user->id)->latest()->get();
 
 
@@ -402,24 +389,13 @@ trait Notify
                 return false;
             }
 
-            $templateObj = NotificationTemplate::where('template_key', $templateKey)
-                ->where('language_id', $user->language_id)->where('notify_for', 0)
-                ->first();
+            $templateObj = NotificationTemplate::forRecipient($templateKey, 0, $user->language_id);
 
-            if (!$templateObj) {
-                $templateObj = NotificationTemplate::where('template_key', $templateKey)->where('notify_for', 0)->first();
-                if (!$templateObj || !$templateObj->status['in_app']) {
-                    return false;
-                }
+            if (!$templateObj || !$templateObj->status['in_app']) {
+                return false;
             }
 
-            if ($templateObj) {
-                $template = $templateObj->in_app;
-                foreach ($params as $code => $value) {
-                    $template = str_replace('[[' . $code . ']]', $value, $template);
-                }
-                $action['text'] = $template;
-            }
+            $action['text'] = $this->renderNotificationText($templateObj->in_app, $params);
 
             $inAppNotification = new InAppNotification();
             $inAppNotification->description = $action;
@@ -445,7 +421,7 @@ trait Notify
                 return false;
             }
 
-            $templateObj = NotificationTemplate::where('template_key', $templateKey)->where('notify_for', 1)->first();
+            $templateObj = NotificationTemplate::forRecipient($templateKey, 1);
             if ($templateObj && !$templateObj->status['push']) {
                 return false;
             }
@@ -457,9 +433,7 @@ trait Notify
             $template = '';
             if ($templateObj) {
                 $template = $templateObj->push;
-                foreach ($params as $code => $value) {
-                    $template = str_replace('[[' . $code . ']]', $value, $template);
-                }
+                $template = $this->renderNotificationText($template, $params);
             }
             $admins = FireBaseToken::where('tokenable_type', Admin::class)->get();
 
@@ -521,7 +495,7 @@ trait Notify
                 return false;
             }
 
-            $templateObj = NotificationTemplate::where('template_key', $templateKey)->where('notify_for', 1)->first();
+            $templateObj = NotificationTemplate::forRecipient($templateKey, 1);
 
             if (!$templateObj){
                 return false;
@@ -532,9 +506,7 @@ trait Notify
 
             if ($templateObj) {
                 $template = $templateObj->in_app;
-                foreach ($params as $code => $value) {
-                    $template = str_replace('[[' . $code . ']]', $value, $template);
-                }
+                $template = $this->renderNotificationText($template, $params);
                 $action['text'] = $template;
             }
 
@@ -559,12 +531,8 @@ trait Notify
             return false;
         }
 
-        $email_body = $basic->email_description;
-        $templateObj = NotificationTemplate::where('template_key', $templateKey)->where('notify_for', 1)->first();
-        if (!$templateObj) {
-            $templateObj = NotificationTemplate::where('template_key', $templateKey)->where('notify_for', 1)->first();
-        }
-
+        $templateObj = NotificationTemplate::forRecipient($templateKey, 1);
+        $email_body = $this->localizedEmailLayout($basic->email_description, $templateObj);
         if (!$templateObj){
             return false;
         }
@@ -579,9 +547,7 @@ trait Notify
             if (empty($message)) {
                 $message = $email_body;
             }
-            foreach ($params as $code => $value) {
-                $message = str_replace('[[' . $code . ']]', $value, $message);
-            }
+            $message = $this->renderNotificationText($message, $params);
         } else {
             $message = str_replace("[[message]]", $requestMessage, $message);
         }
@@ -590,8 +556,8 @@ trait Notify
         $email_from = $basic->sender_email;
         $admins = Admin::all();
         foreach ($admins as $admin) {
-            $message = str_replace("[[name]]", $admin->username, $message);
-            Mail::to($admin)->queue((new SendMail($email_from, $subject, $message))->locale($templateObj->lang_code ?: config('app.fallback_locale')));
+            $recipientMessage = str_replace("[[name]]", $admin->username, $message);
+            Mail::to($admin)->queue((new SendMail($email_from, $subject, $recipientMessage))->locale($templateObj?->lang_code ?: config('app.fallback_locale')));
         }
     }
     public function sendRealTimeMessageThrowFirebase($user, $message, $chatUId): void

@@ -66,4 +66,12 @@ return [
     'Get purchases instantly! Our system ensures your in-game  currency or digital products are just a click away.' => 'احصل فورًا على عملات الألعاب والمنتجات الرقمية التي تدعم التسليم الفوري.',
     'More currently trending offers' => 'مزيد من العروض الرائجة',
     'Popular Top Up' => 'أشهر منتجات شحن الألعاب',
+    'About GameShop' => 'نبذة عن المتجر',
+    'Neque convallis a cras semper auctor. Libero id faucibus nisl tincidunt egetnvallis.' => 'راسلنا إذا احتجت إلى مساعدة في اختيار خدمة أو متابعة طلب.',
+    'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quia blanditiis consequuntur rem, sit itaque impedit. Lorem ipsum dolor sit amet consectetur  adipisicing elit. Quam consequatur Lorem ipsum dolor sit, amet consectetur  adipisicing elit. Sequi, perferendis?' => 'أرسل سؤالك أو تفاصيل طلبك، وسيساعدك فريق الدعم.',
+    'GEMOT is my go-to platform for game top-ups and gift cards. Their service is always quick, and the  process is hassle-free. Highly recommended!' => 'أستخدم GEMOT لشحن الألعاب وشراء بطاقات الهدايا. الخدمة سريعة والخطوات سهلة. أوصي بتجربتها.',
+    "When I bought Gamers Arena, that time I already have a big number of my own customers and followers on social media. When I just launched my first-ever digital gaming online market I can't express the feeling that every customer loved my site and my sale wasn’t this high ever before." => 'عندما اشتريت Gamers Arena، كان لدي بالفعل عملاء ومتابعون على منصات التواصل. بعد إطلاق أول متجر رقمي لي للألعاب، أعجب العملاء بالموقع ووصلت مبيعاتي إلى مستوى لم أحققه من قبل.',
+    'Gamers Arena is a paradise for gamers! I discovered amazing tips, connected with fellow gamers, and leveled up my skills like never before!' => 'وجدت في Gamers Arena نصائح مفيدة، وتواصلت مع لاعبين آخرين، وطوّرت مهاراتي في اللعب.',
+    "Thanks to Gamers Arena, I found my perfect gaming community. The tournaments and discussions here are next-level. Truly a gamer's haven!" => 'ساعدني Gamers Arena في العثور على مجتمع ألعاب يناسبني. أعجبتني البطولات والنقاشات فيه.',
+    'From the latest game reviews to strategies, Gamers Arena has it all. It’s my go-to hub for everything gaming!' => 'أعود إلى Gamers Arena للاطلاع على مراجعات الألعاب الحديثة والتعرّف على استراتيجيات اللعب.',
 ];

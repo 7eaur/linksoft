@@ -10,18 +10,18 @@ class ArabicDemoContentSeeder extends Seeder
 {
     private const SECTIONS = [
         'app_page', 'authentication', 'blog', 'card', 'contact', 'footer', 'promotion', 'topup',
-        'dark_blog', 'dark_buy_game_id', 'dark_campaign', 'dark_contact', 'dark_exclusive_card',
+        'dark_about', 'dark_blog', 'dark_buy_game_id', 'dark_campaign', 'dark_contact', 'dark_exclusive_card',
         'dark_hero', 'dark_testimonial', 'dark_top_up', 'dark_why_chose_us',
-        'light_blog', 'light_brand', 'light_buy_game_id', 'light_campaign', 'light_contact',
+        'light_about', 'light_blog', 'light_brand', 'light_buy_game_id', 'light_campaign', 'light_contact',
         'light_exclusive_card', 'light_hero', 'light_testimonial', 'light_top_up',
         'light_trending_item', 'light_why_chose_us',
     ];
 
     private const TEXT_FIELDS = [
-        'title', 'sub_title', 'heading', 'sub_heading', 'form_title', 'contact_heading',
+        'title', 'sub_title', 'heading', 'sub_heading', 'form_title', 'form_sub_title', 'contact_heading',
         'contact_sub_heading', 'message_heading', 'description', 'trend_title', 'trend_sub_title',
         'button', 'button_name', 'kew-text', 'item', 'newsletter_text', 'newsletter_button',
-        'message', 'copyright_text_two', 'login_page_heading', 'login_page_sub_heading',
+        'message', 'review', 'copyright_text_two', 'login_page_heading', 'login_page_sub_heading',
         'register_page_heading', 'register_page_sub_heading',
     ];
 
@@ -37,6 +37,7 @@ class ArabicDemoContentSeeder extends Seeder
             }
 
             $translations = require resource_path('lang/ar/demo-content.php');
+            $richTranslations = require resource_path('lang/ar/store-rich-content.php');
             $sourceRows = DB::table('content_details')
                 ->join('contents', 'contents.id', '=', 'content_details.content_id')
                 ->where('content_details.language_id', $english->id)
@@ -56,8 +57,8 @@ class ArabicDemoContentSeeder extends Seeder
 
                 foreach (self::TEXT_FIELDS as $field) {
                     $text = $fields[$field] ?? null;
-                    if (is_string($text) && isset($translations[$text])) {
-                        $localized[$field] = $translations[$text];
+                    if (is_string($text)) {
+                        $localized[$field] = $translations[$text] ?? $richTranslations[hash('sha256', $text)] ?? $text;
                     }
                 }
 
