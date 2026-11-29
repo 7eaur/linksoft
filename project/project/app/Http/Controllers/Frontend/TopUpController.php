@@ -267,7 +267,7 @@ class TopUpController extends Controller
         $order = Order::own()->with(['orderDetails:id,order_id,parent_id'])->where('payment_status', 0)
             ->where('utr', $request->utr)->latest()->first();
 
-        if ($order->coupon_code == $request->couponCode) {
+        if ($order && $order->coupon_code == $request->couponCode) {
             return response()->json([
                 'status' => 'error',
                 'message' => 'Already Applied',
@@ -280,30 +280,15 @@ class TopUpController extends Controller
 
             if ($coupon && (!$coupon->end_date || $coupon->end_date > Carbon::now())) {
 
-                $parentIds = $order->orderDetails->pluck('parent_id')->toArray();
-                if ($order->order_for == 'topup') {
-                    if (empty(array_diff($coupon->top_up_list ?? [], $parentIds))) {
-                        return response()->json([
-                            'status' => 'error',
-                            'message' => 'You are not eligible to apply this coupon',
-                        ]);
-                    }
-                }
-
-                if ($order->order_for == 'card') {
-                    if (empty(array_diff($coupon->card_list ?? [], $parentIds))) {
-                        return response()->json([
-                            'status' => 'error',
-                            'message' => 'You are not eligible to apply this coupon',
-                        ]);
-                    }
+                if (!$coupon->appliesTo($order)) {
+                    return response()->json([
+                        'status' => 'error',
+                        'message' => 'You are not eligible to apply this coupon',
+                    ]);
                 }
 
                 if ($coupon->is_unlimited || ($coupon->used_limit > $coupon->total_use)) {
-                    $discount = $coupon->discount;
-                    if ($coupon->discount_type == 'percent') {
-                        $discount = ($order->amount * $coupon->discount) / 100;
-                    }
+                    $discount = $coupon->discountFor($order);
 
                     $order->coupon_id = $coupon->id;
                     $order->coupon_code = $coupon->code;

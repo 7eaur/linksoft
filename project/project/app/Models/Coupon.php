@@ -15,6 +15,29 @@ class Coupon extends Model
 
     protected $appends = ['check_status'];
 
+    public function appliesTo(Order $order): bool
+    {
+        $allowed = match ($order->order_for) {
+            'topup' => $this->top_up_list ?? [],
+            'card' => $this->card_list ?? [],
+            default => [],
+        };
+        $parents = $order->orderDetails->pluck('parent_id')->all();
+
+        return !empty($parents) && empty(array_diff($parents, $allowed));
+    }
+
+    public function discountFor(Order $order): float
+    {
+        // Restore the subtotal before a previous coupon when replacing it.
+        $subtotal = max(0, $order->amount + $order->discount);
+        $discount = $this->discount_type === 'percent'
+            ? $subtotal * $this->discount / 100
+            : $this->discount;
+
+        return round(min($subtotal, max(0, $discount)), 2);
+    }
+
     public function getCheckStatusAttribute()
     {
         if (!$this->status) {

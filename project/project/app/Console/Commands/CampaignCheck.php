@@ -7,7 +7,7 @@ use App\Models\CardService;
 use App\Models\TopUpService;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Cache;
 
 class CampaignCheck extends Command
 {
@@ -50,7 +50,7 @@ class CampaignCheck extends Command
                     if($service->is_offered){
                         $this->oldDataStore($service);
 
-                        if ($service->max_sell >= $service->offered_sell) {
+                        if (($service->campaign_data->max_sell ?? $service->max_sell) > $service->offered_sell) {
                             $service->price = $service->campaign_data->price ?? $service->price;
                             $service->discount = $service->campaign_data->discount ?? $service->discount;
                             $service->discount_type = $service->campaign_data->discount_type ?? $service->discount_type;
@@ -58,6 +58,7 @@ class CampaignCheck extends Command
 
                             $service->is_offered = 1;
                             $service->save();
+                            $this->forgetCardPrice($service);
                         } else {
                             $this->setActualData($service);
 
@@ -108,6 +109,14 @@ class CampaignCheck extends Command
         $service->max_sell = $service->campaign_data->max_sell ?? $service->max_sell;
 
         $service->save();
+        $this->forgetCardPrice($service);
+    }
+
+    private function forgetCardPrice($service): void
+    {
+        if ($service instanceof CardService) {
+            Cache::forget('lowPriceData_' . $service->card_id);
+        }
     }
 
     protected function oldDataStore($service): void

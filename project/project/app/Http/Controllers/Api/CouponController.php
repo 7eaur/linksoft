@@ -63,15 +63,7 @@ class CouponController extends Controller
             ));
         }
 
-        $parentIds = $order->orderDetails->pluck('parent_id')->toArray();
-
-        if ($order->order_for == 'topup' && empty(array_diff($coupon->top_up_list ?? [], $parentIds))) {
-            return response()->json($this->withErrors(
-                'You are not eligible to apply this coupon',
-            ));
-        }
-
-        if ($order->order_for == 'card' && empty(array_diff($coupon->card_list ?? [], $parentIds))) {
+        if (!$coupon->appliesTo($order)) {
             return response()->json($this->withErrors(
                 'You are not eligible to apply this coupon',
             ));
@@ -84,10 +76,7 @@ class CouponController extends Controller
 
         }
 
-        $discount = $coupon->discount;
-        if ($coupon->discount_type == 'percent') {
-            $discount = ($order->amount * $coupon->discount) / 100;
-        }
+        $discount = $coupon->discountFor($order);
 
         $order->coupon_id = $coupon->id;
         $order->coupon_code = $coupon->code;

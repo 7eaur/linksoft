@@ -58,6 +58,7 @@ class UpdateCardDemoSeeder extends Seeder
         });
 
         Cache::forget('ConfigureSetting');
+        Cache::forget('currency');
         Cache::forget('cat_data');
         foreach (Language::pluck('short_name') as $language) {
             Cache::forget('manage_content_' . $language);
