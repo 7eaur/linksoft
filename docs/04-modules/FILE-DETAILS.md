@@ -6,3 +6,4 @@
 - T2-FILE-TopUpService — project/project/app/Models/TopUpService.php — 76 سطرًا — [التفاصيل](models/topup-service.md)
 - T2-FILE-Card — project/project/app/Models/Card.php — 97 سطرًا — [التفاصيل](models/card.md)
 حصر الاستدعاءات العكسية غير مكتمل.
+- T2-FILE-CardService — project/project/app/Models/CardService.php — 80 سطرًا — [التفاصيل](models/card-service.md) — PARTIAL
