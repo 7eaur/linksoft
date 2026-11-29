@@ -2,10 +2,10 @@
   "schema_version": 1,
   "task_id": "T2",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
-  "status": "PARTIAL",
-  "run_id": "T2-20261129T041329Z",
-  "lease_until_utc": null,
-  "heartbeat_utc": "2026-11-29T04:13:29Z",
+  "status": "RUNNING",
+  "run_id": "T2-20261129T051135Z",
+  "lease_until_utc": "2026-11-29T06:11:35Z",
+  "heartbeat_utc": "2026-11-29T05:11:35Z",
   "last_saved_utc": "2026-11-29T04:13:29Z",
   "last_completed_item_id": null,
   "next_item_id": null,
@@ -13,7 +13,7 @@
     "source_path": "project/project/app/Models/Card.php",
     "line_start": 1,
     "line_end": null,
-    "symbol": "Card (تحقق من المسار)",
+    "symbol": "Card",
     "subtree": "app/Models"
   },
   "counts": {
@@ -29,5 +29,5 @@
   "dependencies": [
     "T1"
   ],
-  "previous_verified_doc_commit": "e81d3aeae43819a837a5948985ae45a71450f872"
+  "previous_verified_doc_commit": "b6dba45312eb3e81486560bc770808e681662668"
 }
