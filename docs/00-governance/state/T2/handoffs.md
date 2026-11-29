@@ -3,4 +3,5 @@
 - T2-HO-002 → T1: اربط قيود category_id وtop_up_id وحقول status بالمخطط الفعلي.
 - T2-HO-003 → T5: راجع اكتمال المستهلكين لاحقًا؛ لا تقبل السجلين كتحليل كامل للوحدة.
 - T2-HO-004 → T4: اربط TopUpService image_path وold_data/campaign_data بعقود API الفعلية؛ saved hook مع UpdateChildCountJob. لا تفترض تسلسلًا حيًا.
-- T5-G002: تقدم جزئي بثلاثة ملفات، لا إغلاق. T5-G005: مؤجل إلى دفعة handlers المعنية؛ لا يمنع دراسة النماذج.
+- T5-G002: تقدم جزئي بأربعة ملفات، لا إغلاق. T5-G005: مؤجل إلى دفعة handlers المعنية؛ لا يمنع دراسة النماذج.
+- T2-HO-005 → T4/T3: تحقق من مستهلكي Card preview_image/card_detail_route وactiveCodeCount، ومن سياسة عرض نفاد المخزون. T1: قيود category_id وcard_id وsoft deletes.

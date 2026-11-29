@@ -1,8 +1,4 @@
 # سيناريوهات الأعمال والمنتجات والطلبات والمخزون والمحفظة وكل حالات الفشل
-
-المالك: T2 | المصدر: d166a513988abce8b705de057665f63a3fe04e70 | الحالة: PREPARED — لا نتائج فحص حتى الآن.
-
-حقول السجل الإلزامية (بالإضافة لترويسة TEMPLATES): `scenario_id,actor,steps,inputs,outputs,db,state,exceptions`.
-
-## السجلات الموثقة
-لا توجد سجلات بعد. أضف سجلات ثابتة المعرف مرتبطة بالمصدر وأرقام الأسطر والأدلة؛ استخدم ملفات تفصيلية عند طول السجل واربطها هنا. لا تستبدل معلومات أخرى أو تعتبر هذا القالب نتيجة.
+المالك T2 | d166a513988abce8b705de057665f63a3fe04e70 | 2026-11-29T05:11:35Z | PARTIAL
+## T2-SCN-CARD-SAVE
+الممثل: مستدعي حفظ نموذج Eloquent (الدور وHTTP غير محصورين). المدخل model.name/category_id؛ شرط وجود name لتوليد slug. saving → حفظ → saved → refresh عند غياب category_id → dispatch job → عد البطاقات status=1 ذات activeServices → تحديث Category.active_children. المخرج أثر قاعدة البيانات لا استجابة HTTP مثبتة. حالات فشل العلاقة/queue/transaction قيد الفحص. [الأدلة والاختبارات](../../04-modules/models/card.md). NOT TESTED.

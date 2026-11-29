@@ -2,3 +2,4 @@ item_id,type,source_sha,source_path,symbol_or_range,owner,status,doc_path,eviden
 T2-FILE-Category,file,d166a513988abce8b705de057665f63a3fe04e70,project/project/app/Models/Category.php,Category,T2,PARTIAL,docs/04-modules/models/catalog-category-topup.md,L1-L59,,2026-11-29T03:10:13Z,
 T2-FILE-TopUp,file,d166a513988abce8b705de057665f63a3fe04e70,project/project/app/Models/TopUp.php,TopUp,T2,PARTIAL,docs/04-modules/models/catalog-category-topup.md,L1-L81,,2026-11-29T03:10:13Z,
 T2-FILE-TopUpService,file,d166a513988abce8b705de057665f63a3fe04e70,project/project/app/Models/TopUpService.php,TopUpService,T2,PARTIAL,docs/04-modules/models/topup-service.md,L1-L76,,2026-11-29T04:13:29Z,
+T2-FILE-Card,file,d166a513988abce8b705de057665f63a3fe04e70,project/project/app/Models/Card.php,Card,T2,PARTIAL,docs/04-modules/models/card.md,L1-L97,,2026-11-29T05:11:35Z,
