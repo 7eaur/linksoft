@@ -15,9 +15,9 @@
 | T4-API-L43 | POST | /api/update-pass | AuthController::updatePass | public  | PARTIAL (route only) |
 | T4-API-L45 | POST | /api/generate/authorization-token | AuthController::generateBearer | public  | PARTIAL (route only) |
 | T4-API-L49 | GET | /api/language/{id?} | HomeController::language | public  | PARTIAL (route only) |
-| T4-API-L50 | GET | /api/app/config | HomeController::appConfig | public  | PARTIAL (route only) |
-| T4-API-L51 | GET | /api/get/gateways | HomeController::getGateways | public  | PARTIAL (route only) |
-| T4-API-L52 | GET | /api/campaign | HomeController::campaign | public  | PARTIAL (route only) |
+| T4-API-L50 | GET | /api/app/config | HomeController::appConfig | public  | PARTIAL ([handler reviewed](contracts/HOME.md)) |
+| T4-API-L51 | GET | /api/get/gateways | HomeController::getGateways | public  | PARTIAL ([handler reviewed](contracts/HOME.md)) |
+| T4-API-L52 | GET | /api/campaign | HomeController::campaign | public  | PARTIAL ([handler reviewed](contracts/HOME.md)) |
 | T4-API-L58 | POST | /api/twoFA-Verify | VerificationController::twoFAverify | Sanctum  | VERIFIED-SOURCE (handler) |
 | T4-API-L59 | POST | /api/mail-verify | VerificationController::mailVerify | Sanctum  | VERIFIED-SOURCE (handler) |
 | T4-API-L60 | POST | /api/sms-verify | VerificationController::smsVerify | Sanctum  | VERIFIED-SOURCE (handler) |
@@ -121,3 +121,5 @@
 
 ## عقود Home — دفعة ثالثة
 [HOME.md](contracts/HOME.md#t4-api-l49--language) — T4-API-L49: قائمة اللغات وكتالوج الترجمة، عقد المدخلات والمخرجات والتبعيات. PARTIAL حتى ربط المستهلك والاختبارات.
+
+[HOME.md](contracts/HOME.md) — T4-API-L50/L51/L52: إعدادات التطبيق وكتالوج بوابات الدفع والحملات؛ عقود مصدرية جزئية، لا اعتماد للعميل أو الاختبارات.

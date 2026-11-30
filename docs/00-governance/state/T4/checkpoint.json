@@ -2,18 +2,18 @@
   "schema_version": 1,
   "task_id": "T4",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
-  "status": "RUNNING",
+  "status": "PARTIAL",
   "run_id": "T4-20261130T014342Z-home",
-  "lease_until_utc": "2026-11-30T02:43:42.136Z",
-  "heartbeat_utc": "2026-11-30T01:43:42.136Z",
-  "last_saved_utc": "2026-11-29T21:38:01.245Z",
-  "last_completed_item_id": "T4-ADMIN-PORT-CODE-L126",
-  "next_item_id": "T4-API-L50",
+  "lease_until_utc": null,
+  "heartbeat_utc": "2026-11-30T01:46:57.153Z",
+  "last_saved_utc": "2026-11-30T01:46:57.153Z",
+  "last_completed_item_id": "T4-API-L52",
+  "next_item_id": "T4-API-L76",
   "cursor": {
     "source_path": "project/project/app/Http/Controllers/Api/HomeController.php",
-    "line_start": 53,
-    "line_end": 72,
-    "symbol": "appConfig",
+    "line_start": 425,
+    "line_end": 439,
+    "symbol": "pusherConfig",
     "subtree": null
   },
   "counts": {
@@ -31,5 +31,5 @@
   "dependencies": [
     "T1"
   ],
-  "previous_verified_doc_commit": "e1cc45dc78c61347f50e957cea60f5133630a066"
+  "previous_verified_doc_commit": "788b3409025daffdc8e887c56e15dc393b325ba7"
 }
