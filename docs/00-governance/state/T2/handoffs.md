@@ -7,3 +7,5 @@
 - T2-HO-005 → T4/T3: تحقق من مستهلكي Card preview_image/card_detail_route وactiveCodeCount، ومن سياسة عرض نفاد المخزون. T1: قيود category_id وcard_id وsoft deletes.
 - T2-HO-006 → T1/T4: تحقق من card_services/card_id وcodeable/status والقيود، ومن serialization image_path/old_data/campaign_data ومستهلكي API. T5: اختبار اتساق التقريب بعد حصر checkout.
 T2-HO-007 → T4/T5/T1: تحقق من صلاحيات bulk وdemo وCSRF وunique والمخطط النهائي وتوافق CSV؛ [الدليل](../../../04-modules/controllers/card-service-code-lifecycle.md). مفتوح.
+
+- تحديث T2-HO-007 (T2-20261130T033935Z-manual): T4/T5 راجعوا عقد CSV وتقرير الأخطاء والمعاملات بمراعاة [إعدادات vendor ومستهلكي Sample](../../../06-components/backend/card-code-csv-dependencies.md)، اختبار round-trip والعدد بعد تغيير الحالة. يبقى T2 مسؤولًا عن استكمال reverse refs؛ لا إغلاق للفجوات أو اعتماد runtime.

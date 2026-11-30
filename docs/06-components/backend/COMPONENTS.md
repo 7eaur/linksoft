@@ -7,3 +7,5 @@ T2-COMP-CARD-ACTIVE — Card::activeServices L48–51؛ المستهلكون Car
 
 T2-COMP-CARD-SERVICE — CardService::activeCodes L42–45، getDiscount L68–79، image accessor L58–66، saved L21–30؛ [العقد والأثر](../../04-modules/models/card-service.md). المستهلكون الخارجيون قيد الحصر.
 T2-COMP-CODE-IO — CodeImport L21–42 وCodeExport L21–44 وSample L10–17؛ المستهلك controller L161–201؛ [العقود](../../04-modules/controllers/card-service-code-lifecycle.md).
+
+T2-COMP-CODE-CSV-DEPS — [التكوين والعينة ومصفوفة المستهلكين](card-code-csv-dependencies.md): Sample يُستهلك في CardServiceCodeController وCardServiceController وTopUpServiceController؛ وCardServiceController::serviceSearch يعتمد count(codes status=1). إعدادات Excel الافتراضية تؤثر على استيراد وتصدير الأكواد والخدمات؛ الحصر الكامل غير مثبت.

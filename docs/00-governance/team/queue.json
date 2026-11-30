@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
-  "updated_utc": "2026-11-30T03:09:41.815Z",
+  "updated_utc": "2026-11-30T03:42:07.405Z",
   "prerequisites": {
     "T1": [],
     "T2": [
@@ -70,7 +70,8 @@
         "T2": {
           "status": "PARTIAL",
           "evidence": [
-            "docs/04-modules/controllers/card-service-code-lifecycle.md"
+            "docs/04-modules/controllers/card-service-code-lifecycle.md",
+            "docs/06-components/backend/card-code-csv-dependencies.md"
           ]
         },
         "T3": {

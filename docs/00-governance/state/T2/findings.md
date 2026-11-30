@@ -11,3 +11,5 @@
 - T2-FIND-010: L147–155 toggle غير idempotent؛ تزامن التسليم غير مختبر.
 - T2-FIND-011: firstOrCreate مع غياب unique مركب صريح في migration؛ تحقق من المخطط النهائي والتزامن.
 - T2-FIND-012: export labels مقابل import status الخام؛ round-trip غير مختبر.
+
+- تحديث T2-FIND-008 / T2-FIND-012 (T2-20261130T033935Z-manual): نموذج CSV الحقيقي يحدد code,status رقمي 1/0، خلاف labels التصدير؛ vendor config يحدد transactions.handler=db، لكن الاستثناء المبتلع داخل CodeImport قد لا يصل إلى المعاملة. لا تثبت نتيجة rollback أو تحويل الحالة بدون اختبار. [الدليل](../../../06-components/backend/card-code-csv-dependencies.md). OPEN؛ ليس معرف مشكلة مكرر.
