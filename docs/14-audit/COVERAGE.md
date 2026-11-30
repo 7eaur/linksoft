@@ -21,3 +21,6 @@ T1–T4: [T1](https://github.com/7eaur/linksoft/blob/cb0d0f36c1ebfb01d9ba5abeaee
 
 ## قرار القبول
 NOT ACCEPTED؛ T1/T2/T3/T4 ناقصة. الفئات غير المحصورة تشمل الرموز الخلفية، جداول/أعمدة/كيانات، صفحات/عناصر/حقول، مكونات ومستهلكين، إعدادات وأدوار وسيناريوهات وتكاملات/jobs وWeb AJAX. لا اختبارات تشغيلية. التالي: تطابق صفوف API فرديًا، تحقق من شجرة views، دمج طلبات الملاك والتحقق من ملاحظات T4/T1، ثم اختبار القارئ ومصفوفة الأثر تدريجيًا. [GAPS](GAPS.md).
+
+## T5-20261130T021738Z-api-reconcile — تحديث مطابقة API
+95 تعريفًا مصدريًا، 95 صف API، 95 مطابقًا في ID/line/owner/baseline/evidence، 0 مفقود، 0 غير مطابق، 0 سطر manifest مكرر، 0 مفتاح method+URI محلي مكرر، 26 controller غير محدد. 95 صفًا دون dependency_ids. 95 PARTIAL. [الدليل التفصيلي](API-ROW-RECONCILIATION.md). المقام 95 لملف routes/api.php فقط؛ لا قبول عقود أو تغطية عامة. التالي T5-AUDIT-API-ROWS.
