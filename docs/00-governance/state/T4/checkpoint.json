@@ -2,10 +2,10 @@
   "schema_version": 1,
   "task_id": "T4",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
-  "status": "PARTIAL",
-  "run_id": "T4-20261130T014342Z-home",
-  "lease_until_utc": null,
-  "heartbeat_utc": "2026-11-30T01:46:57.153Z",
+  "status": "RUNNING",
+  "run_id": "T4-20261130T033915Z-stock02",
+  "lease_until_utc": "2026-11-30T04:39:15.466Z",
+  "heartbeat_utc": "2026-11-30T03:39:15.466Z",
   "last_saved_utc": "2026-11-30T01:46:57.153Z",
   "last_completed_item_id": "T4-API-L52",
   "next_item_id": "T4-API-L76",
@@ -31,5 +31,5 @@
   "dependencies": [
     "T1"
   ],
-  "previous_verified_doc_commit": "788b3409025daffdc8e887c56e15dc393b325ba7"
+  "previous_verified_doc_commit": "1e928096dfaa2e3246d17e32dd8501fe222f8fa9"
 }
