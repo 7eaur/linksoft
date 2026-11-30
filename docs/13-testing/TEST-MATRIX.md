@@ -14,3 +14,13 @@ PARTIAL. مصفوفة أولية لا اختبارات حية ولا تشغيل 
 | T5-TEST-007 | S01/Q03 | دفع ومخزون معزولان وretry/rollback | اتساق الحالة والرصيد والمخزون | سجل KNOWN-ISSUES السابق؛ لا معاملات | NOT TESTED |
 
 التحقق السجلي من CSV وقياس تعريفات API مثبت في [COVERAGE](../14-audit/COVERAGE.md)؛ ليس اختبارًا وظيفيًا. اختبار القارئ الجديد لخمسة تغييرات لم يُنفذ بعد، فلا نتيجة له.
+
+## T5-2026-11-30T09:47:32.182Z-impact — CARDS-STOCK-02
+UTC 2026-11-30T09:48:24.825Z; HEAD evidence 7f08811a77e642bb591bc73c23376703b37e389a; baseline d166a513988abce8b705de057665f63a3fe04e70; PARTIAL. 9 impact records, 8 independently checked at source in six files, one carried from T2 pending independent source check. All regression tests NOT TESTED. No acceptance or change to application.
+
+| ID | scenario | expected verification | result |
+|---|---|---|---|
+| T5-I-T01 | CSV round trip | preserve code and status; report failed rows | NOT TESTED |
+| T5-I-T02 | repeated toggle | define intended state and retry policy | NOT TESTED |
+| T5-I-T03 | code mutation | reread active count; verify job/cache separately | NOT TESTED |
+| T5-I-T04 | shared sample | three downloads and missing file | NOT TESTED |

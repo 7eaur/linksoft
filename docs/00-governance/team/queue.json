@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
-  "updated_utc": "2026-11-30T03:53:14.392274Z",
+  "updated_utc": "2026-11-30T09:48:24.825Z",
   "prerequisites": {
     "T1": [],
     "T2": [
@@ -89,8 +89,11 @@
           ]
         },
         "T5": {
-          "status": "PENDING",
-          "evidence": []
+          "status": "PARTIAL",
+          "evidence": [
+            "docs/14-audit/CARDS-STOCK-02.md",
+            "docs/06-components/IMPACT-MATRIX.md"
+          ]
         }
       },
       "review": "PENDING"

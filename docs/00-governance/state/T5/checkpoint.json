@@ -2,27 +2,27 @@
   "schema_version": 1,
   "task_id": "T5",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
-  "status": "RUNNING",
+  "status": "PARTIAL",
   "run_id": "T5-2026-11-30T09:47:32.182Z-impact",
-  "lease_until_utc": "2026-11-30T10:47:32.182Z",
-  "heartbeat_utc": "2026-11-30T09:47:32.182Z",
-  "last_saved_utc": "2026-11-30T03:45:09.091Z",
+  "lease_until_utc": null,
+  "heartbeat_utc": "2026-11-30T09:48:24.825Z",
+  "last_saved_utc": "2026-11-30T09:48:24.825Z",
   "last_completed_item_id": "T5-AUDIT-VIEW-ROWS",
   "next_item_id": "T5-IMPACT-READER",
   "cursor": {
-    "source_path": "docs/06-components/IMPACT-MATRIX.md",
+    "source_path": "docs/17-indexes/machine/T3/view-reference-edges.csv",
     "line_start": null,
     "line_end": null,
-    "symbol": "reverse dependency and reader cases",
+    "symbol": "reverse edge reconciliation and remaining reader cases",
     "subtree": null
   },
   "counts": {
     "expected": null,
     "verified": 5,
     "excluded_with_reason": 0,
-    "partial": 4,
+    "partial": 5,
     "blocked": 0,
-    "pending": 1,
+    "pending": 0,
     "unknown": null
   },
   "blockers": [
@@ -34,5 +34,5 @@
     "T3",
     "T4"
   ],
-  "previous_verified_doc_commit": "91313617dde5ece54ba182f53cea8668633022fe"
+  "previous_verified_doc_commit": "7f08811a77e642bb591bc73c23376703b37e389a"
 }
