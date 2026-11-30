@@ -1,3 +1,8 @@
 # T1 — الملاحظات
 - T1-F001: /healthz ثابت حسب Dockerfile؛ لا يختبر DB. اقتراح readiness منفصل، يحتاج اختبار.
 - T1-F002: start.sh:17–18 يتحقق من عدد الجداول لا الأعمدة والقيود؛ اربط D07/D09. لا إصلاح منفذ.
+## T1-F003 — اختلاف تسمية مؤشر trending (ملاحظة مصدرية؛ أثر التشغيل غير مثبت)
+[app/Http/Controllers/Api/CardController.php:36-45](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/app/Http/Controllers/Api/CardController.php#L36-L45) يرشح trending؛ تعريف cards الأصلي [database/migrations/2024_07_06_192044_create_cards_table.php:20-22](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/database/migrations/2024_07_06_192044_create_cards_table.php#L20-L22) يسمي is_trending. تحقق من dump والمخطط النهائي قبل الحكم، واختبر sort_by=trending اصطناعيًا في بيئة معزولة. المالك المقترح T2/T4؛ T5 يراجع. ثقة عالية في اختلاف النص، غير معلومة في أثر runtime.
+## T1-F004 — اختلاف ترشيح الخدمات بين الويب وAPI (دليل ثابت)
+[app/Http/Controllers/Frontend/CardController.php:78-80](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/app/Http/Controllers/Frontend/CardController.php#L78-L80) يستخدم activeServices.activeCodes؛ [app/Http/Controllers/Api/CardController.php:68-100](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/app/Http/Controllers/Api/CardController.php#L68-L100) يستخدم services دون status ظاهر. خطر اتساق العرض؛ اختبر بطاقة بها خدمة inactive في بيئة معزولة، وتحقق من حواجز الشراء. T2/T4، T5 يراجع. لا اختبار حي.
+

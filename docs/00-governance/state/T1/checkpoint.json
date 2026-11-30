@@ -2,12 +2,12 @@
   "schema_version": 1,
   "task_id": "T1",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
-  "status": "RUNNING",
+  "status": "PARTIAL",
   "run_id": "T1-20261130T010400Z-manual",
-  "lease_until_utc": "2026-11-30T02:05:30Z",
-  "heartbeat_utc": "2026-11-30T01:05:30Z",
-  "last_saved_utc": "2026-11-29T21:39:48.848Z",
-  "last_completed_item_id": "SCOPE:CARDS-STOCK-02",
+  "lease_until_utc": null,
+  "heartbeat_utc": "2026-11-30T01:08:00Z",
+  "last_saved_utc": "2026-11-30T01:08:00Z",
+  "last_completed_item_id": "SCOPE:CARDS-CATALOG",
   "next_item_id": "TREE:docs",
   "cursor": {
     "source_path": "docs",
@@ -18,14 +18,14 @@
   },
   "counts": {
     "expected": null,
-    "verified": 4,
+    "verified": 5,
     "excluded_with_reason": 0,
-    "partial": 6,
+    "partial": 10,
     "blocked": 0,
     "pending": 3,
     "unknown": null
   },
   "blockers": [],
   "dependencies": [],
-  "previous_verified_doc_commit": "639e2311339676b939ca2414b835a92fb18b2ff4"
+  "previous_verified_doc_commit": "debca11145d30c273e0477a9fc84a517eb841c02"
 }
