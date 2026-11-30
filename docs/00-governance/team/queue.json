@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
-  "updated_utc": "2026-11-30T03:42:07.405Z",
+  "updated_utc": "2026-11-30T03:42:44.486Z",
   "prerequisites": {
     "T1": [],
     "T2": [
@@ -82,8 +82,10 @@
           ]
         },
         "T4": {
-          "status": "PENDING",
-          "evidence": []
+          "status": "PARTIAL",
+          "evidence": [
+            "docs/10-integrations/contracts/ADMIN-CARD-CODE-LIFECYCLE.md"
+          ]
         },
         "T5": {
           "status": "PENDING",

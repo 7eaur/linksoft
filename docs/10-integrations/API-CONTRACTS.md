@@ -123,3 +123,12 @@
 [HOME.md](contracts/HOME.md#t4-api-l49--language) — T4-API-L49: قائمة اللغات وكتالوج الترجمة، عقد المدخلات والمخرجات والتبعيات. PARTIAL حتى ربط المستهلك والاختبارات.
 
 [HOME.md](contracts/HOME.md) — T4-API-L50/L51/L52: إعدادات التطبيق وكتالوج بوابات الدفع والحملات؛ عقود مصدرية جزئية، لا اعتماد للعميل أو الاختبارات.
+
+## CARDS-STOCK-02 — عقود دورة مخزون الأكواد
+[التفاصيل](contracts/ADMIN-CARD-CODE-LIFECYCLE.md)
+- T4-ADMIN-PORT-CODE-L127 | ANY /{admin_prefix}/card/service/code/store | store | web auth:admin/demo/permission:Card | PARTIAL, [source](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php#L107-L124).
+- T4-ADMIN-PORT-CODE-L128 | POST /{admin_prefix}/card/service/code/multiple/status-change | multipleStatusChange | web auth:admin/demo/permission:Card | PARTIAL, [source](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php#L141-L159).
+- T4-ADMIN-PORT-CODE-L129 | POST /{admin_prefix}/card/service/code/multiple-delete | multipleDelete | web auth:admin/demo/permission:Card | PARTIAL, [source](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php#L126-L139).
+- T4-ADMIN-PORT-CODE-L131 | GET /{admin_prefix}/card/service/code/export | export | web auth:admin/demo/permission:Card | PARTIAL, [source](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php#L161-L172).
+- T4-ADMIN-PORT-CODE-L132 | GET /{admin_prefix}/card/service/code/sample | sample | web auth:admin/demo/permission:Card | PARTIAL, [source](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php#L174-L181).
+- T4-ADMIN-PORT-CODE-L133 | POST /{admin_prefix}/card/service/code/import | import | web auth:admin/demo/permission:Card | PARTIAL, [source](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php#L183-L201).
