@@ -20,3 +20,12 @@
 - تحقق من CSV sample، CSS RTL، main.js، مؤشرات theme.min.js وصور الرفع، كامل delete-modal باستكمال الجزء الأخير، حقلي date_format/admin_prefix ومسار التحكم والتخزين والكاش. حفظ docs/06-components/frontend/card-code-dependencies.md والسجلات التابعة؛ قالبان جديدان PARTIAL. F011–013 وتوسيع دليل F007؛ T3-H003 محدث.
 - قياس من manifest: 23→25 PARTIAL، 410→408 PENDING، 0 VERIFIED، 433 إجمالي القوالب. لا إضافة للأصول إلى مقام القوالب. NOT TESTED. حجز أول تعارض مع تحديث T4 (GraphQL UNKNOWN في update_ref، 2026-11-30T01:43:56Z)، تحقق من HEAD ثم حجز آمن نجح. التالي reverse consumers/تهيئة file-attach/writer locale؛ cursor الجرد العام محفوظ. lease محررة. لا تغيير تطبيق.
 - تعارض الحفظ update_ref GraphQL UNKNOWN عند 01:48:19Z؛ compare_commits أثبت تعديلات T1/T4 فقط والطابور المشترك؛ إعادة تركيب فوق e723b46256a7d9fca8b7f9538bdaedb13894bfcd مع دمج دور T3 فقط في queue، والتحقق من ref بعد المحاولة.
+
+## T3-20261130T034521Z-reverse
+المصدر d166a513988abce8b705de057665f63a3fe04e70. مسح 433 قالبًا واستكمال المستهلكين الحرفيين وتهيئة plugin ومصدر كتابة locale/RTL. 11 مستهلكًا لنافذة التأكيد، 130 للتخطيط، 28 للمرشحات، 55 لـmarkup الرفع، و48 لمراجع plugin، و14 لمدخل CSS اللغوي. الأدلة في docs/06-components/frontend/card-code-reverse-impact.md وmachine/T3/code-shared-consumers.*. بقي 25 قالبًا PARTIAL و408 PENDING من 433، دون احتساب البحث الحرفي اكتمالًا دلاليًا للصفحات. اختبار متصفح NOT TESTED. التالي CARDS-CATALOG admin/card/create.
+
+جرى التحقق من بصمات 20 دليل مصدر بصيغة blob منفردة وتحويلها إلى روابط SHA/path/line بعد مطابقتها مع المصدر. لم تتغير حالة التغطية. مؤشر الجرد العام السابق admin/blog_category/create ما زال عنصرًا PENDING محفوظًا في backlog.
+
+## ربط مراجع Blade الحرفية
+
+أضاف الاستخراج عبر 433 قالبًا 311 إحالة حرفية محلولة بين 187 ملفًا مستهلكًا و55 ملفًا مستهدفًا، مع 2 إحالة حرفية غير محلولة محفوظة للمراجعة. رُبطت معرفات القوالب المستهدفة الموجودة بالفعل في manifest/backlog. أصبح عدد صفوف manifest ذات تبعيات 191 من433. الدليل [CSV](../../17-indexes/machine/T3/view-reference-edges.csv) و[الحدود والمقاييس](../../17-indexes/machine/T3/view-reference-graph.json). لا تحسم هذه المطابقة الشروط الديناميكية أو معنى كل واجهة، ولم تتغير حالات PENDING/PARTIAL.

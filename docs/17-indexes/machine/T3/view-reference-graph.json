@@ -1,0 +1,21 @@
+{
+  "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
+  "run_id": "T3-20261130T034521Z-reverse",
+  "patterns": [
+    "literal @extends",
+    "literal @include",
+    "literal @includeIf"
+  ],
+  "blade_files_scanned": 433,
+  "resolved_edges": 311,
+  "unresolved_literal_edges": 2,
+  "consumer_files": 187,
+  "target_files": 55,
+  "limits": [
+    "Source literal references only; no runtime view resolution",
+    "Dynamic expressions, components and conditional first-argument forms excluded",
+    "References inside source comments may require semantic review",
+    "No completion of consumer-page documentation implied"
+  ],
+  "manifest_rows_with_dependencies": 191
+}

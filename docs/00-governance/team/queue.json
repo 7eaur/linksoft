@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
-  "updated_utc": "2026-11-30T03:42:44.486Z",
+  "updated_utc": "2026-11-30T03:53:14.392274Z",
   "prerequisites": {
     "T1": [],
     "T2": [
@@ -78,7 +78,8 @@
           "status": "PARTIAL",
           "evidence": [
             "docs/05-pages/admin-card-code-lifecycle.md",
-            "docs/06-components/frontend/card-code-dependencies.md"
+            "docs/06-components/frontend/card-code-dependencies.md",
+            "docs/06-components/frontend/card-code-reverse-impact.md"
           ]
         },
         "T4": {

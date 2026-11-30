@@ -61,3 +61,6 @@ Forward: index→delete-modal→Bootstrap modal/CSRF→index click handler→Car
 
 ## نقطة استئناف
 تم التحقق من CSV sample وmain.js وlocalization.css وصور الرفع والحقول ذات العلاقة. تبقى جميع reverse consumers لـdelete-modal وmain.js وlocale CSS، مصدر تهيئة file-attach في بقية الأصول، ربط writer للغة/RTL، الاختبار البصري، وDB defaults. لا تسليم HANDED_OFF بعد. انتقل في الدفعة التالية إلى حصر المستهلكين على baseline، لا تعيد قراءة الأجزاء المثبتة. إذا تعذر حصر شامل، احفظ الفجوة وانتقل لنطاق CARDS-CATALOG المستقل.
+
+## استكمال T3-20261130T034521Z-reverse
+عُثر على ملف plugin الأصلي ومراجع تهيئته، وحُصر المستهلكون الحرفيون ووثق كاتب اللغة وDDL الحقول. المرجع [مصفوفة التأثير](card-code-reverse-impact.md). فقرة نقطة الاستئناف السابقة سجل تاريخي؛ نقطة الاستئناف الحية في checkpoint.

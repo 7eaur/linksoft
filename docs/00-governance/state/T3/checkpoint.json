@@ -2,18 +2,18 @@
   "schema_version": 1,
   "task_id": "T3",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
-  "status": "RUNNING",
+  "status": "PARTIAL",
   "run_id": "T3-20261130T034521Z-reverse",
-  "lease_until_utc": "2026-11-30T04:45:21.878Z",
-  "heartbeat_utc": "2026-11-30T03:45:21.878Z",
-  "last_saved_utc": "2026-11-30T01:48:43.999Z",
-  "last_completed_item_id": "T3-VIEW:admin/control_panel/basic_control.blade.php",
-  "next_item_id": "T3-VIEW:admin/blog_category/create.blade.php",
+  "lease_until_utc": null,
+  "heartbeat_utc": "2026-11-30T03:53:14.392274Z",
+  "last_saved_utc": "2026-11-30T03:53:14.392274Z",
+  "last_completed_item_id": "T3-CARDS-CODE-REVERSE",
+  "next_item_id": "T3-VIEW:admin/card/create.blade.php",
   "cursor": {
-    "source_path": "project/project/resources/views/admin/blog_category/create.blade.php",
+    "source_path": "project/project/resources/views/admin/card/create.blade.php",
     "line_start": 1,
     "line_end": null,
-    "symbol": null,
+    "symbol": "CARDS-CATALOG",
     "subtree": "resources/views"
   },
   "counts": {
@@ -28,10 +28,10 @@
   "blockers": [
     "المقام للقوالب فقط؛ CSS/JS والأصول والرموز والحقول غير محصورة",
     "لا اختبار بصري محلي",
-    "CARDS-STOCK-02: reverse consumers وتهيئة file-attach وwriter locale/RTL والاختبار البصري غير مستكملة؛ CSV sample وmain.js وlocalization.css وحقلان للإعدادات موثقة"
+    "CARDS-STOCK-02: reverse literal consumers وplugin metadata وwriter locale/RTL وDDL موثقة؛ بقي الاختبار البصري والتهيئة الديناميكية."
   ],
   "dependencies": [
     "T1"
   ],
-  "previous_verified_doc_commit": "e723b46256a7d9fca8b7f9538bdaedb13894bfcd"
+  "previous_verified_doc_commit": "4eda0a1ad2a7ef6083b57dd8bf21232f8f5f69a7"
 }

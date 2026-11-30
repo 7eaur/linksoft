@@ -22,3 +22,8 @@
 - T3-F012: delete-modal:56,82,108 معرف عنوان مكرر؛ index:168–170 صفتا id للزر؛ خطر وصولية/DOM مثبت بنيويًا، اختبر Bootstrap/modal focus.
 - T3-F013: basic_control.blade.php:189–198 يقرأ old('time_zone') لا date_format ويترجم قيمة format؛ validation في BasicControlController:40 لا يحصر القائمة؛ أثر استعادة الاختيار/التنسيق يحتاج اختبار. 
 دليل docs/06-components/frontend/card-code-dependencies.md؛ لا إصلاحات.
+
+## T3-20261130T034521Z-reverse
+- استكمال T3-F008 دون ID مكرر. ملف HSFileAttach موجود، وتحميله وتهيئته مثبتان في قوالب أخرى، بينما لم يظهرا في سلسلة مصدر شاشة الأكواد المباشرة. filename listener مستقل. راجع docs/06-components/frontend/card-code-reverse-impact.md، الاختبار التشغيلي NOT TESTED.
+
+- T3-F014 (T3-20261130T034521Z-reverse): change.blade.php:1 وconfirm.blade.php:1 يشيران إلى admin.layouts.master وlayouts.app؛ لا ملفين مطابقين ضمن 433 قالبًا متعقبًا على baseline. يظل كون القالبين القديمين مستهلكين فعليًا سؤالًا مفتوحًا كما في admin-auth-batch-02؛ لا تقرير عطل حي. تفاصيل المرجعين في machine/T3/view-reference-unresolved.csv. الإحالة إلى T2/T4 لتتبع المسارات والاستعمال، وT5 لمنع احتساب القالب المفقود اعتمادًا محلولًا.
