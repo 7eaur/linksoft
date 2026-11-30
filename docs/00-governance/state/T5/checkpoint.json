@@ -2,25 +2,25 @@
   "schema_version": 1,
   "task_id": "T5",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
-  "status": "RUNNING",
+  "status": "PARTIAL",
   "run_id": "T5-20261130T021940Z-api-context",
-  "lease_until_utc": "2026-11-30T03:19:40.542Z",
-  "heartbeat_utc": "2026-11-30T02:19:40.542Z",
-  "last_saved_utc": "2026-11-30T02:19:06.857Z",
-  "last_completed_item_id": "T5-AUDIT-CARDS-STOCK-01",
-  "next_item_id": "T5-AUDIT-API-ROWS",
+  "lease_until_utc": null,
+  "heartbeat_utc": "2026-11-30T02:20:20.241Z",
+  "last_saved_utc": "2026-11-30T02:20:20.241Z",
+  "last_completed_item_id": "T5-AUDIT-API-ROWS",
+  "next_item_id": "T5-AUDIT-VIEW-ROWS",
   "cursor": {
-    "source_path": "project/project/routes/api.php",
-    "line_start": 33,
+    "source_path": "project/project/resources/views",
+    "line_start": null,
     "line_end": null,
-    "symbol": "per-line manifest reconciliation",
-    "subtree": null
+    "symbol": "path reconciliation",
+    "subtree": "resources/views"
   },
   "counts": {
     "expected": null,
-    "verified": 3,
+    "verified": 4,
     "excluded_with_reason": 0,
-    "partial": 5,
+    "partial": 4,
     "blocked": 0,
     "pending": 2,
     "unknown": null
@@ -34,5 +34,5 @@
     "T3",
     "T4"
   ],
-  "previous_verified_doc_commit": "e99bedace701bb558005208d3941b3c041551c0b"
+  "previous_verified_doc_commit": "285c202e3eb14dfdf30e78d4cf21c5109625e090"
 }

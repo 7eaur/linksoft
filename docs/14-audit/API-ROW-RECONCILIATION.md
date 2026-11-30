@@ -1,9 +1,9 @@
 # T5-AUDIT-API-ROWS — مطابقة مصدرية فردية
 
-المالك T5 | baseline d166a513988abce8b705de057665f63a3fe04e70 | source project/project/routes/api.php | blob d44d30a3eb672049845477e43178b69050b04428 | HEAD المراجع c44d60c90b9aa58ebac1ba0636fb387298a0704d | 2026-11-30T02:19:06.857Z | PARTIAL.
+المالك T5 | baseline d166a513988abce8b705de057665f63a3fe04e70 | source project/project/routes/api.php | blob d44d30a3eb672049845477e43178b69050b04428 | HEAD المراجع c44d60c90b9aa58ebac1ba0636fb387298a0704d | 2026-11-30T02:19:06.857Z | VERIFIED-SOURCE (مطابقة الصفوف فقط).
 
 ## المنهج والنتيجة
-95 تعريفًا مصدريًا، 95 صف API، 95 مطابقًا في ID/line/owner/baseline/evidence، 0 مفقود، 0 غير مطابق، 0 سطر manifest مكرر، 0 مفتاح method+URI محلي مكرر، 26 controller غير محدد. 95 صفًا دون dependency_ids. 95 PARTIAL.
+95 تعريفًا مصدريًا، 95 صف API، 95 مطابقًا في ID/line/owner/baseline/evidence، 0 مفقود، 0 غير مطابق، 0 سطر manifest مكرر، 0 مفتاح method+URI محلي مكرر، 0 controller غير محدد بعد التصحيح. 95 صفًا دون dependency_ids. 95 PARTIAL.
 
 قراءة الملف الفعلي كاملة؛ تحليل CSV باقتباساته؛ مطابقة رقم السطر وID والدليل وSHA والمالك والنوع، استخراج method/URI/controller/handler من صيغة التسجيل الصريحة ومجموعة controller وفق المسافة البادئة. لا route:list أو تنفيذ HTTP. مجموعات middleware وصحة تنفيذ handlers والمستهلكين ليست مثبتة بهذا الفحص. المصدر [api.php](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php) و[manifest T4](https://github.com/7eaur/linksoft/blob/c44d60c90b9aa58ebac1ba0636fb387298a0704d/docs/17-indexes/manifest-T4.csv).
 
@@ -12,7 +12,7 @@
 - T5-G004/T5-G005: اختلاف وجود ModuleApi موضعيًا بين مسارات قراءة الكتالوج ومسارات الطلب؛ يلزم T4/T2 التحقق من الحراسة داخل handlers ومن قواعد إتاحة الوحدة، لا يصنف كخلل أمني مؤكد. تشمل المراجعة ShopController وCardController وTopUpController.
 - تقاطع وظيفي: مسارات TopUp/Card في ShopController مع مسارات العرض والمراجعة في TopUpController/CardController ومع MyOrderController. يجب تعريف عقود منفصلة وتحديد من يقرأ/ينشئ الطلب ومن يغير حالته؛ لا نفترض ازدواجية تنفيذ أو تعارض URI. مسارات payment في ShopController وHomeController تستلزم مطابقة الحالة والملكية وعدم التكرار.
 - حدود الوثائق: docs/10-integrations/API-CONTRACTS.md: 84؛ docs/10-integrations/contracts/AUTH.md: 7؛ docs/10-integrations/contracts/HOME.md: 4. وجود doc_path لا يثبت اكتمال المحتوى.
-- مخالفات المطابقة: {"missing":[],"mismatch":[],"duplicates":[],"routeDup":[],"unknownController":[45,79,80,82,83,85,86,88,89,130,131,132,133,134,135,137,156,157,158,159,160,162,163,164,165,166]}.
+- مخالفات المطابقة: {"missing":[],"mismatch":[],"duplicates":[],"routeDup":[],"unknownController":[]}.
 
 ## جدول المطابقة (المصدر الثابت)
 | ID | L | Method | URI محلي | Controller::handler | Manifest |
@@ -24,7 +24,7 @@
 | T4-API-L41 | [41](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L41) | POST | `recovery-pass/get-email` | AuthController::getEmailForRecoverPass | PARTIAL |
 | T4-API-L42 | [42](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L42) | POST | `recovery-pass/get-code` | AuthController::getCodeForRecoverPass | PARTIAL |
 | T4-API-L43 | [43](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L43) | POST | `update-pass` | AuthController::updatePass | PARTIAL |
-| T4-API-L45 | [45](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L45) | POST | `generate/authorization-token` | UNKNOWN::generateBearer | PARTIAL |
+| T4-API-L45 | [45](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L45) | POST | `generate/authorization-token` | AuthController::generateBearer | PARTIAL |
 | T4-API-L49 | [49](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L49) | GET | `language/{id?}` | HomeController::language | PARTIAL |
 | T4-API-L50 | [50](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L50) | GET | `app/config` | HomeController::appConfig | PARTIAL |
 | T4-API-L51 | [51](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L51) | GET | `get/gateways` | HomeController::getGateways | PARTIAL |
@@ -39,14 +39,14 @@
 | T4-API-L70 | [70](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L70) | POST | `firebase-token/save` | ProfileController::firebaseTokenSave | PARTIAL |
 | T4-API-L76 | [76](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L76) | GET | `pusher/config` | HomeController::pusherConfig | PARTIAL |
 | T4-API-L77 | [77](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L77) | GET | `dashboard` | HomeController::dashboard | PARTIAL |
-| T4-API-L79 | [79](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L79) | GET | `transaction` | UNKNOWN::transaction | PARTIAL |
-| T4-API-L80 | [80](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L80) | GET | `transaction/search` | UNKNOWN::transactionSearch | PARTIAL |
-| T4-API-L82 | [82](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L82) | GET | `payment-log` | UNKNOWN::paymentHistory | PARTIAL |
-| T4-API-L83 | [83](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L83) | GET | `payment-log/search` | UNKNOWN::paymentHistorySearch | PARTIAL |
-| T4-API-L85 | [85](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L85) | GET | `payout-history` | UNKNOWN::payoutHistory | PARTIAL |
-| T4-API-L86 | [86](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L86) | GET | `payout-history/search` | UNKNOWN::payoutHistorySearch | PARTIAL |
-| T4-API-L88 | [88](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L88) | GET | `api-key` | UNKNOWN::apiKey | PARTIAL |
-| T4-API-L89 | [89](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L89) | POST | `api-key` | UNKNOWN::apiKeyUpdate | PARTIAL |
+| T4-API-L79 | [79](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L79) | GET | `transaction` | HomeController::transaction | PARTIAL |
+| T4-API-L80 | [80](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L80) | GET | `transaction/search` | HomeController::transactionSearch | PARTIAL |
+| T4-API-L82 | [82](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L82) | GET | `payment-log` | HomeController::paymentHistory | PARTIAL |
+| T4-API-L83 | [83](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L83) | GET | `payment-log/search` | HomeController::paymentHistorySearch | PARTIAL |
+| T4-API-L85 | [85](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L85) | GET | `payout-history` | HomeController::payoutHistory | PARTIAL |
+| T4-API-L86 | [86](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L86) | GET | `payout-history/search` | HomeController::payoutHistorySearch | PARTIAL |
+| T4-API-L88 | [88](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L88) | GET | `api-key` | HomeController::apiKey | PARTIAL |
+| T4-API-L89 | [89](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L89) | POST | `api-key` | HomeController::apiKeyUpdate | PARTIAL |
 | T4-API-L93 | [93](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L93) | POST | `profile/image/upload` | ProfileController::profileImageUpload | PARTIAL |
 | T4-API-L94 | [94](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L94) | POST | `profile/information/update` | ProfileController::profileInfoUpdate | PARTIAL |
 | T4-API-L95 | [95](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L95) | POST | `profile/password/update` | ProfileController::profilePassUpdate | PARTIAL |
@@ -67,13 +67,13 @@
 | T4-API-L126 | [126](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L126) | GET | `sell-post/edit` | SellPostController::sellPostEdit | PARTIAL |
 | T4-API-L127 | [127](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L127) | POST | `sell-post/update` | SellPostController::sellPostUpdate | PARTIAL |
 | T4-API-L128 | [128](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L128) | DELETE | `sell-post/delete` | SellPostController::sellPostDelete | PARTIAL |
-| T4-API-L130 | [130](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L130) | GET | `offer/list` | UNKNOWN::offerList | PARTIAL |
-| T4-API-L131 | [131](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L131) | POST | `offer/accept` | UNKNOWN::offerAccept | PARTIAL |
-| T4-API-L132 | [132](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L132) | POST | `offer/reject` | UNKNOWN::offerReject | PARTIAL |
-| T4-API-L133 | [133](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L133) | POST | `offer/remove` | UNKNOWN::offerRemove | PARTIAL |
-| T4-API-L134 | [134](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L134) | GET | `offer/conversation` | UNKNOWN::offerConversation | PARTIAL |
-| T4-API-L135 | [135](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L135) | POST | `offer/new-message` | UNKNOWN::offerNewMessage | PARTIAL |
-| T4-API-L137 | [137](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L137) | POST | `offer/payment-lock` | UNKNOWN::paymentLock | PARTIAL |
+| T4-API-L130 | [130](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L130) | GET | `offer/list` | SellPostController::offerList | PARTIAL |
+| T4-API-L131 | [131](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L131) | POST | `offer/accept` | SellPostController::offerAccept | PARTIAL |
+| T4-API-L132 | [132](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L132) | POST | `offer/reject` | SellPostController::offerReject | PARTIAL |
+| T4-API-L133 | [133](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L133) | POST | `offer/remove` | SellPostController::offerRemove | PARTIAL |
+| T4-API-L134 | [134](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L134) | GET | `offer/conversation` | SellPostController::offerConversation | PARTIAL |
+| T4-API-L135 | [135](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L135) | POST | `offer/new-message` | SellPostController::offerNewMessage | PARTIAL |
+| T4-API-L137 | [137](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L137) | POST | `offer/payment-lock` | SellPostController::paymentLock | PARTIAL |
 | T4-API-L143 | [143](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L143) | GET | `payout` | PayoutController::payout | PARTIAL |
 | T4-API-L144 | [144](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L144) | POST | `payout/get-bank/list` | PayoutController::payoutGetBankList | PARTIAL |
 | T4-API-L145 | [145](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L145) | POST | `payout/get-bank/from` | PayoutController::payoutGetBankFrom | PARTIAL |
@@ -83,16 +83,16 @@
 | T4-API-L152 | [152](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L152) | GET | `top-up/list` | ShopController::topUpList | PARTIAL |
 | T4-API-L153 | [153](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L153) | GET | `top-up/details` | ShopController::topUpDetails | PARTIAL |
 | T4-API-L154 | [154](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L154) | GET | `top-up/categories` | ShopController::topUpCategories | PARTIAL |
-| T4-API-L156 | [156](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L156) | POST | `top-up/make-order` | UNKNOWN::topUpOrder | PARTIAL |
-| T4-API-L157 | [157](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L157) | POST | `top-up/make-payment` | UNKNOWN::topUpMakePayment | PARTIAL |
-| T4-API-L158 | [158](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L158) | POST | `card/make-order` | UNKNOWN::cardOrder | PARTIAL |
-| T4-API-L159 | [159](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L159) | POST | `card/make-payment` | UNKNOWN::cardMakePayment | PARTIAL |
-| T4-API-L160 | [160](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L160) | POST | `add-fund` | UNKNOWN::addFund | PARTIAL |
-| T4-API-L162 | [162](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L162) | POST | `wallet-payment` | UNKNOWN::walletPayment | PARTIAL |
-| T4-API-L163 | [163](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L163) | POST | `payment-done` | UNKNOWN::paymentDone | PARTIAL |
-| T4-API-L164 | [164](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L164) | POST | `card-payment` | UNKNOWN::cardPayment | PARTIAL |
-| T4-API-L165 | [165](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L165) | POST | `show-other-payment` | UNKNOWN::showOtherPayment | PARTIAL |
-| T4-API-L166 | [166](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L166) | POST | `manual-payment` | UNKNOWN::manualPaymentSubmit | PARTIAL |
+| T4-API-L156 | [156](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L156) | POST | `top-up/make-order` | ShopController::topUpOrder | PARTIAL |
+| T4-API-L157 | [157](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L157) | POST | `top-up/make-payment` | ShopController::topUpMakePayment | PARTIAL |
+| T4-API-L158 | [158](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L158) | POST | `card/make-order` | ShopController::cardOrder | PARTIAL |
+| T4-API-L159 | [159](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L159) | POST | `card/make-payment` | ShopController::cardMakePayment | PARTIAL |
+| T4-API-L160 | [160](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L160) | POST | `add-fund` | ShopController::addFund | PARTIAL |
+| T4-API-L162 | [162](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L162) | POST | `wallet-payment` | ShopController::walletPayment | PARTIAL |
+| T4-API-L163 | [163](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L163) | POST | `payment-done` | ShopController::paymentDone | PARTIAL |
+| T4-API-L164 | [164](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L164) | POST | `card-payment` | ShopController::cardPayment | PARTIAL |
+| T4-API-L165 | [165](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L165) | POST | `show-other-payment` | ShopController::showOtherPayment | PARTIAL |
+| T4-API-L166 | [166](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L166) | POST | `manual-payment` | ShopController::manualPaymentSubmit | PARTIAL |
 | T4-API-L170 | [170](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L170) | GET | `coupons` | CouponController::coupons | PARTIAL |
 | T4-API-L171 | [171](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L171) | POST | `apply-coupon` | CouponController::couponApply | PARTIAL |
 | T4-API-L176 | [176](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L176) | GET | `topup/services` | TopUpController::topUpServices | PARTIAL |
@@ -114,3 +114,6 @@
 | T4-API-L201 | [201](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L201) | POST | `make/payment` | HomeController::makePayment | PARTIAL |
 
 التالي: مطابقة شجرة Blade مع T3، ثم ربط المستهلكين ومصفوفة الأثر. لا قبول عام؛ الاختبارات التشغيلية NOT TESTED.
+
+## تصحيح سياق المتحكم — 2026-11-30T02:20:20.241Z
+النسخة الأولى أظهرت 26 UNKNOWN بسبب معالجة الأسطر الفارغة في مستخرج سياق controller. بعد تجاهل الأسطر الفارغة والتعليقات وإعادة مطابقة المصدر، تحدد سياق جميع 95 تعريفًا (14 متحكمًا وتعريف closure واحد). لا تغيير في نتيجة مطابقة IDs أو التكرار. الحالة النهائية لهذا البند VERIFIED-SOURCE للمطابقة المصدرية فقط؛ 95 عقدًا ما تزال PARTIAL وتبعياتها غير مربوطة. لا اختبار تشغيل.
