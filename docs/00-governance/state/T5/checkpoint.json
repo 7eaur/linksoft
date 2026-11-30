@@ -2,10 +2,10 @@
   "schema_version": 1,
   "task_id": "T5",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
-  "status": "PARTIAL",
-  "run_id": "T5-20261130T021738Z-api-reconcile",
-  "lease_until_utc": null,
-  "heartbeat_utc": "2026-11-30T02:19:06.857Z",
+  "status": "RUNNING",
+  "run_id": "T5-20261130T021940Z-api-context",
+  "lease_until_utc": "2026-11-30T03:19:40.542Z",
+  "heartbeat_utc": "2026-11-30T02:19:40.542Z",
   "last_saved_utc": "2026-11-30T02:19:06.857Z",
   "last_completed_item_id": "T5-AUDIT-CARDS-STOCK-01",
   "next_item_id": "T5-AUDIT-API-ROWS",
@@ -34,5 +34,5 @@
     "T3",
     "T4"
   ],
-  "previous_verified_doc_commit": "c44d60c90b9aa58ebac1ba0636fb387298a0704d"
+  "previous_verified_doc_commit": "e99bedace701bb558005208d3941b3c041551c0b"
 }
