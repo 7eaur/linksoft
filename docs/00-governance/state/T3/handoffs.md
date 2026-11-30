@@ -6,3 +6,5 @@
 - T3-H002 → T4: تدقيق دورة حياة رمز استعادة الإدارة، flash/error، middleware/guard وcaptcha والتحقق من حماية old input؛ أدلة دفعة 02 وT3-F004–006. T2: تحقق من مستهلكي change/confirm والمسارات القديمة. T5-G003/G007 ما زالا مفتوحين.
 
 - T3-H003 → T2/T4/T5 (OPEN، T3-20261130T013452Z-stock02): راجع توافق CSV status/أخطاء الصفوف والذرية والملكية/الصلاحيات والحدود وعقود AJAX في T3-F007..010. دليل docs/05-pages/admin-card-code-lifecycle.md. T5 يراجع التداخل مع السجلات المركزية؛ لا قبول نهائي.
+
+- استكمال T3-H003 (T3-20261130T014410Z-assets): دليل نموذج CSV وتباين status في docs/06-components/frontend/card-code-dependencies.md؛ T2/T4 يتحققان من round-trip والقيود. T5 يراجع F011–013 وتبعيات المكونات، لا تكرار T3-F007.

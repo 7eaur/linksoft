@@ -15,3 +15,10 @@
 - T3-F009: index:477–510 لا يظهر callback error أو حماية إعادة الضغط، success يعيد التحميل دون فحص JSON؛ controller:141–159 يقلب الحالة لكل صف لا يعين حالة موحدة. اختبار mixed/timeout/retry/zero selection؛ خطر تجربة وسلامة بيانات.
 - T3-F010: store:107–124 لا يظهر validation صريح لمصفوفة passcode؛ multipleDelete/status:126–159 يحتاجان مراجعة قيد نطاق الخدمة والحماية على الخادم؛ إحالة دفاعية إلى T4 لا اختبار استغلال.
 المصدر d166a513988abce8b705de057665f63a3fe04e70؛ الأدلة التفصيلية docs/05-pages/admin-card-code-lifecycle.md.
+
+## T3-20261130T014410Z-assets — CARDS-STOCK-02
+- تحديث T3-F007 (لا ID جديد): assets/code.csv يثبت header code,status وصفين بحالة 0/1؛ export يستخدم Status نصيًا، Import يمرر العمود الثاني؛ round-trip غير مختبر.
+- T3-F011: index:298–301,455–468 اختلاف selector #check-all مقابل #datatableCheckAll؛ main.js:14–34 reset مباشر دون تحديث plugins أو reload؛ الأثر البصري غير مختبر. اختبر التحديد وإعادة تطبيق الفلتر.
+- T3-F012: delete-modal:56,82,108 معرف عنوان مكرر؛ index:168–170 صفتا id للزر؛ خطر وصولية/DOM مثبت بنيويًا، اختبر Bootstrap/modal focus.
+- T3-F013: basic_control.blade.php:189–198 يقرأ old('time_zone') لا date_format ويترجم قيمة format؛ validation في BasicControlController:40 لا يحصر القائمة؛ أثر استعادة الاختيار/التنسيق يحتاج اختبار. 
+دليل docs/06-components/frontend/card-code-dependencies.md؛ لا إصلاحات.

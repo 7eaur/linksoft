@@ -15,3 +15,6 @@
 
 ## CARDS-STOCK-02 — PARTIAL
 [T3-CARDS-STOCK-02: دورة الأكواد](admin-card-code-lifecycle.md)؛ إضافة/استيراد/تصدير/نموذج CSV/حالة/حذف، العقود والحالات والحقول.
+
+## CARDS-STOCK-02 — تكملة الاعتماديات
+[حقلا التاريخ ومسار الإدارة في Basic Controls](../06-components/frontend/card-code-dependencies.md)؛ دراسة جزئية للقالب، وليس كامل شاشة الإعدادات.

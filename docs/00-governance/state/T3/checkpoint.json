@@ -2,12 +2,12 @@
   "schema_version": 1,
   "task_id": "T3",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
-  "status": "RUNNING",
+  "status": "PARTIAL",
   "run_id": "T3-20261130T014410Z-assets",
-  "lease_until_utc": "2026-11-30T02:44:10.032Z",
-  "heartbeat_utc": "2026-11-30T01:44:10.032Z",
-  "last_saved_utc": "2026-11-30T01:38:09.828Z",
-  "last_completed_item_id": "T3-VIEW:admin/card/code/export-import-modal.blade.php",
+  "lease_until_utc": null,
+  "heartbeat_utc": "2026-11-30T01:48:43.999Z",
+  "last_saved_utc": "2026-11-30T01:48:43.999Z",
+  "last_completed_item_id": "T3-VIEW:admin/control_panel/basic_control.blade.php",
   "next_item_id": "T3-VIEW:admin/blog_category/create.blade.php",
   "cursor": {
     "source_path": "project/project/resources/views/admin/blog_category/create.blade.php",
@@ -20,18 +20,18 @@
     "expected": 433,
     "verified": 0,
     "excluded_with_reason": 0,
-    "partial": 23,
+    "partial": 25,
     "blocked": 0,
-    "pending": 410,
+    "pending": 408,
     "unknown": null
   },
   "blockers": [
     "المقام للقوالب فقط؛ CSS/JS والأصول والرموز والحقول غير محصورة",
     "لا اختبار بصري محلي",
-    "CARDS-STOCK-02: أصول RTL/JS ونموذج CSV والمستهلكون الكاملون غير متحققين"
+    "CARDS-STOCK-02: reverse consumers وتهيئة file-attach وwriter locale/RTL والاختبار البصري غير مستكملة؛ CSV sample وmain.js وlocalization.css وحقلان للإعدادات موثقة"
   ],
   "dependencies": [
     "T1"
   ],
-  "previous_verified_doc_commit": "489d16b327b418730e56f65d2c07c62565d37449"
+  "previous_verified_doc_commit": "e723b46256a7d9fca8b7f9538bdaedb13894bfcd"
 }

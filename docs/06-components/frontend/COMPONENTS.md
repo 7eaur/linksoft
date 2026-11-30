@@ -15,3 +15,6 @@
 
 ## CARDS-STOCK-02 — PARTIAL
 [T3-C-CODE-CREATE / EXPORT / IMPORT / BULK](../../05-pages/admin-card-code-lifecycle.md): IDs، selectors، أحداث، تبعيات page-header وdelete-modal وlayout ومصفوفة أثر محلية. بقية مستهلكي delete-modal والأصول معلقة.
+
+## CARDS-STOCK-02 — تكملة
+[T3-C-ADMIN-FILTER-JS / T3-C-DELETE-MODAL / T3-C-LOCALE-CSS / T3-ASSET-CODE-SAMPLE](card-code-dependencies.md): العقود والأثر والأصول المثبتة، reverse consumers غير مكتملة.

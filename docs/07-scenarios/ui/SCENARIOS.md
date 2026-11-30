@@ -15,3 +15,6 @@ T3-S-AUTH-01: guest → login → validation/guard → dashboard أو error. T3-
 
 ## CARDS-STOCK-02 — PARTIAL
 [T3-S-CODE-01..06](../../05-pages/admin-card-code-lifecycle.md): الإضافة والتصدير والنموذج والاستيراد وتغيير الحالة والحذف، حالات النجاح/الفشل/إعادة المحاولة. NOT TESTED.
+
+## CARDS-STOCK-02 — تكملة
+[سيناريوهات مسح الفلاتر وتحديد الصفوف والتأكيد وCSV واختبارات RTL](../../06-components/frontend/card-code-dependencies.md). لا نتائج متصفح.

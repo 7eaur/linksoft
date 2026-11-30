@@ -48,3 +48,6 @@ search:73–98 يولد checkbox .row-tic (name check، value/data-id) وstatus 
 
 ## الفجوات والتسليم
 T3-F007..010 في findings؛ T3-H003 إلى T2/T4/T5. نطاق الإجراءات الستة قُرئ؛ تبقى مراجعة الأصول الفعلية وRTL، نموذج CSV، جميع reverse consumers للمكون المشترك، ومصدر إعدادات اللوحة. لذلك T3 role PARTIAL وليس HANDED_OFF؛ لا تعديل قبول CARDS-STOCK-01. cursor وحدة CARDS-STOCK-02: تحقق من ملف النموذج والـfile-attach وlocalization CSS ومواضع check-all، ثم إكمال handoff. cursor الجرد العام admin/blog_category/create.blade.php محفوظ كما كان.
+
+## استكمال T3-20261130T014410Z-assets
+[دليل الاعتماديات والمكونات والإعدادات](../06-components/frontend/card-code-dependencies.md): تحقق نموذج CSV فعليًا، قواعد CSS/RTL، main.js، المكون المشترك، date_format/admin_prefix/ConfigureSetting. الفجوات المتبقية محددة في الدليل الجديد؛ لا اختبار حي ولا قبول نهائي.

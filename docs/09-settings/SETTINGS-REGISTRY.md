@@ -15,3 +15,6 @@ T3-SET-AUTH-GOOGLE: google_recaptcha + google_recaptcha_admin_login + GOOGLE_REC
 
 ## CARDS-STOCK-02 — PARTIAL
 [T3-SET-CODE-DATETIME / PREFIX / RTL / THEME](../05-pages/admin-card-code-lifecycle.md): date_time_format في القائمة والتصدير، admin_prefix، locale/session rtl وtheme appearance؛ statsVisible محلي لا إعداد DB. مصادر تعديل اللوحة والتخزين والكاش معلقة.
+
+## CARDS-STOCK-02 — مصدر الإعدادات
+[T3-SET-CODE-DATETIME / PREFIX / THEME / RTL](../06-components/frontend/card-code-dependencies.md): UI/route/validation/DB/cache/refresh مثبتة لحقلَي التاريخ والمسار؛ DB defaults وwriter locale غير مستكملة.
