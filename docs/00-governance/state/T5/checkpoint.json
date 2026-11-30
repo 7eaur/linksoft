@@ -2,10 +2,10 @@
   "schema_version": 1,
   "task_id": "T5",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
-  "status": "PARTIAL",
-  "run_id": "T5-20261130T021940Z-api-context",
-  "lease_until_utc": null,
-  "heartbeat_utc": "2026-11-30T02:20:20.241Z",
+  "status": "RUNNING",
+  "run_id": "T5-20261130T034413Z-views",
+  "lease_until_utc": "2026-11-30T04:44:13.361Z",
+  "heartbeat_utc": "2026-11-30T03:44:13.361Z",
   "last_saved_utc": "2026-11-30T02:20:20.241Z",
   "last_completed_item_id": "T5-AUDIT-API-ROWS",
   "next_item_id": "T5-AUDIT-VIEW-ROWS",
@@ -34,5 +34,5 @@
     "T3",
     "T4"
   ],
-  "previous_verified_doc_commit": "285c202e3eb14dfdf30e78d4cf21c5109625e090"
+  "previous_verified_doc_commit": "9b43a34a6e20a1406bf17e556582d172aff9427d"
 }
