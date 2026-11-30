@@ -12,3 +12,6 @@ T2-20261130T030836Z-recovery | 2026-11-30T03:09:41.815Z | 4 ملفات جديد�
 
 ## T2-20261130T033935Z-manual
 UTC start 2026-11-30T03:39:35.083Z; end 2026-11-30T03:42:07.405Z; baseline d166a513988abce8b705de057665f63a3fe04e70; lease commit 03e48ac715cecaab18b6c2aa022c0844e00bdb22. تعارض الحجز الأول مع T4 في update_ref (GraphQL error 03:39:24Z)، تحقق HEAD ثم نجح CAS. استكمال 4 سجلات دون صفوف جديدة؛ إثبات sample schema وcomposer.lock وvendor config ومستهلكي Sample الثلاثة وcount المستهلك في CardServiceController. config/excel.php 404 على baseline، config.csv 40 صفًا بلا Excel، vendor default مثبت لا runtime. GitHub default-branch search صفر غير موثوق؛ الاستئناف reverse refs/Reader/runtime. docs/06-components/backend/card-code-csv-dependencies.md. PARTIAL، 10 PARTIAL و0 VERIFIED؛ تحرير lease؛ NOT TESTED.
+
+## T2-2026-11-30T11:15:15.261Z
+2026-11-30T11:15:57.214Z: استكمال تتبع Reader/Sheet/TransactionManager/DbTransactionHandler وربط معالجة أخطاء الصفوف برسالة الإدارة. الدليل docs/06-components/backend/card-code-csv-dependencies.md. PARTIAL 10؛ لا زيادة مصطنعة في التغطية. NOT TESTED. التالي reverse refs؛ تحرير lease.

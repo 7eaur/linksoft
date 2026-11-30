@@ -2,19 +2,19 @@
   "schema_version": 1,
   "task_id": "T2",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
-  "status": "RUNNING",
+  "status": "PARTIAL",
   "run_id": "T2-2026-11-30T11:15:15.261Z",
-  "lease_until_utc": "2026-11-30T11:45:15.261Z",
-  "heartbeat_utc": "2026-11-30T11:15:15.261Z",
-  "last_saved_utc": "2026-11-30T03:42:07.405Z",
+  "lease_until_utc": null,
+  "heartbeat_utc": "2026-11-30T11:15:57.214Z",
+  "last_saved_utc": "2026-11-30T11:15:57.214Z",
   "last_completed_item_id": "T2-FILE-Sample",
   "next_item_id": "T2-CARDS-STOCK-02",
   "cursor": {
     "source_path": "project/project/app/Imports/CodeImport.php",
     "line_start": 21,
     "line_end": 42,
-    "symbol": "reverse reference census; vendor Reader/transaction; then CardServiceController",
-    "subtree": "app;vendor/maatwebsite/excel"
+    "symbol": "reverse reference census; then CARDS-CATALOG",
+    "subtree": "app"
   },
   "counts": {
     "expected": null,
@@ -29,5 +29,5 @@
   "dependencies": [
     "T1"
   ],
-  "previous_verified_doc_commit": "03e48ac715cecaab18b6c2aa022c0844e00bdb22"
+  "previous_verified_doc_commit": "697734a27155f3736f0fefa807cda982f863a6c9"
 }
