@@ -12,3 +12,6 @@
 
 ## دفعة 02 — PARTIAL
 [مصادقة الإدارة](admin-auth-batch-02.md): login/change/confirm/email/reset، الحقول والأحداث وعقود المسارات.
+
+## CARDS-STOCK-02 — PARTIAL
+[T3-CARDS-STOCK-02: دورة الأكواد](admin-card-code-lifecycle.md)؛ إضافة/استيراد/تصدير/نموذج CSV/حالة/حذف، العقود والحالات والحقول.

@@ -12,3 +12,6 @@
 
 ## دفعة 02 — PARTIAL
 T3-SET-AUTH-GOOGLE: google_recaptcha + google_recaptcha_admin_login + GOOGLE_RECAPTCHA_SITE_KEY (اسم فقط)؛ T3-SET-AUTH-MANUAL: manual_recaptcha + manual_recaptcha_admin_login؛ T3-SET-AUTH-DEMO: config demo.IS_DEMO؛ T3-SET-AUTH-PREFIX: basicControl.admin_prefix fallback admin. [المستهلكون والشروط](../05-pages/admin-auth-batch-02.md). مصدر تعديل اللوحة والتخزين والـcache غير محسوم.
+
+## CARDS-STOCK-02 — PARTIAL
+[T3-SET-CODE-DATETIME / PREFIX / RTL / THEME](../05-pages/admin-card-code-lifecycle.md): date_time_format في القائمة والتصدير، admin_prefix، locale/session rtl وtheme appearance؛ statsVisible محلي لا إعداد DB. مصادر تعديل اللوحة والتخزين والكاش معلقة.

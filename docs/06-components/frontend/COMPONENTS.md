@@ -12,3 +12,6 @@
 
 ## دفعة 02 — PARTIAL
 [غلاف مصادقة الإدارة](../../05-pages/admin-auth-batch-02.md): login/email/reset مستهلكون مثبتون؛ locale وtoggle وtheme.
+
+## CARDS-STOCK-02 — PARTIAL
+[T3-C-CODE-CREATE / EXPORT / IMPORT / BULK](../../05-pages/admin-card-code-lifecycle.md): IDs، selectors، أحداث، تبعيات page-header وdelete-modal وlayout ومصفوفة أثر محلية. بقية مستهلكي delete-modal والأصول معلقة.

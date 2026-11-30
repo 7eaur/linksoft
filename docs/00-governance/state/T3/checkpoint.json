@@ -2,12 +2,12 @@
   "schema_version": 1,
   "task_id": "T3",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
-  "status": "RUNNING",
+  "status": "PARTIAL",
   "run_id": "T3-20261130T013452Z-stock02",
-  "lease_until_utc": "2026-11-30T02:34:52.806Z",
-  "heartbeat_utc": "2026-11-30T01:34:52.806Z",
-  "last_saved_utc": "2026-11-29T21:36:40.652Z",
-  "last_completed_item_id": "T3-VIEW:admin/card/code/index.blade.php",
+  "lease_until_utc": null,
+  "heartbeat_utc": "2026-11-30T01:38:09.828Z",
+  "last_saved_utc": "2026-11-30T01:38:09.828Z",
+  "last_completed_item_id": "T3-VIEW:admin/card/code/export-import-modal.blade.php",
   "next_item_id": "T3-VIEW:admin/blog_category/create.blade.php",
   "cursor": {
     "source_path": "project/project/resources/views/admin/blog_category/create.blade.php",
@@ -20,17 +20,18 @@
     "expected": 433,
     "verified": 0,
     "excluded_with_reason": 0,
-    "partial": 21,
+    "partial": 23,
     "blocked": 0,
-    "pending": 412,
+    "pending": 410,
     "unknown": null
   },
   "blockers": [
     "المقام للقوالب فقط؛ CSS/JS والأصول والرموز والحقول غير محصورة",
-    "لا اختبار بصري محلي"
+    "لا اختبار بصري محلي",
+    "CARDS-STOCK-02: أصول RTL/JS ونموذج CSV والمستهلكون الكاملون غير متحققين"
   ],
   "dependencies": [
     "T1"
   ],
-  "previous_verified_doc_commit": "f8dcb91354231066b5b6e89a75f201acd0b5b089"
+  "previous_verified_doc_commit": "489d16b327b418730e56f65d2c07c62565d37449"
 }
