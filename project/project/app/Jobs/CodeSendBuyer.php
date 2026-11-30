@@ -52,7 +52,7 @@ class CodeSendBuyer implements ShouldQueue
                 $code->delete();
             });
 
-            $this->addedSellList($service->card()->select(['id', 'sell_count'])->first());
+            $this->addedSellList($service->card()->select(['id', 'category_id', 'sell_count'])->first());
         }
 
         $order->status = $orderStatus;
