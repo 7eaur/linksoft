@@ -8,3 +8,4 @@
 
 ## T2-20261129T213203Z-team
 استعيد الحجز المنتهي من التزام 3d313ce9 بعد مقارنة HEAD 5a00354f6c68293c4510ce487f25f33787322ae9 والسجلات؛ لم يحفظ التشغيل القديم تحليلًا. اكتملت قراءة Code ونطاق القائمة والبحث، أضيف ملف PARTIAL سادس وحُفظ التسليم في CARDS-STOCK-01. التالي دفعة إنشاء الأكواد بعد جرد T1. حرر الحجز. لا اختبار تشغيل.
+T2-20261130T030836Z-recovery | 2026-11-30T03:09:41.815Z | 4 ملفات جديدة، 308 أسطر، 6 handlers؛ 6→10 PARTIAL، 0 VERIFIED، المقام مجهول. استعادة تحليل سابق لم يحفظ بسبب تعارض ref؛ HEAD قبل الحجز 1dcda393e6d42db1d53cf77dcf17051b8611bffc، lease d8a226e14e12fd27800ad1387c5abedd0ed4e21c. التالي reverse refs/config/sample. لا اختبار منفذ. تحرير lease. [الدليل](../../04-modules/controllers/card-service-code-lifecycle.md).

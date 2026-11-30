@@ -7,3 +7,7 @@
 - T2-FILE-Card — project/project/app/Models/Card.php — 97 سطرًا — [التفاصيل](models/card.md)
 حصر الاستدعاءات العكسية غير مكتمل.
 - T2-FILE-CardService — project/project/app/Models/CardService.php — 80 سطرًا — [التفاصيل](models/card-service.md) — PARTIAL
+- T2-FILE-CardServiceCodeController — project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php — 202 سطرًا — [التفاصيل](controllers/card-service-code-lifecycle.md) — PARTIAL
+- T2-FILE-CodeImport — project/project/app/Imports/CodeImport.php — 43 سطرًا — [التفاصيل](controllers/card-service-code-lifecycle.md) — PARTIAL
+- T2-FILE-CodeExport — project/project/app/Exports/CodeExport.php — 45 سطرًا — [التفاصيل](controllers/card-service-code-lifecycle.md) — PARTIAL
+- T2-FILE-Sample — project/project/app/Traits/Sample.php — 18 سطرًا — [التفاصيل](controllers/card-service-code-lifecycle.md) — PARTIAL

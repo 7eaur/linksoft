@@ -6,3 +6,4 @@ T2-RULE-TOPUP-DISCOUNT: getDiscount يحسب مبلغ الخصم لا السعر
 T2-RULE-CARD-STOCK: Card L54–62 يجمع الأكواد status=1 للخدمات status=1 فقط؛ لا حجز. T2-RULE-CARD-LOWEST: L64–72 سعر خام من الخدمات النشطة مع cache، دون شرط مخزون. T2-RULE-CARD-COUNT: UpdateChildCountJob L38–51 يعد البطاقات النشطة ذات خدمة نشطة ويكتب active_children؛ لا يشترط كودًا متاحًا. [الأدلة](../04-modules/models/card.md).
 
 T2-RULE-CARD-DISCOUNT: CardService L68–79 يحسب مبلغ الخصم percentage/flat دون تقريب صريح، خلاف TopUpService؛ لا يثبت اختلاف المبلغ النهائي. T2-RULE-CARD-CODES: activeCodes L42–45 يرشح status=1 دون حجز. [الدليل](../04-modules/models/card-service.md).
+T2-RULE-STOCK-WRITE — firstOrCreate لا يغير الموجود، default status=1، import يحدد الحالة عند الإنشاء، toggle يعكسها؛ [الأدلة](../04-modules/controllers/card-service-code-lifecycle.md).

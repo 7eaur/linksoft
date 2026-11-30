@@ -5,3 +5,4 @@
 
 ## T2-SCN-CARD-SERVICE-SAVE
 حفظ خدمة Eloquent → saved → refresh عند غياب card_id → dispatch عد القسم؛ رفع الصورة عند تعيين attribute. الدور وHTTP والقيود قيد الحصر. [الدليل](../../04-modules/models/card-service.md). NOT TESTED.
+T2-SCN-STOCK-02 — إدارة المخزون والإضافة والاستيراد والتصدير والتغيير والحذف؛ [التدفق والفشل](../../04-modules/controllers/card-service-code-lifecycle.md). NOT TESTED.

@@ -5,3 +5,7 @@ T2-FILE-TopUpService,file,project/project/app/Models/TopUpService.php,TopUpServi
 T2-FILE-Card,file,project/project/app/Models/Card.php,Card,1,PARTIAL,,docs/04-modules/models/card.md,L1-L97,,T2-20261129T051135Z,حصر المستهلكين والقيود والكاش
 T2-FILE-CardService,file,project/project/app/Models/CardService.php,CardService,1,PARTIAL,,docs/04-modules/models/card-service.md,L1-L80,,T2-20261129T060836Z,حصر المستهلكين والقيود والتقريب
 T2-FILE-Code,file,project/project/app/Models/Code.php,Code,1,PARTIAL,CARDS-STOCK-01,docs/04-modules/models/card-code.md,L1-L24,,T2-20261129T213203Z-team,حصر باقي مستهلكي الإنشاء والتسليم
+T2-FILE-CardServiceCodeController,file,project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php,CardServiceCodeController,1,PARTIAL,CARDS-STOCK-02,docs/04-modules/controllers/card-service-code-lifecycle.md,L1-L202,,T2-20261130T030836Z-recovery,حصر المستهلكين والإعدادات
+T2-FILE-CodeImport,file,project/project/app/Imports/CodeImport.php,CodeImport,1,PARTIAL,CARDS-STOCK-02,docs/04-modules/controllers/card-service-code-lifecycle.md,L1-L43,,T2-20261130T030836Z-recovery,حصر المستهلكين والإعدادات
+T2-FILE-CodeExport,file,project/project/app/Exports/CodeExport.php,CodeExport,1,PARTIAL,CARDS-STOCK-02,docs/04-modules/controllers/card-service-code-lifecycle.md,L1-L45,,T2-20261130T030836Z-recovery,حصر المستهلكين والإعدادات
+T2-FILE-Sample,file,project/project/app/Traits/Sample.php,Sample,1,PARTIAL,CARDS-STOCK-02,docs/04-modules/controllers/card-service-code-lifecycle.md,L1-L18,,T2-20261130T030836Z-recovery,حصر المستهلكين والإعدادات

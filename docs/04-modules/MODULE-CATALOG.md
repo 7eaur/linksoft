@@ -5,3 +5,4 @@ T2-MOD-CATALOG — الأقسام ومنتجات الشحن: [النماذج و�
 T2-MOD-CARDS — [نموذج البطاقة والعد والسعر والكاش](models/card.md). خدمات البطاقة والأكواد والشراء قيد الاستكمال.
 
 T2-MOD-CARDS: [خدمات البطاقة، الأكواد والصور والخصم](models/card-service.md)؛ الشراء والتسليم قيد الفحص.
+T2-MOD-CARDS-STOCK-02 — [دورة الأكواد](controllers/card-service-code-lifecycle.md) — PARTIAL.

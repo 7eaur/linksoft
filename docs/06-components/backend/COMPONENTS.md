@@ -6,3 +6,4 @@ T2-COMP-TOPUP-SERVICE — getDiscount L59–70، imagePath/getImagePathAttribute
 T2-COMP-CARD-ACTIVE — Card::activeServices L48–51؛ المستهلكون Card::activeCodeCount L56، serviceWithLowestPrice L68، UpdateChildCountJob L39–40. تغيير status filter يؤثر على المخزون المعروض والحد الأدنى للسعر وعد القسم. [العقود](../../04-modules/models/card.md). المستهلكون الخارجيون قيد الحصر.
 
 T2-COMP-CARD-SERVICE — CardService::activeCodes L42–45، getDiscount L68–79، image accessor L58–66، saved L21–30؛ [العقد والأثر](../../04-modules/models/card-service.md). المستهلكون الخارجيون قيد الحصر.
+T2-COMP-CODE-IO — CodeImport L21–42 وCodeExport L21–44 وSample L10–17؛ المستهلك controller L161–201؛ [العقود](../../04-modules/controllers/card-service-code-lifecycle.md).

@@ -6,3 +6,8 @@
 - T2-FIND-005 (مشروط، مفتوح): Card L48–62 وUpdateChildCountJob L38–41 يفصلان نشاط الخدمة عن توفر الأكواد؛ تحقق من سياسة عرض منتج نفد مخزونه. لا يثبت خللًا.
 - T2-FIND-006 (مشروط): CardService L68–79 لا يقرب مبلغ الخصم صراحة خلاف TopUpService؛ تحقق من المستهلكين والتقريب النهائي قبل اعتبار الفرق خللًا. اختبار اصطناعي لقيمة كسرية.
 - T2-FIND-007 (مشروط): CardService L23–29 يعتمد على علاقة card بعد refresh؛ تحقق من scope وFK وvalidation قبل اعتبار غياب العلاقة عطلًا. اختبار معزول فقط.
+- T2-FIND-008: CodeImport L23–41 يتجاوز Exception دون عداد؛ controller L196–197 نجاح عند عودة طبيعية. مؤكد مصدرًا، أثر تشغيلي غير مختبر.
+- T2-FIND-009: controller L132–155 bulk query بـid دون type/service؛ سياسة الصلاحية النهائية تحتاج T4.
+- T2-FIND-010: L147–155 toggle غير idempotent؛ تزامن التسليم غير مختبر.
+- T2-FIND-011: firstOrCreate مع غياب unique مركب صريح في migration؛ تحقق من المخطط النهائي والتزامن.
+- T2-FIND-012: export labels مقابل import status الخام؛ round-trip غير مختبر.

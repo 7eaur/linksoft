@@ -2,25 +2,25 @@
   "schema_version": 1,
   "task_id": "T2",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
-  "status": "RUNNING",
+  "status": "PARTIAL",
   "run_id": "T2-20261130T030836Z-recovery",
-  "lease_until_utc": "2026-11-30T04:08:53.053Z",
-  "heartbeat_utc": "2026-11-30T03:08:53.053Z",
-  "last_saved_utc": "2026-11-29T21:32:03Z",
-  "last_completed_item_id": "T2-FILE-Code",
+  "lease_until_utc": null,
+  "heartbeat_utc": "2026-11-30T03:09:41.815Z",
+  "last_saved_utc": "2026-11-30T03:09:41.815Z",
+  "last_completed_item_id": "T2-FILE-Sample",
   "next_item_id": "T2-CARDS-STOCK-02",
   "cursor": {
-    "source_path": "project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php",
-    "line_start": null,
-    "line_end": null,
-    "symbol": "store",
-    "subtree": "app/Http/Controllers/Admin/Module"
+    "source_path": "project/project/app/Imports/CodeImport.php",
+    "line_start": 21,
+    "line_end": 42,
+    "symbol": "collection: reverse refs / Excel config / sample",
+    "subtree": "app;config;assets"
   },
   "counts": {
     "expected": null,
     "verified": 0,
     "excluded_with_reason": 0,
-    "partial": 6,
+    "partial": 10,
     "blocked": 0,
     "pending": 0,
     "unknown": null
@@ -29,5 +29,5 @@
   "dependencies": [
     "T1"
   ],
-  "previous_verified_doc_commit": "5a00354f6c68293c4510ce487f25f33787322ae9"
+  "previous_verified_doc_commit": "d8a226e14e12fd27800ad1387c5abedd0ed4e21c"
 }
