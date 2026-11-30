@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
+  "source_root": "project/project/",
+  "method": "Git tree recursive per subtree, truncated=false required; blob metadata only",
+  "scope_status": "PARTIAL_REPOSITORY_INVENTORY",
+  "scopes": [
+    {
+      "scope": "app",
+      "tree_sha": "1f23b5666c6e8b1599607a30d233248150315487",
+      "truncated": false,
+      "blobs": 305,
+      "tree_entries": 81,
+      "inventory_rows": 305,
+      "withheld": 0,
+      "blade": 0,
+      "php": 305,
+      "other": 0,
+      "generated_cache": 0
+    },
+    {
+      "scope": "resources",
+      "tree_sha": "9e219f7a8ffaa8c1accafecbd7ff0bee726822f2",
+      "truncated": false,
+      "blobs": 454,
+      "tree_entries": 130,
+      "inventory_rows": 454,
+      "withheld": 0,
+      "blade": 433,
+      "php": 12,
+      "other": 9,
+      "generated_cache": 0
+    },
+    {
+      "scope": "routes",
+      "tree_sha": "9471893fbb7c31c986b32f10b3f5037282ca7e5b",
+      "truncated": false,
+      "blobs": 8,
+      "tree_entries": 1,
+      "inventory_rows": 8,
+      "withheld": 0,
+      "blade": 0,
+      "php": 8,
+      "other": 0,
+      "generated_cache": 0
+    },
+    {
+      "scope": "database",
+      "tree_sha": "cd19b1302d755c6c8e4b70bdc84e495e50a2c990",
+      "truncated": false,
+      "blobs": 74,
+      "tree_entries": 3,
+      "inventory_rows": 74,
+      "withheld": 0,
+      "blade": 0,
+      "php": 73,
+      "other": 1,
+      "generated_cache": 0
+    },
+    {
+      "scope": "config",
+      "tree_sha": "1c541ab72390ec046001d575d9cb68ef47c58edd",
+      "truncated": false,
+      "blobs": 40,
+      "tree_entries": 0,
+      "inventory_rows": 40,
+      "withheld": 0,
+      "blade": 0,
+      "php": 40,
+      "other": 0,
+      "generated_cache": 0
+    },
+    {
+      "scope": "tests",
+      "tree_sha": "8a586068da1b738b49f6703079516688bf6f5405",
+      "truncated": false,
+      "blobs": 9,
+      "tree_entries": 2,
+      "inventory_rows": 9,
+      "withheld": 0,
+      "blade": 0,
+      "php": 9,
+      "other": 0,
+      "generated_cache": 0
+    },
+    {
+      "scope": "bootstrap",
+      "tree_sha": "ba98a2db272c7dd1974d12ef0c2eb1f1147990e3",
+      "truncated": false,
+      "blobs": 11,
+      "tree_entries": 1,
+      "inventory_rows": 11,
+      "withheld": 0,
+      "blade": 0,
+      "php": 3,
+      "other": 8,
+      "generated_cache": 10
+    }
+  ],
+  "totals": {
+    "blobs": 901,
+    "rows": 901,
+    "withheld": 0
+  },
+  "remaining": [
+    "repository root and project root",
+    "project/Documentation",
+    "project/SQL (schema-only extraction; never copy data rows)",
+    "assets",
+    "vendor",
+    "storage (metadata only with privacy redaction)",
+    "railway",
+    "docs baseline",
+    ".github",
+    "root files"
+  ],
+  "limitations": [
+    "No blob content read for this census",
+    "No semantic or line-level coverage implied",
+    "Generated/third-party classification requires owner review",
+    "Owner candidates are routing hints, not ownership acceptance"
+  ]
+}
