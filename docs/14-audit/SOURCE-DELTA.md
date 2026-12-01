@@ -53,3 +53,6 @@
 | `railway/start.sh` | modified |
 
 مراجعة أولية: تغيير CodeSendBuyer أضاف category_id إلى الأعمدة المقروءة، ولا يثبت إصلاح حراسة التكرار والتزامن والخدمة المفقودة. بذرة demo تفحص الأكواد المسلمة سابقًا ضمن بياناتها التجريبية؛ لا تعميم على CodeImport. اختبارات Feature موجودة للشراء المحلي والنقص وإعادة البذر، ولم تُشغل هنا. [تعديل النشر](https://github.com/7eaur/linksoft/commit/b405dd9107583929ea280e091a945f0ced4ccba8). [التحليل السابق](../07-scenarios/business/card-stock-delivery.md).
+
+## A02-N01 — إغلاق قراءة الفرق المحدد (لا إغلاق A01/A02)
+الهدف ما زال b405dd9107583929ea280e091a945f0ced4ccba8. تم توثيق تغير CodeSendBuyer وأثر حفظ Card على job العد؛ قرئت بذرة المخزون واختباراتها الجديدة ومستهلكو الإتمام المحددون، وCodeImport مطابق لخط الأساس. [التفاصيل](../07-scenarios/business/card-stock-delivery.md). لا تعميم على بقية 48 ملفًا ولا تشغيل إنتاج.

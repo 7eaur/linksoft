@@ -26,3 +26,10 @@ UTC 2026-11-30T09:48:24.825Z; HEAD evidence 7f08811a77e642bb591bc73c23376703b37e
 
 ## M02 — أثر المخزون على التسليم
 تعديل codes.passcode/status أو حذف الكود يؤثر في اختيار CodeSendBuyer وactiveCodes وعد الخدمات؛ تعديل card_codes/stock_short يؤثر في API طلباتي. التسليم ينسخ الرمز ثم يحذف المخزون. [الدليل والمخاطر والاختبارات](../07-scenarios/business/card-stock-delivery.md).
+
+## A02-N01 — علاقات إضافية مثبتة في المصدر الحالي
+- CardController::order وShopController::cardMakePayment وBasicService::preparePaymentUpgradation تعتمد على MakeOrder ومسار CodeSendBuyer للبطاقات؛ اختلاف حدود المعاملة والنتائج بين القنوات. 
+- CodeSendBuyer يعتمد على CardService::codes وCard::saved؛ حفظ Card يتسبب في UpdateChildCountJob ثم تحديث Category.active_children. لا يعني عد المخزون؛ انظر T2-RULE-CARD-COUNT.
+- CardOrderController::codeSend وCodeSendBuyer يكتبان card_codes/stock_short/status؛ هذه الحقول يستهلكها عرض الإدارة وطلبات العميل وMyOrderController. seeder demo يقرأ snapshot ولا يمثل جميع آليات الاستيراد. 
+- قالب تفاصيل الطلب يرتبط بحقول المودال وإجراءات CardOrderController، مع مشكلة ربط موثقة A02-UI01. [المصدر والأثر](../05-pages/admin-card-order-detail.md).
+دليل كل علاقة وأرقام الأسطر في [السيناريو](../07-scenarios/business/card-stock-delivery.md). ليست حصرًا عكسيًا كاملًا، ولا نتيجة اختبار تشغيل.

@@ -29,3 +29,9 @@ T1-20261130T014409Z-manual | d166a513988abce8b705de057665f63a3fe04e70. id PK؛ t
 ## GOV-02 — دليل جرد ملفات المهاجرات في نسخة النشر
 المصدر b405dd9107583929ea280e091a945f0ced4ccba8؛ عدد ملفات مجلد database/migrations المباشرة 60 (ليس عدد الجداول؛ قد توجد عدة migrations لجدول واحد أو عمليات تغيير، وجداول خارجها). [شجرة المصدر](https://github.com/7eaur/linksoft/tree/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/database/migrations). لا قراءة dump إنتاج أو تشغيل migrations. الأسماء أدلة حصر أولية؛ عند التحليل اربطها بالسجل الموحد ومخطط install.sql ثم اقرأ up/down وSchema/queries، وميز create/alter/drop/rename. مثال ظاهر من الاسم فقط: ملفان باسم create_notification_settings_table في 2024؛ لا يُصنف تعارضًا دون قراءة التنفيذ. المهاجرات الحديثة للغة والمحتوى تدخل فرق النشر. التفاصيل والفهرس والـERD بعد التحقق، لا ادعاء عدد جداول.
 
+## A02-N01 — قراء وكتاب الحقول المتصلة بالتسليم (PARTIAL)
+- codes: العامل يقرأ الأكواد النشطة المرتبطة بالخدمة ويحذف المخصص؛ CodeImport والبذرة التجريبية يكتبان المخزون. 
+- order_details: card_codes snapshot، stock_short مقدار النقص، qty الكمية المطلوبة، status حالة التفاصيل؛ العامل والإدارة يكتبان، API وعرض الإدارة يقرآن. البذرة تقرأ snapshot التجريبي.
+- orders: payment_status يفصل الدفع عن status للتنفيذ؛ MakeOrder يكتب حالة الدفع، العامل والإدارة يكتبان حالة التنفيذ. 
+- cards/category: sell_count يزيد في العامل، وCard::saved يطلق تحديث categories.active_children؛ عدد المنتجات الفعالة ذات الخدمات النشطة ليس عدد الأكواد.
+هذه أدلة استخدام من المصدر الحالي وليست تعريف schema كاملًا؛ القيود والمهاجرات والـERD ضمن A12. [مسار البيانات](../07-scenarios/business/card-stock-delivery.md).
