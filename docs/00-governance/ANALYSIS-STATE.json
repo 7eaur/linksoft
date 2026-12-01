@@ -4,25 +4,27 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A03-N04",
+  "last_batch": "A03-N05",
   "current_unit": "A03",
   "next_action": {
-    "id": "A03-N05",
-    "description": "تتبع Campaign controller/model/jobs/commands/scheduler وحقول is_offered/old_data/campaign_data وتطبيق/إزالة الخصم، إعدادات owl carousel وCSS في light/dark وRTL لتحديد سلوك عروض الهاتف. طابق DDL النهائي للكتالوج (migrations/schema dump) وحصر invalidation للكاش إن أمكن. لا تعد تحليل CRUD أو القوالب إلا للفجوات. أعد تحقق السجل الكامل.",
+    "id": "A03-N06",
+    "description": "حصر writers/readers offered_sell/max_sell في order/payment/jobs/helpers وحراس الدفع والتزامن دون إعادة CampaignCheck؛ حصر Cache::forget/flush/remember لكل lowPriceData وcat_data/headerMenu، CSS overrides وdocx partials وتحميل assets، migrations اللغة/seed وحقول DDL غير المطابقة؛ تحديث السجل. لا تشغيل إنتاج.",
     "source_paths": [
-      "project/project/app/Models/Campaign.php",
-      "project/project/app/Models/CardService.php",
-      "project/project/app/Models/TopUpService.php",
-      "project/project/app/Console/Kernel.php",
-      "project/project/app/Traits/Frontend.php"
+      "project/project/app/Jobs/CodeSendBuyer.php",
+      "project/project/app/Models/Order.php",
+      "project/project/app/Models/OrderDetail.php",
+      "project/project/app/Http/Controllers/PaymentController.php",
+      "project/project/app/Helpers/helpers.php",
+      "project/project/app/Http/Controllers/Api/ShopController.php",
+      "project/project/resources/views/themes/dark/partials/docx/campaign.blade.php",
+      "project/project/resources/views/themes/light/partials/docx/campaign.blade.php"
     ],
     "read_first": [
-      "docs/04-modules/controllers/storefront-catalog.md",
+      "docs/04-modules/controllers/campaign-lifecycle.md",
       "docs/05-pages/storefront-catalog.md",
-      "docs/10-integrations/contracts/STOREFRONT-CATALOG.md",
-      "docs/04-modules/controllers/admin-topup.md",
-      "docs/04-modules/controllers/admin-card-service.md",
       "docs/03-database/TABLES.md",
+      "docs/KNOWN-ISSUES.md",
+      "docs/04-modules/controllers/storefront-catalog.md",
       "docs/00-governance/COMPREHENSIVE-AUDIT.md"
     ]
   },
@@ -33,7 +35,7 @@
     },
     {
       "id": "A03-RUNTIME",
-      "reason": "PHP/DB/browser/upload/queue غير منفذة، الواجهات VISUAL_NOT_TESTED؛ DDL النهائي والمستهلكون والحراس الخارجيون متبقون."
+      "reason": "PHP/DB/browser/upload/queue غير منفذة، VISUAL_NOT_TESTED؛ DDL dump موثق وليس مخططًا حيًا، writers العدادات وglobal cache/overrides والحراس متبقون."
     }
   ],
   "remaining_units": [

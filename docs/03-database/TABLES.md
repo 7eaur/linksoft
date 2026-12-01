@@ -82,3 +82,141 @@ source_sha b405dd9107583929ea280e091a945f0ced4ccba8؛ install.sql blob 66eb43f2e
 
 ### العلاقات والأثر
 [Order L13–51](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/Order.php#L13-L51): guarded id، info object، scopes own/payment/type، hasMany details، belongsTo user/gateway/coupon. [OrderDetail L12–36](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/OrderDetail.php#L12-L36): guarded id، appends image_path من image/image_driver، casts code=array (ليس card_codes)، belongsTo order/user، morphTo detailable. [Code L12–22](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/Code.php#L12-L22): scopeServiceWise وmorphTo. [MakeOrder L23–65](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Traits/MakeOrder.php#L23-L65) يكتب snapshot وقناة الطلب، والربط المنطقي ليس FK فعليًا. لا تعمم غياب القيود على schema حي. فرق signed payment_method_id وحقول الطلبات مثبت في dump؛ D09/D07 يبقيان مفتوحين لمطابقة مسارات التثبيت والترحيلات الفعلية في A12. لا تخزين أسرار في التوثيق.
+
+## A03-N05 — DDL الكتالوج في install.sql (PARTIAL)
+source_sha b405dd9107583929ea280e091a945f0ced4ccba8؛ 6 جداول و102 أعمدة من CREATE الفعلي، لا مخطط DB حي. جميعها InnoDB/utf8mb4_unicode_ci، id PK auto_increment. فهارس cards.category_id وcard_services.card_id وtop_ups.category_id وtop_up_services.top_up_id؛ لا FK/unique للحملة أو slug مثبت في ALTER لهذه الستة. [ALTER](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1828-L1849) و[ALTER TopUp](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L2133-L2142). تعريفات DDL دون INSERT أو بيانات.
+### DB:campaigns
+[CREATE L277-L285](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L277-L285)
+| الحقل | تعريف DDL |
+|---|---|
+| id | `bigint(20) UNSIGNED NOT NULL` |
+| name | `varchar(255) DEFAULT NULL` |
+| start_date | `date DEFAULT NULL` |
+| end_date | `date DEFAULT NULL` |
+| status | `tinyint(1) NOT NULL DEFAULT 0 COMMENT '0=>off,1=>on'` |
+| created_at | `timestamp NULL DEFAULT NULL` |
+| updated_at | `timestamp NULL DEFAULT NULL` |
+
+### DB:cards
+[CREATE L293-L320](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L293-L320)
+| الحقل | تعريف DDL |
+|---|---|
+| id | `bigint(20) UNSIGNED NOT NULL` |
+| category_id | `bigint(20) UNSIGNED NOT NULL` |
+| name | `varchar(255) DEFAULT NULL` |
+| slug | `varchar(255) DEFAULT NULL` |
+| region | `varchar(255) DEFAULT NULL` |
+| note | `text DEFAULT NULL` |
+| status | `tinyint(1) NOT NULL DEFAULT 1` |
+| instant_delivery | `tinyint(1) NOT NULL DEFAULT 1` |
+| image | `text DEFAULT NULL` |
+| description | `longtext DEFAULT NULL` |
+| guide | `longtext DEFAULT NULL` |
+| sort_by | `int(11) DEFAULT NULL` |
+| sell_count | `int(11) NOT NULL DEFAULT 0` |
+| total_review | `int(11) NOT NULL DEFAULT 0` |
+| avg_rating | `float NOT NULL DEFAULT 0` |
+| trending | `tinyint(1) NOT NULL DEFAULT 0` |
+| deleted_at | `timestamp NULL DEFAULT NULL` |
+| created_at | `timestamp NULL DEFAULT NULL` |
+| updated_at | `timestamp NULL DEFAULT NULL` |
+| meta_title | `varchar(255) DEFAULT NULL` |
+| meta_keywords | `text DEFAULT NULL` |
+| meta_description | `text DEFAULT NULL` |
+| og_description | `text DEFAULT NULL` |
+| meta_robots | `text DEFAULT NULL` |
+| meta_image | `varchar(255) DEFAULT NULL` |
+| meta_image_driver | `varchar(255) DEFAULT NULL` |
+
+### DB:card_services
+[CREATE L328-L346](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L328-L346)
+| الحقل | تعريف DDL |
+|---|---|
+| id | `bigint(20) UNSIGNED NOT NULL` |
+| card_id | `bigint(20) UNSIGNED NOT NULL` |
+| name | `varchar(255) DEFAULT NULL` |
+| image | `text DEFAULT NULL` |
+| image_driver | `varchar(255) DEFAULT NULL` |
+| price | `double DEFAULT NULL` |
+| discount | `double NOT NULL DEFAULT 0` |
+| discount_type | `enum('flat','percentage') NOT NULL DEFAULT 'flat'` |
+| status | `tinyint(1) NOT NULL DEFAULT 1 COMMENT '0=>off 1=>on'` |
+| is_offered | `tinyint(1) NOT NULL DEFAULT 0` |
+| offered_sell | `int(11) NOT NULL DEFAULT 0 COMMENT 'how many sell at the campaign'` |
+| max_sell | `int(11) NOT NULL DEFAULT 0 COMMENT 'max limit of sell in campaign'` |
+| sort_by | `int(11) NOT NULL DEFAULT 1` |
+| old_data | `text DEFAULT NULL` |
+| campaign_data | `text DEFAULT NULL` |
+| created_at | `timestamp NULL DEFAULT NULL` |
+| updated_at | `timestamp NULL DEFAULT NULL` |
+
+### DB:categories
+[CREATE L354-L365](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L354-L365)
+| الحقل | تعريف DDL |
+|---|---|
+| id | `bigint(20) UNSIGNED NOT NULL` |
+| name | `varchar(255) DEFAULT NULL` |
+| icon | `varchar(255) DEFAULT NULL` |
+| type | `enum('top_up','card','game') NOT NULL DEFAULT 'card'` |
+| status | `tinyint(1) NOT NULL DEFAULT 1 COMMENT '0=>inactive,1=>active'` |
+| sort_by | `int(11) NOT NULL DEFAULT 1` |
+| active_children | `int(11) NOT NULL DEFAULT 0` |
+| deleted_at | `timestamp NULL DEFAULT NULL` |
+| created_at | `timestamp NULL DEFAULT NULL` |
+| updated_at | `timestamp NULL DEFAULT NULL` |
+
+### DB:top_ups
+[CREATE L1588-L1614](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1588-L1614)
+| الحقل | تعريف DDL |
+|---|---|
+| id | `bigint(20) UNSIGNED NOT NULL` |
+| category_id | `int(11) DEFAULT NULL` |
+| name | `varchar(255) DEFAULT NULL` |
+| slug | `varchar(255) DEFAULT NULL` |
+| region | `varchar(255) DEFAULT NULL` |
+| note | `text DEFAULT NULL` |
+| status | `tinyint(1) NOT NULL DEFAULT 1 COMMENT '0=>inactive,1=>active'` |
+| instant_delivery | `tinyint(1) NOT NULL DEFAULT 1 COMMENT '0=>inactive,1=>active'` |
+| image | `text DEFAULT NULL` |
+| order_information | `longtext DEFAULT NULL` |
+| description | `longtext DEFAULT NULL` |
+| guide | `longtext DEFAULT NULL` |
+| total_review | `int(11) NOT NULL DEFAULT 0` |
+| avg_rating | `float NOT NULL DEFAULT 0` |
+| sort_by | `int(11) NOT NULL DEFAULT 1` |
+| deleted_at | `timestamp NULL DEFAULT NULL` |
+| created_at | `timestamp NULL DEFAULT NULL` |
+| updated_at | `timestamp NULL DEFAULT NULL` |
+| meta_title | `varchar(255) DEFAULT NULL` |
+| meta_keywords | `text DEFAULT NULL` |
+| meta_description | `text DEFAULT NULL` |
+| og_description | `text DEFAULT NULL` |
+| meta_robots | `text DEFAULT NULL` |
+| meta_image | `varchar(255) DEFAULT NULL` |
+| meta_image_driver | `varchar(255) DEFAULT NULL` |
+
+### DB:top_up_services
+[CREATE L1622-L1640](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1622-L1640)
+| الحقل | تعريف DDL |
+|---|---|
+| id | `bigint(20) UNSIGNED NOT NULL` |
+| top_up_id | `bigint(20) UNSIGNED DEFAULT NULL` |
+| name | `varchar(255) DEFAULT NULL` |
+| image | `text DEFAULT NULL` |
+| image_driver | `varchar(20) DEFAULT NULL` |
+| price | `double DEFAULT NULL` |
+| discount | `double NOT NULL DEFAULT 0` |
+| discount_type | `enum('flat','percentage') NOT NULL DEFAULT 'flat'` |
+| status | `tinyint(1) NOT NULL DEFAULT 1 COMMENT '0=>off,1=>on'` |
+| is_offered | `tinyint(1) NOT NULL DEFAULT 0` |
+| offered_sell | `int(11) NOT NULL DEFAULT 0 COMMENT 'how many sell at the campaign'` |
+| max_sell | `int(11) NOT NULL DEFAULT 0 COMMENT 'max limit of sell in campaign'` |
+| sort_by | `int(11) NOT NULL DEFAULT 1` |
+| old_data | `text DEFAULT NULL` |
+| campaign_data | `text DEFAULT NULL` |
+| created_at | `timestamp NULL DEFAULT NULL` |
+| updated_at | `timestamp NULL DEFAULT NULL` |
+
+### فرق الإنشاء والمستهلكون
+- campaigns migration L14-L18 فيه date منفرد مقابل start_date/end_date في dump. services migrations L14-L25 تفتقد offered_sell/max_sell/old_data/campaign_data؛ dump يضمها، snapshots TEXT مع cast object. categories migration L14-L23 فيه image/driver مقابل icon. cards migration L14-L29 فيه is_trending مقابل trending ويفتقد review/rating. top_ups migration L14-L29 فيه is_trending غير موجود في dump، category_id unsigned bigint مقابل int signed nullable، review/rating غائبان في migration. image_driver top_up_services varchar(20) في dump مقابل string default255 في migration. [version4.1 L15-L33](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/database/migrations/2025_10_12_104959_version4.1.php#L15-L33) يضيف سبعة حقول SEO موجودة في dump. [railway/start.sh L11-L16](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/railway/start.sh#L11-L16) يستورد dump عند DB فارغة، [L40-L66](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/railway/start.sh#L40-L66) ينتقي ثلاث migrations للغة/المحتوى. A03-CA07: لا تكافؤ bootstrap مثبت. لا تشغيل migration ولا مخطط حي. حصر التغييرات الديناميكية/الحديثة متبقٍ.
+- name/status/start_date/end_date → controller writes، view/API/home/command reads؛ price/discount/discount_type → الإدارة والأمر writes وgetDiscount/عرض/شراء/API reads؛ is_offered → controller/command writes وhome/API/admin reads؛ old_data → command snapshot/restore/clear؛ campaign_data → controller writes/command clear وAPI enrich؛ max_sell → controller snapshot/command apply/restore؛ offered_sell → command compare/reset، API Shop filter، increment writer UNKNOWN. علاقات المنتجات والفئات في A03-N01..04، لا campaign_id. بقية consumers/constraints/DDL حي متبقٍ؛ الحصر ليس اكتمالًا.

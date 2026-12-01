@@ -164,3 +164,13 @@ D07/D09: مطابقة trending/icon/SEO مع DDL النهائي لاحقًا، �
 - A03-W07 [عالية، مصدرية]: light/dark/API تختلف في حارس حالة وتواريخ الحملة، query الخدمات flagged لا يضمن parent active؛ lifecycle A03-N05.
 - A03-W08 [عالية، مصدرية]: Shop topUpList يستدعي builder sorting على Collection داخل شرط category/search، offered_sell مقابل is_offered، تحقق macros والحقل DDL قبل إصلاح؛ no runtime.
 - A03-W09 [متوسطة، مصدرية]: light carousel يكرر أول TopUp في featured/loop، dark chunk4 وcol-md-6؛ قد تختلف كثافة العرض على الهاتف؛ لا تثبت مشكلة carousel الفعلية قبل JS/CSS/browser.
+
+## A03-N05 — الحملات
+- A03-CA01 [عالية، مصدرية]: store يتحقق من name/date فقط ويحفظ الحملة والخدمات دون transaction ظاهر؛ قواعد القيم والتواريخ والاختيار والحفظ الذري مطلوبة.
+- A03-CA02 [عالية، مصدرية]: قبل البداية/تعطيل قبل النهاية يبقى flag والـsnapshots؛ يكمل A03-W07، فصل الاختيار عن العرض الفعلي وتوحيد predicate.
+- A03-CA03 [عالية، مصدرية]: استنفاد الحد يمسح flag وsnapshots دون reset offered_sell؛ store لا يصفره. تتبع writers والحدود ثم تصميم دورة عداد لكل حملة؛ لا إثبات تجاوز حد بيع.
+- A03-CA04 [متوسطة، مصدرية]: max_sell غير محفوظ ضمن old_data والاستعادة تقرأ campaign_data؛ DATE يحتاج عقدًا زمنيًا واضحًا واختبارًا.
+- A03-CA05 [عالية، مشروطة]: worker اختياري، command متعدد saves بلا transaction/overlap guard ظاهر؛ تحقق runtime وإعادة المحاولة والتزامن؛ لا إثبات توقف إنتاج.
+- A03-CA06 [متوسطة، مصدرية]: catch AJAX فارغ وإعادة بناء الجدول دون حفظ واضح لقيم التحرير؛ placeholders حرفية؛ اختبار الاختيارات والردود واللغة، ثم تحسين الحالة ورسائل الخطأ.
+- A03-CA07 [عالية، مصدرية]: اختلاف install.sql عن create migrations؛ Railway ينتقي migrations اللغة، لا افتراض مساواة المخططين؛ خطة schema migration قبل أي تغيير DB.
+تحديث A03-W09: Owl مثبت (light 2/4، dark 1 مجموعة حتى4)، لا إثبات بصري لاختفاء منتج. تحديث A03-S03: إبطال lowPriceData مثبت في CampaignCheck، حصر باقي المواضع متبقٍ. [أدلة الحملة](04-modules/controllers/campaign-lifecycle.md) و[DDL](03-database/TABLES.md) و[العرض](05-pages/storefront-catalog.md).

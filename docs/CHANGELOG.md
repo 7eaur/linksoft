@@ -1402,3 +1402,6 @@ modified، +1 / -1. مواضع الأسطر في @@؛ الفرق الأصلي:
 ## A03-N04 — مستهلكو الكتالوج
 - 2026-12-02 UTC؛ source b405dd9107583929ea280e091a945f0ced4ccba8؛ parent a5e0af556895f8365d63be4c936c4250efe5e3cb. 9 ملفات PHP consumers/helper/trait (نطاق القراءة)، 23 قالبًا، 17 تعريف route (10 API و7 Web)، 9 ملاحظات A03-W01..09. مقارنة visibility/cache/live count/price/fields/campaign. 
 - تحقق دلتا 7 أجزاء (465 سجلًا)، 0 أخطاء، +12 و38 محدثة. آخر فحص شامل سابق 716/0/33؛ الفحص الكامل بعد الحفظ منفصل؛ Python validator نفسه غير منفذ. لا تشغيل أو screenshots. شجرة recursive truncated، حصر cache/macros/CSS/JS/DDL متبقٍ. التالي A03-N05.
+
+## A03-N05 — 2026-12-01 UTC — تحليل فقط
+الأب 6fc95dbc09f2bb543a0336316d2fd0c8ae1fc36f؛ المصدر b405dd9107583929ea280e091a945f0ced4ccba8 ثابت بعد مقارنة ref railway-deployment. تحليل lifecycle/worker/admin UI/Owl وDDL ستة جداول (102 أعمدة)؛ campaign-lifecycle.md وتوسعة TABLES/storefront-catalog/KNOWN-ISSUES، تحديث registry وANALYSIS-STATE إلى A03-N06. بوابة الحفظ: تحقق مكافئ لجميع أجزاء السجل وشجرة docs قبل تحريك الفرع؛ validate_docs.py غير منفذ حرفيًا (لا checkout محلي موثوق عبر الموصل)، لا PHP/DB/HTTP/browser. لا تغييرات تطبيق أو نشر أو أسرار. التراجع عبر revert للالتزام فقط.
