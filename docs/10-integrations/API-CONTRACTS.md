@@ -141,3 +141,6 @@ T4-API-L156..L159: PARTIAL/SOURCE_ONLY؛ [المدخلات والمخرجات و
 
 ## A04-N04 — عرض بوابات الدفع وwalletPayment
 [قوالب الدفع WEB/mobile](../05-pages/payment-gateway-views.md)؛ ApiPayment::paymentView mapping يحتاج فحص view/redirect/native لكل adapter؛ L162 walletPayment: hierarchy المحلية + Laravel BaseController تثبت SOURCE_MISMATCH، dispatch حي NOT TESTED. لا عميل mobile مثبت.
+
+## A05-N01 — API الوارد مقابل مزود الشحن
+[تحليل المصدر](topup-provider-readiness.md). ShopController::topUpOrder/topUpMakePayment هما التسجيل الفعلي المقروء L156–157؛ Api/TopUpController::topUpOrder L178–244 بديل method بلا route ظاهر في مجموعة L175–180. getTopUpOrder L179 يعيد message.orders من الطلبات المدفوعة المحلية بلا pagination ظاهر؛ لا external status/ref. مفاتيح العميل ليست اعتماد مزود. A05-P03؛ لا route:list أو عميل حي.

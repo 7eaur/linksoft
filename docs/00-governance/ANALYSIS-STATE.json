@@ -4,28 +4,26 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A04-N04",
+  "last_batch": "A05-N01",
   "current_unit": "A05",
   "next_action": {
-    "id": "A05-N01",
-    "description": "ابدأ دراسة الشحن المباشر والمزودين من المصدر الفعلي: جرد app/Services/jobs/models/routes/migrations وحقول TopUpService/OrderDetail وإعدادات الإدارة. ميّز تنفيذ الشحن اليدوي عن مزود API فعلي، افحص نقطة dispatch بعد الدفع، provider adapter/catalog mapping/status/retry/refund، وابحث عن قابلية تعدد المزودين دون افتراض. لا اتصال خارجي أو تعديل. لا تكرر A03/A04 إلا فجوة.",
+    "id": "A05-N02",
+    "description": "استكمل مسح المحتوى المثبت SHA لـ305 PHP تحت app وroutes/config/migrations وأجزاء DDL فقط (لا INSERT/أسرار) بحثًا عن outbound HTTP/provider/fulfillment/instant_delivery/order status consumers/dynamic hooks. تحقق من مسارات Api/TopUpController البديلة، وأعد تصنيف غياب المزود بحسب الأدلة. ثم وثّق gap matrix وتصور متعدد المزودين/adapters/catalog mapping/fulfillment attempts/reconcile/ledger/واجهة الإدارة وخطة اختبارات دفاعية، مع فصل المقترح عن الموجود. لا تنفيذ ولا اتصال خارجي.",
     "source_paths": [
-      "project/project/app/Services",
-      "project/project/app/Jobs",
-      "project/project/app/Models/TopUpService.php",
-      "project/project/app/Models/OrderDetail.php",
-      "project/project/app/Traits/MakeOrder.php",
-      "project/project/app/Http/Controllers/Admin/Module/TopUpOrderController.php",
-      "project/project/routes/module/admin-module.php",
-      "project/project/database/migrations"
+      "project/project/app",
+      "project/project/routes",
+      "project/project/config",
+      "project/project/database/migrations",
+      "project/SQL/install.sql"
     ],
     "read_first": [
-      "docs/07-scenarios/business/order-creation-payment.md",
-      "docs/07-scenarios/business/order-payment-confirmation.md",
-      "docs/05-pages/payment-gateway-views.md",
-      "docs/10-integrations/API-CONTRACTS.md",
+      "docs/10-integrations/topup-provider-readiness.md",
+      "docs/04-modules/controllers/admin-topup.md",
       "docs/03-database/TABLES.md",
-      "docs/KNOWN-ISSUES.md"
+      "docs/07-scenarios/business/order-payment-confirmation.md",
+      "docs/10-integrations/API-CONTRACTS.md",
+      "docs/KNOWN-ISSUES.md",
+      "docs/13-testing/TEST-MATRIX.md"
     ]
   },
   "blocked": [
@@ -40,6 +38,10 @@
     {
       "id": "A04-RUNTIME",
       "reason": "A04-N01..N04 STATIC_ONLY؛ القوالب المقصودة مقروءة، PHP/DB/HTTP/queue/browser غير منفذة؛ VISUAL_NOT_TESTED؛ adapter callbacks/settlement A06، guards A07، UI/locale A08/A09، DDL/عميل API A12، scheduler A13، validator كامل A14. A04 PARTIAL ويبقى remaining_units؛ انتقل A05."
+    },
+    {
+      "id": "A05-RUNTIME",
+      "reason": "A05-N01 STATIC_ONLY؛ جرد أسماء 305 PHP app لا مسح محتوى شامل؛ dynamic integrations/DDL حي/عميل API غير محققة؛ لا اتصال مزود/DB/queue/browser/HTTP؛ UI VISUAL_NOT_TESTED؛ A05 PARTIAL."
     }
   ],
   "remaining_units": [

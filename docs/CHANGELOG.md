@@ -1423,3 +1423,6 @@ modified، +1 / -1. مواضع الأسطر في @@؛ الفرق الأصلي:
 
 ## A04-N04 — قوالب بوابات الدفع
 2026-12-01 UTC | source b405dd9107583929ea280e091a945f0ced4ccba8 | parent 13907217fae8256e955f906d1d1fcfb8fafad933. [دليل القوالب](05-pages/payment-gateway-views.md)؛ قراءة 22 قالبًا و19 محولًا (نطاق prepareData)، 4 IDs جديدة وتحديث A04-O09/A02-UI02/D06. تحقق جزئي JSON/IDs/identity/مراجع الاعتماد الجديدة/state؛ validate_docs.py الكامل غير منفذ، ولا تشغيل تطبيق. A04 PARTIAL؛ next A05.
+
+## A05-N01 — جاهزية الشحن والمزودين
+2026-12-02 | source b405dd9107583929ea280e091a945f0ced4ccba8 | parent d86d4a0d5e0d67fb19a74f5af77d03e965d653b4. [التحليل](10-integrations/topup-provider-readiness.md)؛ جرد app subtree 305 PHP و6 jobs و5 commands، مراجعة مسار الدفع والتنفيذ وinstant_delivery والكتالوج/API، 3 IDs جديدة؛ لا مزود حقيقي مثبت في النطاق. تحقق جزئي من JSON/IDs/route identities والاعتمادات الجديدة/state؛ validate_docs.py الكامل غير منفذ. A05 PARTIAL، next A05-N02. لا تعديل التطبيق أو DB أو النشر.

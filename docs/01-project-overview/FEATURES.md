@@ -39,3 +39,6 @@ Web lists/details وAJAX وnav search، Home sections، API reading (Shop وCard
 
 ## استكمال FEATURE-CARDS-CATALOG / FEATURE-TOPUP-CATALOG — A03-N07
 الكتالوج: إدارة الفئات والمنتجات والخدمات والوسائط/SEO/الحقول الديناميكية/الأسعار، قراءة Web/AJAX/API، الحملة، التقييمات والعدادات. implemented على مستوى المواضع المقروءة، إتاحة حية UNKNOWN وNOT_TESTED. حراس الأدوار والقراءة/الشراء في [PERMISSIONS](../11-security/PERMISSIONS.md)، مفاتيح التفعيل في [SETTINGS](../09-settings/SETTINGS-REGISTRY.md)، التقييم/الكاش في [storefront](../04-modules/controllers/storefront-catalog.md)، مصفوفة القبول في [TEST-MATRIX](../13-testing/TEST-MATRIX.md). لا ميزات مكررة ولا اكتمال الوحدة؛ نقل البواقي المتقاطعة إلى A07/A08/A12/A13/A14 ثم الانتقال A04.
+
+## A05-N01 — الشحن المباشر وتنفيذ الطلب
+[دليل الجاهزية](../10-integrations/topup-provider-readiness.md)؛ التنفيذ الإداري اليدوي مثبت في source: الدفع منفصل عن status، complete/cancel من الإدارة، instant_delivery وسم وليس تفعيلًا مثبتًا. لا provider dispatch في MakeOrder المقروء؛ A05-P01/P02. لا إضافة ميزة مزود مفترضة أو تغطية مكتملة.

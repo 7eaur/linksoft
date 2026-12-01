@@ -124,3 +124,13 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 | walletPayment handler dispatch | A04-O09 | NOT TESTED |
 | 15 WEB extends×4 layout candidates×2 locale×3 viewport +2 standalone redirect×2×3 +5 mobile×2×3 | مصفوفة مشروطة | VISUAL_NOT_TESTED |
 [الدليل](../05-pages/payment-gateway-views.md).
+
+## A05-N01 — مزود الشحن
+| حالة | مرجع | النتيجة |
+|---|---|---|
+| order paid → fulfillment أو manual وفق mode | A05-P01/P02 | NOT TESTED |
+| حفظ external SKU/cost/status والتزامن | A05-P01 | NOT IMPLEMENTED IN REVIEWED FLOW / NOT TESTED |
+| timeout مجهول/reconcile قبل retry أو failover | A05-P01/A02-P01/P02 | NOT TESTED |
+| API topUpOrder alternative registration / client | A05-P03 | NOT TESTED |
+| locale/RTL/instant delivery label/empty/error | A05-P02 | VISUAL_NOT_TESTED؛ مصفوفات A03/A04 لا تكرر |
+[الدليل](../10-integrations/topup-provider-readiness.md).

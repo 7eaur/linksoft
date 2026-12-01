@@ -226,3 +226,10 @@ D07/D09: مطابقة trending/icon/SEO مع DDL النهائي لاحقًا، �
 - A04-UI08 [متوسطة/عالية، مصدرية]: CinetPay L48/L99–110 وmobile layout L64–68/Khalti/VoguePay: نقص معالجة الخطأ والإغلاق وترتيب تحميل المكتبات؛ تحقق fallback وRTL وحالات pending/cancel/retry. لا ادعاء عطل SDK حالي.
 - A04-O09 تحديث: Laravel Routing Controller L52–72 يؤكد سلوك method غائب؛ مع قراءة hierarchy المحلية N03 يصنف SOURCE_MISMATCH، لا طلب HTTP حي.
 - A02-UI02 وD06/A02-P01 تحديث: locale/RTL في widget الخارجي غير مثبت، وبعض النصوص literal؛ تحقق تأكيد الدفع الخادمي قبل أي إتمام، لا تكرار IDs.
+
+## دفعة A05-N01 — مزودو الشحن
+[دليل الجاهزية](10-integrations/topup-provider-readiness.md) | SHA b405dd9107583929ea280e091a945f0ced4ccba8 | SOURCE_ONLY.
+- A05-P01 [فجوة وظيفية عالية قبل الربط، مفتوحة]: مسار إتمام دفع TopUp لا يرسل fulfillment إلى مزود؛ لا علاقة provider/SKU/attempt في النماذج وDDL المقروءة ولا job/schedule خاص ظاهر. لا تعميم غياب عالمي قبل مسح بقية المحتوى. اقترح طبقة adapters مستقلة وربط catalog وattempts وإعادة المصالحة.
+- A05-P02 [متوسطة/عالية، مصدرية]: instant_delivery متاح للإدارة ويعرض وسمًا للعميل، ولا dispatch مشروط به في المسار المقروء. افصل وصف التسليم عن fulfillment mode مثبت، ولا تعد بزمن غير مؤكد.
+- A05-P03 [متوسطة، فجوة عقد]: Api/TopUpController::topUpOrder L178–244 موجود لكنه لا يظهر ضمن تسجيل routes/api.php المقروء؛ لا تفترض endpoint من وجود method. حسم consumers/route:list والتوافق قبل إحياء المسار أو إزالته.
+- A02-P01/P02 وA03-T01/T02/S05 تحديث نطاق: أي مزود يحتاج ضبط idempotency والذرية والحقول المستقرة وCSV sync مختلفًا عن firstOrCreate؛ لا تكرار معرفات. لا اختبار حي.
