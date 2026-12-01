@@ -219,3 +219,12 @@ html[dir="rtl"] .uc-storefront .brand-item { direction: rtl; }
 .uc-storefront .main-wrapper { min-width: 0; max-width: 100%; }
 .uc-storefront .main-wrapper :is(pre, .code-section) { max-width: 100%; overflow-x: auto; }
 .uc-storefront .footer-section [data-aos] { opacity: 1 !important; transform: none !important; }
+
+.uc-storefront main.uc-documentation { width: 100%; margin: 0; padding-inline-start: 300px; box-sizing: border-box; }
+.uc-documentation :is(.main-wrapper,.row > *) { min-width: 0; }
+.uc-documentation .table-responsive { max-width: 100%; overflow-x: auto; }
+@media(max-width:1199px) {
+ .uc-storefront main.uc-documentation { padding-inline-start: 0; }
+ .uc-documentation .sidebar-section { position: relative; inset: auto; width: 100%; height: auto; max-height: 260px; overflow: auto; }
+ .uc-documentation .main-wrapper { padding: 16px; }
+}
