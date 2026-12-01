@@ -59,3 +59,21 @@
 
 ## A05-N03 — التحقق من التراجع إلى الشجرة نفسها
 2026-12-02 UTC | رأس التوثيق db12d1654e39f3676f6dddc6c3fe75d6fc57e791؛ رأس railway-deployment المرصود c8e78e8736f8b20951e4966ac7f960042971a107. مقارنة [الهدف السابق...الرأس الجديد](https://github.com/7eaur/linksoft/compare/b405dd9107583929ea280e091a945f0ced4ccba8...c8e78e8736f8b20951e4966ac7f960042971a107): ahead 9 / behind 0 / files 0؛ Git tree SHA لكلا commit هو a4b4cdfba32a822aa65ef2023802a67d9bb938c2. تشمل سلسلة commits إعادة تصميم/دمج ثم revert واستعادة الشجرة. التطابق يثبت هوية كل الملفات المتعقبة وموداتها، لا استعادة DB الحية أو حالة deploy. لا ملفات متأثرة في الفرق الصافي، لا سجل STALE بسبب هذا الفرق. قرار توثيقي: إبقاء target_source_sha المثبت b405dd9107583929ea280e091a945f0ced4ccba8 (هوية محتوى مطابقة) لحفظ أدلة CURRENT وعدم إعادة كتابة مئات الصفوف بلا تغير، وتسجيل observed_deployment_sha منفصلًا في STATE. الروابط الجديدة إلى c8e78e8736f8b20951e4966ac7f960042971a107 والقديمة إلى b405dd9107583929ea280e091a945f0ced4ccba8 متكافئة محتوى. لا إعادة تحليل النطاق السابق لمجرد تغير commit.
+
+
+## A05-N04 — فرق رأس النشر الجديد (غير مطابق للشجرة)
+2026-12-01 UTC | [المقارنة](https://github.com/7eaur/linksoft/compare/c8e78e8736f8b20951e4966ac7f960042971a107...44decf75a9e186755a972a682f64c75fbbbd57df) ahead=1, behind=0, 9 files؛ tree الجديد c22cfd5c9425ef1c1b199a0a6a9222eb728a5d24. لا فرق في app/config/routes؛ لا يثبت نشرًا فعليًا أو حالة DB. حصر فرق Git فقط، لا قراءة patch كاملة في هذه الدفعة:
+
+| المسار | الفرق | مجال إعادة المراجعة |
+|---|---|---|
+| `project/project/assets/global/css/mobile-product-cards.css` | added +44 | A08 mobile cards/RTL |
+| `project/project/assets/identity/update-card-logo.webp` | added binary | A09 الهوية/asset |
+| `project/project/assets/themes/light/js/main.js` | modified +1/-1 | A08 JS/consumer |
+| `project/project/database/migrations/2026_12_02_020000_update_store_name_and_logo.php` | added +37 | A09/A12 بيانات الهوية؛ A13 migration execution |
+| `project/project/resources/views/themes/dark/layouts/app.blade.php` | modified +1 | A08 shared layout |
+| `project/project/resources/views/themes/light/partials/style.blade.php` | modified +2 | A08 shared style |
+| `project/project/resources/views/themes/light/sections/light_exclusive_card.blade.php` | modified +2/-2 | A03/A08 cards |
+| `project/project/resources/views/themes/light/sections/light_top_up.blade.php` | modified +1/-1 | A03/A05/A08 topup display |
+| `railway/start.sh` | modified +6/-3 | A13 boot/migration |
+
+قرار: إبقاء target_source_sha كمرجع تحليل مجمّد b405dd9107583929ea280e091a945f0ced4ccba8 لتجنب تحويل أدلة CURRENT السليمة إلى SHA آخر بلا تدقيق شامل؛ observed_deployment_sha=44decf75a9e186755a972a682f64c75fbbbd57df منفصل، وليس مساويًا للهدف. وُسمت سجلات المسارات الخمسة المباشرة وINFRA-001 المتأثرة STALE (4 VIEW + 1 FILE + 1 infrastructure) مع حفظ دليل النسخة القديمة، وسُجلت الملفات الثلاثة المضافة PENDING/CHANGED؛ مراجعة المستهلكين والـmigration/runtime والأثر غير المباشر متبقية قبل نقل target، ولا اعتبار CURRENT على المرجع القديم إثباتًا لحداثة الإنتاج. لا تعديل تطبيق أو DB.

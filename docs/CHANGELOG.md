@@ -1432,3 +1432,7 @@ modified، +1 / -1. مواضع الأسطر في @@؛ الفرق الأصلي:
 
 ## A05-N03 — توسعة Http والتحقق من التراجع
 2026-12-02 | parent db12d1654e39f3676f6dddc6c3fe75d6fc57e791 | source pinned b405dd9107583929ea280e091a945f0ced4ccba8؛ deployment head c8e78e8736f8b20951e4966ac7f960042971a107 له الشجرة نفسها، net diff صفر. 36 controller scan إضافي؛ cumulative 82/305 app، Http 41/128. توثيق المستهلكين وامتداد A05-P01/P02. [مسح المصدر](10-integrations/topup-provider-source-scan.md). فحص JSON/IDs والاعتماديات الجديدة/STATE محدود؛ validator Python غير منفذ. لا تطبيق/DB/نشر.
+
+
+## A05-N04 — توسعة Http وفرق الهوية
+2026-12-01 UTC | parent 3d8db7fd20898085ba602faf88755d361716f729 | source pinned b405dd9107583929ea280e091a945f0ced4ccba8؛ observed 44decf75a9e186755a972a682f64c75fbbbd57df (فرق 9 ملفات). [مسح المصدر](10-integrations/topup-provider-source-scan.md) و[فرق المصدر](14-audit/SOURCE-DELTA.md). 24 controller إضافي، 106/305 app، Http 65/128؛ 24 FILE IDs جديدة (21 scan + 3 diff inventory)، 3 أدلة FILE محدثة، 6 سجلات STALE؛ لا مشكلة جديدة مؤكدة. تحقق جزئي مكافئ: JSON للملفات الأربعة المعدلة، تفرد IDs داخلها، الحقول وSHA وCURRENT/target، عدم تكرار مسارات N02/N03، STATE ونطاق المسارات؛ لم يُشغّل validate_docs.py أو تحقق شامل لجميع registry/links/dependencies. لا تعديل تطبيق أو DB أو نشر؛ A05 PARTIAL، next A05-N05.

@@ -4,11 +4,11 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A05-N03",
+  "last_batch": "A05-N04",
   "current_unit": "A05",
   "next_action": {
-    "id": "A05-N04",
-    "description": "تابع قائمة المسارات المقروءة في topup-provider-source-scan.md (N02 وN03)؛ 87/128 Http لم تمسح، ابدأ controllers غير المقروءة ثم Kernel/Middleware/Requests، وبعدها Services/Models/Providers وبقية app/config/migrations/DDL دون أسرار. scan موحد بدفعات ≤12 استدعاء، لا إعادة حساب الملفات السابقة؛ تحقق hits/wrappers وديناميكية التسجيل. أكد تطابق رأس النشر بالـtree أو سجل delta. A05 PARTIAL حتى توثيق الفجوات/الاستبعاد، لا تنفيذ.",
+    "id": "A05-N05",
+    "description": "تابع قائمة المسارات في topup-provider-source-scan.md N02..N04؛ 63/128 Http غير ممسوحة (31 controller ثم Kernel/Middleware/Requests). تابع Admin/KycController.php وLanguageController.php وLogoController.php وباقي controllers غير المقروءة، ثم Kernel/Middleware/Requests؛ دفعات ≤12. بعد Http تابع Services/Models/Providers وبقية app/config/migrations/DDL؛ تتبع BaseTranslateService وCurrencyController wrappers. راجع SOURCE-DELTA: رأس النشر مختلف عن الهدف، 9 ملفات فرق منها migration جديدة، STALE للمسارات المباشرة، راجع الأثر وفرق أي رأس جديد قبل نقل target. A05 PARTIAL؛ لا تعديل أو نشر.",
     "source_paths": [
       "project/project/app/Http",
       "project/project/app/Services",
@@ -42,7 +42,7 @@
     },
     {
       "id": "A05-RUNTIME",
-      "reason": "A05-N01..N03 STATIC_ONLY؛ 82/305 app PHP scan موجّه (223 متبقية)، Http 41/128، config 7/40، migrations 5؛ checkout DNS فشل N02، tool batch limit N03 (3×12 ناجحة)، validator Python غير منفذ؛ لا DB/HTTP/queue/browser أو مزود حي/عميل API؛ A05 PARTIAL."
+      "reason": "A05-N01..N04 STATIC_ONLY؛ 106/305 app PHP scan موجّه (199 متبقية)، Http 65/128، config 7/40، migrations 5 بالهدف القديم؛ رأس النشر مختلف وmigration جديدة غير مقروءة؛ مراجعة فرق المصدر والأثر غير المباشر متبقية. لا checkout/validator Python أو DB/HTTP/queue/browser أو مزود حي/عميل API؛ A05 PARTIAL."
     }
   ],
   "remaining_units": [
@@ -62,5 +62,5 @@
     "A13",
     "A14"
   ],
-  "observed_deployment_sha": "c8e78e8736f8b20951e4966ac7f960042971a107"
+  "observed_deployment_sha": "44decf75a9e186755a972a682f64c75fbbbd57df"
 }

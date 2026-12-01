@@ -241,3 +241,7 @@ D07/D09: مطابقة trending/icon/SEO مع DDL النهائي لاحقًا، �
 
 ## A05-N03 — تحديث أدلة المشكلات القائمة
 A05-P01/P02: مسح 36 متحكمًا إضافيًا يدعم الفصل بين الدفع وfulfillment؛ PaymentController L94–122 يتعامل مع Gateway/Payout، PluginController L15–203 إضافات خدمة، BasicControlController L93/L110 module flag. لا نفي عالمي؛ 223 PHP app لم تمسح ضمن N02/N03. A05-P03/P04 بلا إغلاق أو تكرار معرف. أثر التقارير والبحث والحملات في [المقترح](16-proposals/multi-provider-topup-architecture.md)؛ لا مشكلة تشغيلية جديدة مؤكدة في هذه الدفعة.
+
+
+## A05-N04 — أدلة إضافية دون معرف مكرر
+A05-P01/P02: 24 متحكمًا إداريًا إضافيًا، CouponController L53/L116–153 يربط القسائم بمعرفات محلية؛ CardController L116–117 وL377–420 badge وصور؛ BaseTranslateService injection في TranslateAPISettingController L10 خارج تنفيذ الشحن المباشر ويستدعي تتبع wrapper. لا مشكلة جديدة مؤكدة في هذا scan. 199 app PHP متبقية. فرق الهوية/المظهر/boot موثق في [SOURCE-DELTA](14-audit/SOURCE-DELTA.md) ولا يُعد إصلاحًا مثبتًا أو عطلًا مؤكدًا دون مراجعة.
