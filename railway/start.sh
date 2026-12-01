@@ -42,12 +42,13 @@ locale_migration=2026_11_28_000000_enable_arabic_locale
 catalog_migration=2026_11_29_000000_create_language_catalog_overrides
 content_migration=2026_11_29_010000_add_arabic_store_content
 storefront_migration=2026_12_02_000000_apply_update_card_storefront
+brand_migration=2026_12_02_010000_normalize_update_card_name
 applied=0
 migration_table=$(mysql_cmd -N -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name='migrations'")
 if [ "$migration_table" = "1" ]; then
-  applied=$(mysql_cmd -N -e "SELECT COUNT(DISTINCT migration) FROM migrations WHERE migration IN ('$locale_migration', '$catalog_migration', '$content_migration', '$storefront_migration')")
+  applied=$(mysql_cmd -N -e "SELECT COUNT(DISTINCT migration) FROM migrations WHERE migration IN ('$locale_migration', '$catalog_migration', '$content_migration', '$storefront_migration', '$brand_migration')")
 fi
-if [ "$applied" != "4" ]; then
+if [ "$applied" != "5" ]; then
   [ -d /data ] || { echo "Storefront migrations require a persistent database backup location"; exit 1; }
   backup_dir=/data/backups/storefront-migrations
   mkdir -p "$backup_dir"
@@ -65,7 +66,8 @@ if [ "$applied" != "4" ]; then
     --path="database/migrations/$locale_migration.php" \
     --path="database/migrations/$catalog_migration.php" \
     --path="database/migrations/$content_migration.php" \
-    --path="database/migrations/$storefront_migration.php"
+    --path="database/migrations/$storefront_migration.php" \
+    --path="database/migrations/$brand_migration.php"
   php artisan cache:forget language
   echo "Storefront migrations completed"
   mysql_cmd -N -e "SELECT CONCAT('Arabic content: ', (SELECT COUNT(*) FROM content_details WHERE language_id=l.id), ' blocks, ', (SELECT COUNT(*) FROM blog_details WHERE language_id=l.id), ' articles, ', (SELECT COUNT(*) FROM notification_templates WHERE language_id=l.id), ' notification templates.') FROM languages l WHERE l.short_name='ar';" 2>/dev/null || true
