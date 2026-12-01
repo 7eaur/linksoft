@@ -4,27 +4,29 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A03-N05",
+  "last_batch": "A03-N06",
   "current_unit": "A03",
   "next_action": {
-    "id": "A03-N06",
-    "description": "حصر writers/readers offered_sell/max_sell في order/payment/jobs/helpers وحراس الدفع والتزامن دون إعادة CampaignCheck؛ حصر Cache::forget/flush/remember لكل lowPriceData وcat_data/headerMenu، CSS overrides وdocx partials وتحميل assets، migrations اللغة/seed وحقول DDL غير المطابقة؛ تحديث السجل. لا تشغيل إنتاج.",
+    "id": "A03-N07",
+    "description": "استكمال الحصر العالمي الموجه للكاش/عدادات الحملات عبر شجرة app/config/routes ومصادر غير vendor بدل code search الصفري، تدقيق الحقول المتبقية للكتالوج ومستهلكيها والـAPI visibility/guards، استكمال مصفوفة عناصر UI والاختبارات من A03؛ تحديث السجل والاعتماديات دون إعادة الدفعات السابقة. عند نقص runtime سجل BLOCKED ثم انتقل A04 وفق المعيار.",
     "source_paths": [
-      "project/project/app/Jobs/CodeSendBuyer.php",
-      "project/project/app/Models/Order.php",
-      "project/project/app/Models/OrderDetail.php",
-      "project/project/app/Http/Controllers/PaymentController.php",
-      "project/project/app/Helpers/helpers.php",
-      "project/project/app/Http/Controllers/Api/ShopController.php",
-      "project/project/resources/views/themes/dark/partials/docx/campaign.blade.php",
-      "project/project/resources/views/themes/light/partials/docx/campaign.blade.php"
+      "project/project/app/Models/Card.php",
+      "project/project/app/Models/Category.php",
+      "project/project/app/Models/ManageMenu.php",
+      "project/project/app/Traits/MakeOrder.php",
+      "project/project/app/Providers/AppServiceProvider.php",
+      "project/project/app/Http/Middleware",
+      "project/project/config/cache.php",
+      "project/project/routes",
+      "project/project/assets/global/css/localization.css"
     ],
     "read_first": [
       "docs/04-modules/controllers/campaign-lifecycle.md",
+      "docs/04-modules/controllers/storefront-catalog.md",
       "docs/05-pages/storefront-catalog.md",
       "docs/03-database/TABLES.md",
+      "docs/10-integrations/contracts/STOREFRONT-CATALOG.md",
       "docs/KNOWN-ISSUES.md",
-      "docs/04-modules/controllers/storefront-catalog.md",
       "docs/00-governance/COMPREHENSIVE-AUDIT.md"
     ]
   },
@@ -35,7 +37,7 @@
     },
     {
       "id": "A03-RUNTIME",
-      "reason": "PHP/DB/browser/upload/queue غير منفذة، VISUAL_NOT_TESTED؛ DDL dump موثق وليس مخططًا حيًا، writers العدادات وglobal cache/overrides والحراس متبقون."
+      "reason": "PHP/DB/browser/upload/queue غير منفذة، VISUAL_NOT_TESTED؛ DDL dump ليس مخططًا حيًا؛ writer offered_sell ومسارات cache محددة مثبتة، global search غير موثوق والحصر الكامل والحراس/overrides/field consumers متبقون."
     }
   ],
   "remaining_units": [

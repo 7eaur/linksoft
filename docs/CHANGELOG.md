@@ -1405,3 +1405,6 @@ modified، +1 / -1. مواضع الأسطر في @@؛ الفرق الأصلي:
 
 ## A03-N05 — 2026-12-01 UTC — تحليل فقط
 الأب 6fc95dbc09f2bb543a0336316d2fd0c8ae1fc36f؛ المصدر b405dd9107583929ea280e091a945f0ced4ccba8 ثابت بعد مقارنة ref railway-deployment. تحليل lifecycle/worker/admin UI/Owl وDDL ستة جداول (102 أعمدة)؛ campaign-lifecycle.md وتوسعة TABLES/storefront-catalog/KNOWN-ISSUES، تحديث registry وANALYSIS-STATE إلى A03-N06. بوابة الحفظ: تحقق مكافئ لجميع أجزاء السجل وشجرة docs قبل تحريك الفرع؛ validate_docs.py غير منفذ حرفيًا (لا checkout محلي موثوق عبر الموصل)، لا PHP/DB/HTTP/browser. لا تغييرات تطبيق أو نشر أو أسرار. التراجع عبر revert للالتزام فقط.
+
+## A03-N06 — تحليل فقط
+الأب 8f9b440826b7d5002b4c3ac2a3aa9b344cb50cff؛ المصدر b405dd9107583929ea280e091a945f0ced4ccba8 ثابت. writer offered_sell ومسارات الدفع والكاش، سلسلة assets وdocx وعقدا campaign، migrations اللغة/seeders؛ خمس مشكلات جديدة وتوسعة IDs قائمة، registry وstate إلى A03-N07. بوابة الحفظ: تحقق مكافئ لقواعد validate_docs.py على جميع أجزاء السجل وشجرة docs قبل تحريك HEAD؛ Python الأصلي غير منفذ، ولا runtime/DB/browser. بحث code search غير موثوق؛ الحصر العالمي مؤجل صراحة. لا تعديل تطبيق أو نشر. التراجع عبر revert الالتزام فقط.

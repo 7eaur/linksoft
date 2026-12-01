@@ -174,3 +174,11 @@ D07/D09: مطابقة trending/icon/SEO مع DDL النهائي لاحقًا، �
 - A03-CA06 [متوسطة، مصدرية]: catch AJAX فارغ وإعادة بناء الجدول دون حفظ واضح لقيم التحرير؛ placeholders حرفية؛ اختبار الاختيارات والردود واللغة، ثم تحسين الحالة ورسائل الخطأ.
 - A03-CA07 [عالية، مصدرية]: اختلاف install.sql عن create migrations؛ Railway ينتقي migrations اللغة، لا افتراض مساواة المخططين؛ خطة schema migration قبل أي تغيير DB.
 تحديث A03-W09: Owl مثبت (light 2/4، dark 1 مجموعة حتى4)، لا إثبات بصري لاختفاء منتج. تحديث A03-S03: إبطال lowPriceData مثبت في CampaignCheck، حصر باقي المواضع متبقٍ. [أدلة الحملة](04-modules/controllers/campaign-lifecycle.md) و[DDL](03-database/TABLES.md) و[العرض](05-pages/storefront-catalog.md).
+
+## A03-N06 — امتداد الحملة والكاش
+- A03-CA08 [عالية، مصدرية]: offered_sell +=1 لكل detail دون qty، وتقييم الحملة وقت الدفع دون snapshot identity/حد محلي أو atomic increment. حسم تعريف Max Sell ثم عد ذري حسب العقد؛ اختبار تزامن وتبدل الحملة. لا خسارة مثبتة.
+- A03-CA09 [عالية، مصدرية]: زيادة الحملة تعتمد على detailable دون guard null أو idempotency محلي؛ تحقق المستدعين والحماية عند إعادة الدفع/حذف الخدمة في A04/A07.
+- A03-CA10 [عالية، مشروطة]: BasicService يحفظ deposit.status قبل إتمام orderCompleteAction وcatch فارغ؛ تحقق atomicity/rollback والتسجيل الآمن للفشل في A04/A06.
+- A03-CA11 [متوسطة، مصدرية]: تحميل jQuery مرتين في layout/partial لكل ثيم؛ تأثير الإضافات يحتاج browser. توحيد التحميل بعد حصر المستهلكين.
+- A03-CA12 [منخفضة/متوسطة، مصدرية]: docx campaign tabs aria غير متسق وأمثلة image_path محلية؛ تصحيح الأمثلة والوصولية بعد اختبار الثيمين.
+توسعة A03-S03/C06/W03/W04/W07/W09 دون IDs مكررة: مسار cache menu/BasicControl وcategory bulk sort وRTL asset chain وعقدا الحملة. الحصر العالمي غير مكتمل؛ لا ادعاء اختفاء منتج أو تضرر رصيد. [أدلة](04-modules/controllers/campaign-lifecycle.md) و[الكاش](04-modules/controllers/storefront-catalog.md) و[العرض](05-pages/storefront-catalog.md).
