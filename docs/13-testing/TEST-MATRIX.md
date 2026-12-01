@@ -134,3 +134,6 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 | API topUpOrder alternative registration / client | A05-P03 | NOT TESTED |
 | locale/RTL/instant delivery label/empty/error | A05-P02 | VISUAL_NOT_TESTED؛ مصفوفات A03/A04 لا تكرر |
 [الدليل](../10-integrations/topup-provider-readiness.md).
+
+## A05-N02 — قبول مقترح متعدد المزودين (غير منفذ)
+[مصفوفة الفشل والقبول](../16-proposals/multi-provider-topup-architecture.md#7-مصفوفة-فشل-وقبول)؛ crash قبل/بعد commit، dedup، worker concurrency، timeout unknown، partial sync، pending/out-of-order events، refund/success race، retry وفصل manual، margin/FX، RTL. A05-P01/P04 وA02-P01/P02. جميعها NOT IMPLEMENTED/NOT TESTED؛ لا اتصال خارجي.

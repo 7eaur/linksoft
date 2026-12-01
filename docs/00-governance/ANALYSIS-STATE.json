@@ -4,24 +4,24 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A05-N01",
+  "last_batch": "A05-N02",
   "current_unit": "A05",
   "next_action": {
-    "id": "A05-N02",
-    "description": "استكمل مسح المحتوى المثبت SHA لـ305 PHP تحت app وroutes/config/migrations وأجزاء DDL فقط (لا INSERT/أسرار) بحثًا عن outbound HTTP/provider/fulfillment/instant_delivery/order status consumers/dynamic hooks. تحقق من مسارات Api/TopUpController البديلة، وأعد تصنيف غياب المزود بحسب الأدلة. ثم وثّق gap matrix وتصور متعدد المزودين/adapters/catalog mapping/fulfillment attempts/reconcile/ledger/واجهة الإدارة وخطة اختبارات دفاعية، مع فصل المقترح عن الموجود. لا تنفيذ ولا اتصال خارجي.",
+    "id": "A05-N03",
+    "description": "تابع من قائمة المسارات المقروءة في topup-provider-source-scan.md دون إعادة المسح: ابدأ Http غير المقروء (123 من 128)، ثم Services غير المقروءة (62 من 65) وModels (50 من 54)، على دفعات ذات مقامات واضحة. وحّد regex HTTP/curl/Guzzle/dispatch/TopUp/provider/dynamic؛ افحص hits فعليًا بلا نشر أسرار. بعد ذلك بقية app/config/migrations وDDL فقط، وتحقق التسجيل الديناميكي. اربط الأدلة الجديدة بمقترح multi-provider-topup-architecture.md، لا تنفيذ. لا تنتقل A06 قبل توثيق فجوات A05 أو استبعاد مبرر.",
     "source_paths": [
-      "project/project/app",
-      "project/project/routes",
+      "project/project/app/Http",
+      "project/project/app/Services",
+      "project/project/app/Models",
+      "project/project/app/Providers",
       "project/project/config",
       "project/project/database/migrations",
       "project/SQL/install.sql"
     ],
     "read_first": [
+      "docs/10-integrations/topup-provider-source-scan.md",
+      "docs/16-proposals/multi-provider-topup-architecture.md",
       "docs/10-integrations/topup-provider-readiness.md",
-      "docs/04-modules/controllers/admin-topup.md",
-      "docs/03-database/TABLES.md",
-      "docs/07-scenarios/business/order-payment-confirmation.md",
-      "docs/10-integrations/API-CONTRACTS.md",
       "docs/KNOWN-ISSUES.md",
       "docs/13-testing/TEST-MATRIX.md"
     ]
@@ -41,7 +41,7 @@
     },
     {
       "id": "A05-RUNTIME",
-      "reason": "A05-N01 STATIC_ONLY؛ جرد أسماء 305 PHP app لا مسح محتوى شامل؛ dynamic integrations/DDL حي/عميل API غير محققة؛ لا اتصال مزود/DB/queue/browser/HTTP؛ UI VISUAL_NOT_TESTED؛ A05 PARTIAL."
+      "reason": "A05-N01/N02 STATIC_ONLY؛ 46/305 PHP app مسح محتوى موجّه N02؛ 259 متبقية في هذه الدفعة، config 7/40، migrations 5؛ DNS يمنع checkout، validator كامل غير منفذ؛ لا DB/HTTP/queue/browser أو مزود حي/عميل API؛ A05 PARTIAL."
     }
   ],
   "remaining_units": [

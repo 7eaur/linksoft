@@ -233,3 +233,8 @@ D07/D09: مطابقة trending/icon/SEO مع DDL النهائي لاحقًا، �
 - A05-P02 [متوسطة/عالية، مصدرية]: instant_delivery متاح للإدارة ويعرض وسمًا للعميل، ولا dispatch مشروط به في المسار المقروء. افصل وصف التسليم عن fulfillment mode مثبت، ولا تعد بزمن غير مؤكد.
 - A05-P03 [متوسطة، فجوة عقد]: Api/TopUpController::topUpOrder L178–244 موجود لكنه لا يظهر ضمن تسجيل routes/api.php المقروء؛ لا تفترض endpoint من وجود method. حسم consumers/route:list والتوافق قبل إحياء المسار أو إزالته.
 - A02-P01/P02 وA03-T01/T02/S05 تحديث نطاق: أي مزود يحتاج ضبط idempotency والذرية والحقول المستقرة وCSV sync مختلفًا عن firstOrCreate؛ لا تكرار معرفات. لا اختبار حي.
+
+## دفعة A05-N02
+[مسح المصدر](10-integrations/topup-provider-source-scan.md) · [تصور معماري](16-proposals/multi-provider-topup-architecture.md).
+- A05-P04 [عالية قبل الربط، فجوة جاهزية]: config/queue.php L16–71 يضبط default sync إذا غابت ENV وعدة connections after_commit=false؛ worker/runtime غير متحقق. مع A02-P01/P02 لا تعتمد على dispatch وحده لسلامة الشحن بعد الدفع. اقتراح outbox ذري وdedup/reconciliation واختبار crash/commit/restart، لا تغيير إعدادات أو تشغيل. ليست مشكلة مؤكدة في إنتاج قائم.
+- A05-P01/P02/P03 تحديث: مسح 46 PHP app و8 route files و7 config و5 migrations؛ لا registration صريح لمزود أو method البديل في ملفات routes، ولا dispatch لشحن TopUp في المسار المؤكد. 259 PHP app لم تمسح في N02؛ dynamic/DDL/runtime مجهولة. لا نفي عالمي ولا IDs مكررة.

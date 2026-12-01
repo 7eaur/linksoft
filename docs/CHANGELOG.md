@@ -1426,3 +1426,6 @@ modified، +1 / -1. مواضع الأسطر في @@؛ الفرق الأصلي:
 
 ## A05-N01 — جاهزية الشحن والمزودين
 2026-12-02 | source b405dd9107583929ea280e091a945f0ced4ccba8 | parent d86d4a0d5e0d67fb19a74f5af77d03e965d653b4. [التحليل](10-integrations/topup-provider-readiness.md)؛ جرد app subtree 305 PHP و6 jobs و5 commands، مراجعة مسار الدفع والتنفيذ وinstant_delivery والكتالوج/API، 3 IDs جديدة؛ لا مزود حقيقي مثبت في النطاق. تحقق جزئي من JSON/IDs/route identities والاعتمادات الجديدة/state؛ validate_docs.py الكامل غير منفذ. A05 PARTIAL، next A05-N02. لا تعديل التطبيق أو DB أو النشر.
+
+## A05-N02 — مسح المصدر وتصميم متعدد المزودين
+2026-12-02 | source b405dd9107583929ea280e091a945f0ced4ccba8 | parent 207544cd0ae446ceb9fb5d2ba6fa23b18c7bed42. [مسح المصدر](10-integrations/topup-provider-source-scan.md) و[التصور](16-proposals/multi-provider-topup-architecture.md). قراءة ومسح موجّه 66 ملفًا (46/305 app PHP، 8 routes، 7 config، 5 migrations)، 1 ID جديد A05-P04 وتحديث P01..P03. Git DNS غير متاح؛ تحقق جزئي JSON/IDs/identity/الاعتماديات/state، validate_docs.py لم يشغل. المقترح ليس تنفيذًا. A05 PARTIAL، التالي A05-N03 مسح المتبقي قبل A06.

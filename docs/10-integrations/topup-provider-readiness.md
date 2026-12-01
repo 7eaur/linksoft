@@ -32,3 +32,6 @@ DDL من المرجع السابق [top_up_services CREATE](https://github.com/7
 حافظ على product/service الداخلي وsnapshot والطلب المالي منفصلًا عن عملية التنفيذ؛ provider account/adapter/catalog mapping (many-to-many)، fulfillment attempt + external ref/idempotency + normalized status، sync prices/cost/availability، job بعد commit، reconciliation عند timeout قبل retry/failover، سجل تدقيق بلا أسرار. لا تسترد أو تحول إلى مزود ثانٍ قبل معرفة نتيجة المحاولة الأولى؛ فصل paid/queued/submitted/pending/fulfilled/failed/unknown/refunded. توافق API الحالي عبر mapping status لا تغيير رقم status عشوائي. التفاصيل وDDL المقترح والمخاطر في A05-N02 بعد المسح الكامل؛ لا إنشاء schema/ملفات التطبيق.
 ## 8. حدود التحقق
 STATIC_ONLY؛ PHP/DB/HTTP/queue/browser غير منفذة؛ لا اتصال بمزود/دفع أو بيانات حية. الجرد الاسمي ليس مسحًا نصيًا؛ 305 PHP app blobs مقام للمسح اللاحق، config/routes/migrations/DDL خارج المقام، لا نسبة اكتمال. A05 PARTIAL؛ [المشكلات](../KNOWN-ISSUES.md) و[الاختبارات](../13-testing/TEST-MATRIX.md).
+
+## دليل مكمل A05-N02
+[مسح 66 ملفًا](topup-provider-source-scan.md) و[تصور متعدد المزودين](../16-proposals/multi-provider-topup-architecture.md)؛ غياب المزود في المسار المثبت مؤكد مصدريًا، لا نفي عالمي قبل استكمال 259 PHP app غير الممسوحة في N02 وبقية config/migrations/DDL. لا تغيير تطبيق.

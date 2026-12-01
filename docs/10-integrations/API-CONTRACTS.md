@@ -144,3 +144,6 @@ T4-API-L156..L159: PARTIAL/SOURCE_ONLY؛ [المدخلات والمخرجات و
 
 ## A05-N01 — API الوارد مقابل مزود الشحن
 [تحليل المصدر](topup-provider-readiness.md). ShopController::topUpOrder/topUpMakePayment هما التسجيل الفعلي المقروء L156–157؛ Api/TopUpController::topUpOrder L178–244 بديل method بلا route ظاهر في مجموعة L175–180. getTopUpOrder L179 يعيد message.orders من الطلبات المدفوعة المحلية بلا pagination ظاهر؛ لا external status/ref. مفاتيح العميل ليست اعتماد مزود. A05-P03؛ لا route:list أو عميل حي.
+
+## A05-N02 — حصر التسجيل
+ملفات routes الثمانية مقروءة في [مسح N02](topup-provider-source-scan.md)، لا تعريف صريح لـApi/TopUpController::topUpOrder خارج ShopController المسجل ولا callback مزود شحن ظاهر. A05-P03 يبقى مشروطًا بفحص التسجيل الديناميكي وroute:list. [عقد مقترح](../16-proposals/multi-provider-topup-architecture.md) غير منفذ؛ لا إضافة endpoint وهمي.
