@@ -4,22 +4,24 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A03-N01",
+  "last_batch": "A03-N02",
   "current_unit": "A03",
   "next_action": {
-    "id": "A03-N02",
-    "description": "أولًا شغّل validate_docs.py أو تحقق مكافئًا شاملًا للسجل بسبب حد الموصل في A03-N01. استكمل CardServiceController وCardServiceRequest ونموذج CardService وقوالب admin.card.service وعقود CSV؛ تتبع الأسعار والخصم والحالات وتحديث lowPriceData والعدادات. اقرأ أدلة A03-N01 والكتالوج التاريخي؛ لا تكرر إدارة البطاقة والفئة. ثم TopUp والمستهلكون والـDDL؛ فجوات A03-N01 باقية.",
+    "id": "A03-N03",
+    "description": "استكمل TopUpController وTopUpServiceController وطلبات التحقق وقوالب الإدارة (المنتج/الخدمة/حقول الطلب الديناميكية/SEO)، ثم TopUp/TopUpService ومقارنة الفروق مع البطاقة دون إعادة تحليلها. لاحقًا المستهلكون وDDL والحملات. أعد تحقق السجل الكامل عند الاستئناف؛ تحقق A03-N02 من كامل السجل قبل التعديل ومن دلتا السجل بعده.",
     "source_paths": [
-      "project/project/app/Http/Controllers/Admin/Module/CardServiceController.php",
-      "project/project/app/Http/Requests/CardServiceRequest.php",
-      "project/project/app/Models/CardService.php",
+      "project/project/app/Http/Controllers/Admin/Module/TopUpController.php",
+      "project/project/app/Http/Controllers/Admin/Module/TopUpServiceController.php",
+      "project/project/app/Models/TopUp.php",
+      "project/project/app/Models/TopUpService.php",
       "project/project/routes/module/admin-module.php"
     ],
     "read_first": [
+      "docs/04-modules/controllers/admin-card-service.md",
+      "docs/05-pages/admin-card-service.md",
+      "docs/10-integrations/contracts/ADMIN-CARD-SERVICE.md",
       "docs/04-modules/controllers/admin-card-category.md",
-      "docs/05-pages/admin-card-catalog.md",
-      "docs/10-integrations/contracts/ADMIN-CARD-CATALOG.md",
-      "docs/15-history/study-evidence/team/CARDS-CATALOG.md",
+      "docs/04-modules/models/catalog-category-topup.md",
       "docs/03-database/TABLES.md",
       "docs/00-governance/COMPREHENSIVE-AUDIT.md"
     ]

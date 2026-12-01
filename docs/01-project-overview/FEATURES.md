@@ -27,3 +27,6 @@ T1-20261130T014409Z-manual | d166a513988abce8b705de057665f63a3fe04e70 | PARTIAL 
 
 ## FEATURE-CARDS-CATALOG — A03-N01
 استكمال الإدارة: إحصاءات وفلاتر وترتيب وإنشاء/تعديل/حذف وحالة، trending فردي/جماعي، صور ووصف ودليل وSEO، نوافذ name/icon. [الواجهة](../05-pages/admin-card-catalog.md) · [المتحكمان](../04-modules/controllers/admin-card-category.md) · [العقد](../10-integrations/contracts/ADMIN-CARD-CATALOG.md). SOURCE_ONLY؛ الخدمات وTopUp والمستهلكون والـDDL والاختبارات متبقية.
+
+## FEATURE-CARDS-CATALOG — A03-N02
+إدارة خدمة البطاقة: السعر والخصم النسبي/الثابت والصورة والحالة والترتيب والأكواد وشارة الحملة، CRUD فردي/جماعي وتقرير CSV وعينة واستيراد. [الواجهة](../05-pages/admin-card-service.md) · [الحقول والآثار](../04-modules/controllers/admin-card-service.md) · [عقد CSV](../10-integrations/contracts/ADMIN-CARD-SERVICE.md). SOURCE_ONLY، لا إثبات تشغيل.
