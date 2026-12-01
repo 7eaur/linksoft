@@ -66,3 +66,15 @@ Light user layout غير منطبق على مسارات user.* وفق template؛
 | Nightfall/Daybreak | الوصول إلى جميع فلاتر الحالة من التنقل، الهاتف | SOURCE_PRESENT; VISUAL_NOT_TESTED |
 | D07/D09 | مطابقة schema فعلي محلي مع dump/migrations؛ signed وconstraints وحقول إضافية | BLOCKED_RUNTIME |
 لم تشغل PHP أو DB أو HTTP أو المتصفح أو queue، ولا بيانات إنتاج.
+
+## A03-N07 — مصفوفة قبول الكتالوج (خطة، لا نتائج)
+source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات التالية مصدرية، كل توليفة غير منفذة. 4 صفحات storefront (Card list/details وTopUp list/details) × light/dark × ar/en × 360/768/1440 = 48 توليفة أساسية للزائر/عميل التصفح؛ الأدوار وحالات الشراء تضاف ولا تدخل هذا العدد. Home campaign component × نفس الأبعاد =12 توليفة مكون لا صفحة مستقلة. ADMIN: اختبر القوالب الإدارية الفعلية ar/en × ثلاث شاشات، لا تفترض ثيمين عامين. كل خلية VISUAL_NOT_TESTED (لا بيئة PHP/browser موثوقة).
+| ID | نطاق | حالات قبول معزولة | الحالة |
+|---|---|---|---|
+| TEST:catalog-visibility | Web/API/AJAX | فئة/والد/خدمة مفعلة أو معطلة، حذف/فراغ، search/sort/page، عقود route وmodule | NOT_TESTED |
+| TEST:catalog-cache | الأسعار والفئات والقائمة | warm cache، تغيير سعر/حالة/استيراد، ترتيب الفئات، تبديل الثيم، تحديث الإعداد، عدة عمليات | NOT_TESTED |
+| TEST:catalog-campaign | light/dark + API + admin | 0/1/2/4/5+ خدمات، RTL/LTR، swipe/dots، بداية/انتهاء/تعطيل، limit/qty وتزامن/إعادة الدفع | NOT_TESTED |
+| TEST:catalog-ratings | Card/TopUp، Web/API/admin | active/inactive، تعديل قديم، حذف آخر تقييم، متوسط وعد وترتيب، أهلية التقييم | NOT_TESTED |
+| TEST:catalog-admin-ui | category/card/topup/services/campaign | CRUD/form validation، modal/keyboard، filter/empty/error/loading، CSV، الصور، حقول ديناميكية وSEO | VISUAL_NOT_TESTED |
+| TEST:catalog-ddl | dump/migrations | schema معزول، nullable/FK/unique، الحذف والتاريخ، casts/JSON | BLOCKED_RUNTIME |
+المراجع: [الواجهات](../05-pages/storefront-catalog.md)، [إدارة البطاقات](../05-pages/admin-card-catalog.md)، [الخدمات](../05-pages/admin-card-service.md)، [TopUp](../05-pages/admin-topup-catalog.md)، [الحملة](../04-modules/controllers/campaign-lifecycle.md)، [الصلاحيات](../11-security/PERMISSIONS.md). ليست هذه مقامات تغطية كل عناصر UI؛ الحالات التفصيلية في الملفات المذكورة، اكتمال جرد UI/الـbrowser وschema وglobal consumers متبقٍ A08/A12/A13/A14. لا إعلان قبول A03.

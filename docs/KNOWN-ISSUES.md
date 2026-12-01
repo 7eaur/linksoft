@@ -182,3 +182,8 @@ D07/D09: مطابقة trending/icon/SEO مع DDL النهائي لاحقًا، �
 - A03-CA11 [متوسطة، مصدرية]: تحميل jQuery مرتين في layout/partial لكل ثيم؛ تأثير الإضافات يحتاج browser. توحيد التحميل بعد حصر المستهلكين.
 - A03-CA12 [منخفضة/متوسطة، مصدرية]: docx campaign tabs aria غير متسق وأمثلة image_path محلية؛ تصحيح الأمثلة والوصولية بعد اختبار الثيمين.
 توسعة A03-S03/C06/W03/W04/W07/W09 دون IDs مكررة: مسار cache menu/BasicControl وcategory bulk sort وRTL asset chain وعقدا الحملة. الحصر العالمي غير مكتمل؛ لا ادعاء اختفاء منتج أو تضرر رصيد. [أدلة](04-modules/controllers/campaign-lifecycle.md) و[الكاش](04-modules/controllers/storefront-catalog.md) و[العرض](05-pages/storefront-catalog.md).
+
+## A03-N07 — تكملة الكتالوج
+- A03-W10 [متوسطة، مصدرية]: حذف الصفحة يختار أول header/footer دون theme في PageController؛ قد تتأثر قائمة ثيم مختلف. حدد theme للصفحة والقائمة، اختبار حذف صفحة من كل ثيم.
+- A03-W11 [عالية، مصدرية]: TopUp لا يستخدم SoftDeletes رغم deleted_at؛ delete يختلف عن Card، والعلاقات التاريخية والخدمات تحتاج تحقق قبل سياسة الحذف/الاستعادة. مرتبط A02-UI05/Q01 دون تكرار مشكلة حذف خدمة.
+تحديث S03/Q02 بالأدلة الحالية: مسار TopUp الفوري يجمع دون status، الأمر الدوري يجمع active ويحدد IDs حديثة، الإدارة لا ترسل إعادة عد ظاهرة عند حذف/تعطيل. لا مشكلة مستقلة مكررة. تحديث A03-W04/C04/S03: Preview session theme، optimize:clear في تحديث BasicControl، cache driver default، لا حصر عالمي نهائي. تحديث D06: اختلاف حراس route/القراءة والشراء وتقييم أهلية المنتج؛ مراجعة دفاعية A07 دون اختبار استغلال أو نشر تفاصيل حساسة. [المصدر](04-modules/controllers/storefront-catalog.md) · [الحقول](03-database/TABLES.md) · [الصلاحيات](11-security/PERMISSIONS.md).

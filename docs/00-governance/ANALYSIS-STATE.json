@@ -4,28 +4,29 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A03-N06",
-  "current_unit": "A03",
+  "last_batch": "A03-N07",
+  "current_unit": "A04",
   "next_action": {
-    "id": "A03-N07",
-    "description": "استكمال الحصر العالمي الموجه للكاش/عدادات الحملات عبر شجرة app/config/routes ومصادر غير vendor بدل code search الصفري، تدقيق الحقول المتبقية للكتالوج ومستهلكيها والـAPI visibility/guards، استكمال مصفوفة عناصر UI والاختبارات من A03؛ تحديث السجل والاعتماديات دون إعادة الدفعات السابقة. عند نقص runtime سجل BLOCKED ثم انتقل A04 وفق المعيار.",
+    "id": "A04-N01",
+    "description": "ابدأ تحليل دورة الطلبات المشتركة من إنشاء طلب Card/TopUp WEB/API والسلة وsnapshot الحقول والكميات والخصم، ثم حراس الملكية والحالة ومسارات الدفع ونتائج الأخطاء؛ اقرأ الأدلة السابقة M02/A02/A03 لتجنب إعادة تحليل المخزون والحملة. وثق الحالات والتبعيات والعقود دون إصلاح أو تشغيل إنتاج.",
     "source_paths": [
-      "project/project/app/Models/Card.php",
-      "project/project/app/Models/Category.php",
-      "project/project/app/Models/ManageMenu.php",
       "project/project/app/Traits/MakeOrder.php",
-      "project/project/app/Providers/AppServiceProvider.php",
-      "project/project/app/Http/Middleware",
-      "project/project/config/cache.php",
-      "project/project/routes",
-      "project/project/assets/global/css/localization.css"
+      "project/project/app/Http/Controllers/Frontend/CartController.php",
+      "project/project/app/Http/Controllers/Frontend/CardController.php",
+      "project/project/app/Http/Controllers/Frontend/TopUpController.php",
+      "project/project/app/Http/Controllers/Api/ShopController.php",
+      "project/project/app/Models/Order.php",
+      "project/project/app/Models/OrderDetail.php",
+      "project/project/routes/module/frontend-module.php",
+      "project/project/routes/api.php"
     ],
     "read_first": [
+      "docs/07-scenarios/business/card-stock-delivery.md",
+      "docs/05-pages/card-checkout.md",
       "docs/04-modules/controllers/campaign-lifecycle.md",
-      "docs/04-modules/controllers/storefront-catalog.md",
-      "docs/05-pages/storefront-catalog.md",
       "docs/03-database/TABLES.md",
-      "docs/10-integrations/contracts/STOREFRONT-CATALOG.md",
+      "docs/11-security/PERMISSIONS.md",
+      "docs/13-testing/TEST-MATRIX.md",
       "docs/KNOWN-ISSUES.md",
       "docs/00-governance/COMPREHENSIVE-AUDIT.md"
     ]
@@ -37,7 +38,7 @@
     },
     {
       "id": "A03-RUNTIME",
-      "reason": "PHP/DB/browser/upload/queue غير منفذة، VISUAL_NOT_TESTED؛ DDL dump ليس مخططًا حيًا؛ writer offered_sell ومسارات cache محددة مثبتة، global search غير موثوق والحصر الكامل والحراس/overrides/field consumers متبقون."
+      "reason": "A03 PARTIAL لا قبول نهائي؛ PHP/DB/browser/queue غير منفذة، مصفوفة 48 صفحة/12 مكون VISUAL_NOT_TESTED؛ DDL حي وglobal consumers وUI inventory متبقية. حراس A07، UI A08، schema/consumers A12، cache/runtime A13، القبول A14؛ يبقى A03 في remaining_units ويعاد فتح الفجوات فقط."
     }
   ],
   "remaining_units": [

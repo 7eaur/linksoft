@@ -36,3 +36,6 @@ T1-20261130T014409Z-manual | d166a513988abce8b705de057665f63a3fe04e70 | PARTIAL 
 
 ## A03-N04 — عرض الكتالوج ومستهلكوه (PARTIAL)
 Web lists/details وAJAX وnav search، Home sections، API reading (Shop وCard/TopUp/Home)، live counts والكاش، price وdynamic fields، campaign rendering في الثيمين. [المتحكم](../04-modules/controllers/storefront-catalog.md) · [الواجهات](../05-pages/storefront-catalog.md) · [العقود](../10-integrations/contracts/STOREFRONT-CATALOG.md). لا اختبار تشغيل.
+
+## استكمال FEATURE-CARDS-CATALOG / FEATURE-TOPUP-CATALOG — A03-N07
+الكتالوج: إدارة الفئات والمنتجات والخدمات والوسائط/SEO/الحقول الديناميكية/الأسعار، قراءة Web/AJAX/API، الحملة، التقييمات والعدادات. implemented على مستوى المواضع المقروءة، إتاحة حية UNKNOWN وNOT_TESTED. حراس الأدوار والقراءة/الشراء في [PERMISSIONS](../11-security/PERMISSIONS.md)، مفاتيح التفعيل في [SETTINGS](../09-settings/SETTINGS-REGISTRY.md)، التقييم/الكاش في [storefront](../04-modules/controllers/storefront-catalog.md)، مصفوفة القبول في [TEST-MATRIX](../13-testing/TEST-MATRIX.md). لا ميزات مكررة ولا اكتمال الوحدة؛ نقل البواقي المتقاطعة إلى A07/A08/A12/A13/A14 ثم الانتقال A04.
