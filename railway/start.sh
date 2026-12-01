@@ -74,6 +74,7 @@ if [ "$applied" != "5" ]; then
   mysql_cmd -N -e "SELECT CONCAT('Catalog source: ', (SELECT COUNT(*) FROM cards WHERE deleted_at IS NULL), ' cards, ', (SELECT COUNT(*) FROM top_ups WHERE deleted_at IS NULL), ' top-ups, ', (SELECT COUNT(*) FROM campaigns), ' campaigns.');" 2>/dev/null || true
 fi
 . /usr/local/bin/linksoft-demo-setup
+chown -R www-data:www-data /app/assets/upload
 unset MYSQL_PWD
 sed -i 's/^Listen 80$/Listen 8080/' /etc/apache2/ports.conf
 rm -f /etc/apache2/mods-enabled/mpm_event.* /etc/apache2/mods-enabled/mpm_worker.*
