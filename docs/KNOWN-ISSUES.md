@@ -217,3 +217,12 @@ D07/D09: مطابقة trending/icon/SEO مع DDL النهائي لاحقًا، �
 - A04-UI04 [متوسطة، SOURCE_MISMATCH]: admin TopUp view L11 breadcrumb Orders يوجه view دون orderId بدل list؛ تصحيح الوجهة واختبار الرجوع. Paid badge ثابت؛ D06 لحارس الخادم.
 - A04-O09 [عالية، مشروطة]: walletPayment مسجل API L162 ولا تعريف في ShopController وtraits المحلية المتتبعة/Controller؛ تحقق route:list والميراث/dispatch قبل الجزم.
 - A02-UI03/04 تحديث: TopUp checkout نفس selectors المفقودة وتنسيق wallet؛ فرق default currency يحتاج اختبار. A02-UI02/05 تحديث: cart labels وadmin confirmation/copy وmanual optional literal، وTopUp history يعتمد detailable الحي. A04-O06 تحديث: manual UI L88 max1MB لا يطابق WEB/API. لا IDs مكررة.
+
+## دفعة A04-N04
+[دليل قوالب الدفع](05-pages/payment-gateway-views.md) | SHA b405dd9107583929ea280e091a945f0ced4ccba8 | STATIC_ONLY.
+- A04-UI05 [عالية، مشروطة]: ApiPayment::paymentView يشتق mobile-payment من view بلا fallback محلي؛ 10 أسماء WEB بلا نظير mobile، بعض المسارات redirect/native أو غير فعالة؛ تحقق مصفوفة كل بوابة وقابلية الوصول قبل الحكم.
+- A04-UI06 [عالية، مصدرية/إتاحة غير مثبتة]: payment/square L47–51/L70–71 مبلغ زر ثابت وhandler غير معرف محليًا وsandbox SDK؛ لا adapter directory مطابق في listing؛ تحقق reachability قبل اعتماد أو إزالة.
+- A04-UI07 [عالية، مصدرية]: mobile-payment/voguepay L47–65 يحدد recurring بخلاف WEB؛ تحقق سياسة الشراء مرة واحدة وموافقة العميل وعقد SDK؛ لا خصم حي مثبت.
+- A04-UI08 [متوسطة/عالية، مصدرية]: CinetPay L48/L99–110 وmobile layout L64–68/Khalti/VoguePay: نقص معالجة الخطأ والإغلاق وترتيب تحميل المكتبات؛ تحقق fallback وRTL وحالات pending/cancel/retry. لا ادعاء عطل SDK حالي.
+- A04-O09 تحديث: Laravel Routing Controller L52–72 يؤكد سلوك method غائب؛ مع قراءة hierarchy المحلية N03 يصنف SOURCE_MISMATCH، لا طلب HTTP حي.
+- A02-UI02 وD06/A02-P01 تحديث: locale/RTL في widget الخارجي غير مثبت، وبعض النصوص literal؛ تحقق تأكيد الدفع الخادمي قبل أي إتمام، لا تكرار IDs.

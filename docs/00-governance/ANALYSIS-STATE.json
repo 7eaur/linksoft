@@ -4,25 +4,28 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A04-N03",
-  "current_unit": "A04",
+  "last_batch": "A04-N04",
+  "current_unit": "A05",
   "next_action": {
-    "id": "A04-N04",
-    "description": "استكمل 22 قالب gateway payment/mobile المتبقية وربطها بالـadapter والـlayout/RTL/locale/response دون تشغيل. افحص walletPayment دفاعيًا في حدود المصدر، وسلامة السجل الكامل إن أتيح. بعدها سجل ما يبقى A06/A07/A08/A12/A13 وانتقل A05 دون قبول نهائي كاذب.",
+    "id": "A05-N01",
+    "description": "ابدأ دراسة الشحن المباشر والمزودين من المصدر الفعلي: جرد app/Services/jobs/models/routes/migrations وحقول TopUpService/OrderDetail وإعدادات الإدارة. ميّز تنفيذ الشحن اليدوي عن مزود API فعلي، افحص نقطة dispatch بعد الدفع، provider adapter/catalog mapping/status/retry/refund، وابحث عن قابلية تعدد المزودين دون افتراض. لا اتصال خارجي أو تعديل. لا تكرر A03/A04 إلا فجوة.",
     "source_paths": [
-      "project/project/resources/views/payment",
-      "project/project/resources/views/mobile-payment",
-      "project/project/app/Services/Gateway",
-      "project/project/app/Http/Controllers/Api/ShopController.php",
-      "project/project/routes/api.php"
+      "project/project/app/Services",
+      "project/project/app/Jobs",
+      "project/project/app/Models/TopUpService.php",
+      "project/project/app/Models/OrderDetail.php",
+      "project/project/app/Traits/MakeOrder.php",
+      "project/project/app/Http/Controllers/Admin/Module/TopUpOrderController.php",
+      "project/project/routes/module/admin-module.php",
+      "project/project/database/migrations"
     ],
     "read_first": [
-      "docs/05-pages/order-topup-cart-payment.md",
-      "docs/07-scenarios/business/order-payment-confirmation.md",
       "docs/07-scenarios/business/order-creation-payment.md",
+      "docs/07-scenarios/business/order-payment-confirmation.md",
+      "docs/05-pages/payment-gateway-views.md",
       "docs/10-integrations/API-CONTRACTS.md",
-      "docs/KNOWN-ISSUES.md",
-      "docs/13-testing/TEST-MATRIX.md"
+      "docs/03-database/TABLES.md",
+      "docs/KNOWN-ISSUES.md"
     ]
   },
   "blocked": [
@@ -36,7 +39,7 @@
     },
     {
       "id": "A04-RUNTIME",
-      "reason": "A04-N01/N02/N03 STATIC_ONLY؛ PHP/DB/HTTP/queue/browser غير منفذة؛ cart/checkout/customer/admin/manual/results VISUAL_NOT_TESTED؛ 22 قالب gateway متبقٍ؛ per-gateway A06، guards A07، DDL/عميل API A12؛ A04 PARTIAL."
+      "reason": "A04-N01..N04 STATIC_ONLY؛ القوالب المقصودة مقروءة، PHP/DB/HTTP/queue/browser غير منفذة؛ VISUAL_NOT_TESTED؛ adapter callbacks/settlement A06، guards A07، UI/locale A08/A09، DDL/عميل API A12، scheduler A13، validator كامل A14. A04 PARTIAL ويبقى remaining_units؛ انتقل A05."
     }
   ],
   "remaining_units": [

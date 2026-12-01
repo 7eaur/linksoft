@@ -113,3 +113,14 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 | manual file/metadata | A04-O06 | NOT TESTED |
 | route walletPayment | A04-O09 | NOT TESTED |
 مصفوفة ar/en×360/768/1440: storefront 24 (سابقة)، customer 12، admin 24، manual 24 مشروطة، root results 12؛ VISUAL_NOT_TESTED؛ 22 قالب gateway لم تقرأ. [الدليل](../05-pages/order-topup-cart-payment.md).
+
+## A04-N04 — بوابات الدفع
+| حالة | مرجع | النتيجة |
+|---|---|---|
+| mobile view وجود/redirect/native/disabled | A04-UI05 | NOT TESTED |
+| Square مبلغ/handler/reachability | A04-UI06 | NOT TESTED |
+| VoguePay mobile one-time/recurring | A04-UI07 | NOT TESTED |
+| SDK error/close/pending/retry/load order | A04-UI08 | NOT TESTED |
+| walletPayment handler dispatch | A04-O09 | NOT TESTED |
+| 15 WEB extends×4 layout candidates×2 locale×3 viewport +2 standalone redirect×2×3 +5 mobile×2×3 | مصفوفة مشروطة | VISUAL_NOT_TESTED |
+[الدليل](../05-pages/payment-gateway-views.md).

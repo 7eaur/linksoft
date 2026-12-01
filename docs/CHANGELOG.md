@@ -1420,3 +1420,6 @@ modified، +1 / -1. مواضع الأسطر في @@؛ الفرق الأصلي:
 
 ## A04-N03 — واجهات الطلبات والسلة والدفع
 2026-12-01 UTC | source b405dd9107583929ea280e091a945f0ced4ccba8 | parent a1d8fc1a314bb4437494f257cca145e004db09d0. [مرجع الواجهات](05-pages/order-topup-cart-payment.md)؛ 14 قالبًا + sidebar، OrderController، جرد payment/mobile، مطابقة مسارات registry، 5 IDs جديدة وتحديث المشكلات. تحقق جزئي من JSON/IDs/route identities والاعتمادات الجديدة وstate؛ المراجع القديمة خارج الأجزاء المقروءة محفوظة وغير محققة بالكامل؛ validate_docs.py لم يشغل من checkout ولا جميع links/registry. لا تطبيق/DB/نشر؛ A04 PARTIAL.
+
+## A04-N04 — قوالب بوابات الدفع
+2026-12-01 UTC | source b405dd9107583929ea280e091a945f0ced4ccba8 | parent 13907217fae8256e955f906d1d1fcfb8fafad933. [دليل القوالب](05-pages/payment-gateway-views.md)؛ قراءة 22 قالبًا و19 محولًا (نطاق prepareData)، 4 IDs جديدة وتحديث A04-O09/A02-UI02/D06. تحقق جزئي JSON/IDs/identity/مراجع الاعتماد الجديدة/state؛ validate_docs.py الكامل غير منفذ، ولا تشغيل تطبيق. A04 PARTIAL؛ next A05.

@@ -138,3 +138,6 @@ T4-API-L156..L159: PARTIAL/SOURCE_ONLY؛ [المدخلات والمخرجات و
 
 ## A04-N02 — تأكيد الدفع وعرض الطلبات
 [عقود ApiPayment/MyOrder](../07-scenarios/business/order-payment-confirmation.md). L163–166 handlers عبر trait ApiPayment؛ L112–113 lists own/payment/type مع paginate؛ withSuccess/withErrors = status success/failed + message عبر ApiValidation. L162 walletPayment غير محسوم، تحقق بقية traits/inheritance. لا تأكيد تطبيق الهاتف أو HTTP حي. D06/A04-O06/O08.
+
+## A04-N04 — عرض بوابات الدفع وwalletPayment
+[قوالب الدفع WEB/mobile](../05-pages/payment-gateway-views.md)؛ ApiPayment::paymentView mapping يحتاج فحص view/redirect/native لكل adapter؛ L162 walletPayment: hierarchy المحلية + Laravel BaseController تثبت SOURCE_MISMATCH، dispatch حي NOT TESTED. لا عميل mobile مثبت.
