@@ -19,3 +19,6 @@ A02-N02 | المصدر b405dd9107583929ea280e091a945f0ced4ccba8 | PARTIAL / STAT
 - A02-UI02: نصوص النقص والانتظار والنسخ في JS حرفية بالإنجليزية، مع أن Wait Sending موجود في ar.json. pagination يحتوي (current) حرفيًا؛ يرتبط بالمكون المشترك. 
 - A02-UI05: اعتماد عرض المنتج على detailable الحالي مع وجود snapshot للاسم والسعر؛ إذا غابت الخدمة، لا يظهر fallback متكامل قبل استدعاء imagePath. تحتاج اختبار طلب قديم محذوف الخدمة وعدم إخفاء بيانات تاريخية. 
 - A02-UI06: اختلاف وصول فلاتر الحالة بين القالبين يحتاج التحقق من التنقل المشترك؛ لا تصنف Nightfall عاجزًا قبل فحص sidebar. فحص المؤشرات البصرية/تفاعل لوحة المفاتيح/اتجاه الأكواد/النسخ ومودال النقص عبر العربية والإنجليزية و360/768/1440 NOT TESTED.
+
+## A02-N03 — حسم نطاق A02-UI06
+[Nightfall sidebar L66–98](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/themes/dark/partials/user/nightfall/sidebar.blade.php#L66-L98) يوفر روابط all/wait-sending/complete/refund إلى user.cardOrder مع active state. إذن الفلاتر موجودة مصدريًا في التخطيطين لكن في مكان مختلف؛ لا عيب وظيفي مؤكد من غياب التبويبات في index. A02-UI06 يظل اختبار تكافؤ رحلة وتنقل الهاتف، لا فقد وظيفة مثبت.

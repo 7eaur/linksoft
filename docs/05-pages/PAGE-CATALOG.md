@@ -21,3 +21,6 @@
 
 ## A02-N02 — PARTIAL
 [دفع البطاقة في الثيمين](card-checkout.md)؛ [طلبات العميل في تخطيطي الحساب](customer-card-orders.md)؛ [تفاصيل طلب الإدارة](admin-card-order-detail.md)؛ [دورة مخزون الإدارة](admin-card-code-lifecycle.md). المعرفات الفعلية في registry، لا تعتبر القوالب الجزئية صفحات مستقلة.
+
+## A02-N03 — PARTIAL
+[قائمة إدارة طلبات البطاقات](admin-card-orders-list.md)؛ بحث/إحصاء/عرض المنتجات/حالات/تأكيد، [عقود الإجراءات](../10-integrations/contracts/ADMIN-CARD-ORDER.md).

@@ -38,3 +38,9 @@ UTC 2026-11-30T09:48:24.825Z; HEAD evidence 7f08811a77e642bb591bc73c23376703b37e
 - Card checkout: كلا قالبَي dark/light يستهلكان CardController::order، currencyPosition/userCurrencyPosition/session rate، وعقد supported.currency/deposit.checkAmount والقسيمة المشتركة؛ تعديل العقد يستدعي اختبار الشحن والبطاقات والثيمين. [التفاصيل](../05-pages/card-checkout.md).
 - card_codes/qty/stock_short/status: مستهلكان Web Daybreak/Nightfall، ومستهلك الإدارة وAPI (A02-N01). تغيير تنسيق snapshot يحتاج توافق تاريخي واختبار إظهار/نسخ/نقص. [التفاصيل](../05-pages/customer-card-orders.md).
 - template/getDash وlocale-styles/localization.css والمكونات المشتركة: أثر واسع على الحساب والمتجر والإدارة؛ راجع [الأغلفة](frontend/root-views-batch-01.md). لا تعديل ولا حصر عكسي كامل.
+
+## A02-N03
+- حالة orders.status → عداد الإدارة/تصفية/صف الجدول/تأكيد/تفاصيل العميل/API؛ اختلاف القيم موثق A02-UI07. تغيير القيمة يجب أن يراجع كل المستهلكين، لا فلترًا واحدًا.
+- order_details.name/image/price/discount/qty → snapshot المنتجات في القائمة؛ detailable.card يضيف المرجع الحالي؛ حذف المنتج يحتاج توافق تاريخي. [DDL](../03-database/TABLES.md) و[الصفحة](../05-pages/admin-card-orders-list.md).
+- listSearch rawColumns/data-detail ↔ DataTables/JS modal؛ تغيير response يتطلب تغيير جميع الأعمدة المستهلكة والاختبار. shared page-header/localStorage/filter/locale CSS له أثر عابر للشاشات، لا حصر كامل.
+- Nightfall sidebar يوفر فلاتر حساب العميل؛ سجل الرحلة في [صفحة العميل](../05-pages/customer-card-orders.md).

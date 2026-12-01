@@ -53,3 +53,16 @@ UTC 2026-11-30T09:48:24.825Z; HEAD evidence 7f08811a77e642bb591bc73c23376703b37e
 | المخزون الإداري | CSV، إضافة وحذف وحالة، العربية والإنجليزية و3 أحجام، مظهر admin بحسب إعداداته | NOT TESTED |
 | حالات خاصة | تحويل العملة، رفض checkAmount، resize أثناء modal، اتجاه الكود بعد إظهاره، إتاحة لوحة المفاتيح | NOT TESTED |
 Light user layout غير منطبق على مسارات user.* وفق template؛ لا تدّع نقصًا لعدم وجوده. لا اختبار حي.
+
+## A02-N03 — تحقق مصدر فقط
+- 39 مفتاحًا حرفيًا مميزًا استخرجت من admin order index وCardOrderController، 39/39 في ar.json وen.json؛ لا ادعاء ترجمة كل النصوص أو جودة RTL.
+- مطابقة DDL CREATE/ALTER لثلاثة جداول، 39 عمودًا، مقابل migrations الإنشاء؛ لا DB فعلية.
+| الاختبار | النطاق | الحالة |
+|---|---|---|
+| A02-UI07 | عدادات وفلتر 0/1/2/3 وكل الطلبات المدفوعة وحالة صفر بيانات | SOURCE_MISMATCH; NOT TESTED runtime |
+| A02-UI08 | يوم واحد ومدى ونهاية اليوم وتاريخ خاطئ | NOT TESTED |
+| إدارة الطلب | 8 أعمدة، بحث سريع ومتقدم، zeroRecords، loading/error، modal عرض/تأكيد، 10/15/20/30 | NOT TESTED |
+| واجهة الإدارة | ar/en × 360/768/1440 × المظهر المتاح، لوحة مفاتيح/RTL/scroll | VISUAL_NOT_TESTED |
+| Nightfall/Daybreak | الوصول إلى جميع فلاتر الحالة من التنقل، الهاتف | SOURCE_PRESENT; VISUAL_NOT_TESTED |
+| D07/D09 | مطابقة schema فعلي محلي مع dump/migrations؛ signed وconstraints وحقول إضافية | BLOCKED_RUNTIME |
+لم تشغل PHP أو DB أو HTTP أو المتصفح أو queue، ولا بيانات إنتاج.

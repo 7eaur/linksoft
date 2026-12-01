@@ -35,3 +35,50 @@ T1-20261130T014409Z-manual | d166a513988abce8b705de057665f63a3fe04e70. id PK؛ t
 - orders: payment_status يفصل الدفع عن status للتنفيذ؛ MakeOrder يكتب حالة الدفع، العامل والإدارة يكتبان حالة التنفيذ. 
 - cards/category: sell_count يزيد في العامل، وCard::saved يطلق تحديث categories.active_children؛ عدد المنتجات الفعالة ذات الخدمات النشطة ليس عدد الأكواد.
 هذه أدلة استخدام من المصدر الحالي وليست تعريف schema كاملًا؛ القيود والمهاجرات والـERD ضمن A12. [مسار البيانات](../07-scenarios/business/card-stock-delivery.md).
+
+## A02-N03 — مطابقة DDL الأصلي ومهاجرات الإنشاء
+source_sha b405dd9107583929ea280e091a945f0ced4ccba8؛ install.sql blob 66eb43f2eda641e36f9a7a4b6b65b3f000779294. فحص CREATE/ALTER فقط دون استخراج قيم INSERT. [codes](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L373-L381) · [orders](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1075-L1091) · [order_details](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1099-L1117). 39 عمودًا في 3 جداول من DDL الأصلي، لا عدد حقول المخطط الحي. جميعها InnoDB/utf8mb4_unicode_ci. الجداول الأصلية والمهاجرات الابتدائية مقروءة؛ لم نحصر كل الترحيلات الديناميكية. version4.1 يغير cards/top_ups/sell_posts، لا هذه الجداول في تعريفه المقروء. لا استنتاج أن تثبيت الإنتاج استعمل طريقة محددة.
+
+| الجدول | الفرق عن migration الإنشاء | قيود SQL الأصلية |
+|---|---|---|
+| codes (7) | الأعمدة متطابقة في المعنى؛ passcode varchar(255) nullable، status tinyint(1) default1 | PK id auto_increment؛ index(codeable_type,codeable_id) [L1854–1856](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1854-L1856)؛ لا unique مركب أو FK صريح في DDL/ALTER المقروء |
+| orders (15) | payment_method_id int signed بدل foreignId الأصلي؛ discount float default0، coupon_code varchar(20) nullable، coupon_id int nullable، order_interface enum(WEB,API) default WEB؛ utr varchar(50)؛ تعليق status يشمل 3 | PK id auto_increment؛ index(user_id) [L1984–1986](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1984-L1986)؛ لا unique utr أو FK صريح في التعريف الأصلي |
+| order_details (17) | parent_id int nullable موجود في SQL دون migration الإنشاء؛ بقية الحقول الأصلية وفق CREATE | PK id auto_increment؛ indexes(detailable_type,detailable_id),user_id,order_id [L1991–1995](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1991-L1995)؛ لا FK صريح |
+
+### قاموس الحقول (DDL الأصلي، لا مخطط حي)
+| COLUMN:codes.* | النوع/القيد | الغرض والقراء/الكتاب |
+|---|---|---|
+| id | bigint unsigned PK auto | هوية صف المخزون؛ إدارة التحديد والحذف والحالة |
+| codeable_type, codeable_id | varchar255 وbigint unsigned NOT NULL، index مركب | علاقة polymorphic من Code::codeable/ServiceWise إلى الخدمة؛ CardService::codes/activeCodes؛ استيراد/تسليم |
+| passcode | varchar255 NULL | رمز حساس؛ إدخال/CSV/البذرة، العامل يقرأ ويحذف المخصص |
+| status | tinyint1 NOT NULL default1 | نشط/غير نشط؛ إدارة الحالة وفلتر العامل |
+| created_at, updated_at | timestamp NULL | تاريخ الإدخال والتغيير؛ تصفية/تصدير |
+| COLUMN:orders.* | النوع/القيد | الغرض والقراء/الكتاب |
+| id | bigint unsigned PK auto | هوية الطلب وعلاقة التفاصيل والمعاملة |
+| user_id | bigint unsigned NULL index | مالك الطلب؛ scopeOwn وعلاقة User؛ إنشاء الطلب |
+| payment_method_id | int signed NULL | بوابة الدفع أو -1 محفظة؛ MakeOrder، عرض الإدارة |
+| amount | double NOT NULL default0 | إجمالي الطلب؛ إنشاء/قسيمة/دفع/استرجاع/عرض |
+| discount | float NOT NULL default0 | خصم الطلب؛ couponApply والملخص |
+| coupon_code, coupon_id | varchar20 وint NULL | مرجع القسيمة وsnapshot الرمز؛ couponApply وعلاقة Coupon |
+| info | text NULL | بيانات ديناميكية؛ Order cast object، orderCreate؛ محتواها حسب نوع الطلب |
+| payment_status | tinyint1 NOT NULL default0 | 0 غير مدفوع،1 مدفوع؛ scopePayment |
+| status | tinyint4 NOT NULL default0 | 0 بدء،1 مكتمل،2 استرجاع،3 نقص؛ العامل والإدارة والواجهات |
+| order_for | enum(topup,card) NOT NULL | نوع الطلب؛ scopeType |
+| utr | varchar50 NULL | مرجع عرض الطلب والبحث؛ orderCreate/creating hook |
+| order_interface | enum(WEB,API) NOT NULL default WEB | قناة الإنشاء وتحديد قراءة الكميات في MakeOrder |
+| created_at, updated_at | timestamp NULL | ترتيب وبحث وتاريخ وإحصاء اليوم |
+| COLUMN:order_details.* | النوع/القيد | الغرض والقراء/الكتاب |
+| id | bigint unsigned PK auto | هوية التفاصيل وإجراء التسليم اليدوي |
+| user_id, order_id | bigint unsigned (user NULL/order NOT NULL) indexes | المالك والطلب؛ MakeOrder وعلاقات OrderDetail |
+| parent_id | int NULL | المنتج الرئيسي Card أو TopUp؛ MakeOrder L49؛ أهلية القسيمة |
+| detailable_type, detailable_id | varchar255 وbigint unsigned NOT NULL index مركب | الخدمة polymorphic؛ التنفيذ والعرض والتقييم |
+| name, image, image_driver | varchar255 NULL | snapshot للعرض التاريخي؛ MakeOrder، image_path accessor، الإدارة |
+| price, discount | double NOT NULL default0 | سعر وخصم الوحدة وقت الإنشاء؛ ملخص المنتجات |
+| qty | int NOT NULL default1 | الكمية المطلوبة؛ العامل والمودال |
+| stock_short | int NOT NULL default0 | عدد الأكواد غير المسلمة؛ العامل والإدارة وAPI والعميل |
+| status | tinyint4 NOT NULL default0 | حالة التفاصيل 0/1/2/3؛ العامل والإدارة |
+| card_codes | text NULL | snapshot أكواد حساسة؛ JSON في التنفيذ، وليس عمود JSON في DDL؛ عامل/إدارة يكتبان، واجهات وAPI تقرأ |
+| created_at, updated_at | timestamp NULL | تاريخ الإنشاء/التغيير؛ MakeOrder insert |
+
+### العلاقات والأثر
+[Order L13–51](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/Order.php#L13-L51): guarded id، info object، scopes own/payment/type، hasMany details، belongsTo user/gateway/coupon. [OrderDetail L12–36](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/OrderDetail.php#L12-L36): guarded id، appends image_path من image/image_driver، casts code=array (ليس card_codes)، belongsTo order/user، morphTo detailable. [Code L12–22](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/Code.php#L12-L22): scopeServiceWise وmorphTo. [MakeOrder L23–65](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Traits/MakeOrder.php#L23-L65) يكتب snapshot وقناة الطلب، والربط المنطقي ليس FK فعليًا. لا تعمم غياب القيود على schema حي. فرق signed payment_method_id وحقول الطلبات مثبت في dump؛ D09/D07 يبقيان مفتوحين لمطابقة مسارات التثبيت والترحيلات الفعلية في A12. لا تخزين أسرار في التوثيق.

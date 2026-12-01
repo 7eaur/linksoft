@@ -1,0 +1,23 @@
+# قائمة طلبات البطاقات — الإدارة
+A02-N03 | source_sha b405dd9107583929ea280e091a945f0ced4ccba8 | 2026-12-01 UTC | PARTIAL / STATIC_ONLY / VISUAL_NOT_TESTED.
+[القالب](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/card/order/index.blade.php) blob 7db5d7702c2e941defb7d52e8d4f3ae38f350f49؛ [المتحكم](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Controllers/Admin/Module/CardOrderController.php#L18-L205)؛ [عقد المسارات](../10-integrations/contracts/ADMIN-CARD-ORDER.md)؛ [التفاصيل والإجراءات](admin-card-order-detail.md).
+الدور: admin مصادق تحت demo وpermission:All Orders؛ sidebar يستخدم adminAccessRoute('All Orders') ثم روابط all/pending/complete/refund في [sidebar L118–168](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/layouts/sidebar.blade.php#L118-L168). ظهور الرابط ليس إثبات منح الصلاحية أو تشغيلها.
+
+| المنطقة والعنصر | السلوك والمخرجات | دليل القالب |
+|---|---|---|
+| page-header وstatsSection | menu Card Order وstatBtn=true؛ 4 بطاقات (pending/complete/refund/today) من orders aggregation، العد والنسبة والإجمالي، col-sm-6/col-lg-3؛ إظهار/إخفاء عبر localStorage statsVisible المشترك | L1–90 |
+| بحث سريع | datatableSearch → search.value؛ clear icon؛ بحث حسب UTR/amount/اسم العميل في المتحكم | L95–109,245 |
+| مرشح متقدم | Order Id → name، Service → service، status → filterStatus (all/0/1/2)، range d/m/Y → filterDate؛ Apply يعيد تحميل AJAX مع type الحالي، Clear/Close عناصر مرتبطة بمكونات الإدارة المشتركة | L112–230,453–462 |
+| الجدول | 8 أعمدة order,date,card,total_amount,payment_method,user,status,action؛ pageLength=20؛ الخيارات 10/15/20/30؛ serverSide/processing، تعطيل ordering، isResponsive=false مع table-responsive | L232–295,425–451 |
+| نافذة المنتجات | seeAll يقرأ data-detail ويعرض صورة snapshot والاسم والاسم المرتبط بالبطاقة وسعر الوحدة والكمية والإجمالي؛ modal scrollable وClose؛ لا تعديل بيانات | L325–341,362–402 |
+| نافذة التأكيد | actionBtn يختار complete/cancel ويملأ orderId/action، POST وCSRF؛ الحالة 3 تظهر فيها الإجراءات من الخادم؛ View متاح في الصف | L302–323,404–416 |
+| حالات العرض | spinner مخصص، zeroRecords صورتان حسب المظهر ورسالة مترجمة، أخطاء validation إلى Notiflix؛ errMode throw | L443–449,464,471–482 |
+
+### التصميم والمكونات المشتركة
+admin.layouts.app يحدد lang/dir وadmin-locale ويحمّل localization.css وBootstrap/jQuery/Notiflix وtheme.min.js وmain.js. [layout](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/layouts/app.blade.php#L2-L199). القالب يحمل TomSelect/Flatpickr/DataTables/HSFileAttach/select؛ HSCore ينشئ المكونات، [L345–356,418–451](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/card/order/index.blade.php#L345-L451). page-header يستخدم statsVisible في localStorage (ليس DB)؛ [المصدر L49–67](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/components/page-header.blade.php#L49-L67). main.js L3–25 يحوي ارتباطات filter_close_btn/clear_filter/flatpickr_filter_date_range؛ لم نفحص نتيجة reset في المتصفح. لا تكرر المكون لكل شاشة. ألوان الحالة classes bg-soft-warning/success/secondary من المتحكم؛ بطاقة complete تستخدم danger class، لا إثبات أن اللون المرئي النهائي خاطئ. وضع الهاتف يعتمد على الأعمدة وoverflow؛ لا تصوير أو اختبار بصري.
+### قواعد التنفيذ والأثر
+- list يمرر orders وstatus؛ listSearch يعيد DataTables وHTML أعمدة server-rendered. عقد المخرجات وحقول الطلب موثقة في [العقد](../10-integrations/contracts/ADMIN-CARD-ORDER.md) و[الجداول](../03-database/TABLES.md).
+- القائمة تستخدم مسارات Card الصحيحة للإكمال والإلغاء (L175–198 في المتحكم)، بخلاف قالب التفاصيل الذي سبق تسجيل A02-UI01. عند إصلاح الربط لاحقًا استعمل القائمة مرجعًا، لا تغير المسارات المشتركة بلا أثر.
+- A02-UI07: عدم اتساق status=3 للمعلق مع status=0 في عداد Pending والفلتر. A02-UI08: نطاق نهاية اليوم والتواريخ المدخلة يحتاج اختبارًا. A02-UI02 تحديث: 39 مفتاحًا حرفيًا مميزًا من القالب والمتحكم موجودة في ar/en JSON، لكن Wallet وAny status ونص التأكيد وfrom وبعض tooltips لا تمر بالترجمة. A02-UI05 تحديث: نافذة المنتجات تعتمد على علاقة الخدمة/البطاقة الحالية. راجع KNOWN-ISSUES ولا تفترض وقوع عطل حي.
+- D06: مراجعة نطاق البحث ومبدأ أقل بيانات في JSON الخاص بالقائمة، دون اختبار استغلال؛ سياسة إتاحة الأكواد وحماية البيانات ضمن A07/A12. لا نشر عينات حقيقية.
+- الاختبار المطلوب: 360/768/1440 × ar/en × مظاهر الإدارة المتاحة، إحصاءات وفراغ وبحث وتاريخ وحالة وتنقل وmodal وkeyboard/RTL؛ جميعها NOT TESTED.
