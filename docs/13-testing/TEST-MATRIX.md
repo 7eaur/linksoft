@@ -78,3 +78,14 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 | TEST:catalog-admin-ui | category/card/topup/services/campaign | CRUD/form validation، modal/keyboard، filter/empty/error/loading، CSV، الصور، حقول ديناميكية وSEO | VISUAL_NOT_TESTED |
 | TEST:catalog-ddl | dump/migrations | schema معزول، nullable/FK/unique، الحذف والتاريخ، casts/JSON | BLOCKED_RUNTIME |
 المراجع: [الواجهات](../05-pages/storefront-catalog.md)، [إدارة البطاقات](../05-pages/admin-card-catalog.md)، [الخدمات](../05-pages/admin-card-service.md)، [TopUp](../05-pages/admin-topup-catalog.md)، [الحملة](../04-modules/controllers/campaign-lifecycle.md)، [الصلاحيات](../11-security/PERMISSIONS.md). ليست هذه مقامات تغطية كل عناصر UI؛ الحالات التفصيلية في الملفات المذكورة، اكتمال جرد UI/الـbrowser وschema وglobal consumers متبقٍ A08/A12/A13/A14. لا إعلان قبول A03.
+
+## A04-N01 — مقترحات NOT TESTED
+| اختبار | مرجع | النتيجة |
+|---|---|---|
+| كمية غير صالحة/عدم تطابق ID/qty/سلة فارغة/خدمة معطلة | A04-O01 | NOT TESTED |
+| سعر/حملة متغيرة وflat/percent | A04-O02 | NOT TESTED |
+| قناة WEB/API وتطابق الأب والحقول | A04-O03 | NOT TESTED |
+| عقد العملة | A04-O04 | NOT TESTED |
+| ملكية/حالة/retry/فشل جزئي/ذرية | D06/A02-P01 | NOT TESTED |
+| cart/topup checkout × light/dark × ar/en × 360/768/1440 | 24 توليفة أساسية | VISUAL_NOT_TESTED |
+[الدليل](../07-scenarios/business/order-creation-payment.md).

@@ -132,3 +132,6 @@
 - T4-ADMIN-PORT-CODE-L131 | GET /{admin_prefix}/card/service/code/export | export | web auth:admin/demo/permission:Card | PARTIAL, [source](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php#L161-L172).
 - T4-ADMIN-PORT-CODE-L132 | GET /{admin_prefix}/card/service/code/sample | sample | web auth:admin/demo/permission:Card | PARTIAL, [source](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php#L174-L181).
 - T4-ADMIN-PORT-CODE-L133 | POST /{admin_prefix}/card/service/code/import | import | web auth:admin/demo/permission:Card | PARTIAL, [source](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php#L183-L201).
+
+## A04-N01 — عقود بدء الطلب والدفع
+T4-API-L156..L159: PARTIAL/SOURCE_ONLY؛ [المدخلات والمخرجات والحراس](../07-scenarios/business/order-creation-payment.md). utr في نجاح الإنشاء، id deposit أو رسالة wallet في نجاح الدفع؛ withErrors عند الرفض. HTTP status وأغلفة الاستجابة وعميل التطبيق غير متحققة.

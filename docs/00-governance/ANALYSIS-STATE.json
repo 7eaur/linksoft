@@ -4,31 +4,27 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A03-N07",
+  "last_batch": "A04-N01",
   "current_unit": "A04",
   "next_action": {
-    "id": "A04-N01",
-    "description": "ابدأ تحليل دورة الطلبات المشتركة من إنشاء طلب Card/TopUp WEB/API والسلة وsnapshot الحقول والكميات والخصم، ثم حراس الملكية والحالة ومسارات الدفع ونتائج الأخطاء؛ اقرأ الأدلة السابقة M02/A02/A03 لتجنب إعادة تحليل المخزون والحملة. وثق الحالات والتبعيات والعقود دون إصلاح أو تشغيل إنتاج.",
+    "id": "A04-N02",
+    "description": "استكمل PaymentValidationCheck وBasicService/Deposit وpayment.process/callback/manual ثم MyOrder وAdmin TopUp/Card انتقالات الحالة والاسترداد غير الموثقة. افحص idempotency والحدود المالية والردود ثم UI؛ لا تكرر M02/A03/A04-N01 إلا فجوة.",
     "source_paths": [
-      "project/project/app/Traits/MakeOrder.php",
-      "project/project/app/Http/Controllers/Frontend/CartController.php",
-      "project/project/app/Http/Controllers/Frontend/CardController.php",
-      "project/project/app/Http/Controllers/Frontend/TopUpController.php",
-      "project/project/app/Http/Controllers/Api/ShopController.php",
-      "project/project/app/Models/Order.php",
-      "project/project/app/Models/OrderDetail.php",
-      "project/project/routes/module/frontend-module.php",
-      "project/project/routes/api.php"
+      "project/project/app/Traits/PaymentValidationCheck.php",
+      "project/project/app/Services/BasicService.php",
+      "project/project/app/Models/Deposit.php",
+      "project/project/app/Http/Controllers/Api/MyOrderController.php",
+      "project/project/routes/api.php",
+      "project/project/routes/module/admin-module.php"
     ],
     "read_first": [
+      "docs/07-scenarios/business/order-creation-payment.md",
       "docs/07-scenarios/business/card-stock-delivery.md",
       "docs/05-pages/card-checkout.md",
-      "docs/04-modules/controllers/campaign-lifecycle.md",
+      "docs/10-integrations/API-CONTRACTS.md",
       "docs/03-database/TABLES.md",
-      "docs/11-security/PERMISSIONS.md",
-      "docs/13-testing/TEST-MATRIX.md",
       "docs/KNOWN-ISSUES.md",
-      "docs/00-governance/COMPREHENSIVE-AUDIT.md"
+      "docs/13-testing/TEST-MATRIX.md"
     ]
   },
   "blocked": [
@@ -39,6 +35,10 @@
     {
       "id": "A03-RUNTIME",
       "reason": "A03 PARTIAL لا قبول نهائي؛ PHP/DB/browser/queue غير منفذة، مصفوفة 48 صفحة/12 مكون VISUAL_NOT_TESTED؛ DDL حي وglobal consumers وUI inventory متبقية. حراس A07، UI A08، schema/consumers A12، cache/runtime A13، القبول A14؛ يبقى A03 في remaining_units ويعاد فتح الفجوات فقط."
+    },
+    {
+      "id": "A04-RUNTIME",
+      "reason": "A04-N01 STATIC_ONLY؛ PHP/DB/HTTP/queue/browser غير منفذة؛ 24 توليفة cart/topup checkout VISUAL_NOT_TESTED؛ callbacks/DDL/عميل API متبقٍ؛ A04 PARTIAL."
     }
   ],
   "remaining_units": [

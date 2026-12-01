@@ -187,3 +187,13 @@ D07/D09: مطابقة trending/icon/SEO مع DDL النهائي لاحقًا، �
 - A03-W10 [متوسطة، مصدرية]: حذف الصفحة يختار أول header/footer دون theme في PageController؛ قد تتأثر قائمة ثيم مختلف. حدد theme للصفحة والقائمة، اختبار حذف صفحة من كل ثيم.
 - A03-W11 [عالية، مصدرية]: TopUp لا يستخدم SoftDeletes رغم deleted_at؛ delete يختلف عن Card، والعلاقات التاريخية والخدمات تحتاج تحقق قبل سياسة الحذف/الاستعادة. مرتبط A02-UI05/Q01 دون تكرار مشكلة حذف خدمة.
 تحديث S03/Q02 بالأدلة الحالية: مسار TopUp الفوري يجمع دون status، الأمر الدوري يجمع active ويحدد IDs حديثة، الإدارة لا ترسل إعادة عد ظاهرة عند حذف/تعطيل. لا مشكلة مستقلة مكررة. تحديث A03-W04/C04/S03: Preview session theme، optimize:clear في تحديث BasicControl، cache driver default، لا حصر عالمي نهائي. تحديث D06: اختلاف حراس route/القراءة والشراء وتقييم أهلية المنتج؛ مراجعة دفاعية A07 دون اختبار استغلال أو نشر تفاصيل حساسة. [المصدر](04-modules/controllers/storefront-catalog.md) · [الحقول](03-database/TABLES.md) · [الصلاحيات](11-security/PERMISSIONS.md).
+
+## دفعة A04-N01
+[الدليل](07-scenarios/business/order-creation-payment.md)؛ SHA b405dd9107583929ea280e091a945f0ced4ccba8؛ مصدر ثابت لا اختبار حي.
+- A04-O01 [عالية، مصدرية]: تحقق الكميات/المصفوفات والسلة الفارغة والبنود المستبعدة غير مكتمل في CartController L54–96/CardController L102–165/ShopController L350–384. اقتران الكمية بترتيب API لا يضمن هوية الخدمة. اقتراح keyed by service ID والتحقق من القيم والحدود ورفض عدم التطابق.
+- A04-O02 [متوسطة/عالية، مفتوحة]: snapshot السلة قد يختلف عن checkout؛ cartCount/getCartItems يستخدمان صيغتي خصم مختلفتين (CartController L18–149 وCardController L127–165). مصدر تسعير واحد وإعادة تأكيد السعر/العناصر؛ helper يحتاج قراءة واختبار.
+- A04-O03 [متوسطة، مصدرية]: ShopController::topUpOrder L281–282 يسجل WEB افتراضيًا؛ topUpId لا يطابق صراحة بالأب في WEB/API. توحيد القناة والتحقق من الربط.
+- A04-O04 [عالية، SOURCE_MISMATCH]: ShopController::cardMakePayment L389–425 يتحقق من selectedCurrency ويقرأ supported_currency؛ توحيد العقد مع التوافق.
+- A02-P01 تحديث: إنشاء API بلا beginTransaction ظاهر؛ فروع الدفع ترجع الخطأ داخل transaction دون rollback محلي، وWEB wallet بلا معاملة ظاهرة. تحقق ذرية الدفع والإنشاء، لا أثر حي مثبت.
+- D06 تحديث: اختلاف الحراس المحلية WEB/API؛ توحيد الملكية والنوع والحالة وحماية retry؛ اختبار دفاعي معزول دون تفاصيل استغلال.
+- A02-UI02 تحديث: خطأ نقص الرصيد في MakeOrder L221–225 يناقض شرطه، ورسائل wallet/checkout/API حرفية؛ توحيد ar/en.
