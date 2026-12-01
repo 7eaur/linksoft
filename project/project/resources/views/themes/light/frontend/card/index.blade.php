@@ -68,13 +68,28 @@
                         <div class="row g-4">
                             @forelse($cards as $item)
                                 <div class="col-xl-3 col-md-4 col-6">
-                                    @include('storefront.product-card', [
-                                        'href' => $item->card_detail_route,
-                                        'image' => $item->preview_image,
-                                        'title' => $item->name,
-                                        'price' => userCurrencyPosition(showActualPrice($item->serviceWithLowestPrice())),
-                                        'subtitle' => $item->region,
-                                    ])
+                                    <a href="{{ $item->card_detail_route }}" class="product-box">
+                                        <div class="img-box">
+                                            <img src="{{ $item->preview_image }}" alt="{{ $item->name ?? ' ' }}" />
+                                        </div>
+                                        <div class="text-box">
+                                            <div class="top-info">
+                                                <div class="region mb-1"><i class="fa-regular fa-globe-americas"></i>{{ $item->region ?? ' ' }}</div>
+                                                <div class="title">
+                                                    {{ $item->name }}
+                                                </div>
+                                            </div>
+                                            <div class="bottom-info">
+                                                <div class="price">
+                                                    <div class="promo-price">@lang('Starting')-
+                                                        <span class="number">
+                                                            {{ userCurrencyPosition($item->serviceWithLowestPrice()->price) }}
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
                                 </div>
                             @empty
                                 <div class="emptyNotFound">

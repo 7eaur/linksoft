@@ -259,7 +259,7 @@
                                     "hideSearch": true
                                   }'>
                             @forelse($sections as $item)
-                                <option value="[[{{ $item }}]]">@lang(stringToTitle(str_replace($theme, '', $item) ))</option>
+                                <option value="[[{{ $item }}]]">@lang(stringToTitle(str_replace(basicControl()->theme,'', $item) ))</option>
                             @empty
                             @endforelse
                         </select>

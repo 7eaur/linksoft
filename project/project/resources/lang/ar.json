@@ -2354,18 +2354,5 @@
     "Add Balance to wallet": "إضافة رصيد إلى المحفظة",
     "Deduction Balance from wallet": "خصم رصيد من المحفظة",
     "You have sufficient balance to order": "رصيد المحفظة غير كافٍ لإتمام الطلب.",
-    "Order Refund For TopUp": "استرداد مبلغ طلب الشحن",
-    "View details": "عرض التفاصيل",
-    "Featured digital cards": "بطاقات رقمية مختارة",
-    "Browse services": "تصفح الخدمات",
-    "Game top-ups": "شحن الألعاب",
-    "Current offers": "العروض الحالية",
-    "There are no active offers right now.": "لا توجد عروض نشطة حاليًا.",
-    "Ends": "ينتهي العرض",
-    "Digital services from Update Card": "شحن وبطاقات رقمية من أبديت كارد",
-    "Browse game top-ups, digital cards and subscriptions.": "تصفح شحن الألعاب والبطاقات الرقمية والاشتراكات.",
-    "Shop by category": "تسوّق حسب القسم",
-    "Uc Hero": "واجهة أبديت كارد",
-    "Uc Catalog": "أقسام أبديت كارد",
-    "Category Id": "معرّف قسم شحن الألعاب"
+    "Order Refund For TopUp": "استرداد مبلغ طلب الشحن"
 }

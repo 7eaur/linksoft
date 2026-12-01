@@ -37,44 +37,75 @@ if [ -d /data ]; then
 fi
 mkdir -p /app/storage/framework/cache/data /app/storage/framework/sessions /app/storage/framework/views /app/storage/logs
 chown -R www-data:www-data /app/storage/ /app/bootstrap/cache
-# Apply the explicit migrations supported for databases installed from install.sql.
+# Apply only the localization changes to databases installed from install.sql.
 locale_migration=2026_11_28_000000_enable_arabic_locale
 catalog_migration=2026_11_29_000000_create_language_catalog_overrides
 content_migration=2026_11_29_010000_add_arabic_store_content
-storefront_migration=2026_12_02_000000_apply_update_card_storefront
-brand_migration=2026_12_02_010000_normalize_update_card_name
 applied=0
 migration_table=$(mysql_cmd -N -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name='migrations'")
 if [ "$migration_table" = "1" ]; then
-  applied=$(mysql_cmd -N -e "SELECT COUNT(DISTINCT migration) FROM migrations WHERE migration IN ('$locale_migration', '$catalog_migration', '$content_migration', '$storefront_migration', '$brand_migration')")
+  applied=$(mysql_cmd -N -e "SELECT COUNT(DISTINCT migration) FROM migrations WHERE migration IN ('$locale_migration', '$catalog_migration', '$content_migration')")
 fi
-if [ "$applied" != "5" ]; then
-  [ -d /data ] || { echo "Storefront migrations require a persistent database backup location"; exit 1; }
-  backup_dir=/data/backups/storefront-migrations
+if [ "$applied" != "3" ]; then
+  [ -d /data ] || { echo "Localization requires a persistent database backup location"; exit 1; }
+  backup_dir=/data/backups/localization
   mkdir -p "$backup_dir"
   chmod 700 "$backup_dir"
-  backup=$(mktemp "$backup_dir/pre-storefront-migrations-$(date -u +%Y%m%dT%H%M%SZ).XXXXXX")
+  backup=$(mktemp "$backup_dir/pre-localization-$(date -u +%Y%m%dT%H%M%SZ).XXXXXX")
   if ! mariadb-dump --protocol=TCP -h "$DB_HOST" -P "${DB_PORT:-3306}" -u "$DB_USERNAME" \
     --single-transaction --quick --no-tablespaces "$DB_DATABASE" > "$backup" || [ ! -s "$backup" ]; then
     rm -f "$backup"
-    echo "Storefront migration database backup failed; migration was not started"
+    echo "Localization database backup failed; migration was not started"
     exit 1
   fi
   mv "$backup" "$backup.sql"
-  echo "Pre-storefront migration database backup completed"
+  echo "Pre-localization database backup completed"
   php artisan migrate --force \
     --path="database/migrations/$locale_migration.php" \
     --path="database/migrations/$catalog_migration.php" \
-    --path="database/migrations/$content_migration.php" \
-    --path="database/migrations/$storefront_migration.php" \
-    --path="database/migrations/$brand_migration.php"
+    --path="database/migrations/$content_migration.php"
   php artisan cache:forget language
-  echo "Storefront migrations completed"
+  echo "Localization migrations completed"
   mysql_cmd -N -e "SELECT CONCAT('Arabic content: ', (SELECT COUNT(*) FROM content_details WHERE language_id=l.id), ' blocks, ', (SELECT COUNT(*) FROM blog_details WHERE language_id=l.id), ' articles, ', (SELECT COUNT(*) FROM notification_templates WHERE language_id=l.id), ' notification templates.') FROM languages l WHERE l.short_name='ar';" 2>/dev/null || true
   mysql_cmd -N -e "SELECT CONCAT('Catalog source: ', (SELECT COUNT(*) FROM cards WHERE deleted_at IS NULL), ' cards, ', (SELECT COUNT(*) FROM top_ups WHERE deleted_at IS NULL), ' top-ups, ', (SELECT COUNT(*) FROM campaigns), ' campaigns.');" 2>/dev/null || true
 fi
+rollback_marker=/data/.rollback-update-card-storefront-v1
+if [ ! -e "$rollback_marker" ]; then
+  restore_source=$(find /data/backups/storefront-migrations -maxdepth 1 -type f -name 'pre-storefront-migrations-*.sql' | sort | head -n 1)
+  [ -n "$restore_source" ] && [ -s "$restore_source" ] || { echo 'Pre-storefront backup missing'; exit 1; }
+  grep -q 'Gamers Arena' "$restore_source" || { echo 'Unexpected pre-storefront backup'; exit 1; }
+  mkdir -p /data/backups/update-card-rollback
+  chmod 700 /data/backups/update-card-rollback
+  rollback_backup=$(mktemp /data/backups/update-card-rollback/before-rollback-XXXXXX.sql)
+  chmod 600 "$rollback_backup"
+  mariadb-dump --protocol=TCP -h "$DB_HOST" -P "${DB_PORT:-3306}" -u "$DB_USERNAME" --single-transaction --quick --no-tablespaces "$DB_DATABASE" > "$rollback_backup"
+  [ -s "$rollback_backup" ] || { echo 'Rollback backup empty'; exit 1; }
+  restore_sql=$(mktemp /tmp/linksoft-restore-XXXXXX.sql)
+  chmod 600 "$restore_sql"
+  printf '%s\n' 'SET NAMES utf8mb4;' 'SET FOREIGN_KEY_CHECKS=0;' > "$restore_sql"
+  awk '
+    /^-- Table structure for table / {
+      selected=($0 ~ /`(basic_controls|pages|page_details|contents|content_details|manage_menus)`/);
+      if (selected) count++;
+    }
+    selected { print }
+    END { if (count != 6) exit 1 }
+  ' "$restore_source" >> "$restore_sql" || { echo 'Backup table selection failed'; rm -f "$restore_sql"; exit 1; }
+  printf '%s\n' 'SET FOREIGN_KEY_CHECKS=1;' >> "$restore_sql"
+  for restore_table in basic_controls pages page_details contents content_details manage_menus; do
+    grep -q "CREATE TABLE \`$restore_table\`" "$restore_sql" || { echo 'Required restoration table missing'; exit 1; }
+  done
+  mysql_cmd < "$restore_sql"
+  rm -f "$restore_sql"
+  mysql_cmd -e "DELETE FROM migrations WHERE migration IN ('2026_12_02_000000_apply_update_card_storefront','2026_12_02_010000_normalize_update_card_name');"
+  php artisan cache:clear
+  php artisan view:clear
+  php artisan config:clear
+  touch "$rollback_marker"
+  echo 'Previous storefront identity, pages, content and menus restored. Commerce tables preserved.'
+fi
+
 . /usr/local/bin/linksoft-demo-setup
-chown -R www-data:www-data /app/assets/upload
 unset MYSQL_PWD
 sed -i 's/^Listen 80$/Listen 8080/' /etc/apache2/ports.conf
 rm -f /etc/apache2/mods-enabled/mpm_event.* /etc/apache2/mods-enabled/mpm_worker.*

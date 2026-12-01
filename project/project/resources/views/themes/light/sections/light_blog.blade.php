@@ -17,7 +17,7 @@
                                 <ul class="meta">
                                     <li class="item">
                                         <span class="icon"><i class="fa-light fa-calendar-days"></i></span>
-                                        <span>{{ $item->created_at->locale(app()->getLocale())->translatedFormat('d M Y') }}</span>
+                                        <span>{{ dateTime($item->created_at) }}</span>
                                     </li>
                                     <li class="item tag">
                                         <a href="{{route('blog', optional($item->category)->slug)}}">{{ optional($item->category)->name }}</a>

@@ -2,15 +2,12 @@
 
 namespace App\Models;
 
-use App\Traits\StorefrontProductSearch;
-
 use App\Scopes\EnsureCategoryIdScope;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class TopUp extends Model
 {
-    use StorefrontProductSearch;
     use HasFactory;
 
     protected $guarded = ['id'];

@@ -42,7 +42,6 @@
 
                         <ul class="social-box mt-30">
                             @foreach($footer['multiple'] as $item)
-                                @continue(empty($item['media']->my_link))
                                 <li><a href="{{ @$item['media']->my_link }}" aria-label="{{ @$item['name'] }}"><i
                                             class="{{ @$item['media']->icon }}"></i></a></li>
                             @endforeach

@@ -84,10 +84,9 @@ if (!function_exists('getRoute')) {
 }
 
 if (!function_exists('getPageSections')) {
-    function getPageSections(?string $theme = null)
+    function getPageSections()
     {
-        $theme = $theme ?? getTheme();
-        $sectionsPath = resource_path("views/themes/{$theme}/sections");
+        $sectionsPath = resource_path('views/') . str_replace('.', '/', template()) . 'sections';
         $pattern = $sectionsPath . '/*';
         $files = glob($pattern);
 
@@ -936,12 +935,10 @@ if (!function_exists('getPageDetails')) {
             DB::connection()->getPdo();
 
             $locale = app()->getLocale();
-            $theme = getTheme() ?? basicControl()->theme;
 
-            return \Cache::remember("page_details_{$theme}_{$locale}_{$name}", now()->addMinutes(30), function () use ($name, $theme) {
+            return \Cache::remember("page_details_{$locale}_{$name}", now()->addMinutes(30), function () use ($name) {
                 return Page::select('id', 'name', 'slug', 'custom_link', 'type', 'slug')
                     ->where('name', $name)
-                    ->orderByRaw('CASE WHEN template_name = ? THEN 0 ELSE 1 END', [$theme])
                     ->addSelect([
                         'page_name' => PageDetail::select('name')
                             ->whereColumn('page_id', 'pages.id')

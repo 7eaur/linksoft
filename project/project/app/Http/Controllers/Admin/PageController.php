@@ -36,7 +36,7 @@ class PageController extends Controller
     {
         abort_if(!in_array($theme, getThemesNames()), 404);
         $data['url'] = url('/') . "/";
-        $data["sections"] = getPageSections($theme);
+        $data["sections"] = getPageSections();
         $data['defaultLanguage'] = Language::where('default_status', true)->first();
         return view("admin.frontend_management.page.create", $data, compact('theme'));
     }
@@ -110,7 +110,7 @@ class PageController extends Controller
             $query->where('language_id', $language);
         }])->where('template_name', $theme)->where('id', $id)->first();
 
-        $data["sections"] = getPageSections($theme);
+        $data["sections"] = getPageSections();
         $data['pageEditableLanguage'] = Language::where('id', $language)->select('id', 'name', 'short_name')->first();
         $data['allLanguage'] = Language::select('id', 'name', 'short_name', 'flag', 'flag_driver')->where('status', 1)->get();
         return view("admin.frontend_management.page.edit", $data, compact('page', 'language', 'theme'));

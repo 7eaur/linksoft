@@ -22,7 +22,6 @@
             <div class="right-side ">
                 <ul class="social-box">
                     @foreach($socialData['multiple'] as $item)
-                        @continue(empty($item['media']->my_link))
                         <li><a href="{{ @$item['media']->my_link }}" aria-label="{{ @$item['name'] }}"><i
                                     class="{{ @$item['media']->icon }}"></i></a></li>
                     @endforeach
@@ -66,7 +65,7 @@
             <div class="desktop-view-wrapper">
                 <a href="{{ route('page', '/') }}" class="logo"><img
                         src="{{ getFile(basicControl()->logo_driver, basicControl()->logo) }}"
-                        alt="{{ __(basicControl()->site_title) }}"></a>
+                        alt="{{ basicControl()->site_title }}"></a>
                 <div class="main-menu d-none d-lg-block">
                     <nav>
                         <ul>

@@ -31,10 +31,9 @@
                         <div class="card-body">
                             @if(!empty($topUp->activeServices))
                                 <div class="row g-4 mt-20">
-                                    @php($selectedService = $topUp->activeServices->firstWhere('id', request()->integer('service')) ?? $topUp->activeServices->first())
                                     @foreach($topUp->activeServices as $key => $service)
                                         <div class="col-lg-6 col-md-6">
-                                            <a href="javascript:void(0)" class="product-box2 {{ $selectedService?->id === $service->id ? 'active' : '' }}"
+                                            <a href="javascript:void(0)" class="product-box2 {{$key == 0 ? 'active':''}}"
                                                data-id="{{$service->id}}"
                                                data-price="{{userCurrencyPosition(showActualPrice($service))}}"
                                                data-discount="{{userCurrencyPosition($service->getDiscount())}}">

@@ -49,13 +49,40 @@
                     <div class="mt-20">
                         <div class="row g-3 g-sm-4">
                             @forelse($cards as $item)
-                                <div class="col-xl-3 col-md-4 col-6">
-                                    @include('storefront.product-card', [
-                                        'href' => $item->card_detail_route,
-                                        'image' => $item->preview_image,
-                                        'title' => $item->name,
-                                        'subtitle' => $item->region,
-                                    ])
+                                <div class="col-md-6">
+                                    <a href="{{ $item->card_detail_route }}" class="product-box">
+                                        <div class="img-box">
+                                            <img src="{{ $item->preview_image }}" alt="{{ $item->name ?? ' ' }}" />
+                                        </div>
+                                        <div class="text-box">
+                                            <div class="top-info">
+                                                <div class="review">
+                                                    <div class="reviews d-flex align-items-center gap-2">
+                                                        <div>
+                                                            {!! displayStarRating(@$item->avg_rating) !!}
+                                                        </div>
+                                                        <span>{{ $item->total_review }}(@lang('reviews'))</span>
+                                                    </div>
+                                                </div>
+                                                <div class="title mt-10">
+                                                    {{ $item->name ?? ' ' }}
+                                                </div>
+                                                <p class="name mt-1">{{ $item->region }}</p>
+                                            </div>
+                                            <div class="bottom-info">
+                                                <div class="price">
+                                                    </div>
+                                                <div class="promo-price">
+                                                    <div>
+                                                        @lang('Starting-') <span class="number">{{ userCurrencyPosition($item->serviceWithLowestPrice()->price) }}</span>
+                                                    </div>
+                                                    <div class="sell">
+                                                        <i class="fa-regular fa-shopping-cart pe-1"></i>{{ formatNumber($item->sell_count) }}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
                                 </div>
                             @empty
                                 @include('empty')

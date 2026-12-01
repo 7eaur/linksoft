@@ -13,7 +13,7 @@
                             <ul class="meta mb-15">
                                 <li class="item">
                                     <span class="icon"><i class="fa-light fa-calendar-days"></i></span>
-                                    <span>{{$blogDetails->created_at->locale(app()->getLocale())->translatedFormat('d M y')}}</span>
+                                    <span>{{dateTime($blogDetails->created_at,'d M y')}}</span>
                                 </li>
                                 <li class="item">
                                     {{ $blogDetails->category?->name }}
@@ -70,7 +70,7 @@
                                         <div class="content-area">
                                             <div class="title">@lang($popular->title)</div>
                                             <div class="widget-date">
-                                                <i class="fa-regular fa-calendar-days"></i>{{$popular->created_at->locale(app()->getLocale())->translatedFormat('d M y')}}
+                                                <i class="fa-regular fa-calendar-days"></i>{{dateTime($popular->created_at,'d M y')}}
                                             </div>
                                         </div>
                                     </a>

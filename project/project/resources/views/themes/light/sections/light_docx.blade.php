@@ -3,7 +3,7 @@
     $siteTitle = basicControl()->site_title;
     $baseUrl = url('/').'/api/'
 @endphp
-<main class="uc-documentation">
+<main>
     {{--    GETTING STARTED--}}
     @include(template().'partials.docx.sidebar')
     <div class="main-wrapper">

@@ -39,12 +39,11 @@
 
 
     @include('layouts.locale-styles')
-    <link rel="stylesheet" href="{{ asset('assets/brand/update-card/storefront.css') }}">
-    <script src="{{ asset('assets/brand/update-card/storefront.js') }}" defer></script>
 </head>
 
-<body class="uc-storefront uc-storefront--dark">
+<body>
 <div class="">
+{{--    @include(template() . 'partials.preloader')--}}
     @include(template() . 'partials.nav')
 
     @yield('content')

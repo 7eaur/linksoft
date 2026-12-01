@@ -6,7 +6,6 @@ use App\Models\Blog;
 use App\Models\Campaign;
 use App\Models\Card;
 use App\Models\CardService;
-use App\Models\Category;
 use App\Models\ContentDetails;
 use App\Models\Language;
 use App\Models\SellPostCategory;
@@ -62,34 +61,26 @@ trait Frontend
     {
         if ($section == $selectedTheme . '_campaign') {
             $campaign = Campaign::firstOrNew();
-            $today = now();
-            $isActive = $campaign->status && $campaign->start_date && $campaign->end_date
-                && $campaign->start_date <= $today && $campaign->end_date >= $today;
-            $offers = collect();
+            $trendingTopUpServices = TopUpService::has('topUp')->with(['topUp:id,slug,avg_rating,total_review,image'])
+                ->where('status', 1)
+                ->where('is_offered', 1)->orderBy('sort_by', 'ASC')->get();
 
-            if ($isActive) {
-                foreach ([[TopUpService::class, 'topUp', 'topUp.details'], [CardService::class, 'card', 'card.details']] as [$model, $parent, $route]) {
-                    $services = $model::with($parent)
-                        ->whereHas($parent, fn ($query) => $query->where('status', 1))
-                        ->where('status', 1)->where('is_offered', 1)
-                        ->orderBy('sort_by')->orderBy('id')->get();
+            $trendingCardServices = CardService::has('card')->with(['card:id,slug,avg_rating,total_review,image'])
+                ->where('status', 1)
+                ->where('is_offered', 1)->orderBy('sort_by', 'ASC')->get();
 
-                    foreach ($services as $service) {
-                        $product = $service->{$parent};
-                        $offers->push([
-                            'product' => $product,
-                            'service' => $service,
-                            'href' => route($route, ['slug' => $product->slug, 'service' => $service->id]),
-                        ]);
-                    }
-                }
+            $trendingFirstItem = null;
+            if ($section == 'light_campaign') {
+                $trendingFirstItem = $trendingTopUpServices->first();
             }
 
+            $single = $singleContent ? collect($singleContent->description ?? [])->merge($singleContent->content->only('media')) : [];
             return [
                 'campaign' => $campaign,
-                'isActive' => $isActive,
-                'single' => $singleContent ? collect($singleContent->description ?? [])->merge($singleContent->content->only('media')) : [],
-                'offers' => $offers,
+                'single' => $single,
+                'trendingTopUpServices' => $trendingTopUpServices,
+                'trendingCardServices' => $trendingCardServices,
+                'trendingFirstItem' => $trendingFirstItem,
             ];
         }
     }
@@ -97,20 +88,13 @@ trait Frontend
     public function getTrendingTopUpServices($section, $selectedTheme, $singleContent, $multipleContents)
     {
         if ($section == $selectedTheme . '_top_up') {
-            $categoryId = $singleContent->content->media->category_id ?? null;
-            $category = Category::where('type', 'top_up')->where('status', 1)
-                ->when($categoryId, fn ($query) => $query->whereKey($categoryId),
-                    fn ($query) => $query->whereIn('name', ['شحن الألعاب', 'Game top-ups', 'Games']))
-                ->first();
-            $trendingItems = $category ? TopUp::where('status', 1)
-                ->where('category_id', $category->id)->whereHas('activeServices')
-                ->orderBy('sort_by')->orderBy('id')->take(12)->get() : collect();
+            $trendingItems = TopUp::where('status', 1)
+                ->take(12)->orderBy('sort_by', 'ASC')->get();
             $single = $singleContent ? collect($singleContent->description ?? [])->merge($singleContent->content->only('media')) : [];
             $multiple = $multipleContents;
 
             return [
                 'trendingItems' => $trendingItems,
-                'category' => $category,
                 'single' => $single,
                 'multiple' => $multiple,
 
@@ -177,12 +161,12 @@ trait Frontend
     public function getExclusiveCard($section, $singleContent, $multipleContents, $selectedTheme)
     {
         if ($section == $selectedTheme . '_exclusive_card') {
-            $activeCards = Card::where('status', 1)->whereHas('activeServices')
-                ->orderBy('sort_by')->orderBy('id')->take(8);
-            $cards = (clone $activeCards)->where('trending', 1)->get();
-            if ($cards->isEmpty()) {
-                $cards = $activeCards->get();
-            }
+            $cards = Card::with(['services'])
+                ->where('status', 1)
+                ->where('trending', 1)
+                ->orderBy('sort_by', 'ASC')
+                ->take(6)
+                ->get();
             $single = $singleContent ? collect($singleContent->description ?? [])->merge($singleContent->content->only('media')) : [];
             $multiple = $multipleContents;
 
