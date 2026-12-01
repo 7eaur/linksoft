@@ -46,6 +46,7 @@
                                 <h5>@lang('Socials')</h5>
                                 <ul class="social-box mt-10">
                                     @foreach($socialData['multiple'] as $socialItem)
+                        @continue(empty($socialItem['media']->my_link))
                                         <li>
                                             <a href="{{ $socialItem['media']->my_link ?? '#' }}">
                                                 <i class="{{ $socialItem['media']->icon ?? ' ' }}"></i>

@@ -1,5 +1,27 @@
 <?php
+$updateCardHero = [
+    'single' => [
+        'field_name' => ['title' => 'text', 'description' => 'textarea', 'button' => 'text', 'button_link' => 'url', 'image' => 'file'],
+        'validation' => [
+            'title.*' => 'required|max:100', 'description.*' => 'required|max:300', 'button.*' => 'required|max:60',
+            'button_link.*' => ['nullable', 'max:255', 'regex:~^(?:/(?!/)|https?://)[^\s]*$~i'], 'image.*' => 'nullable|max:10240|image|mimes:jpg,jpeg,png,webp',
+        ],
+    ],
+    'preview' => ['Preview Image' => 'assets/brand/update-card/hero.avif'],
+];
+$updateCardCatalog = [
+    'single' => [
+        'field_name' => ['title' => 'text', 'sub_title' => 'text'],
+        'validation' => ['title.*' => 'required|max:100', 'sub_title.*' => 'nullable|max:200'],
+    ],
+    'preview' => [],
+];
+
 return [
+    'light_uc_hero' => $updateCardHero + ['theme' => 'light'],
+    'dark_uc_hero' => $updateCardHero + ['theme' => 'dark'],
+    'light_uc_catalog' => $updateCardCatalog + ['theme' => 'light'],
+    'dark_uc_catalog' => $updateCardCatalog + ['theme' => 'dark'],
     'dark_hero' => [
         'single' => [
             'field_name' => [
@@ -100,12 +122,14 @@ return [
         'single' => [
             'field_name' => [
                 'title' => 'text',
+                'category_id' => 'number',
                 'sub_title' => 'text',
                 'button' => 'text',
                 'button_link' => 'url',
             ],
             'validation' => [
                 'title.*' => 'required|max:100',
+                'category_id.*' => 'nullable|integer|min:1',
                 'sub_title.*' => 'required|max:100',
                 'button.*' => 'required|max:100',
                 'button_link.*' => 'required|max:100',
@@ -365,12 +389,14 @@ return [
         'single' => [
             'field_name' => [
                 'title' => 'text',
+                'category_id' => 'number',
                 'sub_title' => 'text',
                 'button' => 'text',
                 'button_link' => 'url',
             ],
             'validation' => [
                 'title.*' => 'required|max:100',
+                'category_id.*' => 'nullable|integer|min:1',
                 'sub_title.*' => 'required|max:100',
                 'button.*' => 'required|max:100',
                 'button_link.*' => 'required|max:100',
@@ -672,6 +698,7 @@ return [
         'button_link' => 'url',
         'icon' => 'icon',
         'count_number' => 'number',
+        'category_id' => 'number',
         'start_date' => 'date'
     ]
 ];

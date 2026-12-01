@@ -50,14 +50,11 @@
                         <div class="row g-3 g-sm-4">
                             @forelse($topUp as $item)
                                 <div class="col-xl-3 col-md-4 col-6">
-                                    <div class="category-box">
-                                        <a href="{{ $item->top_up_detail_route }}" class="img-box">
-                                            <img src="{{ $item->preview_image }}" alt="{{ $item->name }}" />
-                                        </a>
-                                        <div class="text-box">
-                                            <a href="{{ $item->top_up_detail_route }}" class="title">{{ $item->name }}</a>
-                                        </div>
-                                    </div>
+                                    @include('storefront.product-card', [
+                                        'href' => $item->top_up_detail_route,
+                                        'image' => $item->preview_image,
+                                        'title' => $item->name,
+                                    ])
                                 </div>
                             @empty
                                 @include('empty')

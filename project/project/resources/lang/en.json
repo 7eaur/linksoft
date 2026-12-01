@@ -2354,5 +2354,18 @@
     "Add Balance to wallet": "Wallet balance added",
     "Deduction Balance from wallet": "Wallet balance deducted",
     "You have sufficient balance to order": "Your wallet balance is insufficient to place this order.",
-    "Order Refund For TopUp": "Top-up order refund"
+    "Order Refund For TopUp": "Top-up order refund",
+    "View details": "View details",
+    "Featured digital cards": "Featured digital cards",
+    "Browse services": "Browse services",
+    "Game top-ups": "Game top-ups",
+    "Current offers": "Current offers",
+    "There are no active offers right now.": "There are no active offers right now.",
+    "Ends": "Ends",
+    "Digital services from Update Card": "Digital services from Update Card",
+    "Browse game top-ups, digital cards and subscriptions.": "Browse game top-ups, digital cards and subscriptions.",
+    "Shop by category": "Shop by category",
+    "Uc Hero": "Uc Hero",
+    "Uc Catalog": "Uc Catalog",
+    "Category Id": "Game top-up category ID"
 }

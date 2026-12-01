@@ -45,9 +45,10 @@
                 <div class="col-lg-8">
                     @if(!empty($topUp->activeServices))
                         <div class="row g-3">
-                            @foreach($topUp->activeServices as $key => $service)
+                            @php($selectedService = $topUp->activeServices->firstWhere('id', request()->integer('service')) ?? $topUp->activeServices->first())
+                                    @foreach($topUp->activeServices as $key => $service)
                                 <div class="col-lg-6">
-                                    <a href="javascript:void(0)" class="product-box2 {{$key == 0 ? 'active':''}}"
+                                    <a href="javascript:void(0)" class="product-box2 {{ $selectedService?->id === $service->id ? 'active' : '' }}"
                                        data-id="{{$service->id}}"
                                        data-price="{{userCurrencyPosition(showActualPrice($service))}}"
                                        data-discount="{{userCurrencyPosition($service->getDiscount())}}">
