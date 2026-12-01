@@ -19,3 +19,6 @@
 Category::withLiveCounts → TopUp::activeServices (L35–36 / L49–52)؛ تغيير شرط النشاط يؤثر على العدد الحي وعلى اختيار أقل سعر (L74). Card::activeServices مستهلك/اعتماد موازٍ يحتاج قراءة. TopUp saving → slug → detail route؛ saved → job. تعديل cast أو appends قد يغير serialization؛ T4 يتحقق من المستهلكين الفعليين. لا يُفترض أن العد وحده يثبت ظهور المنتج أو إمكانية الشراء.
 ## اختبارات مقترحة
 قسم بلا منتجات، منتج معطل، منتج نشط بلا خدمة نشطة، خدمات متعددة وترتيب السعر، slug بعد تغيير الاسم، صورة ناقصة، حفظ/حذف/استعادة قسم وتفريغ cache، حفظ TopUp مع category_id مفقود. جميعها NOT TESTED. المطلوب التالي: TopUpService ثم Card، ثم scope/job/helpers والبحث عن الاستدعاءات العكسية.
+
+## A03-N03 — TopUp في المصدر الحالي
+blob c4772d36aa59b32fc324ae410172193afc225d8d مطابق للمرجع؛ b405dd9107583929ea280e091a945f0ced4ccba8. [إدارة المنتج وعقد order_information](../controllers/admin-topup.md). لا إعادة تحليل Category، PARTIAL.

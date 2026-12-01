@@ -4,24 +4,26 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A03-N02",
+  "last_batch": "A03-N03",
   "current_unit": "A03",
   "next_action": {
-    "id": "A03-N03",
-    "description": "استكمل TopUpController وTopUpServiceController وطلبات التحقق وقوالب الإدارة (المنتج/الخدمة/حقول الطلب الديناميكية/SEO)، ثم TopUp/TopUpService ومقارنة الفروق مع البطاقة دون إعادة تحليلها. لاحقًا المستهلكون وDDL والحملات. أعد تحقق السجل الكامل عند الاستئناف؛ تحقق A03-N02 من كامل السجل قبل التعديل ومن دلتا السجل بعده.",
+    "id": "A03-N04",
+    "description": "استكمل مستهلكي الكتالوج في الواجهة وAPI (قائمة وتفاصيل Card/TopUp، القوالب light/dark، صفحة Home والقوائم وCategory::withLiveCounts، lowPriceData_ ومفاتيح cache)، وتتبع عرض حقول TopUp الديناميكية ومطابقة option key/value دون إعادة CRUD. ثم مطابقة DDL وحقول الحملات في دفعة لاحقة؛ أعد تحقق السجل الكامل.",
     "source_paths": [
-      "project/project/app/Http/Controllers/Admin/Module/TopUpController.php",
-      "project/project/app/Http/Controllers/Admin/Module/TopUpServiceController.php",
-      "project/project/app/Models/TopUp.php",
-      "project/project/app/Models/TopUpService.php",
-      "project/project/routes/module/admin-module.php"
+      "project/project/app/Http/Controllers/Frontend/CardController.php",
+      "project/project/app/Http/Controllers/Frontend/TopUpController.php",
+      "project/project/app/Http/Controllers/Api/CardController.php",
+      "project/project/app/Http/Controllers/Api/TopUpController.php",
+      "project/project/app/Http/Controllers/Api/HomeController.php",
+      "project/project/app/Models/Category.php",
+      "project/project/app/Helpers/helpers.php"
     ],
     "read_first": [
-      "docs/04-modules/controllers/admin-card-service.md",
-      "docs/05-pages/admin-card-service.md",
-      "docs/10-integrations/contracts/ADMIN-CARD-SERVICE.md",
+      "docs/04-modules/controllers/admin-topup.md",
+      "docs/05-pages/admin-topup-catalog.md",
+      "docs/10-integrations/contracts/ADMIN-TOPUP-CATALOG.md",
       "docs/04-modules/controllers/admin-card-category.md",
-      "docs/04-modules/models/catalog-category-topup.md",
+      "docs/04-modules/controllers/admin-card-service.md",
       "docs/03-database/TABLES.md",
       "docs/00-governance/COMPREHENSIVE-AUDIT.md"
     ]

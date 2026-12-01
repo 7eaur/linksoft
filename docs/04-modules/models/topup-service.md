@@ -11,3 +11,6 @@
 | getDiscount L59–70 | public بلا معاملات؛ round إلى منزلتين | يبدأ 0؛ إذا discount وprice truthy: percentage = discount*price/100، flat = discount؛ النوع الآخر 0؛ لا clamp ظاهر؛ لا يطرح الخصم من السعر ولا يكتب DB |
 | orderDetails L72–75 | public بلا معاملات؛ MorphMany | OrderDetail عبر detailable؛ قراءة/إمكانية كتابة عبر العلاقة؛ نوع discriminator والقيود تحتاج T1 |
 الاعتماديات: EnsureTopUpIdScope، Upload، getFile، config، TopUp، OrderDetail، UpdateChildCountJob، Eloquent. المستهلك المثبت من الدفعة السابقة: TopUp::activeServices/serviceWithLowestPrice ضمن [سجل الكتالوج](catalog-category-topup.md)؛ الربط الدقيق مع getDiscount وimagePath في controllers/views/API غير محصور. لا تغيير آمن على السعر أو serialization أو saved hook قبل حصر المستهلكين. اختبارات مقترحة غير منفذة: سعر 100 وخصم 12.345% => 12.35؛ flat 5 => 5؛ نوع غير معروف => 0؛ سعر صفر => 0؛ اختبار صورة غائبة/رفع فاشل/ناجح مع storage fake؛ حفظ مع علاقة صحيحة وغياب العلاقة باستخدام queue fake؛ تحقق من transaction/rollback. لا اختبار حي.
+
+## A03-N03 — المصدر الحالي
+blob 1666757075593e742921ec6765cc0fd8f0003d58، b405dd9107583929ea280e091a945f0ced4ccba8؛ [إدارة الخدمة والفرق في التقريب والـCSV](../controllers/admin-topup.md). لا حصر نهائي للمستهلكين؛ PARTIAL.

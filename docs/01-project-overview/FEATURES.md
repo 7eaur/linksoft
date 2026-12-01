@@ -30,3 +30,6 @@ T1-20261130T014409Z-manual | d166a513988abce8b705de057665f63a3fe04e70 | PARTIAL 
 
 ## FEATURE-CARDS-CATALOG — A03-N02
 إدارة خدمة البطاقة: السعر والخصم النسبي/الثابت والصورة والحالة والترتيب والأكواد وشارة الحملة، CRUD فردي/جماعي وتقرير CSV وعينة واستيراد. [الواجهة](../05-pages/admin-card-service.md) · [الحقول والآثار](../04-modules/controllers/admin-card-service.md) · [عقد CSV](../10-integrations/contracts/ADMIN-CARD-SERVICE.md). SOURCE_ONLY، لا إثبات تشغيل.
+
+## FEATURE-TOPUP-CATALOG — A03-N03 (PARTIAL)
+إدارة منتجات Direct Top Up وأقسامها وخدماتها: حالة وترتيب وصور ومحتوى وSEO وأسعار وخصومات وحملات وCSV؛ تخصيص حقول طلب text/select وأسماء/قيم خيارات. WEB/API يقرآن order_information ويخزنان info في الطلب. لا مخزون codes في نموذج TopUpService ولا إثبات تنفيذ مزود تلقائي. [المتحكم](../04-modules/controllers/admin-topup.md) · [الواجهة](../05-pages/admin-topup-catalog.md) · [العقد](../10-integrations/contracts/ADMIN-TOPUP-CATALOG.md). SOURCE_ONLY؛ التنفيذ A04/A05.
