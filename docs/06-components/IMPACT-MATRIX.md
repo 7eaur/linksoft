@@ -23,3 +23,6 @@ UTC 2026-11-30T09:48:24.825Z; HEAD evidence 7f08811a77e642bb591bc73c23376703b37e
 | T5-I009 | CardService saved hook | UpdateChildCountJob | direct for service save; no direct dispatch established from code mutations | category_id, card | [CardService.php:21–28](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/app/Models/CardService.php#L21-L28); [CardServiceCodeController.php:107–159](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php#L107-L159) | compare code mutation vs service save; verify cache/job separately |
 
 حدود الرسم: العلاقة عبر ملف CSV ليست استدعاءً برمجيًا؛ saved hook ليس دليلًا على dispatch من تعديل Code. لم تُحصر مستهلكات الشراء والتسليم. [T3 graph](../17-indexes/machine/T3/view-reference-graph.json) يعلن 311 إحالة محلولة و2 غير محلولة من 433 قالبًا؛ لم نعد مطابقة كل edge بعد. لا تعميم على كامل المشروع.
+
+## M02 — أثر المخزون على التسليم
+تعديل codes.passcode/status أو حذف الكود يؤثر في اختيار CodeSendBuyer وactiveCodes وعد الخدمات؛ تعديل card_codes/stock_short يؤثر في API طلباتي. التسليم ينسخ الرمز ثم يحذف المخزون. [الدليل والمخاطر والاختبارات](../07-scenarios/business/card-stock-delivery.md).

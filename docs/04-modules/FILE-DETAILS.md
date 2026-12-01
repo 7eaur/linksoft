@@ -11,3 +11,6 @@
 - T2-FILE-CodeImport — project/project/app/Imports/CodeImport.php — 43 سطرًا — [التفاصيل](controllers/card-service-code-lifecycle.md) — PARTIAL
 - T2-FILE-CodeExport — project/project/app/Exports/CodeExport.php — 45 سطرًا — [التفاصيل](controllers/card-service-code-lifecycle.md) — PARTIAL
 - T2-FILE-Sample — project/project/app/Traits/Sample.php — 18 سطرًا — [التفاصيل](controllers/card-service-code-lifecycle.md) — PARTIAL
+
+## M02 — متابعة مباشرة
+[CodeSendBuyer بالكامل، ومواضع MakeOrder/OrderDetail/Order/API المحددة](../07-scenarios/business/card-stock-delivery.md). [سجل الملفات والأسطر والبصمات](../17-indexes/machine/manual/inspected-source.json). النطاق PARTIAL، لا يحسب كل ملف متصل محللًا بالكامل.

@@ -1,0 +1,166 @@
+{
+  "retired_at": "2026-12-01",
+  "previous_docs_head": "2793c80602276781a5e59ddff903e77181612810",
+  "historical_only": true,
+  "stop_points": {
+    "T1": {
+      "last_saved_utc": "2026-11-30T01:45:22Z",
+      "last_completed_item_id": "SCOPE:CARDS-ORDER",
+      "next_item_id": "TREE:docs",
+      "cursor": {
+        "source_path": "docs",
+        "line_start": null,
+        "line_end": null,
+        "symbol": null,
+        "subtree": "c582bfc11eff2fdc1cfb5805373b1999bc4893b1"
+      },
+      "counts": {
+        "expected": null,
+        "verified": 6,
+        "excluded_with_reason": 0,
+        "partial": 13,
+        "blocked": 0,
+        "pending": 3,
+        "unknown": null
+      }
+    },
+    "T2": {
+      "last_saved_utc": "2026-11-30T11:15:57.214Z",
+      "last_completed_item_id": "T2-FILE-Sample",
+      "next_item_id": "T2-CARDS-STOCK-02",
+      "cursor": {
+        "source_path": "project/project/app/Imports/CodeImport.php",
+        "line_start": 21,
+        "line_end": 42,
+        "symbol": "reverse reference census; then CARDS-CATALOG",
+        "subtree": "app"
+      },
+      "counts": {
+        "expected": null,
+        "verified": 0,
+        "excluded_with_reason": 0,
+        "partial": 10,
+        "blocked": 0,
+        "pending": 0,
+        "unknown": null
+      }
+    },
+    "T3": {
+      "last_saved_utc": "2026-11-30T03:53:14.392274Z",
+      "last_completed_item_id": "T3-CARDS-CODE-REVERSE",
+      "next_item_id": "T3-VIEW:admin/card/create.blade.php",
+      "cursor": {
+        "source_path": "project/project/resources/views/admin/card/create.blade.php",
+        "line_start": 1,
+        "line_end": null,
+        "symbol": "CARDS-CATALOG",
+        "subtree": "resources/views"
+      },
+      "counts": {
+        "expected": 433,
+        "verified": 0,
+        "excluded_with_reason": 0,
+        "partial": 25,
+        "blocked": 0,
+        "pending": 408,
+        "unknown": null
+      }
+    },
+    "T4": {
+      "last_saved_utc": "2026-11-30T03:42:44.486Z",
+      "last_completed_item_id": "T4-ADMIN-PORT-CODE-L133",
+      "next_item_id": "T4-API-L76",
+      "cursor": {
+        "source_path": "project/project/app/Http/Controllers/Api/HomeController.php",
+        "line_start": 425,
+        "line_end": 439,
+        "symbol": "pusherConfig",
+        "subtree": null
+      },
+      "counts": {
+        "expected": null,
+        "verified": 0,
+        "excluded_with_reason": 0,
+        "partial": 103,
+        "blocked": 0,
+        "pending": null,
+        "unknown": null
+      }
+    },
+    "T5": {
+      "last_saved_utc": "2026-11-30T09:48:24.825Z",
+      "last_completed_item_id": "T5-AUDIT-VIEW-ROWS",
+      "next_item_id": "T5-IMPACT-READER",
+      "cursor": {
+        "source_path": "docs/17-indexes/machine/T3/view-reference-edges.csv",
+        "line_start": null,
+        "line_end": null,
+        "symbol": "reverse edge reconciliation and remaining reader cases",
+        "subtree": null
+      },
+      "counts": {
+        "expected": null,
+        "verified": 5,
+        "excluded_with_reason": 0,
+        "partial": 5,
+        "blocked": 0,
+        "pending": 0,
+        "unknown": null
+      }
+    }
+  },
+  "unit_statuses": [
+    {
+      "id": "CARDS-STOCK-01",
+      "review": "ACCEPTED_SCOPE"
+    },
+    {
+      "id": "CARDS-STOCK-02",
+      "review": "PENDING"
+    },
+    {
+      "id": "CARDS-CATALOG",
+      "review": "PENDING"
+    },
+    {
+      "id": "CARDS-ORDER",
+      "review": "PENDING"
+    },
+    {
+      "id": "TOPUP",
+      "review": "PENDING"
+    },
+    {
+      "id": "IDENTITY",
+      "review": "PENDING"
+    },
+    {
+      "id": "PAYMENTS",
+      "review": "PENDING"
+    },
+    {
+      "id": "CONTENT",
+      "review": "PENDING"
+    },
+    {
+      "id": "COMMERCE",
+      "review": "PENDING"
+    },
+    {
+      "id": "SUPPORT",
+      "review": "PENDING"
+    },
+    {
+      "id": "PLATFORM",
+      "review": "PENDING"
+    },
+    {
+      "id": "CROSS-CUTTING",
+      "review": "PENDING"
+    },
+    {
+      "id": "FINAL-COVERAGE",
+      "review": "PENDING"
+    }
+  ]
+}

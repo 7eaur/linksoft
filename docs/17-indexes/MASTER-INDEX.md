@@ -12,3 +12,8 @@ PARTIAL — فهرس نقاط دخول مثبتة، ليس فهرسًا شامل
 | T5-INDEX-T3 | views | resources/views | [manifest](manifest-T3.csv) | T5-G003 | T3 | PARTIAL |
 
 [المشكلات](../KNOWN-ISSUES.md) · [الفجوات](../14-audit/GAPS.md) · [الاختبارات](../13-testing/TEST-MATRIX.md). إضافة الربط العكسي بعد إثبات المستهلكين.
+
+## متابعة مباشرة
+- [الحالة والتالي](../00-governance/ANALYSIS-PROGRESS.md).
+- M02-CARD-STOCK-DELIVERY: [مخزون البطاقات وتسليم الطلب](../07-scenarios/business/card-stock-delivery.md)، CodeSendBuyer وMakeOrder وOrderDetail وAPI طلباتي، PARTIAL.
+- [الأدلة السابقة](../15-history/study-evidence/README.md) تاريخية؛ معرفات T1–T5 ليست مهام نشطة.

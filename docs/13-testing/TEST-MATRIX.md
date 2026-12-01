@@ -24,3 +24,8 @@ UTC 2026-11-30T09:48:24.825Z; HEAD evidence 7f08811a77e642bb591bc73c23376703b37e
 | T5-I-T02 | repeated toggle | define intended state and retry policy | NOT TESTED |
 | T5-I-T03 | code mutation | reread active count; verify job/cache separately | NOT TESTED |
 | T5-I-T04 | shared sample | three downloads and missing file | NOT TESTED |
+
+## M02 — تحقق مباشر 2026-12-01
+- PASS: [فاحص المصدر](checks/card_stock_source.py)،305 ملف PHP،16 موضعًا في10 ملفات،7 تحققات اتساق. [الناتج](../17-indexes/machine/manual/card-stock-consumers.json).
+- NOT TESTED: PHP/Laravel/DB وCSV الحقيقي وHTTP والمرئي والتزامن. أمر php غير متوفر بهذه البيئة.
+- حالات التشغيل التالية: تكرار عامل التسليم، نقص جزئي، خدمة مفقودة، فشل بين حفظ التفاصيل والحذف، إعادة استيراد رمز سبق تسليمه، عاملان متزامنان. [الدليل](../07-scenarios/business/card-stock-delivery.md).
