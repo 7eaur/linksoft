@@ -1429,3 +1429,6 @@ modified، +1 / -1. مواضع الأسطر في @@؛ الفرق الأصلي:
 
 ## A05-N02 — مسح المصدر وتصميم متعدد المزودين
 2026-12-02 | source b405dd9107583929ea280e091a945f0ced4ccba8 | parent 207544cd0ae446ceb9fb5d2ba6fa23b18c7bed42. [مسح المصدر](10-integrations/topup-provider-source-scan.md) و[التصور](16-proposals/multi-provider-topup-architecture.md). قراءة ومسح موجّه 66 ملفًا (46/305 app PHP، 8 routes، 7 config، 5 migrations)، 1 ID جديد A05-P04 وتحديث P01..P03. Git DNS غير متاح؛ تحقق جزئي JSON/IDs/identity/الاعتماديات/state، validate_docs.py لم يشغل. المقترح ليس تنفيذًا. A05 PARTIAL، التالي A05-N03 مسح المتبقي قبل A06.
+
+## A05-N03 — توسعة Http والتحقق من التراجع
+2026-12-02 | parent db12d1654e39f3676f6dddc6c3fe75d6fc57e791 | source pinned b405dd9107583929ea280e091a945f0ced4ccba8؛ deployment head c8e78e8736f8b20951e4966ac7f960042971a107 له الشجرة نفسها، net diff صفر. 36 controller scan إضافي؛ cumulative 82/305 app، Http 41/128. توثيق المستهلكين وامتداد A05-P01/P02. [مسح المصدر](10-integrations/topup-provider-source-scan.md). فحص JSON/IDs والاعتماديات الجديدة/STATE محدود؛ validator Python غير منفذ. لا تطبيق/DB/نشر.

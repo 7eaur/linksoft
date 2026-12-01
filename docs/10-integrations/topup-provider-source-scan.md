@@ -105,4 +105,90 @@ app subtree 4c44934fd70c31181bed7617050e4b6706f6a49e: 305 PHP blobs، 386 entrie
 - database/migrations/2024_08_07_120923_create_order_details_table.php
 - database/migrations/2025_10_12_104959_version4.1.php
 ## الاستنتاج
-A05-P01 مستمر: لا تنفيذ مزود في المسار المالي/الإداري المقروء، ولا route مزود مسجل صراحة في الملفات الثمانية. لا نفي عالمي حتى تتمة مسح app وconfig/migrations وDDL وdynamic registration/SDK. المصدر يبرر تصورًا هندسيًا مستقلًا ولا يبرر تعديل التطبيق الآن. A05 PARTIAL. لا PHP/HTTP/DB/queue/browser أو فاحص توثيق Python؛ لا نسبة جاهزية كلية. 
+A05-P01 مستمر: لا تنفيذ مزود في المسار المالي/الإداري المقروء، ولا route مزود مسجل صراحة في الملفات الثمانية. لا نفي عالمي حتى تتمة مسح app وconfig/migrations وDDL وdynamic registration/SDK. المصدر يبرر تصورًا هندسيًا مستقلًا ولا يبرر تعديل التطبيق الآن. A05 PARTIAL. لا PHP/HTTP/DB/queue/browser أو فاحص توثيق Python؛ لا نسبة جاهزية كلية.
+
+## A05-N03 — توسعة Http: دفعة 36 controller
+ID A05-N03 | 2026-12-02 | source equivalence: b405dd9107583929ea280e091a945f0ced4ccba8 ↔ c8e78e8736f8b20951e4966ac7f960042971a107، tree مطابق (انظر [SOURCE-DELTA](../14-audit/SOURCE-DELTA.md)). طلبت محتويات 36 ملفًا كاملًا عبر connector في ثلاث دفعات من 12 بعد محاولة bulk تجاوزت حد الاستدعاءات ولم تُحسب؛ كل الـ36 نجحت. نمط scan موحد لهذه الدفعة: Http:: / GuzzleHttp / BasicCurl / curl_* / file_get_contents / socket / dispatch / TopUp / top_up / instant_delivery / orderCompleteAction / provider_id / supplier / fulfillment / recharge / external product/order / webhook / callback / call_user_func / dynamic app/resolve. لا يثبت عدم وجود تكامل عند no hit؛ استدعاءات wrapper/alias/dynamic وSDK تحتاج تتبعًا. أسطر العد split newline تشمل نهاية الملف إن وجدت. لا قيم credentials أو بيانات عملاء.
+| المسار (كلها داخل app/Http/Controllers) | عدد أسطر القراءة | دليل/تصنيف |
+|---|---:|---|
+| [app/Http/Controllers/Api/BuyController.php L1-L354](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/Api/BuyController.php#L1-L354) | 354 | sell-post offers/payment; no hit; methods L27–350 |
+| [app/Http/Controllers/Api/CardController.php L1-L230](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/Api/CardController.php#L1-L230) | 230 | no hit; card scope |
+| [app/Http/Controllers/Api/HomeController.php L1-L529](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/Api/HomeController.php#L1-L529) | 529 | module flag L64; trending L123; paid-order counts L455; campaign L493; tracking L523 |
+| [app/Http/Controllers/Api/MyOrderController.php L1-L285](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/Api/MyOrderController.php#L1-L285) | 285 | local topup history L17–92; live catalog/review fields L58–74 |
+| [app/Http/Controllers/Api/PayoutController.php L1-L556](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/Api/PayoutController.php#L1-L556) | 556 | no hit; payout |
+| [app/Http/Controllers/Api/SellPostController.php L1-L1051](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/Api/SellPostController.php#L1-L1051) | 1051 | no hit; sell-post |
+| [app/Http/Controllers/Api/CouponController.php L1-L97](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/Api/CouponController.php#L1-L97) | 97 | no hit |
+| [app/Http/Controllers/Admin/Module/CardOrderController.php L1-L343](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/Admin/Module/CardOrderController.php#L1-L343) | 343 | no hit; card |
+| [app/Http/Controllers/Admin/Module/TopUpController.php L1-L449](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/Admin/Module/TopUpController.php#L1-L449) | 449 | instant_delivery badge L108–116; product local CRUD L184–308 |
+| [app/Http/Controllers/Admin/Module/CampaignController.php L1-L122](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/Admin/Module/CampaignController.php#L1-L122) | 122 | local service offer data L74–83; update price/campaign not supplier |
+| [app/Http/Controllers/PaymentController.php L1-L234](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/PaymentController.php#L1-L234) | 234 | payment adapter L94–112; payout dynamic webhook L115–122; no product supplier |
+| [app/Http/Controllers/User/OrderController.php L1-L96](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/User/OrderController.php#L1-L96) | 96 | topup list L13–53 |
+| [app/Http/Controllers/Admin/BasicControlController.php L1-L196](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/Admin/BasicControlController.php#L1-L196) | 196 | module flag validation/persistence L93/L110 |
+| [app/Http/Controllers/Admin/PluginController.php L1-L210](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/Admin/PluginController.php#L1-L210) | 210 | Guzzle import L11; plugin UI methods L15–203 Tawk/Messenger/recaptcha/analytics; no supplier |
+| [app/Http/Controllers/Admin/PaymentMethodController.php L1-L158](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/Admin/PaymentMethodController.php#L1-L158) | 158 | no hit; payment |
+| [app/Http/Controllers/Admin/PaymentLogController.php L1-L402](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/Admin/PaymentLogController.php#L1-L402) | 402 | no hit; payment |
+| [app/Http/Controllers/Admin/UsersController.php L1-L1649](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/Admin/UsersController.php#L1-L1649) | 1649 | delete job L227/L527; customer admin topup history L1284–1428 |
+| [app/Http/Controllers/Admin/DashboardController.php L1-L344](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/Admin/DashboardController.php#L1-L344) | 344 | counts L245–248; monthly aggregation L276–293; L315 type filter |
+| [app/Http/Controllers/Admin/Module/CategoryController.php L1-L211](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/Admin/Module/CategoryController.php#L1-L211) | 211 | type L20/L152; child route L113–114 |
+| [app/Http/Controllers/Admin/Module/ReviewController.php L1-L184](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/Admin/Module/ReviewController.php#L1-L184) | 184 | TopUp review link L87–88 |
+| [app/Http/Controllers/Admin/Module/CardServiceController.php L1-L304](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/Admin/Module/CardServiceController.php#L1-L304) | 304 | no hit |
+| [app/Http/Controllers/FrontendController.php L1-L407](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/FrontendController.php#L1-L407) | 407 | search local products/services L160–188; reviews L106–107 |
+| [app/Http/Controllers/Frontend/CardController.php L1-L258](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/Frontend/CardController.php#L1-L258) | 258 | no hit |
+| [app/Http/Controllers/Frontend/CartController.php L1-L152](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/Frontend/CartController.php#L1-L152) | 152 | TopUpService import L7 only within pattern |
+| [app/Http/Controllers/User/DashboardController.php L1-L62](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/User/DashboardController.php#L1-L62) | 62 | monthly aggregation L34–51; TopUpService import L9 |
+| [app/Http/Controllers/User/DepositController.php L1-L71](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/User/DepositController.php#L1-L71) | 71 | no hit |
+| [app/Http/Controllers/User/HomeController.php L1-L335](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/User/HomeController.php#L1-L335) | 335 | local count L72; tracking L112/L160/L198/L310 |
+| [app/Http/Controllers/User/PayoutController.php L1-L626](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/User/PayoutController.php#L1-L626) | 626 | no hit |
+| [app/Http/Controllers/User/SellPostController.php L1-L1232](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/User/SellPostController.php#L1-L1232) | 1232 | no hit |
+| [app/Http/Controllers/Api/AuthController.php L1-L266](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/Api/AuthController.php#L1-L266) | 266 | no hit |
+| [app/Http/Controllers/Api/ProfileController.php L1-L267](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/Api/ProfileController.php#L1-L267) | 267 | delete job L236 |
+| [app/Http/Controllers/Api/SupportTicketController.php L1-L259](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/Api/SupportTicketController.php#L1-L259) | 259 | no hit |
+| [app/Http/Controllers/Api/TwoFASecurityController.php L1-L91](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/Api/TwoFASecurityController.php#L1-L91) | 91 | no hit |
+| [app/Http/Controllers/Api/VerificationController.php L1-L150](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/Api/VerificationController.php#L1-L150) | 150 | no hit |
+| [app/Http/Controllers/Admin/PayoutMethodController.php L1-L357](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/Admin/PayoutMethodController.php#L1-L357) | 357 | no hit |
+| [app/Http/Controllers/Admin/PayoutLogController.php L1-L263](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/Admin/PayoutLogController.php#L1-L263) | 263 | no hit |
+### نتائج التتبع
+- [app/Http/Controllers/PaymentController.php L94-L122](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/PaymentController.php#L94-L122) الـdynamic class dispatch محصور هنا في Gateway Payment::ipn أو Payout Card::webhook؛ لا supplier callback من هذا المتحكم. Coinbase branch L73–91 إثبات الدفع لا إثبات التسليم. A06/A07 لمراجعة callback، D06. 
+- [app/Http/Controllers/Admin/PluginController.php L15-L203](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/Admin/PluginController.php#L15-L203) integrations Tawk/Facebook Messenger/Google Recaptcha/Analytics/manual Recaptcha؛ Guzzle import وحده ليس integration شحن. [app/Http/Controllers/Admin/BasicControlController.php L93-L110](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/Admin/BasicControlController.php#L93-L110) top_up flag مجرد module enable/disable، لا mode provider. A05-P01/P02 لا تغيير التصنيف.
+- [app/Http/Controllers/Admin/UsersController.php L1284-L1428](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/Admin/UsersController.php#L1284-L1428) تاريخ الطلب في حساب الإدارة يحتاج فصل paid vs fulfilled عند توسيع الحالات؛ [app/Http/Controllers/Admin/DashboardController.php L245-L248](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/Admin/DashboardController.php#L245-L248) عدد topup المدفوع، L276–293 aggregation؛ [app/Http/Controllers/User/DashboardController.php L34-L51](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/User/DashboardController.php#L34-L51) إحصاءات شهرية، [app/Http/Controllers/User/HomeController.php L72-L72](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/User/HomeController.php#L72-L72) و[app/Http/Controllers/Api/HomeController.php L455-L455](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/Api/HomeController.php#L455-L455) local counts. لا ادعاء أن العدد mislabeled قبل مراجعة جميع UI والتصفية؛ افصل المقاييس في المقترح.
+- [app/Http/Controllers/FrontendController.php L160-L188](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/FrontendController.php#L160-L188) البحث يقرأ TopUp/TopUpService المحليين؛ لا feed مزود. [app/Http/Controllers/Admin/Module/CampaignController.php L74-L83](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/Admin/Module/CampaignController.php#L74-L83) الحملات تغير أسعار/خصومات الخدمة المحلية، و[app/Http/Controllers/Api/HomeController.php L493-L493](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/Api/HomeController.php#L493-L493) تعرض offered services؛ cost/availability الخارجي يحتاج الفصل عن retail/campaign. [المقترح](../16-proposals/multi-provider-topup-architecture.md).
+- [app/Http/Controllers/Api/BuyController.php L223-L350](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/Api/BuyController.php#L223-L350) يعالج شراء sell-post لا TopUp؛ الاسم Buy ليس fulfillment. [app/Http/Controllers/Api/MyOrderController.php L17-L92](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/Api/MyOrderController.php#L17-L92) و[app/Http/Controllers/User/OrderController.php L13-L53](https://github.com/7eaur/linksoft/blob/c8e78e8736f8b20951e4966ac7f960042971a107/project/project/app/Http/Controllers/User/OrderController.php#L13-L53) مستهلكا الحالات الحالية، A02-UI05/D06. لا تغيير عقد حالي.
+### قائمة المسارات الجديدة (مستقلة عن N02)
+- app/Http/Controllers/Api/BuyController.php
+- app/Http/Controllers/Api/CardController.php
+- app/Http/Controllers/Api/HomeController.php
+- app/Http/Controllers/Api/MyOrderController.php
+- app/Http/Controllers/Api/PayoutController.php
+- app/Http/Controllers/Api/SellPostController.php
+- app/Http/Controllers/Api/CouponController.php
+- app/Http/Controllers/Admin/Module/CardOrderController.php
+- app/Http/Controllers/Admin/Module/TopUpController.php
+- app/Http/Controllers/Admin/Module/CampaignController.php
+- app/Http/Controllers/PaymentController.php
+- app/Http/Controllers/User/OrderController.php
+- app/Http/Controllers/Admin/BasicControlController.php
+- app/Http/Controllers/Admin/PluginController.php
+- app/Http/Controllers/Admin/PaymentMethodController.php
+- app/Http/Controllers/Admin/PaymentLogController.php
+- app/Http/Controllers/Admin/UsersController.php
+- app/Http/Controllers/Admin/DashboardController.php
+- app/Http/Controllers/Admin/Module/CategoryController.php
+- app/Http/Controllers/Admin/Module/ReviewController.php
+- app/Http/Controllers/Admin/Module/CardServiceController.php
+- app/Http/Controllers/FrontendController.php
+- app/Http/Controllers/Frontend/CardController.php
+- app/Http/Controllers/Frontend/CartController.php
+- app/Http/Controllers/User/DashboardController.php
+- app/Http/Controllers/User/DepositController.php
+- app/Http/Controllers/User/HomeController.php
+- app/Http/Controllers/User/PayoutController.php
+- app/Http/Controllers/User/SellPostController.php
+- app/Http/Controllers/Api/AuthController.php
+- app/Http/Controllers/Api/ProfileController.php
+- app/Http/Controllers/Api/SupportTicketController.php
+- app/Http/Controllers/Api/TwoFASecurityController.php
+- app/Http/Controllers/Api/VerificationController.php
+- app/Http/Controllers/Admin/PayoutMethodController.php
+- app/Http/Controllers/Admin/PayoutLogController.php
+### مقام الاستئناف المحدث
+N02:46 + N03:36 = 82/305 app PHP فحص محتوى موجّه، 223 متبقية؛ Http 41/128، 87 متبقية؛ Services 3/65، Models 4/54، Providers 3/5، باقي المقامات N02 دون تغيير. لا ادعاء مسح كل المحتوى أو قبول A05. لا تشغيل PHP/DB/HTTP/queue/browser/validator Python أو اتصال مزود؛ لا تغيير التطبيق.

@@ -137,3 +137,12 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 
 ## A05-N02 — قبول مقترح متعدد المزودين (غير منفذ)
 [مصفوفة الفشل والقبول](../16-proposals/multi-provider-topup-architecture.md#7-مصفوفة-فشل-وقبول)؛ crash قبل/بعد commit، dedup، worker concurrency، timeout unknown، partial sync، pending/out-of-order events، refund/success race، retry وفصل manual، margin/FX، RTL. A05-P01/P04 وA02-P01/P02. جميعها NOT IMPLEMENTED/NOT TESTED؛ لا اتصال خارجي.
+
+## A05-N03 — أثر المزود على المستهلكين
+| حالة مقترحة | مرجع | النتيجة |
+|---|---|---|
+| module flag مستقل عن execution mode | A05-P01/P02 | NOT TESTED |
+| search/campaign يحافظان على retail/local catalog عند sync | P-A05-01 | NOT TESTED |
+| paid vs fulfilled metrics/history، legacy status وAPI | P-A05-01/A02-UI05 | NOT TESTED |
+| dynamic gateway/payout callback لا يختلط بمسار مزود شحن | A05-P01/D06 | NOT TESTED |
+لا تشغيل أو معاينة؛ [N03](../10-integrations/topup-provider-source-scan.md).

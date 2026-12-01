@@ -57,3 +57,6 @@ P0 invariants المالية وownership/validation/unique keys وmigration roll
 | restart/worker timeout/dead letter | outbox/reconcile يعيدان الاتساق، تنبيه ومقاييس |
 | ar/en × layouts × 360/768/1440 | RTL/locale/accessibility/status consistency |
 كلها NOT IMPLEMENTED / NOT TESTED. لا اختبار حي. مصدر المشكلات A05-P01..P04 وA02-P01/P02 وD06 وA03-T01/T02؛ لا سجل مشكلة مكرر.
+
+## ملحق أثر التغيير — A05-N03
+[مسح N03](../10-integrations/topup-provider-source-scan.md) و[تكافؤ نسخة التراجع](../14-audit/SOURCE-DELTA.md). قائمة مستهلكين مثبتة إضافية: Api/HomeController (module/trending/campaign/count)، FrontendController search، Admin/Module/CampaignController، Admin/UsersController (topup history)، Admin/DashboardController/User/DashboardController/User/HomeController (counts/metrics)، Api/MyOrderController/User/OrderController (legacy history)، Admin/BasicControlController (module flag). عند التطوير لا تخلط paid/fulfilled في التقارير، ولا تُخرج provider costs أو account identifiers أو raw payload إلى العميل. احتفظ بمعنى top_up module flag منفصلًا عن execution_mode؛ لا تضف إعدادات supplier إلى PluginController أو Gateway؛ واجهة مستقلة مقترحة. لا تغييرات تنفيذية؛ اختبار العقود/metrics/RTL/legacy compatibility متبقٍ.
