@@ -152,3 +152,15 @@ D07/D09: مطابقة trending/icon/SEO مع DDL النهائي لاحقًا، �
 - A03-TUI01 [عالية، خطر مصدر]: clone يشتق index محليًا من الصف ويعدل hidden للأصل لا النسخة؛ احتمال تصادم أسماء الحقول/الخيارات عند النسخ من صفوف مختلفة. استخدم معرفًا فريدًا ثابتًا واختبر round-trip.
 - A03-TUI02 [متوسطة، مصدرية]: type change يخفي option-generator دون تعطيل inputs، وedit قد يملك عدة wrappers؛ احتمال بقاء بيانات خيارات مخفية. اختبار text→select→text وnull/empty.
 تحديث نطاق المشكلات المشتركة بدل IDs مكررة: A03-C02/C03/C05/C06 (الصور/SEO/التحقق/العداد)، A03-S01/S02/S04/S05 (catch/الخصم/CSV)، A03-UI02/UI03/SUI02 (IDs/SEO/المعاينة)، A02-UI05 (الحذف والطلبات التاريخية). TopUp::serviceWithLowestPrice لا يستخدم cache في الدالة، فلا تعمم A03-S03. لا نتائج تشغيل.
+
+## A03-N04 — مستهلكو الكتالوج
+[الأدلة](04-modules/controllers/storefront-catalog.md) · [الواجهات](05-pages/storefront-catalog.md).
+- A03-W01 [متوسطة، SOURCE_MISMATCH]: light Card search يرسل search لكن cardList لا يقرأه؛ dark لا input مماثل. 
+- A03-W02 [متوسطة، مصدرية]: TopUp my_range يحسب bounds دون تطبيق price predicate؛ حدود من جميع الخدمات؛ لا إثبات وجود slider ظاهر.
+- A03-W03 [متوسطة، مصدرية]: عداد الفئة live في Web/header، مخزن في API getCategory/cardCategories/topUpCategories؛ اختلاف ممكن عند تأخر job. توسعة A03-C06.
+- A03-W04 [متوسطة، مشروطة]: headerMenu cache key عام واختيار basicControl.theme، مقابل session theme في template؛ تتبع جميع invalidation قبل حكم نهائي.
+- A03-W05 [متوسطة، مصدرية]: Starting يعرض raw minimum؛ exclusive/trending يخصمان من نفس الخدمة ذات أقل raw price وليس أقل net؛ يضاف إلى A03-S03 cache.
+- A03-W06 [عالية، مصدرية]: Home/nav search/related/API لا تطبق جميع شروط Web list؛ احتمال ظهور منتجات دون خدمات أو خدمة لأصل معطل؛ توحيد predicate حسب عقد البيع، لا إثبات طلب غير صالح.
+- A03-W07 [عالية، مصدرية]: light/dark/API تختلف في حارس حالة وتواريخ الحملة، query الخدمات flagged لا يضمن parent active؛ lifecycle A03-N05.
+- A03-W08 [عالية، مصدرية]: Shop topUpList يستدعي builder sorting على Collection داخل شرط category/search، offered_sell مقابل is_offered، تحقق macros والحقل DDL قبل إصلاح؛ no runtime.
+- A03-W09 [متوسطة، مصدرية]: light carousel يكرر أول TopUp في featured/loop، dark chunk4 وcol-md-6؛ قد تختلف كثافة العرض على الهاتف؛ لا تثبت مشكلة carousel الفعلية قبل JS/CSS/browser.

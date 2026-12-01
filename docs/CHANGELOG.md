@@ -1398,3 +1398,7 @@ modified، +1 / -1. مواضع الأسطر في @@؛ الفرق الأصلي:
 ## A03-N03 — إدارة TopUp
 - 2026-12-02 UTC؛ source b405dd9107583929ea280e091a945f0ced4ccba8؛ parent 0c50e5623fa95ac38cde40a120fb31f9e5459375. توثيق 2 متحكمين و2 FormRequests ونموذجين وCSV import/export/sample و11 قالبًا و22 تعريف route. عقد الحقول الديناميكية ومستهلك WEB/API، الفرق عن Card، 5 ملاحظات A03-T01..03/TUI01..02 وتوسيع المشكلات المشتركة بلا تكرار.
 - تحقق مكافئ كامل قبل التعديل: 687 سجلًا، 17 جزءًا، 0 خطأ، 33 تحذيرًا. تحقق دلتا الأجزاء الثلاثة (216 سجلًا)، +29 و13 محدثة؛ Python validator نفسه غير منفذ. بعد الحفظ أعد الفحص الكامل. لا تشغيل PHP/DB/browser/CSV أو تكامل مزود. التالي A03-N04.
+
+## A03-N04 — مستهلكو الكتالوج
+- 2026-12-02 UTC؛ source b405dd9107583929ea280e091a945f0ced4ccba8؛ parent a5e0af556895f8365d63be4c936c4250efe5e3cb. 9 ملفات PHP consumers/helper/trait (نطاق القراءة)، 23 قالبًا، 17 تعريف route (10 API و7 Web)، 9 ملاحظات A03-W01..09. مقارنة visibility/cache/live count/price/fields/campaign. 
+- تحقق دلتا 7 أجزاء (465 سجلًا)، 0 أخطاء، +12 و38 محدثة. آخر فحص شامل سابق 716/0/33؛ الفحص الكامل بعد الحفظ منفصل؛ Python validator نفسه غير منفذ. لا تشغيل أو screenshots. شجرة recursive truncated، حصر cache/macros/CSS/JS/DDL متبقٍ. التالي A03-N05.

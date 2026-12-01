@@ -33,3 +33,6 @@ T1-20261130T014409Z-manual | d166a513988abce8b705de057665f63a3fe04e70 | PARTIAL 
 
 ## FEATURE-TOPUP-CATALOG — A03-N03 (PARTIAL)
 إدارة منتجات Direct Top Up وأقسامها وخدماتها: حالة وترتيب وصور ومحتوى وSEO وأسعار وخصومات وحملات وCSV؛ تخصيص حقول طلب text/select وأسماء/قيم خيارات. WEB/API يقرآن order_information ويخزنان info في الطلب. لا مخزون codes في نموذج TopUpService ولا إثبات تنفيذ مزود تلقائي. [المتحكم](../04-modules/controllers/admin-topup.md) · [الواجهة](../05-pages/admin-topup-catalog.md) · [العقد](../10-integrations/contracts/ADMIN-TOPUP-CATALOG.md). SOURCE_ONLY؛ التنفيذ A04/A05.
+
+## A03-N04 — عرض الكتالوج ومستهلكوه (PARTIAL)
+Web lists/details وAJAX وnav search، Home sections، API reading (Shop وCard/TopUp/Home)، live counts والكاش، price وdynamic fields، campaign rendering في الثيمين. [المتحكم](../04-modules/controllers/storefront-catalog.md) · [الواجهات](../05-pages/storefront-catalog.md) · [العقود](../10-integrations/contracts/STOREFRONT-CATALOG.md). لا اختبار تشغيل.
