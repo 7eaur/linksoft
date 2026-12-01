@@ -217,6 +217,9 @@
             </div>
 
 
+            <div id="usersTableError" class="alert alert-danger d-none mx-3 mt-3" role="alert">
+                {{ app()->getLocale() === 'ar' ? 'تعذر تحميل المستخدمين. يرجى تحديث الصفحة والمحاولة مرة أخرى.' : __('Unable to load users. Please refresh the page and try again.') }}
+            </div>
             <div class=" table-responsive datatable-custom  ">
                 <table id="datatable"
                        class="js-datatable table table-borderless table-thead-bordered table-nowrap table-align-middle card-table"
@@ -324,6 +327,16 @@
                 maxOptions: 250,
             })
 
+            // Keep DataTables' own error cleanup (including the processing indicator) intact.
+            $.fn.dataTable.ext.errMode = 'none';
+            $('#datatable')
+                .on('error.dt', function () {
+                    $('#usersTableError').removeClass('d-none');
+                })
+                .on('xhr.dt', function (event, settings, json) {
+                    $('#usersTableError').toggleClass('d-none', !!json && Array.isArray(json.data) && !json.error);
+                });
+
             HSCore.components.HSDatatables.init($('#datatable'), {
                 processing: true,
                 serverSide: true,
@@ -384,7 +397,6 @@
                     emailVerifiedFilter + "&filterSMSVerification=" + SMSVerifiedFilter + "&filterTwoFaVerification=" + TwoFaFilter).load();
             });
 
-            $.fn.dataTable.ext.errMode = 'throw';
 
             $(document).on('click', '.loginAccount', function () {
                 let route = $(this).data('route');

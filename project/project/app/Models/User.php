@@ -114,9 +114,10 @@ class User extends Authenticatable
         $image = $this->image;
         if (!$image) {
             $active = $this->LastSeenActivity == false ? 'warning' : 'success';
-            $firstLetter = substr($this->firstname, 0, 1);
+            // Keep the complete UTF-8 character so DataTables can encode the row as JSON.
+            $firstLetter = preg_match('/^./us', (string) $this->firstname, $matches) === 1 ? $matches[0] : '?';
             return '<div class="avatar avatar-sm avatar-soft-primary avatar-circle">
-                        <span class="avatar-initials">' . $firstLetter . '</span>
+                        <span class="avatar-initials">' . e($firstLetter) . '</span>
                         <span class="avatar-status avatar-sm-status avatar-status-' . $active . '"></span>
                      </div>';
 
