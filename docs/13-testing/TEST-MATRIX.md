@@ -101,3 +101,15 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 | إتمام وإلغاء TopUp متزامنان، فشل جزئي، رد المحفظة | A02-P02 | NOT TESTED |
 | payment/manual/mobile وadmin/customer TopUp، theme/locale/viewport | جرد قوالب A04-N03 متبقٍ | VISUAL_NOT_TESTED |
 [الدليل](../07-scenarios/business/order-payment-confirmation.md).
+
+## A04-N03 — واجهات الطلبات
+| حالة | مرجع | النتيجة |
+|---|---|---|
+| حذف عند qty1/إدخال يدوي/empty/retry | A04-UI01/A04-O01 | NOT TESTED |
+| network/reject/loader | A04-UI02 | NOT TESTED |
+| info null/متعدد/modal focus | A04-UI03/D06 | NOT TESTED |
+| breadcrumb/Paid/complete/cancel | A04-UI04/D06/A02-P02 | NOT TESTED |
+| wallet/currency/coupon/disabled | A02-UI03/04 | NOT TESTED |
+| manual file/metadata | A04-O06 | NOT TESTED |
+| route walletPayment | A04-O09 | NOT TESTED |
+مصفوفة ar/en×360/768/1440: storefront 24 (سابقة)، customer 12، admin 24، manual 24 مشروطة، root results 12؛ VISUAL_NOT_TESTED؛ 22 قالب gateway لم تقرأ. [الدليل](../05-pages/order-topup-cart-payment.md).

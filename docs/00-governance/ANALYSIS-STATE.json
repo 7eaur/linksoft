@@ -4,27 +4,23 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A04-N02",
+  "last_batch": "A04-N03",
   "current_unit": "A04",
   "next_action": {
-    "id": "A04-N03",
-    "description": "استكمل customer WEB TopUp order list/details وadmin TopUp index/view وcart/topup checkout وقوالب payment/manual/mobile/success/failed الفعلية، عناصر UI/RTL/LTR/themes/locale/empty/error/guards. طابق 11 مسار WEB السابق غير المفهرس مع السجل، افحص handler walletPayment من traits/inheritance؛ لا تكرر M02/A04-N01/N02. محولات البوابات التفصيلية A06 وDDL A12.",
+    "id": "A04-N04",
+    "description": "استكمل 22 قالب gateway payment/mobile المتبقية وربطها بالـadapter والـlayout/RTL/locale/response دون تشغيل. افحص walletPayment دفاعيًا في حدود المصدر، وسلامة السجل الكامل إن أتيح. بعدها سجل ما يبقى A06/A07/A08/A12/A13 وانتقل A05 دون قبول نهائي كاذب.",
     "source_paths": [
-      "project/project/app/Http/Controllers/User/HomeController.php",
-      "project/project/app/Http/Controllers/Api/ShopController.php",
-      "project/project/app/Traits/ApiPayment.php",
-      "project/project/routes/web.php",
-      "project/project/routes/module/frontend-module.php",
-      "project/project/resources/views/admin/topUp/order",
-      "project/project/resources/views/themes",
       "project/project/resources/views/payment",
-      "project/project/resources/views/mobile-payment"
+      "project/project/resources/views/mobile-payment",
+      "project/project/app/Services/Gateway",
+      "project/project/app/Http/Controllers/Api/ShopController.php",
+      "project/project/routes/api.php"
     ],
     "read_first": [
+      "docs/05-pages/order-topup-cart-payment.md",
       "docs/07-scenarios/business/order-payment-confirmation.md",
       "docs/07-scenarios/business/order-creation-payment.md",
-      "docs/05-pages/card-checkout.md",
-      "docs/05-pages/customer-card-orders.md",
+      "docs/10-integrations/API-CONTRACTS.md",
       "docs/KNOWN-ISSUES.md",
       "docs/13-testing/TEST-MATRIX.md"
     ]
@@ -40,7 +36,7 @@
     },
     {
       "id": "A04-RUNTIME",
-      "reason": "A04-N01/N02 STATIC_ONLY؛ PHP/DB/HTTP/queue/browser غير منفذة؛ 24 توليفة سلة/checkout TopUp السابقة، وقوالب payment/manual/mobile/admin/customer TopUp لم تجرد VISUAL_NOT_TESTED؛ per-gateway verification A06، guards A07، DDL/عميل API متبقيان. A04 PARTIAL."
+      "reason": "A04-N01/N02/N03 STATIC_ONLY؛ PHP/DB/HTTP/queue/browser غير منفذة؛ cart/checkout/customer/admin/manual/results VISUAL_NOT_TESTED؛ 22 قالب gateway متبقٍ؛ per-gateway A06، guards A07، DDL/عميل API A12؛ A04 PARTIAL."
     }
   ],
   "remaining_units": [

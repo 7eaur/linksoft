@@ -208,3 +208,12 @@ D07/D09: مطابقة trending/icon/SEO مع DDL النهائي لاحقًا، �
 - A04-O07 [متوسطة، مصدرية]: BasicService::makeTransaction L55–65 يستقبل trxId/charge_in_base_currency دون تخزينهما في جسم الدالة؛ أثر schema والتسوية يحتاج A06/A12؛ توحيد عقد ledger وتتبع المرجع.
 - A04-O08 [متوسطة، مشروطة]: MyOrderController L37–39/L120–122 يبحث transaction رغم مرجع utr في snapshot؛ تحقق المخطط الفعلي واختبر البحث قبل حكم تشغيل.
 - A02-UI05/A02-UI02 تحديث: API TopUp يعتمد بعض علاقات/أسعار الكتالوج الحية في التاريخ، ونصوص الحالات literal؛ fallback snapshot وترجمة واختبار حذف الخدمة. لا ID مكرر.
+
+## دفعة A04-N03
+[دليل الواجهات](05-pages/order-topup-cart-payment.md) | SHA b405dd9107583929ea280e091a945f0ced4ccba8 | STATIC_ONLY.
+- A04-UI01 [عالية، SOURCE_MISMATCH]: cart كلا الثيمين L37–51/L118–184 حذف عند qty1 بلا تحديد removeProductId، وnumber v-model لا يكتب session مباشرة؛ checkout بلا empty guard صريح. توحيد ربط ID وحفظ الكمية وحالة السلة، مع A04-O01.
+- A04-UI02 [عالية، مصدرية]: cart L110–183 فروع reject/network لا تزيل loader أو تعرض خطأ بشكل متسق؛ finally/retry وحالات disabled/loading/error.
+- A04-UI03 [متوسطة، مصدرية]: TopUp customer index Daybreak L75–89/149–162 وNightfall L62–76/137–150: modal info فارغ قد لا يعمل؛ guard وIDs فريدة ونص آمن؛ D06 لأمان العرض.
+- A04-UI04 [متوسطة، SOURCE_MISMATCH]: admin TopUp view L11 breadcrumb Orders يوجه view دون orderId بدل list؛ تصحيح الوجهة واختبار الرجوع. Paid badge ثابت؛ D06 لحارس الخادم.
+- A04-O09 [عالية، مشروطة]: walletPayment مسجل API L162 ولا تعريف في ShopController وtraits المحلية المتتبعة/Controller؛ تحقق route:list والميراث/dispatch قبل الجزم.
+- A02-UI03/04 تحديث: TopUp checkout نفس selectors المفقودة وتنسيق wallet؛ فرق default currency يحتاج اختبار. A02-UI02/05 تحديث: cart labels وadmin confirmation/copy وmanual optional literal، وTopUp history يعتمد detailable الحي. A04-O06 تحديث: manual UI L88 max1MB لا يطابق WEB/API. لا IDs مكررة.

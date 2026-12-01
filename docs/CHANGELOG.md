@@ -1417,3 +1417,6 @@ modified، +1 / -1. مواضع الأسطر في @@؛ الفرق الأصلي:
 
 ## A04-N02 — تأكيد الدفع وطلبات TopUp
 2026-12-01 UTC | source b405dd9107583929ea280e091a945f0ced4ccba8 | parent 6e386ebf29d44b35eb4802355404fdb8707b9a75. [مرجع الدفعة](07-scenarios/business/order-payment-confirmation.md)؛ تحليل validation/Deposit/BasicService/WEB/API/manual/admin TopUp/MyOrder؛ 4 IDs جديدة وتحديث المشكلات المتقاطعة. تحديث registry والعقود والأمان والاختبارات والحالة. تحقق برمجي جزئي من ملفات registry المعدلة وIDs/semantic identities ومراجع الدفعة وstate؛ لم يشغل validate_docs.py من checkout ولم يفحص كل registry/links. لا تطبيق/DB/نشر. A04 PARTIAL.
+
+## A04-N03 — واجهات الطلبات والسلة والدفع
+2026-12-01 UTC | source b405dd9107583929ea280e091a945f0ced4ccba8 | parent a1d8fc1a314bb4437494f257cca145e004db09d0. [مرجع الواجهات](05-pages/order-topup-cart-payment.md)؛ 14 قالبًا + sidebar، OrderController، جرد payment/mobile، مطابقة مسارات registry، 5 IDs جديدة وتحديث المشكلات. تحقق جزئي من JSON/IDs/route identities والاعتمادات الجديدة وstate؛ المراجع القديمة خارج الأجزاء المقروءة محفوظة وغير محققة بالكامل؛ validate_docs.py لم يشغل من checkout ولا جميع links/registry. لا تطبيق/DB/نشر؛ A04 PARTIAL.
