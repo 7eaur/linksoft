@@ -135,3 +135,6 @@
 
 ## A04-N01 — عقود بدء الطلب والدفع
 T4-API-L156..L159: PARTIAL/SOURCE_ONLY؛ [المدخلات والمخرجات والحراس](../07-scenarios/business/order-creation-payment.md). utr في نجاح الإنشاء، id deposit أو رسالة wallet في نجاح الدفع؛ withErrors عند الرفض. HTTP status وأغلفة الاستجابة وعميل التطبيق غير متحققة.
+
+## A04-N02 — تأكيد الدفع وعرض الطلبات
+[عقود ApiPayment/MyOrder](../07-scenarios/business/order-payment-confirmation.md). L163–166 handlers عبر trait ApiPayment؛ L112–113 lists own/payment/type مع paginate؛ withSuccess/withErrors = status success/failed + message عبر ApiValidation. L162 walletPayment غير محسوم، تحقق بقية traits/inheritance. لا تأكيد تطبيق الهاتف أو HTTP حي. D06/A04-O06/O08.

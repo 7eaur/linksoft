@@ -89,3 +89,15 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 | ملكية/حالة/retry/فشل جزئي/ذرية | D06/A02-P01 | NOT TESTED |
 | cart/topup checkout × light/dark × ar/en × 360/768/1440 | 24 توليفة أساسية | VISUAL_NOT_TESTED |
 [الدليل](../07-scenarios/business/order-creation-payment.md).
+
+## A04-N02 — اختبارات مقترحة
+| الحالة | المعرف | النتيجة |
+|---|---|---|
+| إثبات الدفع والملكية والحالة والمرجع ومطابقة المبلغ/العملة، callbacks متكررة | D06/A02-P01/A03-CA10 | NOT TESTED |
+| currencyInfo ناقص/تحويل غير صالح/حدود المبلغ والرسوم | A04-O05 | NOT TESTED |
+| manual upload وحدود الحجم وdriver وفشل الإشعار بعد الحفظ | A04-O06 | NOT TESTED |
+| تطابق trxId/charge ومصالحة ledger | A04-O07 | NOT TESTED |
+| بحث transaction_id ونتائج فارغة وخدمة غائبة وتغيير السعر | A04-O08/A02-UI05 | NOT TESTED |
+| إتمام وإلغاء TopUp متزامنان، فشل جزئي، رد المحفظة | A02-P02 | NOT TESTED |
+| payment/manual/mobile وadmin/customer TopUp، theme/locale/viewport | جرد قوالب A04-N03 متبقٍ | VISUAL_NOT_TESTED |
+[الدليل](../07-scenarios/business/order-payment-confirmation.md).
