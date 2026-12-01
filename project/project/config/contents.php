@@ -17,7 +17,17 @@ $updateCardCatalog = [
     'preview' => [],
 ];
 
+$updateCardHelp = [
+    'single' => [
+        'field_name' => ['title' => 'text', 'sub_title' => 'text', 'order_title' => 'text', 'order_description' => 'text', 'faq_title' => 'text', 'faq_description' => 'text', 'contact_title' => 'text', 'contact_description' => 'text'],
+        'validation' => ['title.*' => 'required|max:300', 'sub_title.*' => 'required|max:300', 'order_title.*' => 'required|max:300', 'order_description.*' => 'required|max:300', 'faq_title.*' => 'required|max:300', 'faq_description.*' => 'required|max:300', 'contact_title.*' => 'required|max:300', 'contact_description.*' => 'required|max:300'],
+    ],
+    'preview' => [],
+];
+
 return [
+    'light_uc_help' => $updateCardHelp + ['theme' => 'light'],
+    'dark_uc_help' => $updateCardHelp + ['theme' => 'dark'],
     'light_uc_hero' => $updateCardHero + ['theme' => 'light'],
     'dark_uc_hero' => $updateCardHero + ['theme' => 'dark'],
     'light_uc_catalog' => $updateCardCatalog + ['theme' => 'light'],

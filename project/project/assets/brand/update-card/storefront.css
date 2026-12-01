@@ -207,3 +207,11 @@ html[dir="rtl"] .uc-storefront .brand-item { direction: rtl; }
     color: #fff;
 }
 .uc-storefront .main-menu .nav-link.active { color: var(--uc-brand) !important; }
+.uc-page-image { display: block; width: 100%; max-height: 340px; object-fit: cover; border-radius: 18px; margin-block: 22px; }
+.uc-support-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+.uc-support-card { padding: 22px; border: 1px solid var(--uc-line); border-radius: 16px; color: var(--uc-ink); background: var(--uc-paper); }
+.uc-support-card > i { font-size: 24px; color: var(--uc-brand); }
+.uc-support-card h3 { font-size: 1.05rem; margin-block: 15px 8px; }
+.uc-support-card p { font-size: .9rem; color: var(--uc-muted); margin: 0; line-height: 1.8; }
+.uc-support-card:hover { border-color: var(--uc-brand); color: var(--uc-ink); }
+@media(max-width:575px) { .uc-support-grid { grid-template-columns: minmax(0,1fr); } .uc-page-image { max-height: 230px; } }
