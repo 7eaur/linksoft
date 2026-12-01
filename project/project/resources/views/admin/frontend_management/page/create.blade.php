@@ -184,7 +184,7 @@
                 <div class="modal-body">
                     <select id="customBlockSelect" class="js-select form-select">
                         @foreach($sections as $item)
-                            <option value="[[{{ $item }}]]">@lang(snake2Title(ucwords(str_replace($basicControl->theme,'', $item))))</option>
+                            <option value="[[{{ $item }}]]">@lang(snake2Title(ucwords(str_replace($theme, '', $item))))</option>
                         @endforeach
                     </select>
                 </div>

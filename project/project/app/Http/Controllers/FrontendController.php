@@ -33,18 +33,12 @@ class FrontendController extends Controller
     public function page($slug = '/')
     {
         $selectedTheme = getTheme() ?? 'light';
-        $existingSlugs = collect([]);
-        DB::table('pages')->select('slug')->get()->map(function ($item) use ($existingSlugs) {
-            $existingSlugs->push($item->slug);
-        });
-        if (!in_array($slug, $existingSlugs->toArray())) {
-            abort(404);
-        }
         try {
             $pageDetails = PageDetail::with(['page', 'language'])
                 ->whereHas('page', function ($query) use ($slug, $selectedTheme) {
-                    $query->where(['slug' => $slug, 'template_name' => $selectedTheme]);
+                    $query->where(['slug' => $slug, 'template_name' => $selectedTheme, 'status' => 1]);
                 })->first();
+            abort_if($pageDetails === null, 404);
 
             $pageSeo = [
                 'page_title' => optional($pageDetails->page)->page_title ?? $pageDetails->name,
@@ -60,6 +54,8 @@ class FrontendController extends Controller
 
             $sectionsData = $this->getSectionsData($pageDetails->sections, $pageDetails->content, $selectedTheme, $pageDetails->language);
             return view("themes.{$selectedTheme}.page", compact('sectionsData', 'pageSeo'));
+        } catch (\Symfony\Component\HttpKernel\Exception\HttpExceptionInterface $exception) {
+            throw $exception;
         } catch (\Exception $exception) {
 
             \Cache::forget('ConfigureSetting');
@@ -155,9 +151,9 @@ class FrontendController extends Controller
 
     public function navSearch(Request $request)
     {
-        $query = $request->input('query');
+        $query = (string) $request->input('query');
 
-        $topUpResult = TopUp::where('name', 'LIKE', '%' . $query . '%')->where('status', 1)->get();
+        $topUpResult = TopUp::searchStorefront($query)->where('status', 1)->get();
         foreach ($topUpResult as $topUp) {
             $topUp->typeOf = 'topUp';
             $topUp->details_route = $topUp->top_up_detail_route;
@@ -171,7 +167,7 @@ class FrontendController extends Controller
             $topUpSerVice->preview = $topUpSerVice->image_path;
         }
 
-        $cardResult = Card::where('name', 'LIKE', '%' . $query . '%')->where('status', 1)->get();
+        $cardResult = Card::searchStorefront($query)->where('status', 1)->get();
         foreach ($cardResult as $card) {
             $card->typeOf = 'card';
             $card->details_route = $card->card_detail_route;

@@ -122,7 +122,7 @@
                                                         <div class="col-md-12 mb-3">
                                                             <label class="form-label"
                                                                    for="@lang($name)">@lang(stringToTitle($name))</label>
-                                                            <input type="@lang($type)" id="@lang($name)"
+                                                            <input type="{{ $name === 'button_link' ? 'text' : 'url' }}" id="@lang($name)"
                                                                    name="{{ $name }}[{{ $language->id }}]"
                                                                    value="{{ old($name.'.'.$language->id, isset($singleContentData[$language->id]) ? @$singleContentData[$language->id][0]->content->media->{$name} : '') }}"
                                                                    class="form-control @error($name.'.'.$language->id) is-invalid @enderror"

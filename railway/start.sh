@@ -37,35 +37,37 @@ if [ -d /data ]; then
 fi
 mkdir -p /app/storage/framework/cache/data /app/storage/framework/sessions /app/storage/framework/views /app/storage/logs
 chown -R www-data:www-data /app/storage/ /app/bootstrap/cache
-# Apply only the localization changes to databases installed from install.sql.
+# Apply the explicit migrations supported for databases installed from install.sql.
 locale_migration=2026_11_28_000000_enable_arabic_locale
 catalog_migration=2026_11_29_000000_create_language_catalog_overrides
 content_migration=2026_11_29_010000_add_arabic_store_content
+storefront_migration=2026_12_02_000000_apply_update_card_storefront
 applied=0
 migration_table=$(mysql_cmd -N -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name='migrations'")
 if [ "$migration_table" = "1" ]; then
-  applied=$(mysql_cmd -N -e "SELECT COUNT(DISTINCT migration) FROM migrations WHERE migration IN ('$locale_migration', '$catalog_migration', '$content_migration')")
+  applied=$(mysql_cmd -N -e "SELECT COUNT(DISTINCT migration) FROM migrations WHERE migration IN ('$locale_migration', '$catalog_migration', '$content_migration', '$storefront_migration')")
 fi
-if [ "$applied" != "3" ]; then
-  [ -d /data ] || { echo "Localization requires a persistent database backup location"; exit 1; }
-  backup_dir=/data/backups/localization
+if [ "$applied" != "4" ]; then
+  [ -d /data ] || { echo "Storefront migrations require a persistent database backup location"; exit 1; }
+  backup_dir=/data/backups/storefront-migrations
   mkdir -p "$backup_dir"
   chmod 700 "$backup_dir"
-  backup=$(mktemp "$backup_dir/pre-localization-$(date -u +%Y%m%dT%H%M%SZ).XXXXXX")
+  backup=$(mktemp "$backup_dir/pre-storefront-migrations-$(date -u +%Y%m%dT%H%M%SZ).XXXXXX")
   if ! mariadb-dump --protocol=TCP -h "$DB_HOST" -P "${DB_PORT:-3306}" -u "$DB_USERNAME" \
     --single-transaction --quick --no-tablespaces "$DB_DATABASE" > "$backup" || [ ! -s "$backup" ]; then
     rm -f "$backup"
-    echo "Localization database backup failed; migration was not started"
+    echo "Storefront migration database backup failed; migration was not started"
     exit 1
   fi
   mv "$backup" "$backup.sql"
-  echo "Pre-localization database backup completed"
+  echo "Pre-storefront migration database backup completed"
   php artisan migrate --force \
     --path="database/migrations/$locale_migration.php" \
     --path="database/migrations/$catalog_migration.php" \
-    --path="database/migrations/$content_migration.php"
+    --path="database/migrations/$content_migration.php" \
+    --path="database/migrations/$storefront_migration.php"
   php artisan cache:forget language
-  echo "Localization migrations completed"
+  echo "Storefront migrations completed"
   mysql_cmd -N -e "SELECT CONCAT('Arabic content: ', (SELECT COUNT(*) FROM content_details WHERE language_id=l.id), ' blocks, ', (SELECT COUNT(*) FROM blog_details WHERE language_id=l.id), ' articles, ', (SELECT COUNT(*) FROM notification_templates WHERE language_id=l.id), ' notification templates.') FROM languages l WHERE l.short_name='ar';" 2>/dev/null || true
   mysql_cmd -N -e "SELECT CONCAT('Catalog source: ', (SELECT COUNT(*) FROM cards WHERE deleted_at IS NULL), ' cards, ', (SELECT COUNT(*) FROM top_ups WHERE deleted_at IS NULL), ' top-ups, ', (SELECT COUNT(*) FROM campaigns), ' campaigns.');" 2>/dev/null || true
 fi
