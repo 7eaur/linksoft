@@ -1,8 +1,16 @@
 # الأدوار المعلنة والمثبتة؛ الصلاحيات الدقيقة في T4
 
-المالك: T1 | المصدر: d166a513988abce8b705de057665f63a3fe04e70 | الحالة: PREPARED — لا نتائج فحص حتى الآن.
+المالك: T1 | المصدر: d166a513988abce8b705de057665f63a3fe04e70 | الحالة التاريخية: PREPARED قبل GOV-02.
 
 حقول السجل الإلزامية (بالإضافة لترويسة TEMPLATES): `role_id,actor,entry_points,capabilities,limits,source`.
 
 ## السجلات الموثقة
-لا توجد سجلات بعد. أضف سجلات ثابتة المعرف مرتبطة بالمصدر وأرقام الأسطر والأدلة؛ استخدم ملفات تفصيلية عند طول السجل واربطها هنا. لا تستبدل معلومات أخرى أو تعتبر هذا القالب نتيجة.
+## GOV-02 — حدود الأدوار المصدرية الأولية (PARTIAL)
+مصدر b405dd9107583929ea280e091a945f0ced4ccba8. لا اختبار صلاحيات حية أو ادعاء اكتمال مصفوفة.
+| الدور/الحد | الدليل والخيارات الأولية |
+|---|---|
+| الزائر | guest لصفحة الدخول؛ maintenanceMode على مجموعة الويب. [web.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/routes/web.php#L74-L80) |
+| عميل الويب | guard web/session وUser model؛ auth ثم userCheck ثم kyc لمجموعات من الخيارات: التحقق، الملف، لوحة الحساب، المحفظة والسجل، الإشعارات، التذاكر، الإعدادات الأمنية وطلبات السحب. لا إثبات أن كل خيار مفعّل. [auth](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/config/auth.php#L38-L75) · [web](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/routes/web.php#L80-L160) |
+| الإدارة | guard admin/session وAdmin model؛ auth:admin وdemo، مجموعات permission مثل Manage Staff وControl Panel وWebsite Management وUser Management. لا تفترض منحها لكل موظف. [admin](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/routes/admin.php#L102-L172) · [الموقع](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/routes/admin.php#L306-L346) |
+| عميل API | auth:sanctum وCheckStatusApi لمجموعات من المسارات؛ وجود عميل هاتف فعلي يحتاج جرد مستقل. [API](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/routes/api.php#L55-L65) |
+ربط الأدوار بمصفوفة الصلاحيات والرحلات والميزات والجداول واختبار حالات المنع ضمن A07/A12. هذه أدلة استكشافية وليست حصرًا للأدوار الفرعية. لا تعديل أو تجربة حساب حقيقي.

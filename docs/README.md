@@ -24,3 +24,5 @@
 
 ## المتابعة
 [تقدم التحليل](00-governance/ANALYSIS-PROGRESS.md) · [خريطة التوثيق](00-governance/REGISTRY-MAP.md) · [أدلة الدراسة السابقة](15-history/study-evidence/README.md).
+
+معيار الفحص الكامل لكل وحدة: [المميزات والرحلات والتصميم والعربية والإدارة وقاعدة البيانات](00-governance/COMPREHENSIVE-AUDIT.md).
