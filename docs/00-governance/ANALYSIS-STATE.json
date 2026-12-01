@@ -4,22 +4,23 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A02-N01",
+  "last_batch": "A02-N02",
   "current_unit": "A02",
   "next_action": {
-    "id": "A02-N02",
-    "description": "استكمل عرض طلب البطاقة وcheckout وCSV في واجهات العميل والإدارة: اقرأ القوالب الفعلية من السجل، اربط الحالات والأكواد والترجمة والـlayout، افحص الثيمين وتخطيطات الحساب المتاحة، ووثق فجوات الاختبارات المرئية والوظيفية. لا تعد تحليل العامل والدفع الذي تم في A02-N01 إلا لدليل جديد. ثم راجع حدود الوحدة قبل A03.",
+    "id": "A02-N03",
+    "description": "حلل شاشة قائمة طلبات البطاقات الإدارية (index وlist/listSearch) وخيارات البحث والحالة والعرض والتبعيات واللغة، ثم راجع اكتمال النطاق الساكن A02 والحقول ذات الصلة؛ سجّل الاختبارات غير المنفذة كعوائق ولا تدّع إغلاق A02، وانتقل A03 للكتالوج عند انتهاء الفجوات الساكنة. لا تعد تحليل checkout أو مودال العميل أو عامل التسليم إلا لفرق أو فجوة.",
     "source_paths": [
-      "project/project/resources/views/themes/dark/frontend/card/order.blade.php",
-      "project/project/resources/views/themes/light/frontend/card/order.blade.php",
-      "project/project/resources/views/themes/dark/user/daybreak/order/card/index.blade.php",
-      "project/project/resources/views/themes/dark/user/nightfall/order/card/index.blade.php",
-      "project/project/resources/views/admin/card/order/view.blade.php"
+      "project/project/resources/views/admin/card/order/index.blade.php",
+      "project/project/app/Http/Controllers/Admin/Module/CardOrderController.php",
+      "project/project/routes/module/admin-module.php",
+      "project/project/database/migrations/2024_07_07_133317_create_codes_table.php",
+      "project/project/database/migrations/2024_08_07_120923_create_order_details_table.php"
     ],
     "read_first": [
-      "docs/07-scenarios/business/card-stock-delivery.md",
+      "docs/05-pages/customer-card-orders.md",
+      "docs/05-pages/card-checkout.md",
       "docs/05-pages/admin-card-order-detail.md",
-      "docs/04-modules/controllers/card-service-code-lifecycle.md",
+      "docs/07-scenarios/business/card-stock-delivery.md",
       "docs/13-testing/TEST-MATRIX.md",
       "docs/00-governance/COMPREHENSIVE-AUDIT.md"
     ]
@@ -27,7 +28,7 @@
   "blocked": [
     {
       "id": "A02-RUNTIME",
-      "reason": "لم تنفذ اختبارات PHP/DB/queue/HTTP أو المتصفح في هذه الدفعة؛ لا اتصال بالإنتاج."
+      "reason": "PHP/DB/HTTP/queue/CSV/browser لم تنفذ؛ جميع التوليفات البصرية الموثقة VISUAL_NOT_TESTED، ولا اتصال بالإنتاج."
     }
   ],
   "remaining_units": [

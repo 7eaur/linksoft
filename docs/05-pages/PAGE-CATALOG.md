@@ -18,3 +18,6 @@
 
 ## CARDS-STOCK-02 — تكملة الاعتماديات
 [حقلا التاريخ ومسار الإدارة في Basic Controls](../06-components/frontend/card-code-dependencies.md)؛ دراسة جزئية للقالب، وليس كامل شاشة الإعدادات.
+
+## A02-N02 — PARTIAL
+[دفع البطاقة في الثيمين](card-checkout.md)؛ [طلبات العميل في تخطيطي الحساب](customer-card-orders.md)؛ [تفاصيل طلب الإدارة](admin-card-order-detail.md)؛ [دورة مخزون الإدارة](admin-card-code-lifecycle.md). المعرفات الفعلية في registry، لا تعتبر القوالب الجزئية صفحات مستقلة.

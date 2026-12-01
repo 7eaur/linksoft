@@ -51,3 +51,6 @@ T3-F007..010 في findings؛ T3-H003 إلى T2/T4/T5. نطاق الإجراءا�
 
 ## استكمال T3-20261130T014410Z-assets
 [دليل الاعتماديات والمكونات والإعدادات](../06-components/frontend/card-code-dependencies.md): تحقق نموذج CSV فعليًا، قواعد CSS/RTL، main.js، المكون المشترك، date_format/admin_prefix/ConfigureSetting. الفجوات المتبقية محددة في الدليل الجديد؛ لا اختبار حي ولا قبول نهائي.
+
+## A02-N02 — مطابقة النسخة الحالية دون إعادة التحليل
+المصدر b405dd9107583929ea280e091a945f0ced4ccba8: blob القوالب create-modal (d7691091f6c2511735cd2ec76f08b12ea57b03b1) وexport-import-modal (a7506fb518eced69d659907750a4e39d8246ca5c) وindex (1e2c8cec9c1468414e853797c50693c19eef0dca) يطابق الأدلة السابقة. عبارة No file chosen في index:L376 تمر الآن/في هذه النسخة عبر @lang كما يثبت المصدر؛ لا تصنفها literal. بقية ملاحظات CSV تبقى وفق سجلها؛ لا اختبار تشغيل. [المصدر الحالي](https://github.com/7eaur/linksoft/tree/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/card/code). لا إعادة كتابة العقود.

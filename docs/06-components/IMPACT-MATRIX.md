@@ -33,3 +33,8 @@ UTC 2026-11-30T09:48:24.825Z; HEAD evidence 7f08811a77e642bb591bc73c23376703b37e
 - CardOrderController::codeSend وCodeSendBuyer يكتبان card_codes/stock_short/status؛ هذه الحقول يستهلكها عرض الإدارة وطلبات العميل وMyOrderController. seeder demo يقرأ snapshot ولا يمثل جميع آليات الاستيراد. 
 - قالب تفاصيل الطلب يرتبط بحقول المودال وإجراءات CardOrderController، مع مشكلة ربط موثقة A02-UI01. [المصدر والأثر](../05-pages/admin-card-order-detail.md).
 دليل كل علاقة وأرقام الأسطر في [السيناريو](../07-scenarios/business/card-stock-delivery.md). ليست حصرًا عكسيًا كاملًا، ولا نتيجة اختبار تشغيل.
+
+## A02-N02 — أثر تعديل الواجهات وعقودها
+- Card checkout: كلا قالبَي dark/light يستهلكان CardController::order، currencyPosition/userCurrencyPosition/session rate، وعقد supported.currency/deposit.checkAmount والقسيمة المشتركة؛ تعديل العقد يستدعي اختبار الشحن والبطاقات والثيمين. [التفاصيل](../05-pages/card-checkout.md).
+- card_codes/qty/stock_short/status: مستهلكان Web Daybreak/Nightfall، ومستهلك الإدارة وAPI (A02-N01). تغيير تنسيق snapshot يحتاج توافق تاريخي واختبار إظهار/نسخ/نقص. [التفاصيل](../05-pages/customer-card-orders.md).
+- template/getDash وlocale-styles/localization.css والمكونات المشتركة: أثر واسع على الحساب والمتجر والإدارة؛ راجع [الأغلفة](frontend/root-views-batch-01.md). لا تعديل ولا حصر عكسي كامل.

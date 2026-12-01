@@ -18,3 +18,9 @@ T3-SET-AUTH-GOOGLE: google_recaptcha + google_recaptcha_admin_login + GOOGLE_REC
 
 ## CARDS-STOCK-02 — مصدر الإعدادات
 [T3-SET-CODE-DATETIME / PREFIX / THEME / RTL](../06-components/frontend/card-code-dependencies.md): UI/route/validation/DB/cache/refresh مثبتة لحقلَي التاريخ والمسار؛ DB defaults وwriter locale غير مستكملة.
+
+## A02-N02 — إعدادات عرض الدفع والحساب
+- theme: getTheme يقرأ session ثم basicControl.theme؛ template يفرض dark لمسارات user.*. مرجع إدارة الثيم السابق في FEATURES. لا تخلط بين ثيم المتجر وتخطيط الحساب.
+- active_dashboard: UI writer HomeController::changeDashboard يقبل daybreak/nightfall ويحفظ user.active_dashboard؛ getDash fallback nightfall. route user.change.dashboard في web.php L109، تحديد عنصر الاختيار البصري لاحقًا. [المصدر](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Controllers/User/HomeController.php#L316-L332).
+- currency: currency_rate/symbol/code في session، fallback من basicControl؛ currencyPosition وuserCurrencyPosition مختلفان في التحويل والموضع والتقريب. [helpers](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Helpers/helpers.php#L472-L500). إعدادات is_currency_position/has_space_between_currency_and_amount/fraction_number تؤثر في العرض؛ writer/cache الكامل ضمن A06/A09. [المستهلك](../05-pages/card-checkout.md).
+- paginate: basicControl()->paginate في User/OrderController::cardOrder؛ UI writer يحتاج تتبع. لا تكرر تعريف هذه الإعدادات في صفحات أخرى.
