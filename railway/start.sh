@@ -69,42 +69,6 @@ if [ "$applied" != "3" ]; then
   mysql_cmd -N -e "SELECT CONCAT('Arabic content: ', (SELECT COUNT(*) FROM content_details WHERE language_id=l.id), ' blocks, ', (SELECT COUNT(*) FROM blog_details WHERE language_id=l.id), ' articles, ', (SELECT COUNT(*) FROM notification_templates WHERE language_id=l.id), ' notification templates.') FROM languages l WHERE l.short_name='ar';" 2>/dev/null || true
   mysql_cmd -N -e "SELECT CONCAT('Catalog source: ', (SELECT COUNT(*) FROM cards WHERE deleted_at IS NULL), ' cards, ', (SELECT COUNT(*) FROM top_ups WHERE deleted_at IS NULL), ' top-ups, ', (SELECT COUNT(*) FROM campaigns), ' campaigns.');" 2>/dev/null || true
 fi
-rollback_marker=/data/.rollback-update-card-storefront-v1
-if [ ! -e "$rollback_marker" ]; then
-  restore_source=$(find /data/backups/storefront-migrations -maxdepth 1 -type f -name 'pre-storefront-migrations-*.sql' | sort | head -n 1)
-  [ -n "$restore_source" ] && [ -s "$restore_source" ] || { echo 'Pre-storefront backup missing'; exit 1; }
-  grep -q 'Gamers Arena' "$restore_source" || { echo 'Unexpected pre-storefront backup'; exit 1; }
-  mkdir -p /data/backups/update-card-rollback
-  chmod 700 /data/backups/update-card-rollback
-  rollback_backup=$(mktemp /data/backups/update-card-rollback/before-rollback-XXXXXX.sql)
-  chmod 600 "$rollback_backup"
-  mariadb-dump --protocol=TCP -h "$DB_HOST" -P "${DB_PORT:-3306}" -u "$DB_USERNAME" --single-transaction --quick --no-tablespaces "$DB_DATABASE" > "$rollback_backup"
-  [ -s "$rollback_backup" ] || { echo 'Rollback backup empty'; exit 1; }
-  restore_sql=$(mktemp /tmp/linksoft-restore-XXXXXX.sql)
-  chmod 600 "$restore_sql"
-  printf '%s\n' 'SET NAMES utf8mb4;' 'SET FOREIGN_KEY_CHECKS=0;' > "$restore_sql"
-  awk '
-    /^-- Table structure for table / {
-      selected=($0 ~ /`(basic_controls|pages|page_details|contents|content_details|manage_menus)`/);
-      if (selected) count++;
-    }
-    selected { print }
-    END { if (count != 6) exit 1 }
-  ' "$restore_source" >> "$restore_sql" || { echo 'Backup table selection failed'; rm -f "$restore_sql"; exit 1; }
-  printf '%s\n' 'SET FOREIGN_KEY_CHECKS=1;' >> "$restore_sql"
-  for restore_table in basic_controls pages page_details contents content_details manage_menus; do
-    grep -q "CREATE TABLE \`$restore_table\`" "$restore_sql" || { echo 'Required restoration table missing'; exit 1; }
-  done
-  mysql_cmd < "$restore_sql"
-  rm -f "$restore_sql"
-  mysql_cmd -e "DELETE FROM migrations WHERE migration IN ('2026_12_02_000000_apply_update_card_storefront','2026_12_02_010000_normalize_update_card_name');"
-  php artisan cache:clear
-  php artisan view:clear
-  php artisan config:clear
-  touch "$rollback_marker"
-  echo 'Previous storefront identity, pages, content and menus restored. Commerce tables preserved.'
-fi
-
 . /usr/local/bin/linksoft-demo-setup
 unset MYSQL_PWD
 sed -i 's/^Listen 80$/Listen 8080/' /etc/apache2/ports.conf
