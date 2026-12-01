@@ -41,12 +41,13 @@ chown -R www-data:www-data /app/storage/ /app/bootstrap/cache
 locale_migration=2026_11_28_000000_enable_arabic_locale
 catalog_migration=2026_11_29_000000_create_language_catalog_overrides
 content_migration=2026_11_29_010000_add_arabic_store_content
+identity_migration=2026_12_02_020000_update_store_name_and_logo
 applied=0
 migration_table=$(mysql_cmd -N -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name='migrations'")
 if [ "$migration_table" = "1" ]; then
-  applied=$(mysql_cmd -N -e "SELECT COUNT(DISTINCT migration) FROM migrations WHERE migration IN ('$locale_migration', '$catalog_migration', '$content_migration')")
+  applied=$(mysql_cmd -N -e "SELECT COUNT(DISTINCT migration) FROM migrations WHERE migration IN ('$locale_migration', '$catalog_migration', '$content_migration', '$identity_migration')")
 fi
-if [ "$applied" != "3" ]; then
+if [ "$applied" != "4" ]; then
   [ -d /data ] || { echo "Localization requires a persistent database backup location"; exit 1; }
   backup_dir=/data/backups/localization
   mkdir -p "$backup_dir"
@@ -63,13 +64,15 @@ if [ "$applied" != "3" ]; then
   php artisan migrate --force \
     --path="database/migrations/$locale_migration.php" \
     --path="database/migrations/$catalog_migration.php" \
-    --path="database/migrations/$content_migration.php"
+    --path="database/migrations/$content_migration.php" \
+    --path="database/migrations/$identity_migration.php"
   php artisan cache:forget language
   echo "Localization migrations completed"
   mysql_cmd -N -e "SELECT CONCAT('Arabic content: ', (SELECT COUNT(*) FROM content_details WHERE language_id=l.id), ' blocks, ', (SELECT COUNT(*) FROM blog_details WHERE language_id=l.id), ' articles, ', (SELECT COUNT(*) FROM notification_templates WHERE language_id=l.id), ' notification templates.') FROM languages l WHERE l.short_name='ar';" 2>/dev/null || true
   mysql_cmd -N -e "SELECT CONCAT('Catalog source: ', (SELECT COUNT(*) FROM cards WHERE deleted_at IS NULL), ' cards, ', (SELECT COUNT(*) FROM top_ups WHERE deleted_at IS NULL), ' top-ups, ', (SELECT COUNT(*) FROM campaigns), ' campaigns.');" 2>/dev/null || true
 fi
 . /usr/local/bin/linksoft-demo-setup
+chown -R www-data:www-data /app/assets/upload/identity
 unset MYSQL_PWD
 sed -i 's/^Listen 80$/Listen 8080/' /etc/apache2/ports.conf
 rm -f /etc/apache2/mods-enabled/mpm_event.* /etc/apache2/mods-enabled/mpm_worker.*

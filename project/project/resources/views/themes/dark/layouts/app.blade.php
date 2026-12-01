@@ -39,6 +39,7 @@
 
 
     @include('layouts.locale-styles')
+    <link rel="stylesheet" href="{{ asset('assets/global/css/mobile-product-cards.css') }}">
 </head>
 
 <body>

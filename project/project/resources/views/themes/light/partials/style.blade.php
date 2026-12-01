@@ -18,3 +18,5 @@
 <script src="{{ asset(template(true) . '/js/jquery-3.7.1.min.js')}}"></script>
 <script src="{{ asset('assets/global/js/axios.min.js') }}"></script>
 <script src="{{ asset('assets/global/js/notiflix-aio-3.2.6.min.js') }}"></script>
+
+<link rel="stylesheet" href="{{ asset('assets/global/css/mobile-product-cards.css') }}">

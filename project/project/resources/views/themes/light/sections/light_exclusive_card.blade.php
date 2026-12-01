@@ -9,9 +9,9 @@
                 </div>
                 <a class="view-all-btn" href="{{ $light_exclusive_card['single']['media']->button_link }}">@lang($light_exclusive_card['single']['button'])<sapn><i class="fa-regular fa-angle-right"></i></sapn></a>
             </div>
-            <div class="row">
+            <div class="row mobile-card-rail">
                 @foreach($light_exclusive_card['cards'] as $item)
-                    <div class="col-xl-2 col-lg-3 col-md-4" data-aos="fade-up" data-aos-duration="500">
+                    <div class="col-xl-2 col-lg-3 col-md-4 col-6" data-aos="fade-up" data-aos-duration="500">
                         <a href="{{ $item['card_detail_route'] ?? '#' }}" class="product-box">
                             <div class="img-box">
                                 <img src="{{ $item['preview_image'] ?? ' ' }}" alt="{{ @$item['name'] ?? ' ' }}" />

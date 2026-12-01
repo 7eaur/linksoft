@@ -68,7 +68,7 @@ $(document).ready(function () {
                 items: 2,
                 nav: false,
                 dots: true,
-                dotsEach: 3
+                dotsEach: 2
             },
             768: {
                 items: 4,

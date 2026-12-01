@@ -12,7 +12,7 @@
             </div>
             <div class="row">
                 @foreach($light_top_up['trendingItems'] as $item)
-                    <div class="col-xl-2 col-lg-3 col-md-4" data-aos="fade-up" data-aos-duration="500">
+                    <div class="col-xl-2 col-lg-3 col-md-4 col-6" data-aos="fade-up" data-aos-duration="500">
                         <a href="{{ $item->top_up_detail_route }}" class="product-box">
                             <div class="img-box">
                                 <img src="{{ $item->preview_image }}" alt="{{ $item->name ?? ' ' }}" />
