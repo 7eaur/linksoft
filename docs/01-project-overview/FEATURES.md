@@ -24,3 +24,6 @@ T1-20261130T014409Z-manual | d166a513988abce8b705de057665f63a3fe04e70 | PARTIAL 
 
 ## FEATURE-CARDS-ORDER — A02-N03
 لوحة الإدارة: إحصاءات الطلبات المدفوعة، البحث والترشيح حسب الطلب/الخدمة/الحالة/التاريخ، إظهار المنتجات والأسعار والكميات، رابط تفاصيل العميل والطلب، إكمال/إلغاء عند حالة نقص الأكواد، وتخصيص حجم الصفحة وإظهار الإحصاءات محليًا. [الواجهة](../05-pages/admin-card-orders-list.md)، [العقد](../10-integrations/contracts/ADMIN-CARD-ORDER.md). SOURCE_ONLY، لا إثبات إتاحة فعلية أو صحة جميع الحالات. تعريف الميزة السابق محفوظ ولا ميزة مكررة.
+
+## FEATURE-CARDS-CATALOG — A03-N01
+استكمال الإدارة: إحصاءات وفلاتر وترتيب وإنشاء/تعديل/حذف وحالة، trending فردي/جماعي، صور ووصف ودليل وSEO، نوافذ name/icon. [الواجهة](../05-pages/admin-card-catalog.md) · [المتحكمان](../04-modules/controllers/admin-card-category.md) · [العقد](../10-integrations/contracts/ADMIN-CARD-CATALOG.md). SOURCE_ONLY؛ الخدمات وTopUp والمستهلكون والـDDL والاختبارات متبقية.

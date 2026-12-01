@@ -4,28 +4,23 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A02-N03",
+  "last_batch": "A03-N01",
   "current_unit": "A03",
   "next_action": {
-    "id": "A03-N01",
-    "description": "استكمل CARDS-CATALOG من الأدلة السابقة دون إعادة جرد: قارن CardController وCategoryController وقوالب الإدارة للبطاقات والأقسام (إنشاء/تعديل/قائمة/SEO) وموديلات Card/Category مع المصدر الحالي، وثق حقول وخيارات التخصيص والآثار والمستهلكين. اقرأ scope القديم لتحديد الفجوات بدقة، ثم عالج الخدمات/TopUp في دفعات لاحقة. A02 يبقى جزئيًا بسبب عوائق التشغيل والفجوات العابرة.",
+    "id": "A03-N02",
+    "description": "أولًا شغّل validate_docs.py أو تحقق مكافئًا شاملًا للسجل بسبب حد الموصل في A03-N01. استكمل CardServiceController وCardServiceRequest ونموذج CardService وقوالب admin.card.service وعقود CSV؛ تتبع الأسعار والخصم والحالات وتحديث lowPriceData والعدادات. اقرأ أدلة A03-N01 والكتالوج التاريخي؛ لا تكرر إدارة البطاقة والفئة. ثم TopUp والمستهلكون والـDDL؛ فجوات A03-N01 باقية.",
     "source_paths": [
-      "project/project/app/Http/Controllers/Admin/Module/CardController.php",
-      "project/project/app/Http/Controllers/Admin/Module/CategoryController.php",
-      "project/project/resources/views/admin/card/create.blade.php",
-      "project/project/resources/views/admin/card/edit.blade.php",
-      "project/project/resources/views/admin/card/index.blade.php",
-      "project/project/resources/views/admin/card/seo.blade.php",
-      "project/project/resources/views/admin/category/index.blade.php",
-      "project/project/app/Models/Card.php",
-      "project/project/app/Models/Category.php"
+      "project/project/app/Http/Controllers/Admin/Module/CardServiceController.php",
+      "project/project/app/Http/Requests/CardServiceRequest.php",
+      "project/project/app/Models/CardService.php",
+      "project/project/routes/module/admin-module.php"
     ],
     "read_first": [
+      "docs/04-modules/controllers/admin-card-category.md",
+      "docs/05-pages/admin-card-catalog.md",
+      "docs/10-integrations/contracts/ADMIN-CARD-CATALOG.md",
       "docs/15-history/study-evidence/team/CARDS-CATALOG.md",
-      "docs/01-project-overview/FEATURES.md",
       "docs/03-database/TABLES.md",
-      "docs/04-modules/models/card.md",
-      "docs/04-modules/models/catalog-category-topup.md",
       "docs/00-governance/COMPREHENSIVE-AUDIT.md"
     ]
   },
@@ -33,6 +28,10 @@
     {
       "id": "A02-RUNTIME",
       "reason": "PHP/DB/HTTP/queue/CSV/browser لم تنفذ؛ جميع التوليفات البصرية الموثقة VISUAL_NOT_TESTED، ولا اتصال بالإنتاج."
+    },
+    {
+      "id": "A03-RUNTIME",
+      "reason": "PHP/DB/browser/upload/queue غير منفذة، الواجهات VISUAL_NOT_TESTED؛ DDL النهائي والمستهلكون والحراس الخارجيون متبقون."
     }
   ],
   "remaining_units": [
