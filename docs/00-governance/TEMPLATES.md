@@ -1,5 +1,5 @@
 # قوالب إلزامية
-ترويسة كل سجل: id، title، owner_task، baseline_sha، source_path:lines، evidence_type، status، last_verified_utc، related_ids، open_questions.
+ترويسة كل سجل: id، title، source_sha، baseline_sha، source_path:lines، evidence_type، status، source_freshness، last_verified_utc، related_ids، open_questions.
 - FILE: path, bytes, total_lines, code/comment/blank (إن أمكن مع ذكر الأداة والقياس)، type, package, مسؤولية، قائمة symbols (class/function/method/field)، ملخص كل كتلة ومعناها وأرقامها، caller/callee، input/output/type، شروط وexceptions، DB read/write، async/events/cache/storage، config، visibility، dependencies وreverse references، tests، change points، linked IDs. ملف طويل يقسم بكتل، لا شرح سطحي.
 - DB/ENTITY: table, migration/dump version, column/type/nullable/default/meaning/status enum, PK/FK/unique/index, cardinality actual vs logical, relation/pivot/polymorphic, model, fillable/casts/scopes/events, readers/writers, data lifecycle, transactions/locking/retention, sensitive data classification, ERD.
 - ROUTE/API: route name, method, URI template, API version, controller, middleware/guard/policy, auth/role, request headers/query/body/form types/required/limits/validation, response HTTP status/schema/fields/errors/pagination/redirect/view, sample synthetic request/response, consumers (web/mobile/external), ownership, side effects, related DB/settings/components/tests.
@@ -10,4 +10,4 @@
 - INTEGRATION/JOB: service and purpose, inbound/outbound contract, auth secrets names only, timeout/retry/idempotency/schedule/timezone/queue/worker, errors/fallback/security/privacy, actual implementation vs stub, dependencies, isolated test.
 - ISSUE: ID, evidence, actual vs expected, risk/severity, affected IDs, status, suggested remediation/test, no exploit instructions or secrets, owner; distinction proven vs suspected.
 - CHANGE/DECISION/PROPOSAL: ID, status (proposed/approved/rejected/implemented), reason, alternatives, before/after paths/hunks/commit links, impact, tests, rollout/rollback, owner/date; proposal not implementation.
-- MANIFEST: per item ID,type,source SHA,path/symbol,owner,status,doc path, evidence, dependency IDs, last verified, exclusion reason. CSV/JSONL acceptable; no secret data. Report totals calculated from manifest, not guessed.
+- REGISTRY: اتبع REGISTRY.md؛ id دلالي ثابت، aliases، type، source_sha/path/symbol، evidence_ref، doc_path، status، source_freshness، dependency_state، dependencies، unresolved_dependencies، last_verified_utc، exclusion_reason. لا تحديث manifest التاريخي.

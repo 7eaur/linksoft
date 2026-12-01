@@ -19,5 +19,8 @@
 - [16-roadmap](16-roadmap/README.md) — اقتراحات التطوير وترتيبها دون تنفيذ (T5)
 - [17-indexes](17-indexes/README.md) — فهارس المسارات والملفات والدوال والصفحات والجداول والعلاقات (T1–T5 (ملفات منفصلة))
 
+## ابدأ من هنا في أي محادثة
+[الاستئناف](00-governance/RESUME.md) · [الحالة](00-governance/ANALYSIS-STATE.json) · [الخطة](00-governance/ANALYSIS-PLAN.md) · [السجل](00-governance/REGISTRY.md) · [فرق نسخة النشر](14-audit/SOURCE-DELTA.md).
+
 ## المتابعة
 [تقدم التحليل](00-governance/ANALYSIS-PROGRESS.md) · [خريطة التوثيق](00-governance/REGISTRY-MAP.md) · [أدلة الدراسة السابقة](15-history/study-evidence/README.md).
