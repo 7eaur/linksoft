@@ -4,11 +4,11 @@
   "documentation_branch": "docs/security-operational-independence",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "SEC-AUDIT-B04",
+  "last_batch": "SEC-AUDIT-B06",
   "current_unit": "SEC-AUDIT",
   "next_action": {
-    "id": "SEC-AUDIT-B05",
-    "description": "واصل تدقيق المحولات النشطة دفاعيًا من الفهرس إلى التوقيع والربط والتسوية والدفتر. صالح كل وجهة ديناميكية وهوية مالك الخدمة مع أدلة لوحة الخدمة، ثم طابق ملفات vendor الـ234 الأخرى ومؤشرات الموارد على دفعات وراجع الملفات والأصول الباقية وملكية صلاحيات الإنتاج. جهز البيئة المعزولة وطبق SEC-TEST عندما يتوفر بناء موثوق وبيانات اصطناعية، ثم حرر نتيجة قبول عند إغلاق الفجوات. B04 فحص مؤشرات وتصنيف جزئي، وليس إغلاقًا لتحليل النصوص والثنائيات.",
+    "id": "SEC-AUDIT-B07",
+    "description": "استأنف من الفهرس المالي بتدقيق كل مسار Gateway/Payout وفق التوقيع والمبلغ والعملة والملكية والتسوية والدفتر. صالح كل وجهة ديناميكية وملكية الخدمة، وأكمل 49 ملفًا من vendor خارج مقارنة المصدر ومؤشرات الملفات والأصول والتخزين. مصدر CinetPay المرجعي غير متاح وهو فجوة منشأ. تتطلب معاينة السلوك وملكية صلاحيات الإنتاج بيئة منفصلة وآمنة وبيانات اصطناعية وإثباتًا من حسابات المالك. لا معاملة حقيقية أو تعريض أسرار. سجل كل وحدة في مرجعها، ثم وضع القبول النهائي عند إغلاق الفجوات.",
     "source_paths": [
       "project/project/vendor",
       "project/project/storage",
@@ -26,7 +26,9 @@
       "docs/11-security/FINANCIAL-ADAPTERS-AND-AUTH.md",
       "docs/10-integrations/SECURITY-EXTERNAL-CONNECTIONS.md",
       "docs/13-testing/SECURITY-INDEPENDENCE-TEST-PLAN.md",
-      "docs/KNOWN-ISSUES.md"
+      "docs/KNOWN-ISSUES.md",
+      "docs/11-security/FINANCIAL-ACCESS-REVIEW.md",
+      "docs/11-security/COMPOSER-PROVENANCE.tsv"
     ]
   },
   "blocked": [
