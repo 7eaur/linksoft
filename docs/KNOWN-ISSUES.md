@@ -329,3 +329,12 @@ A05-P01/P02: 24 متحكمًا إداريًا إضافيًا، CouponController 
 - A05-M17 [عالية للتحقق قبل اعتماد القوالب، SOURCE_ONLY مشروط؛ A07/A09/A11]: layouts.mail يعرض msg كـHTML غير escaped ويحدد RTL لـar فقط؛ تحقق من مصدر القالب والمتغيرات والترميز وحدود HTML المسموح واتجاه اللغة، واختبر fake mail. لا واقعة حقن أو تسريب أو إرسال حي مثبتة.
 - A05-M18 [متوسطة/منخفضة، SOURCE_ONLY مشروط؛ A09/A11/A13]: TestMail يختار قالب test_email الذي يقرأ msg دون تمريره صراحة؛ sendTestMail يمرر msg لكن لا يحدد اسم المرسل في envelope صراحة رغم حفظ site_title، ولا يحدد locale. تحقق من استعمال TestMail وبيانات القالب وعقد اسم المرسل واللغة وtransport fake؛ المسار الإداري المثبت يستعمل sendTestMail. لا فشل حي مثبت.
 - A05-M02 قائم، لا معرف جديد للحد المقصود JSON-only في CatalogLoader. [الدليل](04-modules/controllers/mail-localization-loader.md).
+
+## A05-N21 — إعدادات البنية التحتية
+- A05-M19 [عالية للتحقق، SOURCE_ONLY مشروط؛ A07/A12]: brokers العميل والإدارة يشتركان في password_reset_tokens مع providers مختلفة؛ تحقق من العزل عند تطابق البريد والقيود وعقد الاستعادة، دون تفاصيل تجاوز أو إثبات حادث.
+- A05-M20 [عالية للتشغيل متعدد النسخ، SOURCE_ONLY مشروط؛ A07/A13]: file sessions/cache افتراضيان، cookie security/domain من env؛ تحقق من الاستمرارية والعزل والـTLS/CSRF والأقفال والـrestart، لا سبب حي مثبت لـ419 أو بطء؛ D02/A05-R01 قائمة.
+- A05-M21 [عالية للتحقق قبل اعتماد API، SOURCE_ONLY؛ A07/A12]: Sanctum expiration=null وstateful middleware معلق، CORS واسع دون credentials؛ حدد عقد bearer/SPA وسياسة انتهاء/إلغاء/abilities وأصول المتصفح، لا ادعاء تجاوز.
+- A05-M22 [عالية للتحقق، SOURCE_ONLY مشروط؛ A06/A12/A13]: mysql strict=false وpgsql sslmode=prefer افتراضيًا؛ تحقق سياسة التحقق من القيم/precision والقيود وTLS حسب البيئة، لا دليل فساد بيانات أو اتصال حي.
+- A05-M23 [عالية قبل اعتماد تخزين حساس، SOURCE_ONLY مشروط؛ A07/A09/A11/A13]: local asset URLs وبعض disks public، وتبديل التخزين يحدث DB ثم env بلا ذرية شاملة ظاهرة؛ تحقق خصوصية الملفات واستمرار القديمة وتناسق config عند الفشل. لا دليل كشف أو فقد؛ A04-O06 قائم.
+- A05-M24 [متوسطة/عالية للتحقق، SOURCE_ONLY؛ A07/A13]: single/debug افتراضيًا وrotation محدد daily فقط؛ تحقق redaction/retention/rotation وفشل القنوات الخارجية دون بيانات حقيقية. لا إثبات تسجيل أسرار.
+- A05-M12/M11/A03-S03/W04/A05-R01 قائمة؛ لا تكرار. [الدليل](09-settings/infrastructure-config-contracts.md).

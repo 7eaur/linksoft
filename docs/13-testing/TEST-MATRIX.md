@@ -310,3 +310,17 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 | JSON override وPHP group وnamespace delegation وDB outage وهمي | A09/A12/A13 | NOT TESTED |
 | إدارة اللغة وcache وrestart والـplaceholders والثيمات | A09/A13 | NOT TESTED/VISUAL_NOT_TESTED |
 [العقود](../04-modules/controllers/mail-localization-loader.md). لا تشغيل.
+
+## A05-N21 — قبول مقترح
+| الحالة | النطاق | النتيجة |
+|---|---|---|
+| عزل guards/brokers واستعادة حسابات وهمية | A05-M19/A07/A12 | NOT TESTED |
+| session/cookie/CSRF/restart/replicas/cache locks | A05-M20/A13 | NOT TESTED |
+| bearer/SPA/revoke/expiry/abilities/CORS | A05-M21/A07 | NOT TESTED |
+| hash verify/rehash/latency | A07/A13 | NOT TESTED |
+| DB strict/precision/constraints/UTF8/TLS policy | A05-M22/A12/A13 | NOT TESTED |
+| fake storage/public-private/driver change/failure/restart | A05-M23/A11/A13 | NOT TESTED |
+| fake log redaction/rotation/failure | A05-M24/A13 | NOT TESTED |
+| fake broadcast/ownership/transport failure | A05-M12/A11 | NOT TESTED |
+| الواجهات المتأثرة واللغات والثيمات | A08/A09 | VISUAL_NOT_TESTED |
+[العقود](../09-settings/infrastructure-config-contracts.md). لا تشغيل.

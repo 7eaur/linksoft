@@ -585,3 +585,19 @@ ID A05-N20 | 2026-12-02 UTC | PARTIAL / STATIC_ONLY_TARGETED_SCAN | source b405d
 | [app/Mail/sendTestMail.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Mail/sendTestMail.php#L1-L68) | 69 | رسالة اختبار إعداد البريد للإدارة |
 | [app/Translation/CatalogLoader.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Translation/CatalogLoader.php#L1-L37) | 38 | غلاف محمل ترجمة JSON |
 مسح app 305/305 (المقام الموجه فقط)، config 7/40؛ جرد 33 ملفًا غير مقروءة في مقام المسح في الوثيقة. A05-M17/18 مشروطتان، M02 قائمة. لا عقد مورد جديد مثبت ولا تشغيل؛ A05 PARTIAL.
+
+## A05-N21 — إعدادات البنية التحتية والأمان
+ID A05-N21 | 2026-12-02 UTC | PARTIAL / STATIC_ONLY_TARGETED_SCAN | source b405dd9107583929ea280e091a945f0ced4ccba8 | parent 8a3468edb293995ddc65633a009a77c02e7eb902 | observed 55e286591ac09b60129153c364212d4d5f1067aa. [العقود](../09-settings/infrastructure-config-contracts.md). 10 قراءات كاملة.
+| المسار | أسطر split newline | الوظيفة |
+|---|---:|---|
+| [config/auth.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/config/auth.php#L1-L130) | 131 | guards/providers/reset brokers |
+| [config/session.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/config/session.php#L1-L201) | 202 | الجلسة والكوكيز |
+| [config/sanctum.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/config/sanctum.php#L1-L67) | 68 | مصادقة API |
+| [config/cors.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/config/cors.php#L1-L34) | 35 | سياسة طلبات المتصفح عبر origins |
+| [config/hashing.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/config/hashing.php#L1-L52) | 53 | تجزئة كلمات المرور |
+| [config/cache.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/config/cache.php#L1-L111) | 112 | مخازن cache والأقفال |
+| [config/database.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/config/database.php#L1-L151) | 152 | اتصالات DB وRedis |
+| [config/filesystems.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/config/filesystems.php#L1-L113) | 114 | أقراص الملفات وروابطها |
+| [config/logging.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/config/logging.php#L1-L131) | 132 | قنوات التسجيل والاحتفاظ |
+| [config/broadcasting.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/config/broadcasting.php#L1-L71) | 72 | ناقل بث الأحداث |
+app 305/305، config 17/40؛ 23 متبقية. A05-M19–M24 مشروطة، لا عقد مورد جديد مثبت ولا تشغيل. A05 PARTIAL.
