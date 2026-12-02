@@ -185,3 +185,14 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 | الفصل بين payment confirmation وsupplier fulfillment، refund مقابل reconcile | A05-P01/P04 | NOT IMPLEMENTED/NOT TESTED |
 | واجهة الدفع والredirect ورسائل الفشل ar/en/RTL والأجهزة | A04-UI05/A08 | VISUAL_NOT_TESTED |
 لا تشغيل دفع أو سحب أو اتصال بمزود. [الدليل](../10-integrations/topup-provider-source-scan.md).
+
+## A05-N10 — قبول مقترح لدفعة Gateway الثانية
+| الحالة | المرجع | النتيجة |
+|---|---|---|
+| أسعار بكسور وعملات مختلفة وحدود rounding/minor units، تطابق مبلغ البدء والتأكيد | A05-G04 | NOT TESTED |
+| fake transport: timeout/slow/unknown/malformed JSON، لا تكرار غير آمن | A05-G05/A02-P01 | NOT TESTED |
+| ربط محاولة الدفع بسجل دائم، انتهاء الجلسة/العودة المؤجلة وتعدد الطلبات | A05-G06/D06 | NOT TESTED |
+| تحقق مصدر الرد وتطابق الحالة/المبلغ/العملة/المرجع، نتائج موحدة لكل موصل | D06/A05-G03 | NOT TESTED |
+| فصل التأكيد المالي عن تنفيذ طلب المورد، حالات pending/unknown | A05-P01/P04 | NOT IMPLEMENTED/NOT TESTED |
+| واجهة الدفع ورسائل الانتظار/الفشل والعودة ar/en/RTL والأجهزة | A04/A08/A09 | VISUAL_NOT_TESTED |
+[الدليل](../10-integrations/topup-provider-source-scan.md). لا اتصال حي أو تنفيذ معاملات.
