@@ -4,11 +4,11 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A05-N16",
+  "last_batch": "A05-N17",
   "current_unit": "A05",
   "next_action": {
-    "id": "A05-N17",
-    "description": "App 265/305، 40 متبقية؛ Models 38/54، 16 متبقية. تابع SellPost/SellPostCategory/SellPostCategoryDetail/SellPostChat/SellPostOffer/SellPostPayment/SmsControl/Subscriber/SupportTicket/SupportTicketAttachment/SupportTicketMessage/Transaction (≤12)، ثم User/UserKyc/UserLogin/UserTracking. Order/OrderDetail في N02 وN16 لا احتساب مزدوج. طبق COMPREHENSIVE-AUDIT §8، ربط الوظائف الطبيعية والحقول والعلاقات/casts/scopes/events والمستهلكين والأثر والاختبارات غير المنفذة. A05-M01 A09/A13، M02 A07/A11، M03 A09/A12، M04 A06/A08، M05 A07، W02 A06. ثم Providers وبقية app/config/migrations/DDL. SOURCE-DELTA الرأس 55e2865 و12 ملفًا فرق، CSS/JS/layout/start.sh والأثر غير المباشر متبقية؛ قارن الرأس قبل نقل target. A05 PARTIAL؛ لا تعديل أو نشر.",
+    "id": "A05-N18",
+    "description": "App 277/305 (28 متبقية)، Models 50/54 (4 متبقية). اقرأ User/UserKyc/UserLogin/UserTracking كاملًا، ثم اجرد بقية app غير المحسوبة من المسح لتحديد Providers/Traits/Jobs/Events/Listeners وغيرها دون تكرار، بحد دفعة مترابطة ≤12. طبق COMPREHENSIVE-AUDIT §8، وثق الوظيفة والحقول والعلاقات والمستهلكين والأثر. A05-M06/M08 A07/A12/A06، M07 A09/A12، M09/M10 A07/A11/A12، S01/SMS01/02 قائمة. ثم config/migrations/DDL؛ SOURCE-DELTA الرأس 55e2865 و12 ملفًا فرق CSS/JS/layout/start.sh والأثر غير المباشر متبقٍ؛ قارن الرأس قبل نقل target. A05 PARTIAL؛ لا تعديل أو نشر.",
     "source_paths": [
       "project/project/app/Http",
       "project/project/app/Services",
@@ -19,6 +19,7 @@
       "project/SQL/install.sql"
     ],
     "read_first": [
+      "docs/04-modules/models/marketplace-support-transactions.md",
       "docs/04-modules/models/order-page-notification-payout-role.md",
       "docs/04-modules/models/content-finance-settings-notifications.md",
       "docs/04-modules/models/core-admin-content-catalog.md",
@@ -46,7 +47,7 @@
     },
     {
       "id": "A05-RUNTIME",
-      "reason": "A05-N01..N16 STATIC_ONLY؛ 265/305 app PHP scan (40 متبقية)، Models 38/54، Http 128/128، Services 65/65، config 7/40، migrations 5 بالهدف؛ أثر فرق الرأس متبقٍ. عقود ومستهلكون جزئيون؛ لا checkout/validator Python أو DB/HTTP/queue/browser أو مزود حي/عميل API؛ A05 PARTIAL."
+      "reason": "A05-N01..N17 STATIC_ONLY؛ 277/305 app PHP scan (28 متبقية)، Models 50/54، Http 128/128، Services 65/65، config 7/40، migrations 5 بالهدف؛ أثر فرق الرأس متبقٍ. عقود ومستهلكون جزئيون؛ لا checkout/validator Python أو DB/HTTP/queue/browser أو مزود حي/عميل API؛ A05 PARTIAL."
     }
   ],
   "remaining_units": [

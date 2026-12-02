@@ -521,3 +521,21 @@ ID A05-N16 | 2026-12-02 UTC | PARTIAL / STATIC_ONLY_TARGETED_SCAN | source b405d
 | [app/Models/Review.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/Review.php#L1-L23) | 24 | تقييم منتج ومالك polymorphic |
 | [app/Models/Role.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/Role.php#L1-L22) | 23 | دور وصلاحيات وعلاقة الموظفين |
 لا عقد توريد جديد مثبت. A05-M02–M05 مخاطر مشروطة، W02 توسيع؛ A04-O08/A02-P01 مراجع سابقة. cumulative 265/305 app (40 متبقية)، Models 38/54 (16 متبقية)، Http 128/128، Services 65/65، config 7/40، migrations 5 بالهدف. لا تشغيل؛ A05 PARTIAL.
+
+## A05-N17 — Models دفعة رابعة
+ID A05-N17 | 2026-12-02 UTC | PARTIAL / STATIC_ONLY_TARGETED_SCAN | source b405dd9107583929ea280e091a945f0ced4ccba8 | parent f9b90ec71fc578147ecc3f7d0850580167bdd854 | observed 55e286591ac09b60129153c364212d4d5f1067aa. [العقود](../04-modules/models/marketplace-support-transactions.md). 12 قراءة جديدة كاملة.
+| المسار | أسطر split newline | الوظيفة |
+|---|---:|---|
+| [app/Models/SellPost.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/SellPost.php#L1-L126) | 127 | إعلان بيع حساب، حالات ووسائط وعروض |
+| [app/Models/SellPostCategory.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/SellPostCategory.php#L1-L49) | 50 | تصنيف ونموذج ديناميكي وإعلانات نشطة |
+| [app/Models/SellPostCategoryDetail.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/SellPostCategoryDetail.php#L1-L18) | 19 | اسم تصنيف لكل لغة |
+| [app/Models/SellPostChat.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/SellPostChat.php#L1-L37) | 38 | رسالة محادثة عرض |
+| [app/Models/SellPostOffer.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/SellPostOffer.php#L1-L46) | 47 | عرض شراء ومحادثاته |
+| [app/Models/SellPostPayment.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/SellPostPayment.php#L1-L34) | 35 | دفع سوق الحسابات وربط البائع |
+| [app/Models/SmsControl.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/SmsControl.php#L1-L17) | 18 | سجل مرشح لإعداد SMS |
+| [app/Models/Subscriber.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/Subscriber.php#L1-L11) | 12 | اشتراك قائمة بريدية |
+| [app/Models/SupportTicket.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/SupportTicket.php#L1-L47) | 48 | تذكرة دعم وحالتها وآخر رسالة |
+| [app/Models/SupportTicketAttachment.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/SupportTicketAttachment.php#L1-L24) | 25 | مرفق رسالة دعم ومرجع التخزين |
+| [app/Models/SupportTicketMessage.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/SupportTicketMessage.php#L1-L29) | 30 | رسالة دعم وعلاقة الإدارة والمرفقات |
+| [app/Models/Transaction.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/Transaction.php#L1-L69) | 70 | سجل حركة مالية ومرجع وترجمة الوصف |
+لا عقد توريد جديد مثبت؛ A05-M06–M10 فجوات مصدرية مشروطة، S01/SMS01/SMS02/A04-O07 تحديث سياق فقط. cumulative 277/305 app (28 متبقية)، Models 50/54 (4 متبقية)، Http 128/128، Services 65/65، config 7/40، migrations 5 بالهدف. لا تشغيل؛ A05 PARTIAL.
