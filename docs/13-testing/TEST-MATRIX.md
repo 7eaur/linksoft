@@ -410,3 +410,6 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 ## A06-N03a — NOT_RUN
 - TEST:finance-gateway-dispatch-contract — fake Deposit/Gateway configs، manual/automatic، WEB/API، layout/redirect/error/view/result contract، ownership/guard/state/active mode، currency/fee bounds، no real credentials، route:list/RTL/device acceptance مؤجلة.
 - TEST:finance-gateway-first-adapters-contract — 7 adapters مع fake SDK/HTTP، نجاح/رفض/pending/unknown/late/repeated، تطابق المرجع والمبلغ والعملة والبيئة، ledger once، bKash refund منفصل، card scope/privacy/PCI وcrypto precision، لا اتصال أو بطاقات حقيقية.
+## A06-N03b — NOT_RUN
+- TEST:finance-gateway-second-adapters-contract — synthetic SDK/HTTP responses، CinetPay/Coinbase Commerce/CoinGate/eCitizen/FastPay، رد موحد ومصالحة pending/late/unknown/repeated، بيانات خادمية منفصلة، تطابق مرجع/عملة/مبلغ/بيئة وledger once، لا مزود فعلي.
+- TEST:finance-coinpayments-attempt-contract — fake fiat/crypto checkout، إعادة عرض محاولة قائمة، precision/expiry/over-underpayment policy، نقل موثوق وصلاحيات منفصلة، مرجع دائم وإتمام واحد، no actual wallet/transfer.

@@ -4,21 +4,22 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A06-N03a",
+  "last_batch": "A06-N03b",
   "current_unit": "A06",
   "next_action": {
-    "id": "A06-N03b",
-    "description": "تابع N03 adapter-by-adapter: Gateway 7/45 (authorizenet/binance/bkash/blockchain/cashmaal/cashonex/cashonexHosted)، Payout 0/7؛ 260/305 app تراكمي. اقرأ N03a وN02h، ابدأ cinetpay/coinbasecommerce/coingate/coinpayments (ملفان)/eCitizen/fastpay، وفرع CoinbaseCommerce الخاص في PaymentController. وثق initiate/confirm/state/settlement/units/transport/config/UI/API/dependencies، بلا أسرار أو اتصال حي أو تكرار A05. صالح فجوات الفهرس المعروفة بعد التحقق. A06 PARTIAL.",
+    "id": "A06-N03c",
+    "description": "تابع N03: 267/305 app، Gateway 14/45، Payout 0/7. ابدأ flutterwave/freekassa/imepay/instamojo/khalti/konnect/mercadopago (7 ملفات). وثق initiate/confirm/state/settlement/units/transport/config/UI/API/dependencies، مع VIEW registry لكل قالب مقروء، لا أسرار أو اتصال حي. N03a/b reconciled 10 VIEW؛ تبقى FILE فجوتا Helpers/GoogleAuthenticator.php وHelpers/UserSystemInfo.php من N02h إلى أن تفحص كل registry. A06 PARTIAL.",
     "source_paths": [
       "project/project/app/Services/Gateway",
-      "project/project/app/Http/Controllers/PaymentController.php",
       "project/project/resources/views/payment",
       "project/project/resources/views/mobile-payment",
-      "project/project/routes"
+      "project/project/app/Http/Controllers/PaymentController.php",
+      "docs/17-indexes/registry"
     ],
     "read_first": [
       "docs/07-scenarios/business/wallet-funding-ledger.md",
       "docs/10-integrations/topup-provider-source-scan.md",
+      "docs/05-pages/payment-gateway-views.md",
       "docs/KNOWN-ISSUES.md",
       "docs/13-testing/TEST-MATRIX.md"
     ]
@@ -42,7 +43,7 @@
     },
     {
       "id": "A06-RUNTIME",
-      "reason": "A06-N01/N02a–h/N03a STATIC_ONLY؛ 260/305 app مسح، 7/45 Gateway و0/7 Payout في N03؛ 45 adapter files متبقية؛ DDL/route:list/UI/runtime غير منفذة، لا إنتاج. A06 PARTIAL."
+      "reason": "A06-N01/N02a–h/N03a–b STATIC_ONLY؛ 267/305 app، 14/45 Gateway و0/7 Payout؛ 38 adapter files متبقية، UI/runtime/DDL/route:list غير منفذة. لا إنتاج. A06 PARTIAL."
     }
   ],
   "remaining_units": [
