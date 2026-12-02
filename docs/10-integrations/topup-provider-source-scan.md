@@ -503,3 +503,21 @@ ID A05-N15 | 2026-12-02 UTC | PARTIAL / STATIC_ONLY_TARGETED_SCAN | source b405d
 | [app/Models/MaintenanceMode.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/MaintenanceMode.php#L1-L13) | 14 | محتوى صفحة الصيانة منفصل عن مفتاح التفعيل |
 | [app/Models/ManageMenu.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/ManageMenu.php#L1-L23) | 24 | القوائم المرتبة لكل ثيم وإبطال cache عند الحفظ |
 لا عقد توريد جديد مثبت؛ Gateway/Deposit ماليات، Coupon/Currency محليان، بقية النماذج محتوى/إدارة/إشعارات. A05-M01 فجوة تهيئة/حفظ الصيانة؛ A03-W04/S06/A05-F01/A04-O05 تحديث سياق فقط، لا تكرار. A07/A11 ملكية وعزل الإشعارات وA08/A09/A12/A13 للمستهلكين والبيانات والاختبار. cumulative 255/305 app (50 متبقية)، Models 28/54 (26 متبقية)، Http 128/128، Services 65/65، config 7/40، migrations 5 بالهدف. لا PHP/DB/HTTP/queue/browser. A05 PARTIAL.
+
+## A05-N16 — Models دفعة ثالثة
+ID A05-N16 | 2026-12-02 UTC | PARTIAL / STATIC_ONLY_TARGETED_SCAN | source b405dd9107583929ea280e091a945f0ced4ccba8 | parent f8af7085f97c4271bd76755cf9eeb3d9d56a5237 | observed 55e286591ac09b60129153c364212d4d5f1067aa. [العقود](../04-modules/models/order-page-notification-payout-role.md). 12 قراءة كاملة؛ Order وOrderDetail محسوبان N02؛ 10 ملفات جديدة فقط.
+| المسار | أسطر split newline | الوظيفة |
+|---|---:|---|
+| [app/Models/ManualSmsConfig.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/ManualSmsConfig.php#L1-L14) | 15 | إعداد إرسال SMS يدوي |
+| [app/Models/NotificationSettings.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/NotificationSettings.php#L1-L25) | 26 | تفضيلات قنوات الإشعار لكل مالك |
+| [app/Models/NotificationTemplate.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/NotificationTemplate.php#L1-L51) | 52 | اختيار القالب حسب اللغة والجمهور |
+| [app/Models/Order.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/Order.php#L1-L80) | 81 | رأس الطلب وعلاقاته والمرجع؛ دليل مكمل لا احتساب جديد |
+| [app/Models/OrderDetail.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/OrderDetail.php#L1-L37) | 38 | لقطة تفاصيل الطلب وعلاقة polymorphic؛ دليل مكمل لا احتساب جديد |
+| [app/Models/Page.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/Page.php#L1-L40) | 41 | رأس صفحة وSEO وعلاقة التفاصيل |
+| [app/Models/PageDetail.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/PageDetail.php#L1-L30) | 31 | تفاصيل صفحة حسب اللغة والأقسام |
+| [app/Models/Payout.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/Payout.php#L1-L102) | 103 | سجل سحب ومرجع وحالة وكاش |
+| [app/Models/PayoutMethod.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/PayoutMethod.php#L1-L28) | 29 | تعريف وسيلة سحب ومبالغ وإعدادات |
+| [app/Models/RazorpayContact.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/RazorpayContact.php#L1-L13) | 14 | ربط جهة اتصال بالسحب |
+| [app/Models/Review.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/Review.php#L1-L23) | 24 | تقييم منتج ومالك polymorphic |
+| [app/Models/Role.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/Role.php#L1-L22) | 23 | دور وصلاحيات وعلاقة الموظفين |
+لا عقد توريد جديد مثبت. A05-M02–M05 مخاطر مشروطة، W02 توسيع؛ A04-O08/A02-P01 مراجع سابقة. cumulative 265/305 app (40 متبقية)، Models 38/54 (16 متبقية)، Http 128/128، Services 65/65، config 7/40، migrations 5 بالهدف. لا تشغيل؛ A05 PARTIAL.

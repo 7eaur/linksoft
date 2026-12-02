@@ -251,3 +251,15 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 | صيانة سجل غائب وفشل حفظ وتفعيل/تعطيل، menu cache بعد تبديل الثيم | A05-M01/A03-W04/A13 | NOT TESTED |
 | العرض ar/en/RTL والثيمان والهاتف/اللوحي/سطح المكتب | A08/A09 | VISUAL_NOT_TESTED |
 [العقود](../04-modules/models/content-finance-settings-notifications.md). لا تشغيل.
+
+## A05-N16 — قبول مقترح لعقود النماذج
+| الحالة | النطاق | النتيجة |
+|---|---|---|
+| SMS fake: إعداد غائب/متعدد، شكل الطلب وفشل النقل وحماية الاعتمادات | A09/A11/A13 | NOT TESTED |
+| قالب لكل لغة وجمهور ونوع مالك، قناة معطلة، مفاتيح ناقصة | A05-M02/A07/A11 | NOT TESTED |
+| مرجع الطلب والتزامن وملكية التفاصيل وserialization | A04/A06/A12 | NOT TESTED |
+| Page SEO null/array وaccessor واللغات والأقسام والروابط | A05-M03/A08/A09/A12 | NOT TESTED |
+| حالة سحب مجهولة وشعار/علاقة مفقودة، fake contact جديد/قائم وفشل | A05-M04/A05-W02/A06 | NOT TESTED |
+| تقييم الأنواع والعدادات، دور مرتبط/مفقود/معطل وتفويض access | A05-M05/A07/A08/A10 | NOT TESTED |
+| عرض ar/en/RTL والثيمات والأجهزة للنماذج ذات الواجهة | A08/A09 | VISUAL_NOT_TESTED |
+[العقود](../04-modules/models/order-page-notification-payout-role.md). لا تشغيل.
