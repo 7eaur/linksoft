@@ -324,3 +324,14 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 | fake broadcast/ownership/transport failure | A05-M12/A11 | NOT TESTED |
 | الواجهات المتأثرة واللغات والثيمات | A08/A09 | VISUAL_NOT_TESTED |
 [العقود](../09-settings/infrastructure-config-contracts.md). لا تشغيل.
+
+## A05-N22 — قبول مقترح
+| الحالة | النطاق | النتيجة |
+|---|---|---|
+| fake SMS/manual/Infobip config precedence/timeout/rejection | A05-M25/SMS01/02 | NOT TESTED |
+| fake mail/transport map/failover/config rollback/restart | A05-M26/M27 | NOT TESTED |
+| fake Firebase foreground/background/device ownership/credential failure | A05-M28/M02 | NOT TESTED |
+| fake OAuth flags/callback/account state/restart وreCAPTCHA | A05-M29/D06 | NOT TESTED |
+| fake Azure availability/placeholder/locale/DB overrides | A09/A05-L01 | NOT TESTED |
+| Unicode/langCode/country picker والواجهات RTL/LTR | A05-M30/A08/A09 | VISUAL_NOT_TESTED |
+[العقود](../09-settings/notification-localization-config-contracts.md). لا تشغيل.

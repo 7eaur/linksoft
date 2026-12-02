@@ -36,3 +36,6 @@ T3-SET-AUTH-GOOGLE: google_recaptcha + google_recaptcha_admin_login + GOOGLE_REC
 
 ## A05-N21 — إعدادات البنية التحتية (SOURCE_ONLY)
 [العقود التفصيلية ومستهلكوها وحدودها](infrastructure-config-contracts.md) هي مرجع auth/defaults/guards/providers/passwords، session.*، sanctum.*، cors.*، hashing.*، cache.* (توسيع المرجع السابق لا تعريف مكرر)، database.*، filesystems.*، logging.*، broadcasting.*. القيم الافتراضية من المصدر لا القيم الحية؛ env أسماء دون أسرار. StorageController writer لـFileStorage وFILESYSTEM_DRIVER مثبت، بقية UI writers غير محصورة. A07/A09/A11/A12/A13 لإكمال المستهلكين والتكوين والقبول. لا تغيير.
+
+## A05-N22 — إعدادات الإشعارات والهوية الخارجية واللغة (SOURCE_ONLY)
+[العقود والمستهلكون](notification-localization-config-contracts.md): SMSConfig.* (توسعة N08)، infobip.*، mail.*، mailconfig.*، firebase.*، google.*، socialite.*، translateconfig.* (توسعة N08)، languages.country/langCode. UI writers مثبتون للبريد/SMS/reCAPTCHA/socialite؛ Azure تُدار من البيئة لا اللوحة في المسار الحالي. قيم حية غير متحققة، لا قيم أسرار أو اختبار مزود. A07/A09/A11/A12/A13 لإكمال القبول.

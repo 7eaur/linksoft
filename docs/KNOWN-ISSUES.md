@@ -338,3 +338,12 @@ A05-P01/P02: 24 متحكمًا إداريًا إضافيًا، CouponController 
 - A05-M23 [عالية قبل اعتماد تخزين حساس، SOURCE_ONLY مشروط؛ A07/A09/A11/A13]: local asset URLs وبعض disks public، وتبديل التخزين يحدث DB ثم env بلا ذرية شاملة ظاهرة؛ تحقق خصوصية الملفات واستمرار القديمة وتناسق config عند الفشل. لا دليل كشف أو فقد؛ A04-O06 قائم.
 - A05-M24 [متوسطة/عالية للتحقق، SOURCE_ONLY؛ A07/A13]: single/debug افتراضيًا وrotation محدد daily فقط؛ تحقق redaction/retention/rotation وفشل القنوات الخارجية دون بيانات حقيقية. لا إثبات تسجيل أسرار.
 - A05-M12/M11/A03-S03/W04/A05-R01 قائمة؛ لا تكرار. [الدليل](09-settings/infrastructure-config-contracts.md).
+
+## A05-N22 — إعدادات الإشعارات والهوية الخارجية واللغة
+- A05-M25 [متوسطة للتحقق، SOURCE_ONLY؛ A11/A13]: Infobip config يستخدم INFOBIP_BASE_URL/INFOBIP_TIMEOUT بينما الموصل المقروء يقرأ INFOBIP_URL_BASE_PATH مباشرة؛ وحّد عقد المصدر والـtimeout بعد اختبار fake، لا إثبات فشل حي.
+- A05-M26 [عالية قبل اعتماد البريد، SOURCE_ONLY مشروط؛ A11/A13]: عدم تطابق أسماء/تعداد mailconfig مع mailers وservices؛ تحقق mapping والـSDK وسلوك failover دون إرسال مكرر أو إعلان نجاح غير مثبت.
+- A05-M27 [متوسطة/عالية، SOURCE_ONLY؛ A09/A11/A13]: EmailConfigController يكتب env ثم BasicControl ثم قوالب البريد بلا ذرية شاملة ظاهرة؛ تحقق من استمرارية الإعداد والتناسق عند الفشل/إعادة التشغيل. لا أثر حي مثبت.
+- A05-M28 [عالية للتحقق قبل تفعيل push، SOURCE_ONLY؛ A07/A11/A13]: عدة مصادر Firebase (env/ملف اعتماد/flags)، تحقق الفصل بين العميل والخادم وحماية الملف وتطابق المشروع وملكية الأجهزة. لا دليل كشف أو إرسال حي.
+- A05-M29 [عالية للتحقق قبل اعتماد OAuth، SOURCE_ONLY مشروط؛ A07/A09/A13]: حفظ flags يعيد كتابة config/socialite.php؛ بدء redirect يفحص flag بينما جسم callback المقروء لا يفحصه صراحة. راجع الحراس الكاملة وسياسة الحساب واستمرارية التكوين، لا ادعاء تجاوز أو حادث.
+- A05-M30 [منخفضة/متوسطة، SOURCE_ONLY؛ A09]: تشوه ترميز بعض أسماء languages.langCode؛ تحقق من UTF-8 والتسمية ومستهلكي القائمة قبل التعديل. لا دليل بصري حي.
+- A05-SMS01/02 وD06 وA05-L01/M02/M17/M18 قائمة؛ لا تكرار. [الدليل](09-settings/notification-localization-config-contracts.md).

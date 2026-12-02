@@ -1487,3 +1487,6 @@ modified، +1 / -1. مواضع الأسطر في @@؛ الفرق الأصلي:
 
 ## A05-N21 — إعدادات البنية التحتية والأمان
 - 2026-12-02 UTC، مصدر b405dd9107583929ea280e091a945f0ced4ccba8، observed 55e286591ac09b60129153c364212d4d5f1067aa ثابت، parent 8a3468edb293995ddc65633a009a77c02e7eb902. 10 ملفات config كاملة (9 سجلات جديدة و1 توسعة)، config 17/40، app 305/305. وثقت عقود الهوية والجلسة وAPI والكاش/DB والتخزين والسجل والبث، وA05-M19–M24 مع حدود القيم الافتراضية. [العقود](09-settings/infrastructure-config-contracts.md). لا تعديل مصدر/DB/Railway أو اختبار وظيفي/بصري. تحقق جزئي: JSON/IDs/حقول/حالات/SHA ومقام config والاستئناف ونطاق الكتابة؛ validator Python الكامل غير منفذ لعدم checkout. الاستئناف A05-N22.
+
+## A05-N22 — إعدادات الإشعارات والهوية الخارجية واللغة
+- 2026-12-02 UTC، مصدر b405dd9107583929ea280e091a945f0ced4ccba8، observed 55e286591ac09b60129153c364212d4d5f1067aa ثابت، parent 01c806b21fc94fecf46629b7072e4cb1262bf654. 9 ملفات config كاملة (9 سجلات جديدة و0 توسعة)، config 26/40، app 305/305. وثقت عقود SMS/mail/Firebase/reCAPTCHA/OAuth/Azure/languages وA05-M25–M30، مع ربط المشكلات السابقة. [العقود](09-settings/notification-localization-config-contracts.md). لا تعديل مصدر/DB/Railway أو اختبار وظيفي/بصري. تحقق جزئي: JSON/IDs/حقول/حالات/SHA ومقام config والاستئناف ونطاق الكتابة؛ validator Python الكامل غير منفذ لعدم checkout. الاستئناف A05-N23.

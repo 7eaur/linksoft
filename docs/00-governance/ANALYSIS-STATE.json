@@ -4,11 +4,11 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A05-N21",
+  "last_batch": "A05-N22",
   "current_unit": "A05",
   "next_action": {
-    "id": "A05-N22",
-    "description": "App 305/305 مسح موجه، config 17/40 (23 متبقية): SMSConfig.php, banks.php, contents.php, country.php, datatables.php, dateformat.php, demo.php, filelocation.php, firebase.php, google.php, image.php, infobip.php, languages.php, mail.php, mailconfig.php, purify.php, requirements.php, socialite.php, test.php, themes.php, translateconfig.php, view.php, withdrawaldays.php. ابدأ SMSConfig.php/mail.php/mailconfig.php/firebase.php/infobip.php/google.php/socialite.php/translateconfig.php/languages.php (9 ملفات مرتبطة بالإشعارات والمصادقة الخارجية والترجمة)، ثم بقية config/migrations/DDL وSOURCE-DELTA الرأس 55e2865 (12 ملفًا فرق). لا قيم حساسة. A05-M19–M24 A07/A12/A13، M23 A09/A11، M12/M11/M17/M18 ومخاطر سابقة قائمة. طبق COMPREHENSIVE-AUDIT §8؛ قارن الرأس قبل نقل target. A05 PARTIAL؛ لا تعديل أو نشر.",
+    "id": "A05-N23",
+    "description": "App 305/305 مسح موجه، config 26/40 (14 متبقية): banks.php, contents.php, country.php, datatables.php, dateformat.php, demo.php, filelocation.php, image.php, purify.php, requirements.php, test.php, themes.php, view.php, withdrawaldays.php. ابدأ contents.php/country.php/datatables.php/dateformat.php/filelocation.php/image.php/purify.php/themes.php/view.php (9 ملفات مرتبطة بالمحتوى والعرض والوسائط والتحقق)، ثم banks/demo/requirements/test/withdrawaldays، migrations/DDL وSOURCE-DELTA الرأس 55e2865 (12 ملفًا فرق). لا قيم حساسة. A05-M25–M30 A07/A09/A11/A12/A13؛ M02/SMS01/02/D06/L01 قائمة. طبق COMPREHENSIVE-AUDIT §8؛ قارن الرأس قبل نقل target. A05 PARTIAL؛ لا تعديل أو نشر.",
     "source_paths": [
       "project/project/app/Http",
       "project/project/app/Services",
@@ -19,8 +19,9 @@
       "project/SQL/install.sql"
     ],
     "read_first": [
-      "docs/09-settings/infrastructure-config-contracts.md",
+      "docs/09-settings/notification-localization-config-contracts.md",
       "docs/09-settings/SETTINGS-REGISTRY.md",
+      "docs/09-settings/infrastructure-config-contracts.md",
       "docs/04-modules/controllers/mail-localization-loader.md",
       "docs/04-modules/controllers/import-export-validation-scopes.md",
       "docs/04-modules/models/user-identity-broadcast.md",
@@ -52,7 +53,7 @@
     },
     {
       "id": "A05-RUNTIME",
-      "reason": "A05-N01..N21 STATIC_ONLY؛ 305/305 app PHP scan، Models 54/54، Http 128/128، Services 65/65، config 17/40 (23 متبقية)، migrations 5 بالهدف؛ أثر فرق الرأس متبقٍ. عقود ومستهلكون جزئيون؛ لا checkout/validator Python أو DB/HTTP/queue/browser/SMTP أو مزود حي/عميل API؛ A05 PARTIAL."
+      "reason": "A05-N01..N22 STATIC_ONLY؛ 305/305 app PHP scan، Models 54/54، Http 128/128، Services 65/65، config 26/40 (14 متبقية)، migrations 5 بالهدف؛ أثر فرق الرأس متبقٍ. عقود ومستهلكون جزئيون؛ لا checkout/validator Python أو DB/HTTP/queue/browser/SMTP أو مزود حي/عميل API؛ A05 PARTIAL."
     }
   ],
   "remaining_units": [

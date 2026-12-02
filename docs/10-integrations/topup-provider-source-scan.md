@@ -601,3 +601,18 @@ ID A05-N21 | 2026-12-02 UTC | PARTIAL / STATIC_ONLY_TARGETED_SCAN | source b405d
 | [config/logging.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/config/logging.php#L1-L131) | 132 | قنوات التسجيل والاحتفاظ |
 | [config/broadcasting.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/config/broadcasting.php#L1-L71) | 72 | ناقل بث الأحداث |
 app 305/305، config 17/40؛ 23 متبقية. A05-M19–M24 مشروطة، لا عقد مورد جديد مثبت ولا تشغيل. A05 PARTIAL.
+
+## A05-N22 — إعدادات الإشعارات والهوية الخارجية واللغة
+ID A05-N22 | 2026-12-02 UTC | PARTIAL / STATIC_ONLY_TARGETED_SCAN | source b405dd9107583929ea280e091a945f0ced4ccba8 | parent 01c806b21fc94fecf46629b7072e4cb1262bf654 | observed 55e286591ac09b60129153c364212d4d5f1067aa. [العقود](../09-settings/notification-localization-config-contracts.md). 9 قراءات كاملة.
+| المسار | أسطر split newline | الوظيفة |
+|---|---:|---|
+| [config/SMSConfig.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/config/SMSConfig.php#L1-L29) | 30 | إعداد قنوات SMS وحقول اللوحة |
+| [config/mail.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/config/mail.php#L1-L144) | 145 | ناقل البريد وfailover |
+| [config/mailconfig.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/config/mailconfig.php#L1-L34) | 35 | مخطط إعداد مزودي البريد |
+| [config/firebase.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/config/firebase.php#L1-L18) | 19 | push وإشعارات الواجهة |
+| [config/infobip.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/config/infobip.php#L1-L56) | 57 | إعداد SDK Infobip |
+| [config/google.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/config/google.php#L1-L7) | 8 | reCAPTCHA |
+| [config/socialite.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/config/socialite.php#L1-L5) | 6 | مفاتيح تفعيل OAuth |
+| [config/translateconfig.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/config/translateconfig.php#L1-L14) | 15 | موصل الترجمة Azure |
+| [config/languages.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/config/languages.php#L1-L436) | 437 | قائمة رموز اللغات والدول |
+app 305/305، config 26/40؛ 14 متبقية. A05-M25–M30 مشروطة، SMS01/02/D06/L01 قائمة. لا عقد مورد جديد مثبت ولا تشغيل. A05 PARTIAL.
