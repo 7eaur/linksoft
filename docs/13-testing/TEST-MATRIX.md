@@ -435,3 +435,7 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 ## A07-N02a — NOT_RUN
 - TEST:security-web-auth-contract — fixtures guest/active/disabled، registration flag، email/username/phone، captcha mock، lockout/remember/session regeneration، UserLogin وjob/event fake، عدم إعادة عرض أسرار، ar/en و3 viewport للقوالب، لا حساب أو رسالة حقيقية.
 - TEST:security-password-recovery-contract — fake mail وisolated DB، broker/user/admin منفصل، رمز صالح/منتهي/مستهلك/غير صحيح، تغيير كلمة المرور وإبطال الجلسة والسياسة، رسائل لا تكشف وجود الحساب، لا رمز أو بيانات حقيقية.
+## A07-N02b — NOT_RUN
+- TEST:security-api-auth-contract — fixtures registration enabled/disabled، strong password، token issue/expiry/revoke/abilities، recovery scoped/expired/consumed، status/error projection، no live account.
+- TEST:security-verification-factor-contract — fake clock وNotify/TOTP، channel isolation/expiry/cooldown، disabled/verified states، secret rotation وQR محلي دون اتصال، عدم تسريب بيانات الإعداد، WEB/API وar/en/viewport.
+- TEST:security-social-identity-contract — fake OAuth driver، provider enabled/disabled، account collision/identity uniqueness، status/2FA/registration policy، fake config persistence/rollback، no actual credentials.

@@ -4,16 +4,16 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A07-N02a",
+  "last_batch": "A07-N02b",
   "current_unit": "A07",
   "next_action": {
-    "id": "A07-N02b",
-    "description": "استكمل API AuthController وWEB/API VerificationController و2FA وsocial sign-in؛ توثيق التسجيل/الدخول/إصدار وإبطال tokens واستعادة API وOTP/2FA والحراس والحقول والأخطاء والواجهات. لا تعد N02a إلا لفجوة. مصالحة A05-M60/M21 وD06/S03/S05–07؛ ثم N03 حالة الحساب وKYC وملكية الموارد. لا اختبار حي.",
+    "id": "A07-N03",
+    "description": "ابدأ تحليل حالة الحساب والحراس وKYC وملكية الموارد: middleware aliases/route groups وKYC controllers/models/views، حالات التسجيل/التعليق والتحقق وطلبات KYC والملفات، التفويض ونطاق السجلات. وثق ضوابط حماية الحسابات والبيانات والرحلات والإعدادات والواجهات؛ لا تعد N02 إلا لفجوة محددة. ثم مصالحة ملكية الموارد في الطلبات والمحفظة والمزودين. تحليل فقط دون اختبار حي أو تعديل التطبيق.",
     "source_paths": [
-      "project/project/app/Http/Controllers/Api/AuthController.php",
-      "project/project/app/Http/Controllers/Api/VerificationController.php",
-      "project/project/app/Http/Controllers/User/VerificationController.php",
+      "project/project/app/Http/Middleware",
+      "project/project/app/Http/Controllers/User/KycVerificationController.php",
       "project/project/app/Http/Controllers",
+      "project/project/app/Models",
       "project/project/routes",
       "project/project/resources/views"
     ],
@@ -47,7 +47,7 @@
     },
     {
       "id": "A07-RUNTIME",
-      "reason": "N01/N02a STATIC_ONLY؛ الأدوار والصلاحيات وWEB/admin auth/recovery موثقة جزئيًا، API/OTP/2FA/social/KYC/ownership متبقية. لا route:list/DB/HTTP/browser/validator Python أو حساب حي."
+      "reason": "N01/N02a/N02b STATIC_ONLY؛ الأدوار والصلاحيات وWEB/admin/API auth/recovery وOTP/2FA/social موثقة جزئيًا؛ حراس الحالة/KYC/ownership متبقية. لا route:list/DB/HTTP/browser/validator Python أو حساب حي."
     }
   ],
   "remaining_units": [
