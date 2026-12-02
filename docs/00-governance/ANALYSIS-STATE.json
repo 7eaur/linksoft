@@ -4,36 +4,29 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A05-N29",
-  "current_unit": "A05",
+  "last_batch": "A05-N30",
+  "current_unit": "A06",
   "next_action": {
-    "id": "A05-N30",
-    "description": "اكتمل مقام المسح target: app 305/305، config 40/40، migrations 60/60. راجع SOURCE-DELTA بين b405dd9107583929ea280e091a945f0ced4ccba8 و55e286591ac09b60129153c364212d4d5f1067aa (12 ملفًا)، اقرأ patch/المصدر لكل ملف وحدد الأثر والمستهلكين ووسم freshness، لا تعِد N04/N05 إلا فجوة مثبتة. ركز على CSS/JS/layout/start.sh والأثر غير المباشر وmigration الهوية، تحقق من عدم تغير الرأس قبل أي نقل target. طابق سجلات FILE/VIEW/DB/SETTING/TEST ذات الصلة دون تكرار، ووثق المقام الجديد عند نقل الهدف فقط بعد المصالحة. ثم انتقل إلى A06 وفق PLAN مع إبقاء A05 PARTIAL والفجوات A06–A14. لا تعديل التطبيق/DB أو نشر.",
+    "id": "A06-N01",
+    "description": "ابدأ A06 الدفع والمحفظة: حصر عقود المال الأساسية (Deposit/Transaction/User/Order/Gateway/Currency وMakeOrder، PaymentController وWallet/AddFund/Checkout حسب الجرد)، توثيق وحدة المبلغ وعملة الأساس/الدفع والرسوم/الخصم/العمولة والرصيد وانتقالات الحالة والـledger، readers/writers وtransaction boundaries؛ ابدأ مسارات الإيداع والدفع من المحفظة ثم callbacks والتسويات والسحب في دفعات لاحقة. اربط A04/A05-F01/M40/M44/M46/M47/S01/S04/S05 دون تكرار. لا مدفوعات حية أو تعديل. target مجمد؛ observed overlay N30 موثق؛ A01 مصالحة المصدر الكاملة مؤجلة مع الفجوات الأخرى. A05 PARTIAL.",
     "source_paths": [
-      "project/project/app/Models/User.php",
-      "project/project/assets/global/css/mobile-product-cards.css",
-      "project/project/assets/identity/update-card-logo.webp",
-      "project/project/assets/themes/light/js/main.js",
-      "project/project/database/migrations/2026_12_02_020000_update_store_name_and_logo.php",
-      "project/project/resources/views/admin/user_management/list.blade.php",
-      "project/project/resources/views/themes/dark/layouts/app.blade.php",
-      "project/project/resources/views/themes/light/partials/style.blade.php",
-      "project/project/resources/views/themes/light/sections/light_exclusive_card.blade.php",
-      "project/project/resources/views/themes/light/sections/light_top_up.blade.php",
-      "project/project/tests/Unit/UserProfilePictureUtf8Test.php",
-      "railway/start.sh"
+      "project/project/app/Models",
+      "project/project/app/Http/Controllers",
+      "project/project/app/Traits/MakeOrder.php",
+      "project/project/app/Services",
+      "project/project/routes",
+      "project/SQL/install.sql"
     ],
     "read_first": [
-      "docs/14-audit/SOURCE-DELTA.md",
       "docs/03-database/TABLES.md",
-      "docs/03-database/migration-inventory-a05.md",
-      "docs/00-governance/COMPREHENSIVE-AUDIT.md",
-      "docs/00-governance/REGISTRY.md",
-      "docs/09-settings/SETTINGS-REGISTRY.md",
+      "docs/04-modules/models/marketplace-support-transactions.md",
+      "docs/04-modules/models/content-finance-settings-notifications.md",
+      "docs/10-integrations/topup-provider-source-scan.md",
+      "docs/10-integrations/topup-provider-readiness.md",
       "docs/KNOWN-ISSUES.md",
       "docs/13-testing/TEST-MATRIX.md",
-      "docs/10-integrations/topup-provider-readiness.md",
-      "docs/10-integrations/topup-provider-source-scan.md"
+      "docs/00-governance/COMPREHENSIVE-AUDIT.md",
+      "docs/14-audit/SOURCE-DELTA.md"
     ]
   },
   "blocked": [
@@ -51,7 +44,7 @@
     },
     {
       "id": "A05-RUNTIME",
-      "reason": "A05-N01..N29 STATIC_ONLY؛ app 305/305، config 40/40، migrations 60/60 على target؛ فرق الرأس 12 ملفًا ومستهلكون/mخطط حي/جرد dump وseeders جزئيون؛ لا checkout/validator Python أو DB/HTTP/queue/browser/SMTP أو مزود حي/عميل API؛ A05 PARTIAL."
+      "reason": "A05-N01..N30 STATIC_ONLY؛ app 305/305، config 40/40، migrations 60/60 target؛ 12 ملفًا observed overlay موثقة، لا نقل target قبل مصالحة A01 الكاملة؛ المستهلكون والمخطط الحي وجرد dump/seeders جزئيون. لا checkout/validator Python أو DB/HTTP/queue/browser/SMTP أو مزود حي/عميل API؛ A05 PARTIAL؛ تابع A06."
     }
   ],
   "remaining_units": [

@@ -366,3 +366,12 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 | language uniqueness/default/transaction/locale | A05-M42/A09 | NOT TESTED |
 | ticket/message/attachment FK/index/ownership/deletion | A05-M43/A11/A12 | NOT TESTED |
 | queue failed payload/retention/redaction وواجهات الهوية والدعم | A13/A08/A09 | NOT TESTED/VISUAL_NOT_TESTED |
+
+## A05-N30 — حالات قبول الفرق المرصود (غير منفذة)
+| ID | الحالة | النتيجة |
+|---|---|---|
+| TEST:observed-mobile-product-cards | 360/768/1440 × ar/en × light/dark، rail وfocus/overflow/cascade، 0/1/2/4/5+ عناصر وdots/swipe والأسعار | VISUAL_NOT_TESTED |
+| TEST:observed-user-table-utf8 | unit test موجود؛ endpoint list ببيانات اصطناعية UTF-8، pagination/filter/permission وJSON error/spinner/alert ar/en | NOT_TESTED |
+| TEST:observed-identity-startup | volume وbackup و4 migrations، فقدان مجلد identity بعد تسجيل migration، فشل file/DB، restore DB+asset/cache | NOT_TESTED |
+
+[الدليل](../14-audit/SOURCE-DELTA.md). TEST:catalog-campaign يبقى PENDING ويضاف له دليل carousel؛ لا عد مزدوج أو إثبات نجاح.

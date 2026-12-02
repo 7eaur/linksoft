@@ -45,3 +45,6 @@ T3-SET-AUTH-GOOGLE: google_recaptcha + google_recaptcha_admin_login + GOOGLE_REC
 
 ## A05-N24 — إعدادات السحب والتثبيت والعرض (SOURCE_ONLY)
 [العقود](payout-demo-install-config-contracts.md): banks.* (16 نوعًا)، withdrawaldays.* (7 أيام، writer PayoutMethodController)، demo.IS_DEMO، requirements.*، test قائمة عبارات لا اختبار آلي مثبت. لا قيمة حية، لا بيانات اعتماد أو تحويل أو تثبيت. A06/A07/A09/A12/A13 للقبول.
+
+## A05-N30 — هوية المتجر في الرأس المرصود
+[دليل الفرق](../14-audit/SOURCE-DELTA.md)؛ observed 55e286591ac09b60129153c364212d4d5f1067aa. migration الهوية يكتب site_title/logo/logo_driver/admin_logo/admin_logo_driver/admin_dark_mode_logo/admin_dark_mode_logo_driver على أول basic_controls ويستخدم local disk، ثم ConfigureSetting cache invalidation. nav للثيمين يقرأ logo/driver، light alt من site_title؛ لا إثبات كل مستهلكي الإدارة وSEO أو القيم الحية. D01/D03، A09/A12/A13؛ down لا يستعيد القيم. لا تغيير تعريف DDL.
