@@ -4,30 +4,26 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A06-N01",
+  "last_batch": "A06-N02a",
   "current_unit": "A06",
   "next_action": {
-    "id": "A06-N02",
-    "description": "استكمل عقود writers/readers للرصيد والledger: اقرأ updateBalance consumers من الجرد، Admin/UsersController تعديل الرصيد وAdmin/TransactionLogController وUser/HomeController وAPI dashboard/history؛ ثم User/Api/Admin Payout ومسار SellPostPaymentRelease وTopUp/card refund؛ وثق جدول انتقالات مالية ومقامات فعلية، لا تكرر A06-N01/A04/A05؛ callbacks adapter-by-adapter في دفعة لاحقة. اربط F01–F03 وA02-P01/P02/S01/A05-W03/A04-O07/M40/M47. لا مدفوعات حية أو تعديل. A06 PARTIAL.",
+    "id": "A06-N02b",
+    "description": "تابع A06-N02 من عقود User/PayoutController وApi/PayoutController وAdmin/PayoutLogController وBasicService payout؛ تحقق حالات السحب والـvalidation/quotes/fees/amount vs net، ترتيب makeTransaction، updateBalance consumers من الجرد (ستة مواضع debit وfailure سبق إثباتها)، ثم Card/TopUp refund والمستهلكين المتبقين. لا تكرر تعديل الرصيد الإداري أو قراء ledger أو SellPostPaymentRelease الموثقة N02a؛ adapters callback-by-adapter لاحقًا. اربط F01–F07/A05-W03/A02-P01/P02/S01/M40/M47. A06 PARTIAL.",
     "source_paths": [
-      "project/project/app/Helpers/helpers.php",
-      "project/project/app/Http/Controllers/Admin/UsersController.php",
-      "project/project/app/Http/Controllers/Admin/TransactionLogController.php",
-      "project/project/app/Http/Controllers/User",
-      "project/project/app/Http/Controllers/Api",
-      "project/project/app/Models/Payout.php",
-      "project/project/app/Console/Commands/SellPostPaymentRelease.php",
-      "project/project/app/Services/BasicService.php"
+      "project/project/app/Http/Controllers/User/PayoutController.php",
+      "project/project/app/Http/Controllers/Api/PayoutController.php",
+      "project/project/app/Http/Controllers/Admin/PayoutLogController.php",
+      "project/project/app/Services/BasicService.php",
+      "project/project/app/Http/Controllers/Admin/Module",
+      "project/project/app/Helpers/helpers.php"
     ],
     "read_first": [
       "docs/07-scenarios/business/wallet-funding-ledger.md",
       "docs/07-scenarios/business/order-payment-confirmation.md",
       "docs/03-database/TABLES.md",
-      "docs/04-modules/models/order-page-notification-payout-role.md",
-      "docs/04-modules/models/marketplace-support-transactions.md",
       "docs/KNOWN-ISSUES.md",
       "docs/13-testing/TEST-MATRIX.md",
-      "docs/10-integrations/topup-provider-source-scan.md"
+      "docs/04-modules/models/order-page-notification-payout-role.md"
     ]
   },
   "blocked": [
@@ -49,7 +45,7 @@
     },
     {
       "id": "A06-RUNTIME",
-      "reason": "A06-N01 STATIC_ONLY؛ عقد funding/wallet/ledger جزئي، writers/readers والسحب والتسوية وadapters/DDL/اختبارات PHP/DB/HTTP/browser غير مكتملة. لا اتصال بالإنتاج أو مدفوعات. A06 PARTIAL."
+      "reason": "A06-N01/N02a STATIC_ONLY؛ التمويل وتعديل الرصيد الإداري وقراء ledger والتسوية المؤجلة موثقة جزئيًا؛ payout/refund/callers/adapters/DDL والاختبارات الوظيفية والبصرية غير مكتملة. لا إنتاج. A06 PARTIAL."
     }
   ],
   "remaining_units": [
