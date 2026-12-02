@@ -4,19 +4,17 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A06-N02d",
+  "last_batch": "A06-N02e",
   "current_unit": "A06",
   "next_action": {
-    "id": "A06-N02e",
-    "description": "تابع مسح المستهلكين الماليين من جرد A05: 42/305 ملفات app مميزة من N02c/d؛ N02d أنجز Jobs 6/6 وConsole/Commands 5/5 و21 controller files. اقرأ جدول المسارات في wallet-funding-ledger.md لتجنب التكرار. ابدأ بقية Admin/Module وApi/User controllers ثم traits/services/models؛ وسع البحث إلى DB::table والـSQL/relationships وincrement/decrement/update/delete للأسماء المالية؛ راجع no-hit السابق عند تغير القاعدة فقط. أثبت route لـ Api/TopUpController::topUpOrder أو صرح UNKNOWN. ثم N03 adapters. A06 PARTIAL.",
+    "id": "A06-N02f",
+    "description": "تابع المسح الموجه المالي 90/305 app؛ مكتمل قراءة Admin/Module 13/13، Api 14/14، User 11/11، Traits 16/16، Jobs 6/6، Commands 5/5. اقرأ جدول N02c/d/e. ابدأ بقية Admin controllers وroot/auth controllers ثم Models المتبقية وServices خارج adapters؛ وسع raw DB/alias/multiline/relationship search حسب الحاجة، وثق كل مسار ومقام no-hit. A05-P03 لا تسجيل مباشر مثبت، route:list UNKNOWN. ثم N03 adapters/callbacks. A06 PARTIAL.",
     "source_paths": [
-      "project/project/app/Http/Controllers/Admin/Module",
-      "project/project/app/Http/Controllers/Api",
-      "project/project/app/Http/Controllers/User",
-      "project/project/app/Traits",
-      "project/project/app/Services",
+      "project/project/app/Http/Controllers/Admin",
+      "project/project/app/Http/Controllers/Auth",
+      "project/project/app/Http/Controllers",
       "project/project/app/Models",
-      "project/project/routes"
+      "project/project/app/Services"
     ],
     "read_first": [
       "docs/07-scenarios/business/wallet-funding-ledger.md",
@@ -44,7 +42,7 @@
     },
     {
       "id": "A06-RUNTIME",
-      "reason": "A06-N01/N02a–d STATIC_ONLY؛ 42/305 app مسح مستهلكين موجه، لا اكتمال global writers/readers أو adapter callbacks/DDL/UI/runtime. لا إنتاج. A06 PARTIAL."
+      "reason": "A06-N01/N02a–e STATIC_ONLY؛ 90/305 app مسح مستهلكين موجه، 11 قالبًا جزئية؛ global/adapter callbacks/DDL/route:list/UI/runtime غير مكتمل. لا إنتاج. A06 PARTIAL."
     }
   ],
   "remaining_units": [

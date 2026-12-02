@@ -398,3 +398,5 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 ## A06-N02d — NOT_RUN
 - TEST:finance-dashboard-metric-contract — معاملات اصطناعية signed/externally paid/wallet/refund، سنة سابقة والشهر الحالي والسابق وحد اليوم/timezone، zero/empty، مطابقة total/daily/count مع تعريف المقاييس.
 - TEST:finance-market-hold-transition — pending/held/released، إعادة الطلب وتزامن worker، حراس وصلاحية ومطابقة ledger/رصيد، filterStatus ومقامات التقرير. لا تنفيذ.
+## A06-N02e — NOT_RUN
+- TEST:finance-ledger-relation-cardinality — synthetic Payout debit/refund وDeposit وUser متعدد الحركات؛ مقارنة morphOne/hasOne/accessor/eager load/relationship pagination/collection، مرجع وsign وamount، توثيق العقد الصحيح للتقارير. لا تشغيل.
