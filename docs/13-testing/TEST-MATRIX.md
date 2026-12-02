@@ -238,3 +238,16 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 | Content single/multiple/media/locale create/edit/delete والعرض | A08/A09 | NOT TESTED/VISUAL_NOT_TESTED |
 | Card/Category/Service/Code scopes/events/soft delete/discount/campaign/stock | A02/A03/A10 | NOT TESTED؛ اختبارات الوحدات السابقة لا تكرر |
 [عقود النماذج](../04-modules/models/core-admin-content-catalog.md). لا تشغيل.
+
+## A05-N15 — قبول مقترح لعقود النماذج
+| الحالة | النطاق | النتيجة |
+|---|---|---|
+| ContentDetails locale/fallback وعلاقة الرأس وCRUD single/multiple | A09/A12 | NOT TESTED |
+| Coupon أهلية كل parent وخصم ثابت/نسبي/استبدال وحدود الوقت؛ Currency دقة وسعر غير صالح | A06/A10 | NOT TESTED |
+| Deposit مرجع متزامن وprune وحالة/علاقة غائبة؛ Gateway shape وتصنيف وحدود مالية | A06/A12/A13 | NOT TESTED |
+| FileStorage تبديل وrollback وقراءة قديمة واستمرار config | A09/A13 | NOT TESTED |
+| الإشعار/device token وملكية الأدوار وعزلها وJSON والتاريخ | A07/A11/A12 | NOT TESTED |
+| Kyc نموذج نشط/معدل وحماية المستندات؛ Language default/status/locale/RTL | A07/A09 | NOT TESTED |
+| صيانة سجل غائب وفشل حفظ وتفعيل/تعطيل، menu cache بعد تبديل الثيم | A05-M01/A03-W04/A13 | NOT TESTED |
+| العرض ar/en/RTL والثيمان والهاتف/اللوحي/سطح المكتب | A08/A09 | VISUAL_NOT_TESTED |
+[العقود](../04-modules/models/content-finance-settings-notifications.md). لا تشغيل.

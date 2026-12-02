@@ -485,3 +485,21 @@ ID A05-N14 | 2026-12-02 UTC | PARTIAL / STATIC_ONLY_TARGETED_SCAN | source b405d
 | [app/Models/Content.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/Content.php#L1-L21) | 22 | رأس قسم محتوى single/multiple؛ media object؛ contentDetails؛ A09 |
 
 لا عقد توريد خارجي في هذه الدفعة؛ ActivityLog/Admin/BasicControl/Blog/Content/Campaign والكتالوج كيانات محلية، لا تجعل تشابه اسم model/feature إثبات إتاحة. Blog::category يستنتج category_id من اسم العلاقة، متسق مبدئيًا مع متحكم الإدارة والعلاقة العكسية؛ تحقق DDL وEloquent معزول. لا مشكلة جديدة مؤكدة في هذه الدفعة. المستهلكون غير المحصورين وschema/UI/RTL لاحقًا. cumulative 243/305 app (62 متبقية)، Models 16/54 (38 متبقية)، Services 65/65، Http 128/128، config 7/40، migrations 5 بالهدف. لا PHP/DB/HTTP/queue/browser. A05 PARTIAL.
+
+## A05-N15 — Models دفعة ثانية (12 ملفًا)
+ID A05-N15 | 2026-12-02 UTC | PARTIAL / STATIC_ONLY_TARGETED_SCAN | source b405dd9107583929ea280e091a945f0ced4ccba8 | parent 068ad597e109b06a6646a2424f9f44bd19a63f42 | observed 55e286591ac09b60129153c364212d4d5f1067aa ثابت. قرئت النماذج كاملة؛ المستهلكون المعاد قراءتهم سياق لا احتساب مزدوج. [العقود الوظيفية](../04-modules/models/content-finance-settings-notifications.md).
+| المسار | أسطر split newline | الوظيفة |
+|---|---:|---|
+| [app/Models/ContentDetails.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/ContentDetails.php#L1-L24) | 25 | تفاصيل المحتوى لكل لغة؛ cast object وعلاقة Content وglobal scope |
+| [app/Models/Coupon.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/Coupon.php#L1-L61) | 62 | أهلية القسيمة والخصم وحالة الوقت؛ Order |
+| [app/Models/Currency.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/Currency.php#L1-L13) | 14 | سجل عملة وسعر صرف؛ guarded id |
+| [app/Models/Deposit.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/Deposit.php#L1-L109) | 110 | محاولة الدفع/الإيداع؛ العلاقات والرقم والكاش والتنظيف |
+| [app/Models/FileStorage.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/FileStorage.php#L1-L15) | 16 | إعداد وسيط التخزين وparameters array |
+| [app/Models/FireBaseToken.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/FireBaseToken.php#L1-L18) | 19 | رمز جهاز polymorphic للإشعارات |
+| [app/Models/Gateway.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/Gateway.php#L1-L64) | 65 | إعداد بوابة دفع وscopes وتصنيف وعملات |
+| [app/Models/InAppNotification.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/InAppNotification.php#L1-L28) | 29 | إشعار داخل التطبيق ومالك polymorphic وتاريخ عرض |
+| [app/Models/Kyc.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/Kyc.php#L1-L21) | 22 | قالب تحقق هوية ديناميكي وعلاقته بطلبات المستخدم |
+| [app/Models/Language.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/Language.php#L1-L60) | 61 | سجل لغة وتفضيل وRTL وعلاقات تفاصيل وقوالب |
+| [app/Models/MaintenanceMode.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/MaintenanceMode.php#L1-L13) | 14 | محتوى صفحة الصيانة منفصل عن مفتاح التفعيل |
+| [app/Models/ManageMenu.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/ManageMenu.php#L1-L23) | 24 | القوائم المرتبة لكل ثيم وإبطال cache عند الحفظ |
+لا عقد توريد جديد مثبت؛ Gateway/Deposit ماليات، Coupon/Currency محليان، بقية النماذج محتوى/إدارة/إشعارات. A05-M01 فجوة تهيئة/حفظ الصيانة؛ A03-W04/S06/A05-F01/A04-O05 تحديث سياق فقط، لا تكرار. A07/A11 ملكية وعزل الإشعارات وA08/A09/A12/A13 للمستهلكين والبيانات والاختبار. cumulative 255/305 app (50 متبقية)، Models 28/54 (26 متبقية)، Http 128/128، Services 65/65، config 7/40، migrations 5 بالهدف. لا PHP/DB/HTTP/queue/browser. A05 PARTIAL.
