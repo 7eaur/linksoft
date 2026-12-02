@@ -400,3 +400,5 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:finance-market-hold-transition — pending/held/released، إعادة الطلب وتزامن worker، حراس وصلاحية ومطابقة ledger/رصيد، filterStatus ومقامات التقرير. لا تنفيذ.
 ## A06-N02e — NOT_RUN
 - TEST:finance-ledger-relation-cardinality — synthetic Payout debit/refund وDeposit وUser متعدد الحركات؛ مقارنة morphOne/hasOne/accessor/eager load/relationship pagination/collection، مرجع وsign وamount، توثيق العقد الصحيح للتقارير. لا تشغيل.
+## A06-N02f — NOT_RUN
+- TEST:finance-base-currency-settings-contract — fake database with existing balance/ledger/quotes/pending payout/market lock؛ تغيير symbol فقط أو base currency وفق policy، رفض precision والمدد غير الصالحة، وحدات minutes/days، اتساق العرض والتاريخ والتدقيق/cache، اختبار معزول لا تشغيل إنتاج.

@@ -4,17 +4,18 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A06-N02e",
+  "last_batch": "A06-N02f",
   "current_unit": "A06",
   "next_action": {
-    "id": "A06-N02f",
-    "description": "تابع المسح الموجه المالي 90/305 app؛ مكتمل قراءة Admin/Module 13/13، Api 14/14، User 11/11، Traits 16/16، Jobs 6/6، Commands 5/5. اقرأ جدول N02c/d/e. ابدأ بقية Admin controllers وroot/auth controllers ثم Models المتبقية وServices خارج adapters؛ وسع raw DB/alias/multiline/relationship search حسب الحاجة، وثق كل مسار ومقام no-hit. A05-P03 لا تسجيل مباشر مثبت، route:list UNKNOWN. ثم N03 adapters/callbacks. A06 PARTIAL.",
+    "id": "A06-N02g",
+    "description": "تابع مسح A06 المالي 140/305 app؛ جميع Http/Controllers مقروءة، Jobs/Commands/Traits كاملة في المقام الموجه، Models 15/54. ابدأ Models المتبقية (39)، Services خارج Gateway/Payout، Providers/Middleware/Requests وبقية app؛ اقرأ جدول N02c–f لتجنب التكرار. وثق matches/no-hit بقاعدة مالية موسعة (raw SQL/aliases/relationship writes حيث يلزم). ثم N03 adapters/callbacks. لا route:list أو runtime/DDL حي؛ A06 PARTIAL.",
     "source_paths": [
-      "project/project/app/Http/Controllers/Admin",
-      "project/project/app/Http/Controllers/Auth",
-      "project/project/app/Http/Controllers",
       "project/project/app/Models",
-      "project/project/app/Services"
+      "project/project/app/Services",
+      "project/project/app/Providers",
+      "project/project/app/Http/Middleware",
+      "project/project/app/Http/Requests",
+      "project/project/app"
     ],
     "read_first": [
       "docs/07-scenarios/business/wallet-funding-ledger.md",
@@ -42,7 +43,7 @@
     },
     {
       "id": "A06-RUNTIME",
-      "reason": "A06-N01/N02a–e STATIC_ONLY؛ 90/305 app مسح مستهلكين موجه، 11 قالبًا جزئية؛ global/adapter callbacks/DDL/route:list/UI/runtime غير مكتمل. لا إنتاج. A06 PARTIAL."
+      "reason": "A06-N01/N02a–f STATIC_ONLY؛ 140/305 app مسح مالي موجه، جميع controllers مقروءة، 11 قالبًا جزئية؛ لا اكتمال global/adapter callbacks/DDL/route:list/UI/runtime. لا إنتاج. A06 PARTIAL."
     }
   ],
   "remaining_units": [
