@@ -4,11 +4,11 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A05-N25",
+  "last_batch": "A05-N26",
   "current_unit": "A05",
   "next_action": {
-    "id": "A05-N26",
-    "description": "App 305/305، config 40/40، migrations 17/60 (43 متبقية). اقرأ أول 12 غير مدرجة بالترتيب: 2023_06_20_212143_create_fire_base_tokens_table.php, 2023_06_21_124322_create_in_app_notifications_table.php, 2023_06_22_084256_create_gateways_table.php, 2023_07_18_084411_create_pages_table.php, 2023_07_22_130913_create_manage_menus_table.php, 2023_08_20_140757_create_contents_table.php, 2023_08_20_140808_create_content_details_table.php, 2023_09_07_151706_create_user_logins_table.php, 2023_09_09_105217_create_transactions_table.php, 2023_09_19_131540_create_deposits_table.php, 2023_10_02_162152_create_page_details_table.php, 2023_10_04_102054_create_maintenance_modes_table.php. طابق DDL CREATE/ALTER فقط دون INSERT مع up/down والحقول/القيود/المستهلكين؛ استكمل TABLES وFILE/DB/COLUMN دون IDs مكررة. COMPREHENSIVE-AUDIT §6/8. A05-M40–43 A06/A07/A09/A11/A12/A13؛ M19/M21/M23/M24 قائمة. ثم الباقي وSOURCE-DELTA الرأس 55e2865 (12 ملفًا فرق)، قارن الرأس قبل نقل target. A05 PARTIAL؛ لا تعديل أو نشر.",
+    "id": "A05-N27",
+    "description": "App 305/305، config 40/40، migrations 29/60 (31 متبقية). اقرأ أول 12 غير ممسوحة بالترتيب: 2023_10_05_124445_create_notify_templates_table.php, 2023_10_19_140559_create_manual_sms_configs_table.php, 2023_10_19_161530_create_jobs_table.php, 2023_12_10_085818_create_blog_categories_table.php, 2023_12_10_094858_create_blogs_table.php, 2023_12_10_094925_create_blog_details_table.php, 2024_04_30_091056_create_notification_settings_table.php, 2024_06_26_153713_create_categories_table.php, 2024_07_06_192044_create_cards_table.php, 2024_07_07_114057_create_card_services_table.php, 2024_07_07_133317_create_codes_table.php, 2024_08_22_182852_create_reviews_table.php. طابق CREATE/ALTER فقط دون INSERT مع up/down والحقول/القيود/المستهلكين؛ استكمل TABLES وFILE/DB/COLUMN دون تكرار. COMPREHENSIVE-AUDIT §6/8. تابع M44–49 والسابقة في A06/A07/A08/A09/A11/A12/A13. ثم الباقي وSOURCE-DELTA الرأس 55e2865 (12 ملفًا فرق)، قارن الرأس قبل نقل target. A05 PARTIAL؛ لا تعديل أو نشر.",
     "source_paths": [
       "project/project/app/Http",
       "project/project/app/Services",
@@ -57,7 +57,7 @@
     },
     {
       "id": "A05-RUNTIME",
-      "reason": "A05-N01..N25 STATIC_ONLY؛ app 305/305، config 40/40، migrations 17/60 (43 متبقية)، 12 جدولًا إضافيًا و205 حقلًا من DDL المحدد؛ أثر فرق الرأس متبقٍ. عقود ومستهلكون جزئيون؛ لا checkout/validator Python أو DB/HTTP/queue/browser/SMTP أو مزود حي/عميل API؛ A05 PARTIAL."
+      "reason": "A05-N01..N26 STATIC_ONLY؛ app 305/305، config 40/40، migrations 29/60 (31 متبقية)؛ N26 12 جدولًا و131 عمودًا من dump؛ أثر فرق الرأس والمستهلكون جزئيون؛ لا checkout/validator Python أو DB/HTTP/queue/browser/SMTP أو مزود حي/عميل API؛ A05 PARTIAL."
     }
   ],
   "remaining_units": [

@@ -512,3 +512,225 @@ source_sha b405dd9107583929ea280e091a945f0ced4ccba8؛ 6 جداول و102 أعم�
 - languages: create وdump متوافقان، short_name nullable بلا unique صريح وdefault_status بلا قيد يضمن صفًا واحدًا. [app/Models/Language.php L12-L57](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/Language.php#L12-L57) preferredId وhasMany templates/page/content؛ [app/Http/Controllers/Admin/LanguageController.php L34-L129](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Controllers/Admin/LanguageController.php#L34-L129) transactions وlocks على اللغات وحماية core. A05-M42: تحقق من invariants اللغة الفريدة/افتراضية واحدة/تزامن الكتّاب، ولا ادعاء غياب الحماية التطبيقية أو خلل حي. راجع migrations locale/overrides وN20/N22.
 - support_tickets/messages/attachments: create/dump مطابقان؛ tickets user_id indexed unsigned bigint، messages ticket/admin indexed unsigned bigint، attachment support_ticket_message_id signed int بلا index معلن مقابل parent bigint unsigned. علاقات [app/Models/SupportTicket.php L31-L43](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/SupportTicket.php#L31-L43) belongsTo User وhasMany/lastReply، [app/Models/SupportTicketMessage.php L14-L24](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/SupportTicketMessage.php#L14-L24) belongsTo ticket/admin وhasMany attachments، [app/Models/SupportTicketAttachment.php L15-L20](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/SupportTicketAttachment.php#L15-L20) belongsTo message؛ لا FK فعلي في DDL المستخرج. A05-M43: تحقق نوع مرجع المرفق وفهرسته وعزل الملكية وسياسة حذف الرد/التذكرة/الملفات، لا إثبات orphan حي. A05-M09/M10 وA05-M23 قائمة. [العقود السابقة](../04-modules/models/marketplace-support-transactions.md)؛ A07/A11/A12.
 - المقام A05 migrations 17/60؛ 43 متبقية، app 305/305، config 40/40. قراءة dump مقتصرة في المخرجات على DDL المحدد؛ لا قبول بقية DDL أو كل المستهلكين. لا تشغيل PHP/DB أو migrations/rollback أو validator Python كامل أو browser. A05 PARTIAL.
+
+
+## A05-N26 — الإشعارات والدفع والمحتوى وسجل الدخول
+2026-12-02 UTC | PARTIAL / STATIC_ONLY؛ target b405dd9107583929ea280e091a945f0ced4ccba8، observed 55e286591ac09b60129153c364212d4d5f1067aa ثابت. CREATE/ALTER فقط دون نقل INSERT أو بيانات. كل up في الدفعة ينشئ الجدول وdown يستخدم dropIfExists (لم ينفذ). لا FK معلن في ALTER blocks المستخرجة؛ علاقات النماذج ليست قيود DB. لا مخطط حي أو حصر كامل لمستهلكي الوظائف/اللغة/الثيمين/الواجهة؛ VISUAL_NOT_TESTED.
+
+### fire_base_tokens
+[Migration up/down](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/database/migrations/2023_06_20_212143_create_fire_base_tokens_table.php) · [DDL L679–686](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L679-L686) · [FireBaseToken](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/FireBaseToken.php). رموز push؛ fillable للحقول الثلاثة وtokenable morphTo. الرمز حساس؛ المرجع polymorphic int signed بلا index مركب معلن؛ تدوير الرمز والملكية والحذف A07/A11/A12 (M49).
+قيود: [L1909–1910](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1909-L1910) ADD PRIMARY KEY (`id`)؛ [L2294–2295](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L2294-L2295) MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT.
+
+| الحقل | النوع/null/default من dump | الدلالة | المصدر |
+|---|---|---|---|
+| id | bigint(20) UNSIGNED NOT NULL | معرف داخلي | [L680](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L680-L680) |
+| tokenable_id | int(11) DEFAULT NULL | معرف صاحب الرمز | [L681](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L681-L681) |
+| tokenable_type | varchar(255) DEFAULT NULL | نوع صاحب الرمز | [L682](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L682-L682) |
+| token | text DEFAULT NULL | رمز push حساس | [L683](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L683-L683) |
+| created_at | timestamp NULL DEFAULT NULL | وقت الإنشاء | [L684](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L684-L684) |
+| updated_at | timestamp NULL DEFAULT NULL | وقت التحديث | [L685](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L685-L685) |
+
+### in_app_notifications
+[Migration up/down](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/database/migrations/2023_06_21_124322_create_in_app_notifications_table.php) · [DDL L771–778](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L771-L778) · [InAppNotification](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/InAppNotification.php). إشعارات داخل التطبيق؛ description cast object وformatted_date من created_at وmorphTo. created_at nullable رغم accessor؛ المرجع polymorphic int signed بلا index مركب. شكل JSON واللغة وملكية الإشعار A08/A11/A12 (M49).
+قيود: [L1922–1923](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1922-L1923) ADD PRIMARY KEY (`id`)؛ [L2306–2307](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L2306-L2307) MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT.
+
+| الحقل | النوع/null/default من dump | الدلالة | المصدر |
+|---|---|---|---|
+| id | bigint(20) UNSIGNED NOT NULL | معرف داخلي | [L772](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L772-L772) |
+| in_app_notificationable_id | int(11) DEFAULT NULL | معرف المستهدف | [L773](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L773-L773) |
+| in_app_notificationable_type | varchar(255) DEFAULT NULL | نوع المستهدف | [L774](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L774-L774) |
+| description | text NOT NULL | الوصف أو المحتوى؛ cast حسب النموذج | [L775](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L775-L775) |
+| created_at | timestamp NULL DEFAULT NULL | وقت الإنشاء | [L776](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L776-L776) |
+| updated_at | timestamp NULL DEFAULT NULL | وقت التحديث | [L777](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L777-L777) |
+
+### gateways
+[Migration up/down](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/database/migrations/2023_06_22_084256_create_gateways_table.php) · [DDL L694–715](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L694-L715) · [Gateway](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/Gateway.php). بوابات الدفع؛ casts object للمعلمات والعملات؛ scopeAutomatic/scopeManual يفصلان id عند 1000 لا is_manual؛ countGatewayCurrency يقرأ currencies. create يحوي is_subscription/subscription_on غير موجودين في dump؛ sort_by/is_manual nullable في dump خلاف create؛ unique(code) في dump غير معلن في create. إدارة/checkout/IPN A06/A07/A09/A12 (M44).
+قيود: [L1915–1917](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1915-L1917) ADD PRIMARY KEY (`id`),؛ ADD UNIQUE KEY `gateways_code_unique` (`code`)؛ [L2300–2301](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L2300-L2301) MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT.
+
+| الحقل | النوع/null/default من dump | الدلالة | المصدر |
+|---|---|---|---|
+| id | bigint(20) UNSIGNED NOT NULL | معرف داخلي | [L695](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L695-L695) |
+| code | varchar(191) NOT NULL | رمز البوابة | [L696](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L696-L696) |
+| name | varchar(191) NOT NULL | الاسم | [L697](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L697-L697) |
+| sort_by | int(11) DEFAULT 1 | ترتيب العرض | [L698](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L698-L698) |
+| image | varchar(191) DEFAULT NULL | مرجع الصورة | [L699](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L699-L699) |
+| driver | varchar(20) DEFAULT NULL | مشغل التخزين | [L700](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L700-L700) |
+| status | tinyint(1) NOT NULL DEFAULT 1 COMMENT '0: inactive, 1: active' | الحالة وفق تعليق DDL | [L701](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L701-L701) |
+| parameters | text DEFAULT NULL | معلمات حساسة محتملة | [L702](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L702-L702) |
+| currencies | text DEFAULT NULL | تهيئة العملات | [L703](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L703-L703) |
+| extra_parameters | text DEFAULT NULL | معلمات إضافية حساسة محتملة | [L704](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L704-L704) |
+| supported_currency | varchar(255) DEFAULT NULL | العملات المدعومة | [L705](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L705-L705) |
+| receivable_currencies | text DEFAULT NULL | عملات الاستلام | [L706](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L706-L706) |
+| description | text DEFAULT NULL | الوصف أو المحتوى؛ cast حسب النموذج | [L707](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L707-L707) |
+| currency_type | tinyint(1) NOT NULL DEFAULT 1 | نوع العملة؛ القيم تحتاج تدقيق | [L708](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L708-L708) |
+| is_sandbox | tinyint(1) NOT NULL DEFAULT 0 | علامة sandbox | [L709](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L709-L709) |
+| environment | enum('test','live') NOT NULL DEFAULT 'live' | بيئة test/live | [L710](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L710-L710) |
+| is_manual | tinyint(1) DEFAULT 1 | علامة يدوي | [L711](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L711-L711) |
+| note | text DEFAULT NULL | ملاحظة | [L712](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L712-L712) |
+| created_at | timestamp NULL DEFAULT NULL | وقت الإنشاء | [L713](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L713-L713) |
+| updated_at | timestamp NULL DEFAULT NULL | وقت التحديث | [L714](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L714-L714) |
+
+### pages
+[Migration up/down](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/database/migrations/2023_07_18_084411_create_pages_table.php) · [DDL L1125–1147](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1125-L1147) · [Page](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/Page.php). الصفحة وSEO والقالب والرابط؛ details hasOne بلا تصفية لغة في العلاقة نفسها، getLanguageEditClass يفحص page_id/language_id، getMetaRobots يقرأ meta_robots. create meta_keywords string مقابل text في dump؛ og_description/meta_robots في dump لا في create. version4.1 يضيف SEO إلى cards/top_ups/sell_posts لا pages في المقاطع المقروءة. A08/A09/A12 (M45).
+قيود: [L2000–2001](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L2000-L2001) ADD PRIMARY KEY (`id`)؛ [L2378–2379](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L2378-L2379) MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT.
+
+| الحقل | النوع/null/default من dump | الدلالة | المصدر |
+|---|---|---|---|
+| id | bigint(20) UNSIGNED NOT NULL | معرف داخلي | [L1126](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1126-L1126) |
+| name | varchar(255) DEFAULT NULL | الاسم | [L1127](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1127-L1127) |
+| slug | varchar(255) DEFAULT NULL | مسار الصفحة | [L1128](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1128-L1128) |
+| template_name | varchar(191) DEFAULT NULL | اسم القالب | [L1129](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1129-L1129) |
+| custom_link | varchar(255) DEFAULT NULL | رابط مخصص | [L1130](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1130-L1130) |
+| page_title | varchar(255) DEFAULT NULL | عنوان الصفحة | [L1131](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1131-L1131) |
+| meta_title | varchar(255) DEFAULT NULL | عنوان SEO | [L1132](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1132-L1132) |
+| meta_keywords | text DEFAULT NULL | كلمات SEO | [L1133](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1133-L1133) |
+| meta_description | text DEFAULT NULL | وصف SEO | [L1134](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1134-L1134) |
+| og_description | text DEFAULT NULL | وصف المشاركة | [L1135](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1135-L1135) |
+| meta_robots | text DEFAULT NULL | تعليمات الفهرسة | [L1136](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1136-L1136) |
+| meta_image | varchar(255) DEFAULT NULL | صورة metadata | [L1137](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1137-L1137) |
+| meta_image_driver | varchar(50) DEFAULT NULL | مشغل تخزينها | [L1138](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1138-L1138) |
+| breadcrumb_image | varchar(255) DEFAULT NULL | صورة مسار التنقل | [L1139](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1139-L1139) |
+| breadcrumb_image_driver | varchar(50) DEFAULT NULL | مشغل تخزينها | [L1140](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1140-L1140) |
+| breadcrumb_status | tinyint(4) NOT NULL DEFAULT 1 COMMENT '0 => inactive, 1 => active' | إتاحة مسار التنقل | [L1141](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1141-L1141) |
+| status | tinyint(4) NOT NULL DEFAULT 1 COMMENT '0 => unpublish, 1 => publish' | الحالة وفق تعليق DDL | [L1142](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1142-L1142) |
+| type | tinyint(4) NOT NULL DEFAULT 0 COMMENT '0 => admin create, 1 => developer create, 2 => create for menus' | نوع السجل حسب السياق | [L1143](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1143-L1143) |
+| is_breadcrumb_img | tinyint(4) NOT NULL DEFAULT 1 | علامة صورة مسار التنقل | [L1144](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1144-L1144) |
+| created_at | timestamp NULL DEFAULT NULL | وقت الإنشاء | [L1145](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1145-L1145) |
+| updated_at | timestamp NULL DEFAULT NULL | وقت التحديث | [L1146](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1146-L1146) |
+
+### manage_menus
+[Migration up/down](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/database/migrations/2023_07_22_130913_create_manage_menus_table.php) · [DDL L867–874](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L867-L874) · [ManageMenu](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/ManageMenu.php). القائمة؛ menu_items cast array وsaved يمسح headerMenu/footerMenu؛ theme في dump لا create ولا fillable. تتبع الثيمين ومسار الكتابة A08/A09/A13 (M45).
+قيود: [L1953–1954](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1953-L1954) ADD PRIMARY KEY (`id`)؛ [L2336–2337](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L2336-L2337) MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT.
+
+| الحقل | النوع/null/default من dump | الدلالة | المصدر |
+|---|---|---|---|
+| id | bigint(20) UNSIGNED NOT NULL | معرف داخلي | [L868](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L868-L868) |
+| menu_section | varchar(255) NOT NULL | قسم القائمة | [L869](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L869-L869) |
+| theme | varchar(50) DEFAULT NULL | الثيم | [L870](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L870-L870) |
+| menu_items | varchar(255) NOT NULL | عناصر القائمة؛ array | [L871](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L871-L871) |
+| created_at | timestamp NULL DEFAULT NULL | وقت الإنشاء | [L872](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L872-L872) |
+| updated_at | timestamp NULL DEFAULT NULL | وقت التحديث | [L873](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L873-L873) |
+
+### contents
+[Migration up/down](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/database/migrations/2023_08_20_140757_create_contents_table.php) · [DDL L389–396](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L389-L396) · [Content](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/Content.php). كتل المحتوى؛ media cast object وcontentDetails hasMany؛ ربط نوع الكتلة والأصول ومستهلكي العرض والتحرير A08/A09.
+قيود: [L1861–1862](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1861-L1862) ADD PRIMARY KEY (`id`)؛ [L2252–2253](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L2252-L2253) MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT.
+
+| الحقل | النوع/null/default من dump | الدلالة | المصدر |
+|---|---|---|---|
+| id | bigint(20) UNSIGNED NOT NULL | معرف داخلي | [L390](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L390-L390) |
+| name | varchar(255) DEFAULT NULL | الاسم | [L391](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L391-L391) |
+| type | varchar(255) DEFAULT NULL | نوع السجل حسب السياق | [L392](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L392-L392) |
+| media | text DEFAULT NULL | وسائط؛ object | [L393](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L393-L393) |
+| created_at | timestamp NULL DEFAULT NULL | وقت الإنشاء | [L394](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L394-L394) |
+| updated_at | timestamp NULL DEFAULT NULL | وقت التحديث | [L395](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L395-L395) |
+
+### content_details
+[Migration up/down](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/database/migrations/2023_08_20_140808_create_content_details_table.php) · [DDL L476–483](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L476-L483) · [ContentDetails](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/ContentDetails.php). ترجمات الكتل؛ description cast object وTranslatable بمفتاح content_id وbelongsTo Content؛ index منفصل لكل مرجع وليس unique مركبًا؛ fallback والتفرد A09/A12 (M48).
+قيود: [L1867–1870](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1867-L1870) ADD PRIMARY KEY (`id`),؛ ADD KEY `content_details_content_id_index` (`content_id`),؛ ADD KEY `content_details_language_id_index` (`language_id`)؛ [L2258–2259](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L2258-L2259) MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT.
+
+| الحقل | النوع/null/default من dump | الدلالة | المصدر |
+|---|---|---|---|
+| id | bigint(20) UNSIGNED NOT NULL | معرف داخلي | [L477](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L477-L477) |
+| content_id | bigint(20) UNSIGNED NOT NULL | مرجع الكتلة | [L478](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L478-L478) |
+| language_id | bigint(20) UNSIGNED NOT NULL | مرجع اللغة | [L479](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L479-L479) |
+| description | longtext DEFAULT NULL | الوصف أو المحتوى؛ cast حسب النموذج | [L480](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L480-L480) |
+| created_at | timestamp NULL DEFAULT NULL | وقت الإنشاء | [L481](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L481-L481) |
+| updated_at | timestamp NULL DEFAULT NULL | وقت التحديث | [L482](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L482-L482) |
+
+### user_logins
+[Migration up/down](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/database/migrations/2023_09_07_151706_create_user_logins_table.php) · [DDL L1741–1755](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1741-L1755) · [UserLogin](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/UserLogin.php). تاريخ تسجيل الدخول؛ fillable لحقول المستخدم والموقع والجهاز؛ بيانات شخصية؛ الكاتب وعرض الإدارة والاحتفاظ والصلاحيات A07/A12.
+قيود: [L2168–2170](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L2168-L2170) ADD PRIMARY KEY (`id`),؛ ADD KEY `user_logins_user_id_index` (`user_id`)؛ [L2516–2517](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L2516-L2517) MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT.
+
+| الحقل | النوع/null/default من dump | الدلالة | المصدر |
+|---|---|---|---|
+| id | bigint(20) UNSIGNED NOT NULL | معرف داخلي | [L1742](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1742-L1742) |
+| user_id | bigint(20) UNSIGNED DEFAULT NULL | مرجع المستخدم | [L1743](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1743-L1743) |
+| longitude | varchar(255) DEFAULT NULL | خط الطول؛ حساس | [L1744](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1744-L1744) |
+| latitude | varchar(255) DEFAULT NULL | خط العرض؛ حساس | [L1745](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1745-L1745) |
+| country_code | varchar(255) DEFAULT NULL | رمز البلد | [L1746](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1746-L1746) |
+| location | varchar(255) DEFAULT NULL | الموقع؛ حساس | [L1747](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1747-L1747) |
+| country | varchar(255) DEFAULT NULL | البلد | [L1748](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1748-L1748) |
+| ip_address | varchar(255) DEFAULT NULL | عنوان IP؛ حساس | [L1749](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1749-L1749) |
+| browser | varchar(255) DEFAULT NULL | المتصفح | [L1750](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1750-L1750) |
+| os | varchar(255) DEFAULT NULL | نظام التشغيل | [L1751](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1751-L1751) |
+| get_device | varchar(255) DEFAULT NULL | الجهاز | [L1752](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1752-L1752) |
+| created_at | timestamp NULL DEFAULT NULL | وقت الإنشاء | [L1753](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1753-L1753) |
+| updated_at | timestamp NULL DEFAULT NULL | وقت التحديث | [L1754](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1754-L1754) |
+
+### transactions
+[Migration up/down](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/database/migrations/2023_09_09_105217_create_transactions_table.php) · [DDL L1648–1659](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1648-L1659) · [Transaction](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/Transaction.php). حركة مالية؛ user belongsTo وtransactional morphTo؛ localizedRemarks يترجم بعض أنواع الطلبات ويرجع النص؛ creating يولد trx_id داخل generateOrderNumber مع lockForUpdate وexists؛ trx_id بلا unique معلن وamount_in_base double nullable؛ التزامن والتقريب A06/A12 (M47).
+قيود: [L2147–2149](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L2147-L2149) ADD PRIMARY KEY (`id`),؛ ADD KEY `transactions_user_id_index` (`user_id`)؛ [L2498–2499](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L2498-L2499) MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT.
+
+| الحقل | النوع/null/default من dump | الدلالة | المصدر |
+|---|---|---|---|
+| id | bigint(20) UNSIGNED NOT NULL | معرف داخلي | [L1649](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1649-L1649) |
+| transactional_id | int(11) DEFAULT NULL | معرف الكيان المالي | [L1650](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1650-L1650) |
+| transactional_type | varchar(255) DEFAULT NULL | نوع الكيان المالي | [L1651](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1651-L1651) |
+| user_id | bigint(20) UNSIGNED DEFAULT NULL | مرجع المستخدم | [L1652](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1652-L1652) |
+| amount_in_base | double DEFAULT 0 | مبلغ بالعملة الأساسية؛ double | [L1653](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1653-L1653) |
+| trx_type | varchar(255) DEFAULT NULL | نوع الحركة | [L1654](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1654-L1654) |
+| remarks | varchar(255) DEFAULT NULL | وصف الحركة | [L1655](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1655-L1655) |
+| trx_id | varchar(255) DEFAULT NULL | مرجع العملية | [L1656](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1656-L1656) |
+| created_at | timestamp NULL DEFAULT NULL | وقت الإنشاء | [L1657](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1657-L1657) |
+| updated_at | timestamp NULL DEFAULT NULL | وقت التحديث | [L1658](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1658-L1658) |
+
+### deposits
+[Migration up/down](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/database/migrations/2023_09_19_131540_create_deposits_table.php) · [DDL L605–628](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L605-L628) · [Deposit](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/Deposit.php). إيداع/دفع؛ information cast object، depositable morphTo وtransactional morphOne وuser/gateway belongsTo؛ saved يمسح paymentRecord؛ creating يولد trx_id؛ prunable يستهدف pending الأقدم من يومين عند تشغيل pruning؛ getStatusClass للحالة. payment_crypto_currency في dump لا create؛ يضيفه migration 2025_01_22_131841_add_field_to_deposits_table.php L13–15 وdown لا يعكسه L23–25 (M46). trx_id بلا unique معلن وamount_in_base double (M47). callback والتسوية A06/A07/A13.
+قيود: [L1888–1891](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1888-L1891) ADD PRIMARY KEY (`id`),؛ ADD KEY `deposits_user_id_index` (`user_id`),؛ ADD KEY `deposits_payment_method_id_index` (`payment_method_id`)؛ [L2276–2277](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L2276-L2277) MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT.
+
+| الحقل | النوع/null/default من dump | الدلالة | المصدر |
+|---|---|---|---|
+| id | bigint(20) UNSIGNED NOT NULL | معرف داخلي | [L606](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L606-L606) |
+| depositable_id | int(11) DEFAULT NULL | معرف الكيان المدفوع له | [L607](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L607-L607) |
+| depositable_type | varchar(255) DEFAULT NULL | نوع الكيان المدفوع له | [L608](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L608-L608) |
+| user_id | bigint(20) UNSIGNED DEFAULT NULL | مرجع المستخدم | [L609](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L609-L609) |
+| payment_method_id | bigint(20) UNSIGNED DEFAULT NULL | مرجع البوابة | [L610](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L610-L610) |
+| payment_method_currency | varchar(255) DEFAULT NULL | عملة وسيلة الدفع | [L611](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L611-L611) |
+| amount | decimal(18,8) NOT NULL DEFAULT 0.00000000 | المبلغ | [L612](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L612-L612) |
+| amount_in_base | double NOT NULL DEFAULT 0 | مبلغ بالعملة الأساسية؛ double | [L613](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L613-L613) |
+| percentage_charge | decimal(18,8) NOT NULL DEFAULT 0.00000000 | عمولة نسبية | [L614](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L614-L614) |
+| fixed_charge | decimal(18,8) NOT NULL DEFAULT 0.00000000 | عمولة ثابتة | [L615](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L615-L615) |
+| charge | decimal(18,8) NOT NULL DEFAULT 0.00000000 | إجمالي الرسوم | [L616](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L616-L616) |
+| payable_amount | decimal(18,8) NOT NULL DEFAULT 0.00000000 COMMENT 'Amount payed' | المبلغ المستحق للدفع | [L617](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L617-L617) |
+| btc_amount | decimal(18,8) DEFAULT NULL | مبلغ BTC | [L618](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L618-L618) |
+| btc_wallet | varchar(255) DEFAULT NULL | عنوان المحفظة؛ حساس محتمل | [L619](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L619-L619) |
+| payment_id | varchar(255) DEFAULT NULL | مرجع خارجي للدفع | [L620](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L620-L620) |
+| information | text DEFAULT NULL | بيانات دفع؛ object وحساسة محتملة | [L621](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L621-L621) |
+| trx_id | varchar(255) DEFAULT NULL | مرجع العملية | [L622](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L622-L622) |
+| status | tinyint(4) NOT NULL DEFAULT 0 COMMENT '0=pending, 1=success, 2=request, 3=rejected' | الحالة وفق تعليق DDL | [L623](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L623-L623) |
+| note | text DEFAULT NULL | ملاحظة | [L624](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L624-L624) |
+| created_at | timestamp NULL DEFAULT NULL | وقت الإنشاء | [L625](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L625-L625) |
+| updated_at | timestamp NULL DEFAULT NULL | وقت التحديث | [L626](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L626-L626) |
+| payment_crypto_currency | varchar(255) DEFAULT NULL | عملة الدفع الرقمية | [L627](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L627-L627) |
+
+### page_details
+[Migration up/down](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/database/migrations/2023_10_02_162152_create_page_details_table.php) · [DDL L1182–1191](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1182-L1191) · [PageDetail](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/PageDetail.php). محتوى صفحة مترجم؛ Translatable بمفتاح page_id وsections cast array وpage/language belongsTo. لا unique مركب أو index للصفحة/اللغة معلن؛ اختيار اللغة والأقسام A08/A09/A12 (M48).
+قيود: [L2006–2007](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L2006-L2007) ADD PRIMARY KEY (`id`)؛ [L2384–2385](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L2384-L2385) MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT.
+
+| الحقل | النوع/null/default من dump | الدلالة | المصدر |
+|---|---|---|---|
+| id | bigint(20) UNSIGNED NOT NULL | معرف داخلي | [L1183](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1183-L1183) |
+| page_id | bigint(20) UNSIGNED DEFAULT NULL | مرجع الصفحة | [L1184](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1184-L1184) |
+| language_id | int(10) UNSIGNED DEFAULT NULL | مرجع اللغة | [L1185](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1185-L1185) |
+| name | varchar(255) DEFAULT NULL | الاسم | [L1186](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1186-L1186) |
+| content | longtext DEFAULT NULL | محتوى الصفحة | [L1187](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1187-L1187) |
+| sections | text DEFAULT NULL | أقسام الصفحة؛ array | [L1188](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1188-L1188) |
+| created_at | timestamp NULL DEFAULT NULL | وقت الإنشاء | [L1189](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1189-L1189) |
+| updated_at | timestamp NULL DEFAULT NULL | وقت التحديث | [L1190](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1190-L1190) |
+
+### maintenance_modes
+[Migration up/down](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/database/migrations/2023_10_04_102054_create_maintenance_modes_table.php) · [DDL L844–852](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L844-L852) · [MaintenanceMode](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/MaintenanceMode.php). شاشة الصيانة؛ fillable heading/description/image/image_driver؛ مصدر التفعيل والتخزين والتخطي A08/A09/A13.
+قيود: [L1947–1948](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1947-L1948) ADD PRIMARY KEY (`id`)؛ [L2330–2331](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L2330-L2331) MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT.
+
+| الحقل | النوع/null/default من dump | الدلالة | المصدر |
+|---|---|---|---|
+| id | bigint(20) UNSIGNED NOT NULL | معرف داخلي | [L845](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L845-L845) |
+| heading | varchar(255) NOT NULL | عنوان الصيانة | [L846](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L846-L846) |
+| description | text NOT NULL | الوصف أو المحتوى؛ cast حسب النموذج | [L847](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L847-L847) |
+| image | varchar(255) NOT NULL | مرجع الصورة | [L848](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L848-L848) |
+| image_driver | varchar(255) NOT NULL | مشغل تخزين الصورة | [L849](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L849-L849) |
+| created_at | timestamp NULL DEFAULT NULL | وقت الإنشاء | [L850](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L850-L850) |
+| updated_at | timestamp NULL DEFAULT NULL | وقت التحديث | [L851](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L851-L851) |
+
+### حدود التحقق
+131 عمودًا من dump؛ حقلا الاشتراك في create فقط لا يدخلان مقام DDL وسيصالحان في A12. فروق null/default/نوع وقيد موثقة أعلاه؛ لم يثبت مخطط حي. [KNOWN-ISSUES](../KNOWN-ISSUES.md) A05-M44–49. [عقود المحتوى والمال](../04-modules/models/content-finance-settings-notifications.md) و[الطلبات والصفحات والإشعارات](../04-modules/models/order-page-notification-payout-role.md). حصر جميع المستهلكين والاختبارات في الوحدات المالكة.

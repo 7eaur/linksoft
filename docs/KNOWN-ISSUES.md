@@ -369,3 +369,12 @@ A05-P01/P02: 24 متحكمًا إداريًا إضافيًا، CouponController 
 - A05-M42 [متوسطة، SOURCE_ONLY مشروط؛ A09/A12]: languages.short_name/default_status دون قيد DB فريد/افتراضي واحد في DDL؛ الإدارة تستخدم transactions/locks؛ تحقق invariant في كل مسار كتابة. لا إثبات تكرار حي.
 - A05-M43 [متوسطة/عالية للتحقق، SOURCE_ONLY؛ A07/A11/A12]: support_ticket_message_id int signed بلا index معلن مقابل parent bigint unsigned، لا FK في DDL المستخرج؛ تحقق الأنواع والفهرسة والحذف والملكية والملفات، لا دليل orphan أو تسريب. M09/M10/M23 قائمة.
 [الأدلة](03-database/TABLES.md). لا تعديل أو اختبار DB.
+
+## A05-N26 — فروق DDL والإشعارات والدفع والمحتوى
+الدليل: [TABLES، A05-N26](03-database/TABLES.md)، target مثبت، SOURCE_ONLY/PARTIAL. لا إصلاح أو إثبات فشل حي.
+- A05-M44 [متوسطة/عالية للتحقق؛ A06/A09/A12]: DB:gateways فرق حقلي الاشتراك وnullable لـsort_by/is_manual وunique(code) بين create وdump، وModel scopes تقسم id لا العلم. اقترح مصالحة الترحيلات واختبار الإدارة/checkout/البيئات ببيانات وهمية.
+- A05-M45 [متوسطة؛ A08/A09/A12]: DB:pages وDB:manage_menus اختلاف SEO وtheme؛ تحقق alter وتسلسل التثبيت وكتابة الثيم/اللغة وعرض الصفحة قبل تعديل المخطط.
+- A05-M46 [متوسطة؛ A06/A12/A13]: DB:deposits عمود payment_crypto_currency يضاف لاحقًا؛ down لا يعكس الإضافة. اقترح خطة rollback معزولة ومصالحة dump/upgrade دون حذف بيانات.
+- A05-M47 [عالية للتحقق؛ A06/A12]: DB:transactions وDB:deposits trx_id بلا unique معلن، amount_in_base double؛ generating يستخدم lock/exists ولا يثبت التفرد في كل المسارات. راجع M40 ودقة المال وحدود المعاملة والتسوية قبل تصميم قيد؛ لا إثبات تكرار حي.
+- A05-M48 [متوسطة؛ A09/A12]: DB:content_details وDB:page_details بلا unique مركب للأب/اللغة في DDL المقروء. تحقق invariant وfallback وفهرسة الاستعلام قبل اقتراح constraint.
+- A05-M49 [متوسطة؛ A07/A11/A12]: DB:fire_base_tokens وDB:in_app_notifications مراجع polymorphic int signed بلا index مركب؛ accessor formatted_date يفترض created_at رغم nullable. تحقق أنواع المراجع والملكية وإدارة الرموز وحالة null ببيانات وهمية. لا إثبات تسريب أو خطأ حي.
