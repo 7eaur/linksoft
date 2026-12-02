@@ -4,16 +4,16 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A07-N02b",
+  "last_batch": "A07-N03a",
   "current_unit": "A07",
   "next_action": {
-    "id": "A07-N03",
-    "description": "ابدأ تحليل حالة الحساب والحراس وKYC وملكية الموارد: middleware aliases/route groups وKYC controllers/models/views، حالات التسجيل/التعليق والتحقق وطلبات KYC والملفات، التفويض ونطاق السجلات. وثق ضوابط حماية الحسابات والبيانات والرحلات والإعدادات والواجهات؛ لا تعد N02 إلا لفجوة محددة. ثم مصالحة ملكية الموارد في الطلبات والمحفظة والمزودين. تحليل فقط دون اختبار حي أو تعديل التطبيق.",
+    "id": "A07-N03b",
+    "description": "استكمل بقية middleware الفعلية وحماية الحساب والملكية: اقرأ الحراس غير المفحوصين (CSRF/maintenance/demo/ValidateRequestData/ActivityByUser/Preview/Language/Trust/Module) ونقاط الإدارة والعميل الحساسة (Admin/UsersController وUser/HomeController وApi/ProfileController؛ تعديل الحساب/كلمة المرور/حالة الحساب/تبديل الهوية/المفاتيح والحذف). وثق كل إجراء وملكية ونطاق وصلاحية ومستهلك، ثم N03c الطلبات والمحفظة والمزودون. لا تعد KYC إلا لفجوة، راجع S12–16 وD06. لا اختبار حي أو تعديل التطبيق.",
     "source_paths": [
       "project/project/app/Http/Middleware",
-      "project/project/app/Http/Controllers/User/KycVerificationController.php",
-      "project/project/app/Http/Controllers",
-      "project/project/app/Models",
+      "project/project/app/Http/Controllers/Admin/UsersController.php",
+      "project/project/app/Http/Controllers/User/HomeController.php",
+      "project/project/app/Http/Controllers/Api/ProfileController.php",
       "project/project/routes",
       "project/project/resources/views"
     ],
@@ -47,7 +47,7 @@
     },
     {
       "id": "A07-RUNTIME",
-      "reason": "N01/N02a/N02b STATIC_ONLY؛ الأدوار والصلاحيات وWEB/admin/API auth/recovery وOTP/2FA/social موثقة جزئيًا؛ حراس الحالة/KYC/ownership متبقية. لا route:list/DB/HTTP/browser/validator Python أو حساب حي."
+      "reason": "N01/N02a/N02b/N03a STATIC_ONLY؛ الأدوار وWEB/admin/API auth/OTP/2FA/social/KYC موثقة جزئيًا؛ بقية الحراس والملكية والحسابات والموارد متبقية. لا route:list/DB/HTTP/browser/validator Python أو حساب حي."
     }
   ],
   "remaining_units": [

@@ -439,3 +439,7 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:security-api-auth-contract — fixtures registration enabled/disabled، strong password، token issue/expiry/revoke/abilities، recovery scoped/expired/consumed، status/error projection، no live account.
 - TEST:security-verification-factor-contract — fake clock وNotify/TOTP، channel isolation/expiry/cooldown، disabled/verified states، secret rotation وQR محلي دون اتصال، عدم تسريب بيانات الإعداد، WEB/API وar/en/viewport.
 - TEST:security-social-identity-contract — fake OAuth driver، provider enabled/disabled، account collision/identity uniqueness، status/2FA/registration policy، fake config persistence/rollback، no actual credentials.
+## A07-N03a — NOT_RUN
+- TEST:security-kyc-state-contract — fixtures أنواع مفعلة/معطلة وmandatory، آخر طلب وحالات pending/approved/rejected وduplicates؛ WEB/API consistency، منع انتقال غير مفوض، fake notifications/cache، atomic save.
+- TEST:security-kyc-document-privacy — fake storage بملفات اصطناعية، owner/authorized reviewer/other/guest، رفض وaudit/retention/rotation، فشل الرفع/الحفظ، منع إرسال بيانات خارجية.
+- TEST:security-kyc-ui-contract — dynamic schema/types، empty/search/date/status، add/edit/decision/filter، route:list، ar/en و360/768/1440 لكل قالب مثبت؛ لا بيانات شخصية أو اختبار حي.
