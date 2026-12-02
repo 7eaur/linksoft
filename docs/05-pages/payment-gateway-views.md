@@ -53,3 +53,5 @@ PaymentController::depositConfirm يختار extends ويستدعي Gateway code
 قراءة WEB/mobile Midtrans وWEB Monnify (3 قوالب)، عقد environment/token/SDK/callback وحقول عرض المبلغ؛ باقي المجموعة hosted/redirect/crypto وفق [العقد المالي](../07-scenarios/business/wallet-funding-ledger.md). F24–F26 وA05-G06/G07/G08؛ VISUAL_NOT_TESTED، لا قبول تشغيلي.
 ## A06-N03e — PayPal / Paystack / Peach Payments
 أربعة قوالب WEB/mobile مقروءة، عقد widget/SDK وبيانات المرجع والبيئة والمبلغ والعملة، والرجوع إلى الإتمام server-side وفق [العقد المالي](../07-scenarios/business/wallet-funding-ledger.md). PayTM/PayUMoney يستخدمان redirect المشترك. F27/F28 وA05-G04/G09 قائمة. VISUAL_NOT_TESTED، لا قبول تشغيلي.
+## A06-N03f — Razorpay / hosted / crypto
+قراءة قالب Razorpay WEB وعقد form/SDK/amount/reference، لا قالب mobile Razorpay في الجرد السابق؛ بقية المجموعة تستخدم hosted/redirect/crypto حسب [العقد المالي](../07-scenarios/business/wallet-funding-ledger.md). F29/F30 وA05-G03/G04/G10؛ VISUAL_NOT_TESTED، لا قبول تشغيلي.

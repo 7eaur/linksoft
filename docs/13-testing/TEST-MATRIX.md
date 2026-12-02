@@ -422,3 +422,6 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 ## A06-N03e — NOT_RUN
 - TEST:finance-gateway-fifth-adapters-contract — mock SDK/HTTP للبوابات الخمس، تطابق checkout/merchant/local reference/currency/amount/state/environment، رفض رد ناقص/غير مؤكد، late/repeat/unknown وledger once؛ WEB/mobile widgets mocked؛ لا دفع حي.
 - TEST:finance-legacy-payment-runtime-contract — isolated php lint/autoload/Composer compatibility وfake transport لـPaystack/PayTM/helper/checksum، نتائج نوعية موحدة وأخطاء آمنة، مراجعة عدم استدعاء refund فعليًا وعدم إرسال بيانات اعتماد.
+## A06-N03f — NOT_RUN
+- TEST:finance-gateway-sixth-adapters-contract — mocked SDK/HTTP لسبعة موصلات، environment/merchant/attempt/currency/units/amount/state، رد ناقص/unknown/pending/failed/late/repeated، ledger once، WEB/mobile/hosted widgets mocked؛ لا اتصال فعلي.
+- TEST:finance-checkout-finality-contract — synthetic Razorpay/Stripe/SHKeeper/ToyyibPay attempts، بدء واعتماد وتحصيل نهائي مستقل، سياسة زيادة/نقص وفشل، مرجع دائم ومصالحة بعد انقطاع الجلسة، حراسة transitions/ledger once؛ لا بيانات اعتماد أو دفع حقيقي.
