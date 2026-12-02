@@ -335,3 +335,14 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 | fake Azure availability/placeholder/locale/DB overrides | A09/A05-L01 | NOT TESTED |
 | Unicode/langCode/country picker والواجهات RTL/LTR | A05-M30/A08/A09 | VISUAL_NOT_TESTED |
 [العقود](../09-settings/notification-localization-config-contracts.md). لا تشغيل.
+
+## A05-N23 — قبول مقترح
+| الحالة | النطاق | النتيجة |
+|---|---|---|
+| content single/multiple لكل schema/validation/preview/locale/rollback | A05-M31/M32/A09/A12 | NOT TESTED |
+| country/phone prefix/flag/shared dialing code وdate/time/locale | A05-M15/A09 | NOT TESTED |
+| fake DataTables query/filters/search/escaping/fields/latency | A05-M33/M11/A13 | NOT TESTED |
+| fake storage breadcrumb create/update/GD MIME/encoding/resize | A05-M34/M35/A03-C02 | NOT TESTED |
+| Purify rich-text/structured/non-HTML/placeholder وrenderer | A05-M36/M17/A07 | NOT TESTED |
+| theme/preview/compiled views وRTL/LTR وأحجام العرض | A08/A09/A13 | VISUAL_NOT_TESTED |
+[العقود](../09-settings/content-presentation-config-contracts.md). لا تشغيل.

@@ -616,3 +616,18 @@ ID A05-N22 | 2026-12-02 UTC | PARTIAL / STATIC_ONLY_TARGETED_SCAN | source b405d
 | [config/translateconfig.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/config/translateconfig.php#L1-L14) | 15 | موصل الترجمة Azure |
 | [config/languages.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/config/languages.php#L1-L436) | 437 | قائمة رموز اللغات والدول |
 app 305/305، config 26/40؛ 14 متبقية. A05-M25–M30 مشروطة، SMS01/02/D06/L01 قائمة. لا عقد مورد جديد مثبت ولا تشغيل. A05 PARTIAL.
+
+## A05-N23 — إعدادات المحتوى والعرض والوسائط والتحقق
+ID A05-N23 | 2026-12-02 UTC | PARTIAL / STATIC_ONLY_TARGETED_SCAN | source b405dd9107583929ea280e091a945f0ced4ccba8 | parent f336a1b204ee359d9423dff30f847acc81e33f03 | observed 55e286591ac09b60129153c364212d4d5f1067aa. [العقود](../09-settings/content-presentation-config-contracts.md). 9 قراءات كاملة.
+| المسار | آخر سطر مصدر | الوظيفة |
+|---|---:|---|
+| [config/contents.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/config/contents.php#L1-L677) | 677 | مخطط أقسام المحتوى للثيمين |
+| [config/country.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/config/country.php#L1-L1635) | 1635 | دليل الدول والهواتف والأعلام |
+| [config/datatables.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/config/datatables.php#L1-L127) | 127 | محركات الجداول والبحث والتسلسل |
+| [config/dateformat.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/config/dateformat.php#L1-L26) | 26 | خيارات تنسيق التاريخ |
+| [config/filelocation.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/config/filelocation.php#L1-L140) | 140 | مسارات وأبعاد الملفات |
+| [config/image.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/config/image.php#L1-L20) | 20 | محرك معالجة الصور |
+| [config/purify.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/config/purify.php#L1-L95) | 95 | تنقية HTML وCSS |
+| [config/themes.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/config/themes.php#L1-L11) | 11 | تعريف الثيمين ومعايناتهما |
+| [config/view.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/config/view.php#L1-L36) | 36 | مسارات Blade والكاش المترجم |
+app 305/305، config 35/40؛ 5 متبقية. 26 مفاتيح محتوى و2 مساعدة. A05-M31–M36 مشروطة، M15/M23/A03-C02 قائمة. لا عقد مورد جديد مثبت ولا تشغيل. A05 PARTIAL.

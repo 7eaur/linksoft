@@ -1490,3 +1490,6 @@ modified، +1 / -1. مواضع الأسطر في @@؛ الفرق الأصلي:
 
 ## A05-N22 — إعدادات الإشعارات والهوية الخارجية واللغة
 - 2026-12-02 UTC، مصدر b405dd9107583929ea280e091a945f0ced4ccba8، observed 55e286591ac09b60129153c364212d4d5f1067aa ثابت، parent 01c806b21fc94fecf46629b7072e4cb1262bf654. 9 ملفات config كاملة (9 سجلات جديدة و0 توسعة)، config 26/40، app 305/305. وثقت عقود SMS/mail/Firebase/reCAPTCHA/OAuth/Azure/languages وA05-M25–M30، مع ربط المشكلات السابقة. [العقود](09-settings/notification-localization-config-contracts.md). لا تعديل مصدر/DB/Railway أو اختبار وظيفي/بصري. تحقق جزئي: JSON/IDs/حقول/حالات/SHA ومقام config والاستئناف ونطاق الكتابة؛ validator Python الكامل غير منفذ لعدم checkout. الاستئناف A05-N23.
+
+## A05-N23 — إعدادات المحتوى والعرض والوسائط والتحقق
+- 2026-12-02 UTC، مصدر b405dd9107583929ea280e091a945f0ced4ccba8، observed 55e286591ac09b60129153c364212d4d5f1067aa ثابت، parent f336a1b204ee359d9423dff30f847acc81e33f03. 9 ملفات config كاملة (9 سجلات جديدة و0 توسعة)، config 35/40، app 305/305. جدول حقول وقواعد 26 مفاتيح محتوى، وعقود الدول والجداول والتاريخ والوسائط والتنقية والثيمات وBlade وA05-M31–M36. [العقود](09-settings/content-presentation-config-contracts.md). لا تعديل مصدر/DB/Railway أو اختبار وظيفي/بصري. تحقق جزئي: JSON/IDs/حقول/حالات/SHA ومقام config والاستئناف ونطاق الكتابة؛ validator Python الكامل غير منفذ لعدم checkout. الاستئناف A05-N24.

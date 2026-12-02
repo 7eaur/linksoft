@@ -347,3 +347,12 @@ A05-P01/P02: 24 متحكمًا إداريًا إضافيًا، CouponController 
 - A05-M29 [عالية للتحقق قبل اعتماد OAuth، SOURCE_ONLY مشروط؛ A07/A09/A13]: حفظ flags يعيد كتابة config/socialite.php؛ بدء redirect يفحص flag بينما جسم callback المقروء لا يفحصه صراحة. راجع الحراس الكاملة وسياسة الحساب واستمرارية التكوين، لا ادعاء تجاوز أو حادث.
 - A05-M30 [منخفضة/متوسطة، SOURCE_ONLY؛ A09]: تشوه ترميز بعض أسماء languages.langCode؛ تحقق من UTF-8 والتسمية ومستهلكي القائمة قبل التعديل. لا دليل بصري حي.
 - A05-SMS01/02 وD06 وA05-L01/M02/M17/M18 قائمة؛ لا تكرار. [الدليل](09-settings/notification-localization-config-contracts.md).
+
+## A05-N23 — المحتوى والعرض والوسائط والتحقق
+- A05-M31 [متوسطة، SOURCE_ONLY؛ A08/A09/A12]: dark_hero.multiple يعرّف sub_title بينما validation sub_sub_title، box_type بلا rule مطابق؛ بعض روابط/ratings/previews تحتاج مطابقة field/rule/view. تحقق من العقد وواجهة الثيمين دون افتراض فشل حي.
+- A05-M32 [متوسطة، SOURCE_ONLY مشروط؛ A09/A12]: media مشتركة على Content تشمل روابط، والتفاصيل محلية حسب اللغة؛ راجع قرار المشاركة وتناسق DB/ملفات عند فشل حفظ التفاصيل. لا دليل اختلاط حي.
+- A05-M33 [عالية للتحقق، SOURCE_ONLY مشروط؛ A07/A08/A12]: DataTables raw/whitelist تحتاج حصر الحقول المرسلة والـescaping والبحث؛ قائمة المستخدمين تستخدم query في المسار المقروء، لا إثبات سبب بطء حي. A05-M11 قائم.
+- A05-M34 [متوسطة، SOURCE_ONLY؛ A08/A09]: PageController إنشاء breadcrumb يستعمل pageImage.path بينما config يعرّف pagesImage.path المستخدم في التعديل؛ اختبر رفعًا وهميًا في كلا المسارين. لا إثبات فشل حي.
+- A05-M35 [متوسطة، SOURCE_ONLY مشروط؛ A08/A09/A13]: GD/resize/encode وMIME المسموحة تحتاج اختبار توافق SVG/WebP والامتداد ونسبة الأبعاد. لا نتيجة تشغيل أو تشوه بصري مثبت. A03-C02/M23 قائمة.
+- A05-M36 [عالية للتحقق، SOURCE_ONLY مشروط؛ A07/A09/A11/A12]: تنقية عامة للمدخلات مع استثناءات محتوى غني ومفاتيح قاموس؛ تحقق من عقد كل renderer/validation وعدم تغيير قيم غير HTML. لا إثبات حقن أو تلف حي.
+- A05-M15 توسعة: phone_code مشترك بين دول بينما PhoneLength يأخذ أول تطابق، تحقق الدولة/الطول. A05-M17/M11/A03-W04/W10 قائمة. [الدليل](09-settings/content-presentation-config-contracts.md).

@@ -39,3 +39,6 @@ T3-SET-AUTH-GOOGLE: google_recaptcha + google_recaptcha_admin_login + GOOGLE_REC
 
 ## A05-N22 — إعدادات الإشعارات والهوية الخارجية واللغة (SOURCE_ONLY)
 [العقود والمستهلكون](notification-localization-config-contracts.md): SMSConfig.* (توسعة N08)، infobip.*، mail.*، mailconfig.*، firebase.*، google.*، socialite.*، translateconfig.* (توسعة N08)، languages.country/langCode. UI writers مثبتون للبريد/SMS/reCAPTCHA/socialite؛ Azure تُدار من البيئة لا اللوحة في المسار الحالي. قيم حية غير متحققة، لا قيم أسرار أو اختبار مزود. A07/A09/A11/A12/A13 لإكمال القبول.
+
+## A05-N23 — إعدادات المحتوى والعرض والوسائط والتحقق (SOURCE_ONLY)
+[العقود التفصيلية وجدول الحقول والقواعد](content-presentation-config-contracts.md): contents.* (26 مفاتيح أقسام و2 مساعدة)، country، datatables.*، dateformat، filelocation.*، image.driver، purify.*، themes، view.*. UI writer للمحتوى ContentController، dateformat option من BasicControlController، theme runtime منفصل (session/basicControl/preview). المستهلكون والحدود موثقون؛ القيم الحية والقبول A07/A08/A09/A12/A13 غير متحققين.
