@@ -1061,3 +1061,39 @@ source_sha b405dd9107583929ea280e091a945f0ced4ccba8؛ 6 جداول و102 أعم�
 
 ### حدود التحقق
 88 حقلًا في 8 جداول dump + 6 حقول migration-only في collections + 8 حقول alter موثقة مسبقًا. 87 COLUMN جديدة إجمالًا. لا يساوي ذلك المخطط الفعلي؛ حقول create-only مثل campaigns.date تحتاج مصالحة A12. حقول SEO لـsell_posts يضيفها version4.1؛ لا يكفي لتوفير حقول العمل الأساسية. [KNOWN-ISSUES](../KNOWN-ISSUES.md) M55–59؛ ربط M06/M07/M46/A05-F01 بدل تكرارها. A05 PARTIAL؛ 55/60 migrations.
+
+## A05-N29 — استكمال ترحيلات الهوية والثيم واللغة والمحتوى
+2026-12-02 UTC | PARTIAL / STATIC_ONLY؛ target b405dd9107583929ea280e091a945f0ced4ccba8، observed 55e286591ac09b60129153c364212d4d5f1067aa ثابت. خمسة ترحيلات: 2 alter، 1 create، 2 بيانات. قراءة المصدر دون تنفيذ أو نسخ بيانات حساسة. استكمال N25/N26 وA03-N06 بلا إعادة قاموس. [عقد loader](../04-modules/controllers/mail-localization-loader.md) و[سجل الإعدادات](../09-settings/SETTINGS-REGISTRY.md) و[الهوية](../04-modules/models/user-identity-broadcast.md). لا مخطط حي أو قبول بصري.
+
+### users
+[Migration](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/database/migrations/2025_01_30_114415_add_another_field_to_users_table.php) · [DDL L1713](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1713-L1713). update_password_token string nullable، down لا يعكسه؛ حقل حساس لاستعادة كلمة المرور في API. راجع [Api/AuthController L186–246](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Controllers/Api/AuthController.php#L186-L246) وUser L25–31؛ مراجعة دفاعية لدورة حياة الرمز وإسقاط الحقول الحساسة من الاستجابات، M60 وM11/M19. لا تفاصيل هجومية أو قيمة حقيقية.
+
+### basic_controls
+[Migration](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/database/migrations/2025_02_27_131453_add_colours_to_basic_controls_table.php) · [DDL L159–162](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L159-L162). light_primary_color/light_secondary_color/dark_primary_color/dark_secondary_color أربع string(50) nullable، down لا يعكسها. [BasicControlController::basicControlUpdate L31–68](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Controllers/Admin/BasicControlController.php#L31-L68) يتحقق من اللونين الأساسيين required|string ويكتبهما؛ لا كتابة للثانويين في هذه الدالة، لا حكم على بقية المسارات. L73–82 تحديث إعداد البيئة ومسح optimize cache؛ تحقق صيغة/طول الألوان والقيم الافتراضية والـRTL/LTR والثيمين A08/A09/A12/A13؛ M61.
+
+### languages — تفعيل العربية
+[Migration](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/database/migrations/2026_11_28_000000_enable_arabic_locale.php#L8-L60): transaction؛ يجد en/ar بحسب short_name، ينشئ الغائب، يفعّل en LTR وar RTL/default ويزيل default من بقية الصفوف؛ down يبقي اللغات والمحتوى ويزيل default الحالي ثم يعيّن en افتراضيًا. ليس استرجاعًا لتهيئة سابقة متعددة اللغات؛ لا snapshot. لا unique معلن لـshort_name/default في dump (M42)، تحقق التزامن وcache واللغة المفضلة؛ M62 يغطي rollback.
+
+### language_catalog_overrides — قاموس التعديلات المخزن في DB (migration-only)
+[Migration](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/database/migrations/2026_11_29_000000_create_language_catalog_overrides.php#L9-L21): لا يوجد في dump الأقدم؛ down dropIfExists يحذف القاموس المضاف. لا timestamps؛ FK إلى languages.id مع cascadeOnDelete؛ PK يعني صفر أو سجل واحد لكل لغة.
+
+| الحقل | تعريف المصدر | الدلالة |
+|---|---|---|
+| language_id | unsignedBigInteger PK، non-null، FK cascade | هوية اللغة، حذفها يحذف تعديلات قاموسها |
+| entries | JSON non-null، بلا default معلن | خريطة مفاتيح/قيم الترجمة؛ لا قيم محفوظة في التوثيق |
+
+[LocalizationService L27–47](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Services/LocalizationService.php#L27-L47) يقرأ بواسطة join ويفضل overrides فوق القاموس، fallback عند QueryException؛ [L180–209](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Services/LocalizationService.php#L180-L209) mutate يقفل Language داخل transaction، يقرأ entries ويكتب updateOrInsert keyed بـlanguage_id؛ encode/decode JSON مع throw. CatalogLoader يطبقها على JSON wildcard لا كل مجموعات PHP/vendor. snapshot/publish موثقة سابقًا. التراجع عن create يحذف overrides القابلة للتحرير؛ يلزم قرار backup/restore وسياسة حذف اللغة قبل تطوير، M62.
+
+### ترجمة محتوى المتجر — migration بيانات لا schema
+[Migration](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/database/migrations/2026_11_29_010000_add_arabic_store_content.php#L11-L24) يستدعي ثلاثة seeders داخل transaction؛ down يبقي النصوص القابلة للتحرير. تمت قراءة seeders للتحقق من نطاق الكتابة:
+
+| المصدر | القراءات والكتابات وشروطها | أثر المستهلك |
+|---|---|---|
+| [ArabicDemoContentSeeder L28–78](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/database/seeders/ArabicDemoContentSeeder.php#L28-L78) | يقفل صف ar ويقرأ en وcontents/content_details لأقسام محددة؛ يتخطى JSON غير الملائم أو وجود ترجمة عربية؛ يضيف فقط عند تغير النص ويفرغ cache manage_content_ar/footer_content_ar | أقسام الواجهة والتذييل؛ لا استبدال الصفوف العربية الموجودة |
+| [ArabicDemoArticleSeeder L10–44](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/database/seeders/ArabicDemoArticleSeeder.php#L10-L44) | يقفل ar ويقرأ en، يمر على blog_details بـchunkById(100)، يطابق fingerprint مع قاموس معلوم ويضيف ترجمة إن لم توجد | صفحة المقال والبحث؛ المقالات غير المطابقة لا تترجم |
+| [ArabicDemoNotificationSeeder L12–62](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/database/seeders/ArabicDemoNotificationSeeder.php#L12-L62) | يقفل ar ويقرأ قوالب en، يتخطى القالب إذا غاب نص مترجم مطلوب؛ يفحص وجود اللغة/template_key/notify_for قبل insert | البريد وSMS وin-app وpush حسب القنوات والحالة؛ لا إرسال في الدراسة |
+
+الجميع يتطلب وجود اللغتين؛ لا ترجمة عامة لكل محتوى DB ولا إثبات تغطية كل قالب. التحقق من counts الفعلية وidempotency وتعارض تحرير الإدارة وfallback وcache والواجهة في A09/A11/A12/A13؛ M48/M50، M63 يخص حدود تغطية seeding. لا تشغيل seeder أو API ترجمة أو بريد.
+
+### إغلاق مقام مسح الترحيلات وحدوده
+60/60 في migration inventory للـtarget المثبت، app 305/305 وconfig 40/40 وفق السجل؛ لا يعني اكتمال A05/A12 أو تغطية كل dump/seeders/jobs/واجهات. 2 FILE جديدة و3 FILE سابقة وسعت أدلتها، 1 DB و2 COLUMN جديدة، توسيع 7 DB سابقة بلا تكرار. رصد فرق target...observed 12 ملفًا؛ لا نقل target قبل قراءة الفرق ومصالحة freshness في N30. [SOURCE-DELTA](../14-audit/SOURCE-DELTA.md). لا تنفيذ validator Python الكامل أو PHP/DB/HTTP/browser.
