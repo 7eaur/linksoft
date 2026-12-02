@@ -392,3 +392,6 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:finance-payout-state-reconciliation — WEB/API generic/Paystack/Flutterwave وadmin approve/reject/fake response pending/success/error/retry، حراس حالة وملكية ونتيجة debit/refund ذرية، عقد الإشعار.
 - TEST:finance-payout-privacy-ui — serialization allowlist بدون أسرار، form/validation/upload/empty/error، ar/en × daybreak/nightfall × 360/768/1440، admin filters ومقامات العرض. لا تشغيل.
 - TEST:finance-order-refund-consistency — Card/TopUp، original wallet/external، إتمام/إلغاء/فشل وتزامن، إثبات رصيد وledger ومخزون وتسوية رسوم حسب سياسة معتمدة.
+## A06-N02c — NOT_RUN
+- TEST:finance-market-checkout-contract — WEB/API، offer vs listed price، balance مساوي/أقل/أكبر، fake external completion، انتهاء/إعادة حجز، ledger وseller release، فشل وتزامن وownership، عمولة وDDL.
+- TEST:finance-payout-history-contract — list/search API تطابق name/image/amount/status وpagination وempty/error، مرفقات وهمية، index/gateway daybreak/nightfall ar/en × 360/768/1440، accessibility/RTL/validation وAJAX fake. لا تشغيل.

@@ -4,22 +4,22 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A06-N02b",
+  "last_batch": "A06-N02c",
   "current_unit": "A06",
   "next_action": {
-    "id": "A06-N02c",
-    "description": "أكمل فجوات N02: حصر updateBalance وdirect balance writers وmakeTransaction/newTransaction consumers من الجرد المتاح، وثق المقام الحقيقي وأي مسارات أخرى (SellPost purchase/payment، refunds)، وافحص قوالب payout index/gateway Paystack/Flutterwave وpartials/API history؛ طابق سجل SellPostPaymentRelease من الجزء الصحيح دون تكرار IDs. ثم N03 adapter-by-adapter callbacks. لا تكرر N02a/b أو A04/A05 إلا لفجوة. A06 PARTIAL.",
+    "id": "A06-N02d",
+    "description": "مسح مباشر مثبت لمستهلكي updateBalance / makeTransaction / newTransaction / direct balance writes عبر بقية app PHP وفق جرد A05 (305 ملفًا). ابدأ controllers/traits/services/jobs/commands؛ N02c قرأ 10 ملفات كاملة وN02a/b نطاقات مثبتة، لا تكرر الوظائف بل سجل matches/no-hit ومقام كل دفعة؛ البحث الافتراضي أعاد صفرًا غير صالح. تحقق أي writer إضافي ثم N03 adapters/callbacks. A06 PARTIAL.",
     "source_paths": [
-      "project/project/app",
-      "project/project/resources/views/themes/dark/user/daybreak/payout",
-      "project/project/resources/views/themes/dark/user/nightfall/payout",
-      "project/project/app/Http/Controllers/Api/HomeController.php",
-      "docs/17-indexes/registry"
+      "project/project/app/Http/Controllers",
+      "project/project/app/Traits",
+      "project/project/app/Services",
+      "project/project/app/Jobs",
+      "project/project/app/Console/Commands",
+      "docs/10-integrations/topup-provider-source-scan.md"
     ],
     "read_first": [
       "docs/07-scenarios/business/wallet-funding-ledger.md",
       "docs/10-integrations/topup-provider-source-scan.md",
-      "docs/03-database/TABLES.md",
       "docs/KNOWN-ISSUES.md",
       "docs/13-testing/TEST-MATRIX.md"
     ]
@@ -43,7 +43,7 @@
     },
     {
       "id": "A06-RUNTIME",
-      "reason": "A06-N01/N02a/N02b STATIC_ONLY؛ funding/adjustment/ledger/release/payout/refund عقود جزئية، consumers global وgateway templates/adapters/callbacks/DDL والاختبارات لم تستكمل. لا إنتاج. A06 PARTIAL."
+      "reason": "A06-N01/N02a/b/c STATIC_ONLY؛ funding/adjustment/ledger/release/payout/refund/market purchase و11 قالبًا جزئية. حصر callers global/adapter callbacks/DDL/اختبارات غير مكتمل. لا إنتاج. A06 PARTIAL."
     }
   ],
   "remaining_units": [
