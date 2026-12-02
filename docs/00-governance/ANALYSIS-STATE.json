@@ -4,25 +4,28 @@
   "documentation_branch": "docs/security-operational-independence",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "SEC-AUDIT-B01",
+  "last_batch": "SEC-AUDIT-B04",
   "current_unit": "SEC-AUDIT",
   "next_action": {
-    "id": "SEC-AUDIT-B02",
-    "description": "ابدأ من المصفوفة المالية: احصر جميع محوّلات Gateway وPayout وقارن webhook إلى المحوّل ثم التسوية والدفتر وقيد DB. افحص المخطط والبيانات الأولية إحصائيًا دون استخراج قيم حساسة. ثبّت حدود الأدوار وأعد مطابقة الاستدعاءات النشطة. تلي ذلك B03 للمزودين والاتصالات والخدمات والأصول الخلفية؛ B04 لمطابقة بقية الحزم والأرشيفات والترميز والمؤشرات والتغطية السطرية؛ B05 للرصد المعزول وإثبات الملكية والقبول. اكتب أثر كل دفعة في السجل المعتمد دون تكرار B01.",
+    "id": "SEC-AUDIT-B05",
+    "description": "واصل تدقيق المحولات النشطة دفاعيًا من الفهرس إلى التوقيع والربط والتسوية والدفتر. صالح كل وجهة ديناميكية وهوية مالك الخدمة مع أدلة لوحة الخدمة، ثم طابق ملفات vendor الـ234 الأخرى ومؤشرات الموارد على دفعات وراجع الملفات والأصول الباقية وملكية صلاحيات الإنتاج. جهز البيئة المعزولة وطبق SEC-TEST عندما يتوفر بناء موثوق وبيانات اصطناعية، ثم حرر نتيجة قبول عند إغلاق الفجوات. B04 فحص مؤشرات وتصنيف جزئي، وليس إغلاقًا لتحليل النصوص والثنائيات.",
     "source_paths": [
+      "project/project/vendor",
+      "project/project/storage",
+      "project/project/assets",
       "project/project/app/Services/Gateway",
       "project/project/app/Services/Payout",
-      "project/project/app/Services/BasicService.php",
-      "project/project/app/Http/Controllers/PaymentController.php",
-      "project/project/app/Traits/MakeOrder.php",
-      "project/project/routes/web.php",
+      "project/project/resources/views",
+      "project/project/config",
       "project/SQL/install.sql"
     ],
     "read_first": [
       "docs/11-security/OPERATIONAL-INDEPENDENCE.md",
-      "docs/11-security/FINANCIAL-ACCESS-REVIEW.md",
+      "docs/11-security/SUPPLY-CHAIN-LICENSE.md",
       "docs/14-audit/SECURITY-SOURCE-COVERAGE.md",
+      "docs/11-security/FINANCIAL-ADAPTERS-AND-AUTH.md",
       "docs/10-integrations/SECURITY-EXTERNAL-CONNECTIONS.md",
+      "docs/13-testing/SECURITY-INDEPENDENCE-TEST-PLAN.md",
       "docs/KNOWN-ISSUES.md"
     ]
   },
