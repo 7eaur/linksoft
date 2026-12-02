@@ -4,31 +4,27 @@
   "documentation_branch": "docs/security-operational-independence",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "SEC-AUDIT-B06",
+  "last_batch": "SEC-AUDIT-B07",
   "current_unit": "SEC-AUDIT",
   "next_action": {
-    "id": "SEC-AUDIT-B07",
-    "description": "استأنف من الفهرس المالي بتدقيق كل مسار Gateway/Payout وفق التوقيع والمبلغ والعملة والملكية والتسوية والدفتر. صالح كل وجهة ديناميكية وملكية الخدمة، وأكمل 49 ملفًا من vendor خارج مقارنة المصدر ومؤشرات الملفات والأصول والتخزين. مصدر CinetPay المرجعي غير متاح وهو فجوة منشأ. تتطلب معاينة السلوك وملكية صلاحيات الإنتاج بيئة منفصلة وآمنة وبيانات اصطناعية وإثباتًا من حسابات المالك. لا معاملة حقيقية أو تعريض أسرار. سجل كل وحدة في مرجعها، ثم وضع القبول النهائي عند إغلاق الفجوات.",
+    "id": "SEC-AUDIT-B08",
+    "description": "استكمل محولات إيداع Gateway الـ42 وثلاثة المساعدات ملفًا بملف، بدءًا من كل ipn ثم الموجه PaymentController إلى BasicService والرصيد والدفتر. حدد التوقيع أو الاستعلام الموثوق ومطابقة المبلغ والعملة وحساب التاجر والمرجع والحالة والتكرار والتزامن، وأضف صف مصالحة لكل محول مع حدود الوصول الفعلي. لا تعد قراءة محولات Payout السبعة إلا لدليل عقد خارجي أو فجوة محددة من B07. بعد ذلك أكمل 49 ملف vendor خارج مقارنة المصدر والوجهات الديناميكية وملكية الخدمات والاختبارات المعزولة المعلقة. حافظ على المقامات المنفصلة ولا تزعم تحققًا تشغيليًا.",
     "source_paths": [
-      "project/project/vendor",
-      "project/project/storage",
-      "project/project/assets",
       "project/project/app/Services/Gateway",
-      "project/project/app/Services/Payout",
-      "project/project/resources/views",
-      "project/project/config",
+      "project/project/app/Http/Controllers/PaymentController.php",
+      "project/project/app/Services/BasicService.php",
+      "project/project/app/Traits/MakeOrder.php",
+      "project/project/app/Models/Deposit.php",
+      "project/project/routes/web.php",
       "project/SQL/install.sql"
     ],
     "read_first": [
-      "docs/11-security/OPERATIONAL-INDEPENDENCE.md",
-      "docs/11-security/SUPPLY-CHAIN-LICENSE.md",
-      "docs/14-audit/SECURITY-SOURCE-COVERAGE.md",
+      "docs/11-security/PAYOUT-SETTLEMENT-AUDIT.md",
       "docs/11-security/FINANCIAL-ADAPTERS-AND-AUTH.md",
-      "docs/10-integrations/SECURITY-EXTERNAL-CONNECTIONS.md",
-      "docs/13-testing/SECURITY-INDEPENDENCE-TEST-PLAN.md",
+      "docs/10-integrations/FINANCIAL-ADAPTER-SOURCE-INDEX.tsv",
+      "docs/11-security/OPERATIONAL-INDEPENDENCE.md",
       "docs/KNOWN-ISSUES.md",
-      "docs/11-security/FINANCIAL-ACCESS-REVIEW.md",
-      "docs/11-security/COMPOSER-PROVENANCE.tsv"
+      "docs/00-governance/REGISTRY.md"
     ]
   },
   "blocked": [
