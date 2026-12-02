@@ -575,3 +575,13 @@ ID A05-N19 | 2026-12-02 UTC | PARTIAL / STATIC_ONLY_TARGETED_SCAN | source b405d
 | [app/Scopes/EnsureCategoryIdScope.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Scopes/EnsureCategoryIdScope.php#L1-L15) | 16 | إضافة category_id إلى الإسقاط |
 | [app/Scopes/EnsureTopUpIdScope.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Scopes/EnsureTopUpIdScope.php#L1-L15) | 16 | إضافة top_up_id إلى الإسقاط |
 لا عقد توريد خارجي جديد مثبت؛ A05-M13–M16 ملاحظات مصدرية، M02-I04/A03-S04/S05 قائمة. cumulative 301/305 app؛ 4 متبقية Mail/SendMail.php, Mail/TestMail.php, Mail/sendTestMail.php, Translation/CatalogLoader.php. لا تشغيل؛ A05 PARTIAL.
+
+## A05-N20 — إتمام المسح الموجه لـ app والبريد ومحمل الترجمة
+ID A05-N20 | 2026-12-02 UTC | PARTIAL / STATIC_ONLY_TARGETED_SCAN | source b405dd9107583929ea280e091a945f0ced4ccba8 | parent de8f9d59c9641d4b83703b7bfae81bef1b6c1be4 | observed 55e286591ac09b60129153c364212d4d5f1067aa. [العقود](../04-modules/controllers/mail-localization-loader.md). 4 قراءة كاملة.
+| المسار | أسطر split newline | الوظيفة |
+|---|---:|---|
+| [app/Mail/SendMail.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Mail/SendMail.php#L1-L44) | 45 | رسالة الإشعار العامة وتثبيت locale |
+| [app/Mail/TestMail.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Mail/TestMail.php#L1-L54) | 55 | رسالة اختبار Mailgun مرشحة |
+| [app/Mail/sendTestMail.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Mail/sendTestMail.php#L1-L68) | 69 | رسالة اختبار إعداد البريد للإدارة |
+| [app/Translation/CatalogLoader.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Translation/CatalogLoader.php#L1-L37) | 38 | غلاف محمل ترجمة JSON |
+مسح app 305/305 (المقام الموجه فقط)، config 7/40؛ جرد 33 ملفًا غير مقروءة في مقام المسح في الوثيقة. A05-M17/18 مشروطتان، M02 قائمة. لا عقد مورد جديد مثبت ولا تشغيل؛ A05 PARTIAL.

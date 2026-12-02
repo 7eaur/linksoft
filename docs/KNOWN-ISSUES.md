@@ -324,3 +324,8 @@ A05-P01/P02: 24 متحكمًا إداريًا إضافيًا، CouponController 
 - A05-M15 [متوسطة، SOURCE_ONLY؛ A07/A09]: PhoneLength يتحقق من strlen فقط مع default 15 للرمز غير المعروف، ورسائل ديناميكية لا ترجمة صريحة لها؛ تحقق سياسة الأرقام ورمز الدولة والتطبيع والاتساق WEB/API. لا إثبات تسجيل غير صالح حيًا.
 - A05-M16 [عالية للتحقق من أثر مشترك، SOURCE_ONLY مشروط؛ A02/A03/A06/A12]: scopes الثلاثة تضيف FK إلى select دون ضمان وجود بقية الأعمدة إذا لم يحدد المستهلك projection؛ حصر SQL/relations/aggregate/partial hydration، واختبار الحفظ والعدادات والتصدير في بيئة معزولة. توجد معالجة جزئية سابقة في CodeSendBuyer؛ لا تعميم أو ادعاء عطل حي.
 - M02-I04/A03-S04/A03-S05: الأدلة المكررة ترتبط بالمعرفات القائمة، لا إدخال مشاكل جديدة لها. [الدليل](04-modules/controllers/import-export-validation-scopes.md).
+
+## A05-N20 — البريد والترجمة
+- A05-M17 [عالية للتحقق قبل اعتماد القوالب، SOURCE_ONLY مشروط؛ A07/A09/A11]: layouts.mail يعرض msg كـHTML غير escaped ويحدد RTL لـar فقط؛ تحقق من مصدر القالب والمتغيرات والترميز وحدود HTML المسموح واتجاه اللغة، واختبر fake mail. لا واقعة حقن أو تسريب أو إرسال حي مثبتة.
+- A05-M18 [متوسطة/منخفضة، SOURCE_ONLY مشروط؛ A09/A11/A13]: TestMail يختار قالب test_email الذي يقرأ msg دون تمريره صراحة؛ sendTestMail يمرر msg لكن لا يحدد اسم المرسل في envelope صراحة رغم حفظ site_title، ولا يحدد locale. تحقق من استعمال TestMail وبيانات القالب وعقد اسم المرسل واللغة وtransport fake؛ المسار الإداري المثبت يستعمل sendTestMail. لا فشل حي مثبت.
+- A05-M02 قائم، لا معرف جديد للحد المقصود JSON-only في CatalogLoader. [الدليل](04-modules/controllers/mail-localization-loader.md).

@@ -300,3 +300,13 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 | validation/old input/redaction واستجابات الخطأ HTML/JSON | A07/A12/A13 | NOT TESTED |
 | صفحات رفع/تصدير/تحقق ورسائل RTL والثيمات | A08/A09 | VISUAL_NOT_TESTED |
 [العقود](../04-modules/controllers/import-export-validation-scopes.md). لا تشغيل.
+
+## A05-N20 — قبول مقترح
+| الحالة | النطاق | النتيجة |
+|---|---|---|
+| fake mail/queue: sender/subject/recipient/locale/fallback/failure | A11/A13 | NOT TESTED |
+| HTML template/placeholder/UTF-8/lang/dir وأمان البيانات | A05-M17/A07/A09 | NOT TESTED/VISUAL_NOT_TESTED |
+| TestMail payload وsendTestMail enabled/disabled وtransport fake | A05-M18/A11 | NOT TESTED |
+| JSON override وPHP group وnamespace delegation وDB outage وهمي | A09/A12/A13 | NOT TESTED |
+| إدارة اللغة وcache وrestart والـplaceholders والثيمات | A09/A13 | NOT TESTED/VISUAL_NOT_TESTED |
+[العقود](../04-modules/controllers/mail-localization-loader.md). لا تشغيل.

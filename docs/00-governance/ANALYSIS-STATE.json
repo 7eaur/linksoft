@@ -4,11 +4,11 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A05-N19",
+  "last_batch": "A05-N20",
   "current_unit": "A05",
   "next_action": {
-    "id": "A05-N20",
-    "description": "App 301/305 (4 متبقية). اقرأ Mail/SendMail.php وMail/TestMail.php وMail/sendTestMail.php وTranslation/CatalogLoader.php، ثم اجرد config من SHA الهدف وقارن قائمة 7 ملفات المقروءة لتحديد 33 ملفًا متبقيًا دون تكرار. اربط A09/A11/A12/A13 ووثائق التعريب؛ طبق COMPREHENSIVE-AUDIT §8. A05-M13 A02/A03/A07/A12، M14 A09، M15 A07/A09، M16 A02/A03/A12، ومخاطر M02-I04/A03-S04/S05 قائمة. بعد app تابع config/migrations/DDL وSOURCE-DELTA الرأس 55e2865 (12 ملفًا فرق)؛ قارن الرأس قبل نقل target. A05 PARTIAL؛ لا تعديل أو نشر.",
+    "id": "A05-N21",
+    "description": "App 305/305 مسح موجه (0 متبقية)، Models 54/54، Http 128/128، Services 65/65. config 7/40 (33 متبقية) جرد مثبت: SMSConfig.php, auth.php, banks.php, broadcasting.php, cache.php, contents.php, cors.php, country.php, database.php, datatables.php, dateformat.php, demo.php, filelocation.php, filesystems.php, firebase.php, google.php, hashing.php, image.php, infobip.php, languages.php, logging.php, mail.php, mailconfig.php, purify.php, requirements.php, sanctum.php, session.php, socialite.php, test.php, themes.php, translateconfig.php, view.php, withdrawaldays.php. ابدأ auth.php/session.php/sanctum.php/cors.php/hashing.php/cache.php/database.php/filesystems.php/logging.php/broadcasting.php (10 ملفات) مع عقود المستهلكين والأثر والتكوين دون قيم حساسة. ثم البقية، migrations/DDL وSOURCE-DELTA الرأس 55e2865 (12 ملفًا فرق)؛ قارن الرأس قبل نقل target. A05-M17/18 A09/A11/A13، M12/M11/M16 ومخاطر سابقة قائمة. طبق COMPREHENSIVE-AUDIT §8. A05 PARTIAL؛ لا تعديل أو نشر.",
     "source_paths": [
       "project/project/app/Http",
       "project/project/app/Services",
@@ -19,6 +19,7 @@
       "project/SQL/install.sql"
     ],
     "read_first": [
+      "docs/04-modules/controllers/mail-localization-loader.md",
       "docs/04-modules/controllers/import-export-validation-scopes.md",
       "docs/04-modules/models/user-identity-broadcast.md",
       "docs/04-modules/models/marketplace-support-transactions.md",
@@ -49,7 +50,7 @@
     },
     {
       "id": "A05-RUNTIME",
-      "reason": "A05-N01..N19 STATIC_ONLY؛ 301/305 app PHP scan (4 متبقية)، Models 54/54، Providers 5/5، Events 6/6، Http 128/128، Services 65/65، config 7/40، migrations 5 بالهدف؛ أثر فرق الرأس متبقٍ. عقود ومستهلكون جزئيون؛ لا checkout/validator Python أو DB/HTTP/queue/browser أو مزود حي/عميل API؛ A05 PARTIAL."
+      "reason": "A05-N01..N20 STATIC_ONLY؛ 305/305 app PHP scan (0 متبقية)، Models 54/54، Providers 5/5، Events 6/6، Http 128/128، Services 65/65، config 7/40 (33 متبقية)، migrations 5 بالهدف؛ أثر فرق الرأس متبقٍ. عقود ومستهلكون جزئيون؛ لا checkout/validator Python أو DB/HTTP/queue/browser/SMTP أو مزود حي/عميل API؛ A05 PARTIAL."
     }
   ],
   "remaining_units": [
