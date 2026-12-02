@@ -146,3 +146,11 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 | paid vs fulfilled metrics/history، legacy status وAPI | P-A05-01/A02-UI05 | NOT TESTED |
 | dynamic gateway/payout callback لا يختلط بمسار مزود شحن | A05-P01/D06 | NOT TESTED |
 لا تشغيل أو معاينة؛ [N03](../10-integrations/topup-provider-source-scan.md).
+
+## A05-N06 — اختبارات مقترحة فقط
+| الحالة | المرجع | النتيجة |
+|---|---|---|
+| إنشاء وإغلاق تذكرة بمعرف تذكرة مختلف عن معرف المستخدم؛ تحقق نسبة النشاط والـFK ومعالجة فشل job | A05-S01/Q06 | NOT TESTED |
+| التسجيل/الدخول/التحقق والإشعارات لا تطلق fulfillment؛ تتبع الأحداث ومستهلكيها | A05-P01/P02 | NOT TESTED |
+| تبديل theme صالح/غير صالح، session/cache وar/en، معاينة 360/768/1440 | A09 | VISUAL_NOT_TESTED |
+لا تشغيل PHP/DB/queue/browser أو خدمة خارجية. [المصدر](../10-integrations/topup-provider-source-scan.md).

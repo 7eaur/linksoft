@@ -4,11 +4,11 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A05-N05",
+  "last_batch": "A05-N06",
   "current_unit": "A05",
   "next_action": {
-    "id": "A05-N06",
-    "description": "تابع قائمة N02..N05: 51/128 Http غير ممسوحة (19 controller +32 Kernel/Middleware/Requests). ابدأ Admin/SupportTicketController.php وTempleteController.php إن لم يكونا في القوائم، استخرج الشجرة وفرق المسارات؛ دفعات ≤12. ثم Kernel/Middleware/Requests، Services/Models/Providers وبقية app/config/migrations/DDL؛ تتبع BaseTranslateService وCurrencyController wrappers. SOURCE-DELTA: 12 ملفًا فرق صافي، User.php والقائمة واختبار UTF-8 وmigration الهوية مقروءة كفرق؛ CSS/JS/layout/start.sh والأثر غير المباشر متبقية. قارن رأس جديد قبل نقل target. A05 PARTIAL؛ لا تعديل أو نشر.",
+    "id": "A05-N07",
+    "description": "أكمل Http 32/128 غير ممسوحة (Kernel.php، 22 Middleware، 9 Requests)؛ ابدأ Kernel.php ثم ActivityByUser/AdminAuthorizeMiddleware/Authenticate/CheckModule/CheckModuleApi/CheckStatusApi/CheckUserStatus/Demo/EncryptCookies/KYC/Language بحد ≤12، تحقق من قائمة N02..N06 والشجرة؛ ثم بقية Middleware وRequests. بعد Http تابع Services/Models/Providers وبقية app/config/migrations/DDL، BaseTranslateService وCurrencyController wrappers. راجع A05-S01 مع A11/A12. SOURCE-DELTA الرأس ثابت 55e2865، 12 ملفًا فرق عن الهدف؛ CSS/JS/layout/start.sh والأثر غير المباشر متبقية. قارن رأس جديد قبل نقل target. A05 PARTIAL؛ لا تعديل أو نشر.",
     "source_paths": [
       "project/project/app/Http",
       "project/project/app/Services",
@@ -42,7 +42,7 @@
     },
     {
       "id": "A05-RUNTIME",
-      "reason": "A05-N01..N05 STATIC_ONLY؛ 118/305 app PHP scan (187 متبقية)، Http 77/128، config 7/40، migrations 5 بالهدف؛ migration الهوية وفرق UTF-8 خارج المقام. رأس النشر مختلف والأثر متبقٍ. لا checkout/validator Python أو DB/HTTP/queue/browser أو مزود حي/عميل API؛ A05 PARTIAL."
+      "reason": "A05-N01..N06 STATIC_ONLY؛ 137/305 app PHP scan (168 متبقية)، Http 96/128 (المتحكمات مكتملة مسحًا موجّهًا فقط)، config 7/40، migrations 5 بالهدف؛ فرق الرأس والأثر غير المباشر متبقٍ. لا checkout/validator Python أو DB/HTTP/queue/browser أو مزود حي/عميل API؛ A05 PARTIAL."
     }
   ],
   "remaining_units": [
