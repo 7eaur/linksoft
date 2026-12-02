@@ -395,3 +395,6 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 ## A06-N02c — NOT_RUN
 - TEST:finance-market-checkout-contract — WEB/API، offer vs listed price، balance مساوي/أقل/أكبر، fake external completion، انتهاء/إعادة حجز، ledger وseller release، فشل وتزامن وownership، عمولة وDDL.
 - TEST:finance-payout-history-contract — list/search API تطابق name/image/amount/status وpagination وempty/error، مرفقات وهمية، index/gateway daybreak/nightfall ar/en × 360/768/1440، accessibility/RTL/validation وAJAX fake. لا تشغيل.
+## A06-N02d — NOT_RUN
+- TEST:finance-dashboard-metric-contract — معاملات اصطناعية signed/externally paid/wallet/refund، سنة سابقة والشهر الحالي والسابق وحد اليوم/timezone، zero/empty، مطابقة total/daily/count مع تعريف المقاييس.
+- TEST:finance-market-hold-transition — pending/held/released، إعادة الطلب وتزامن worker، حراس وصلاحية ومطابقة ledger/رصيد، filterStatus ومقامات التقرير. لا تنفيذ.
