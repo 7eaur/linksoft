@@ -55,3 +55,5 @@ PaymentController::depositConfirm يختار extends ويستدعي Gateway code
 أربعة قوالب WEB/mobile مقروءة، عقد widget/SDK وبيانات المرجع والبيئة والمبلغ والعملة، والرجوع إلى الإتمام server-side وفق [العقد المالي](../07-scenarios/business/wallet-funding-ledger.md). PayTM/PayUMoney يستخدمان redirect المشترك. F27/F28 وA05-G04/G09 قائمة. VISUAL_NOT_TESTED، لا قبول تشغيلي.
 ## A06-N03f — Razorpay / hosted / crypto
 قراءة قالب Razorpay WEB وعقد form/SDK/amount/reference، لا قالب mobile Razorpay في الجرد السابق؛ بقية المجموعة تستخدم hosted/redirect/crypto حسب [العقد المالي](../07-scenarios/business/wallet-funding-ledger.md). F29/F30 وA05-G03/G04/G10؛ VISUAL_NOT_TESTED، لا قبول تشغيلي.
+## A06-N03g — آخر قوالب الدفع
+قالبا VoguePay WEB/mobile وredirect المشترك أعيدت قراءتها وربطها بـ[العقد المالي](../07-scenarios/business/wallet-funding-ledger.md). زر ومبلغ/عملة وSDK خارجي وcallback/cancel، اختلاف store_id بين عقد البيانات والقالب mobile؛ 2Checkout POST redirect وUddoktaPay hosted. F31/D06/A04-UI08؛ VISUAL_NOT_TESTED لكل توليفة.

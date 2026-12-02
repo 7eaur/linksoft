@@ -425,3 +425,7 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 ## A06-N03f — NOT_RUN
 - TEST:finance-gateway-sixth-adapters-contract — mocked SDK/HTTP لسبعة موصلات، environment/merchant/attempt/currency/units/amount/state، رد ناقص/unknown/pending/failed/late/repeated، ledger once، WEB/mobile/hosted widgets mocked؛ لا اتصال فعلي.
 - TEST:finance-checkout-finality-contract — synthetic Razorpay/Stripe/SHKeeper/ToyyibPay attempts، بدء واعتماد وتحصيل نهائي مستقل، سياسة زيادة/نقص وفشل، مرجع دائم ومصالحة بعد انقطاع الجلسة، حراسة transitions/ledger once؛ لا بيانات اعتماد أو دفع حقيقي.
+## A06-N03g — NOT_RUN
+- TEST:finance-final-gateway-contract — fake HTTP/SDK، بيئة ومرجع ومبلغ وعملة وتوقيع وحالة نهائية، رفض رد غير موثوق/ناقص، replay/late، hosted/WEB/mobile؛ لا دفع حي.
+- TEST:finance-payout-adapter-contract — fake SDK/transport لجميع السبعة، مستلم وهمي، DTO/decimal وبيئة ونتيجة typed، unknown/pending/final ورفض/timeout، مرجع دائم؛ لا تحويل حي.
+- TEST:finance-payout-ledger-reconciliation — fixture خصم واحد/ledger، انتقالات معتمدة، callback موثوق، تكرار/تأخير وترتيب متغير وفشل، رد رصيد مرة واحدة ومصالحة؛ لا DB إنتاج.
