@@ -378,3 +378,11 @@ A05-P01/P02: 24 متحكمًا إداريًا إضافيًا، CouponController 
 - A05-M47 [عالية للتحقق؛ A06/A12]: DB:transactions وDB:deposits trx_id بلا unique معلن، amount_in_base double؛ generating يستخدم lock/exists ولا يثبت التفرد في كل المسارات. راجع M40 ودقة المال وحدود المعاملة والتسوية قبل تصميم قيد؛ لا إثبات تكرار حي.
 - A05-M48 [متوسطة؛ A09/A12]: DB:content_details وDB:page_details بلا unique مركب للأب/اللغة في DDL المقروء. تحقق invariant وfallback وفهرسة الاستعلام قبل اقتراح constraint.
 - A05-M49 [متوسطة؛ A07/A11/A12]: DB:fire_base_tokens وDB:in_app_notifications مراجع polymorphic int signed بلا index مركب؛ accessor formatted_date يفترض created_at رغم nullable. تحقق أنواع المراجع والملكية وإدارة الرموز وحالة null ببيانات وهمية. لا إثبات تسريب أو خطأ حي.
+
+## A05-N27 — التثبيت والمحتوى والإشعارات
+الدليل: [TABLES، A05-N27](03-database/TABLES.md)، SOURCE_ONLY/PARTIAL. لا ادعاء فشل إنتاج.
+- A05-M50 [متوسطة؛ A09/A11/A12]: notification_templates بلا unique مركب معلن للغة/template_key/notify_for؛ forRecipient يرتب id؛ تحقق invariant ومسارات الإدارة وfallback قبل اقتراح قيد، لا تكرار حي مثبت.
+- A05-M51 [متوسطة؛ A09/A12]: blog_categories.status في dump لا create؛ blog_details.pin_title في create لا dump؛ blogs.banner_image_driver طول مختلف ومراجع المقال/اللغة/التصنيف signed int بلا index أو FK معلن. راجع M48 وتوافق الترحيلات والتحرير والترجمات والحذف.
+- A05-M52 [عالية لمسار تثبيت migrations من الصفر؛ A12/A13]: create_blogs يحوي slug، وadd_slug_to_blogs يضيفه دون guard؛ down فارغ. تعارض مصدري إذا شغلا بالتسلسل دون مصالحة/تجاوز؛ اقترح اختبار fresh/upgrade/rollback معزولًا، لا تغيير مخطط حي.
+- A05-M53 [عالية لمسار تثبيت migrations من الصفر؛ A11/A12/A13]: create_notification_settings في 2024-04-30 و2024-12-23 ينشئان الاسم نفسه بلا guard؛ الثاني لا يضم أعمدة التفضيلات، وكلا down يحذف الجدول. اقترح حسم مسار التثبيت والمهاجرات المسجلة قبل خطة إصلاح تحفظ البيانات؛ لا إثبات عطل حي.
+- A05-M54 [متوسطة للتحقق؛ A03/A07/A12]: reviews.rating بلا CHECK معلن ولا unique للمستخدم/الكيان؛ تحقق قواعد السماح بالتقييم والنطاق وتزامن العدادات، ولا تفترض غياب validation أو تكرار حي.
