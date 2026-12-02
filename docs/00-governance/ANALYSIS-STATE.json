@@ -4,23 +4,23 @@
   "documentation_branch": "docs/security-operational-independence",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "SEC-AUDIT-B08",
+  "last_batch": "SEC-AUDIT-B09",
   "current_unit": "SEC-AUDIT",
   "next_action": {
-    "id": "SEC-AUDIT-B09",
-    "description": "أكمل أولوية المالك في ارتباط الجهات الخارجية: صالح الوجهات المخزنة في SQL/config والروابط التي تُركب ديناميكيًا مع كل مستهلك في الإشعارات والبريد ورفع الملفات والتقارير، مع حجب بيانات حساسة. افحص مصادر صلاحيات الجهات في GitHub/Railway وملكية الخدمات بالبيانات الوصفية المتاحة فقط، ومرجع ملفات runtime منفصل عن Git. تابع قائمة 49 ملف vendor المتبقية وآليات debugger/المشاركة إن كانت مفعلة. مهمة Gateway المحفوظة في deferred_action_after_user_steering تستكمل بعد ذلك. لا تعد الحزم ومسارات B08 إلا لفجوة موثقة أو تغير SHA. نفذ اختبارات مستقلة ببيانات اصطناعية إذا توفرت بيئة مناسبة، ولا تتصل بخادم التحقق أو خدمات العملاء بأسرار حقيقية.",
+    "id": "SEC-AUDIT-B10",
+    "description": "تابع مسارات التحكم الخارجي المتبقية: راجع debugger/Flare share وأوامر التحديث/التنزيل ومستهلكي الوجهات المركبة في config/DB والتخزين وSMS. استخرج ملكية GitHub/Railway والخدمات من بيانات وصفية متاحة فقط دون كشف قيم env؛ سجل كل صلاحية لا يمكن الوصول إليها UNKNOWN. قائمة 49 vendor صُنفت في B09؛ لا تعدها دون فجوة محددة، وتبقى إعادة بناء المخرجات المولدة وأصل CinetPay غير متحققين. أكمل بعدها مصالحة محولات Gateway في deferred_action_after_user_steering، ثم الأصول والملفات الثنائية وبقية التغطية الدلالية. لا اختبارات إنتاج أو تغييرات تطبيق/DB/نشر أو اتصال ترخيص بمفاتيح حقيقية.",
     "source_paths": [
-      "project/project/config",
-      "project/SQL/install.sql",
-      "project/project/app/Traits/Notify.php",
-      "project/project/app/Traits/Upload.php",
       "project/project/vendor/spatie/laravel-ignition",
-      "project/project/vendor/composer",
-      "railway"
+      "project/project/vendor/spatie/flare-client-php",
+      "project/project/config",
+      "project/project/app/Services",
+      "project/project/app/Traits/Notify.php",
+      "railway",
+      ".github"
     ],
     "read_first": [
+      "docs/11-security/AUTOLOAD-AND-OUTBOUND-BOUNDARIES.md",
       "docs/11-security/VENDOR-CONTROL-AND-DATA-FLOWS.md",
-      "docs/11-security/OPERATIONAL-INDEPENDENCE.md",
       "docs/10-integrations/SECURITY-EXTERNAL-CONNECTIONS.md",
       "docs/11-security/SUPPLY-CHAIN-LICENSE.md",
       "docs/13-testing/SECURITY-INDEPENDENCE-TEST-PLAN.md",
@@ -125,5 +125,6 @@
       "docs/KNOWN-ISSUES.md",
       "docs/00-governance/REGISTRY.md"
     ]
-  }
+  },
+  "last_verified_utc": "2026-12-02T22:55:31Z"
 }
