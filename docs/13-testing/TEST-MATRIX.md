@@ -387,3 +387,8 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:finance-admin-adjustment-atomicity — إضافة/خصم/عملية غير معروفة/نقص رصيد، انقطاع بين الكتابات وتزامن، مطابقة الرصيد والإيداع والسجل والمرجع/الصلاحية، إعلام واحد.
 - TEST:finance-market-release-once — قفل منتهي، حد الوقت، release مرة واحدة، concurrent/retry/failure/علاقة غائبة، مطابقة seller_amount والسجل والإشعار.
 - TEST:finance-ledger-reader-consistency — مقارنة Admin global/per-user وWEB وAPI list/search/dashboard بعينات اصطناعية، type/reference/amount/sign/date/locale/pagination/empty/error، عزل التجميع وar/en × daybreak/nightfall × 360/768/1440. لا اختبار مرئي أو وظيفي منفذ.
+## A06-N02b — NOT_RUN
+- TEST:finance-payout-quote-unit-consistency — fake currencies، 2/8 precision، rate غير صالح ومتغير، fee/limits، مقارنة quote/confirm/ledger/adapter.
+- TEST:finance-payout-state-reconciliation — WEB/API generic/Paystack/Flutterwave وadmin approve/reject/fake response pending/success/error/retry، حراس حالة وملكية ونتيجة debit/refund ذرية، عقد الإشعار.
+- TEST:finance-payout-privacy-ui — serialization allowlist بدون أسرار، form/validation/upload/empty/error، ar/en × daybreak/nightfall × 360/768/1440، admin filters ومقامات العرض. لا تشغيل.
+- TEST:finance-order-refund-consistency — Card/TopUp، original wallet/external، إتمام/إلغاء/فشل وتزامن، إثبات رصيد وledger ومخزون وتسوية رسوم حسب سياسة معتمدة.

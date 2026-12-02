@@ -4,26 +4,24 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A06-N02a",
+  "last_batch": "A06-N02b",
   "current_unit": "A06",
   "next_action": {
-    "id": "A06-N02b",
-    "description": "تابع A06-N02 من عقود User/PayoutController وApi/PayoutController وAdmin/PayoutLogController وBasicService payout؛ تحقق حالات السحب والـvalidation/quotes/fees/amount vs net، ترتيب makeTransaction، updateBalance consumers من الجرد (ستة مواضع debit وfailure سبق إثباتها)، ثم Card/TopUp refund والمستهلكين المتبقين. لا تكرر تعديل الرصيد الإداري أو قراء ledger أو SellPostPaymentRelease الموثقة N02a؛ adapters callback-by-adapter لاحقًا. اربط F01–F07/A05-W03/A02-P01/P02/S01/M40/M47. A06 PARTIAL.",
+    "id": "A06-N02c",
+    "description": "أكمل فجوات N02: حصر updateBalance وdirect balance writers وmakeTransaction/newTransaction consumers من الجرد المتاح، وثق المقام الحقيقي وأي مسارات أخرى (SellPost purchase/payment، refunds)، وافحص قوالب payout index/gateway Paystack/Flutterwave وpartials/API history؛ طابق سجل SellPostPaymentRelease من الجزء الصحيح دون تكرار IDs. ثم N03 adapter-by-adapter callbacks. لا تكرر N02a/b أو A04/A05 إلا لفجوة. A06 PARTIAL.",
     "source_paths": [
-      "project/project/app/Http/Controllers/User/PayoutController.php",
-      "project/project/app/Http/Controllers/Api/PayoutController.php",
-      "project/project/app/Http/Controllers/Admin/PayoutLogController.php",
-      "project/project/app/Services/BasicService.php",
-      "project/project/app/Http/Controllers/Admin/Module",
-      "project/project/app/Helpers/helpers.php"
+      "project/project/app",
+      "project/project/resources/views/themes/dark/user/daybreak/payout",
+      "project/project/resources/views/themes/dark/user/nightfall/payout",
+      "project/project/app/Http/Controllers/Api/HomeController.php",
+      "docs/17-indexes/registry"
     ],
     "read_first": [
       "docs/07-scenarios/business/wallet-funding-ledger.md",
-      "docs/07-scenarios/business/order-payment-confirmation.md",
+      "docs/10-integrations/topup-provider-source-scan.md",
       "docs/03-database/TABLES.md",
       "docs/KNOWN-ISSUES.md",
-      "docs/13-testing/TEST-MATRIX.md",
-      "docs/04-modules/models/order-page-notification-payout-role.md"
+      "docs/13-testing/TEST-MATRIX.md"
     ]
   },
   "blocked": [
@@ -45,7 +43,7 @@
     },
     {
       "id": "A06-RUNTIME",
-      "reason": "A06-N01/N02a STATIC_ONLY؛ التمويل وتعديل الرصيد الإداري وقراء ledger والتسوية المؤجلة موثقة جزئيًا؛ payout/refund/callers/adapters/DDL والاختبارات الوظيفية والبصرية غير مكتملة. لا إنتاج. A06 PARTIAL."
+      "reason": "A06-N01/N02a/N02b STATIC_ONLY؛ funding/adjustment/ledger/release/payout/refund عقود جزئية، consumers global وgateway templates/adapters/callbacks/DDL والاختبارات لم تستكمل. لا إنتاج. A06 PARTIAL."
     }
   ],
   "remaining_units": [
