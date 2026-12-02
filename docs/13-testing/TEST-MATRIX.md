@@ -287,3 +287,16 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 | علاقات Fund/TopUpSell وتحميلها عند الاستعمال | A05-M08/A06/A12 | NOT TESTED |
 | fake broadcast: تفويض القناة وpayload وأدوار وإعادة تحميل وفشل النقل | A05-M12/A07/A11/A13 | NOT TESTED |
 [العقود](../04-modules/models/user-identity-broadcast.md). لا تشغيل.
+
+## A05-N19 — قبول مقترح
+| الحالة | النطاق | النتيجة |
+|---|---|---|
+| CSV خام/رأس خاطئ/صف ناقص/مكرر/فشل جزئي وأكواد وهمية | A03-S04/M02-I04 | NOT TESTED |
+| تقرير أسعار وخصم وعملة وحالة وتوافق schema والعينات | A03-S05 | NOT TESTED |
+| CSV UTF-8 وأصفار وقيم نصية/تحييد صيغ وملكية التصدير | A05-M13/A07/A12 | NOT TESTED |
+| slug حالة الأحرف والاستثناء والتصادم والروابط | A05-M14/A09 | NOT TESTED |
+| phone length/code/type/normalization ورسائل ar/en | A05-M15/A07/A09 | NOT TESTED |
+| SQL projection/default/eager load/aggregate والحفظ والعداد | A05-M16/A02/A03/A12 | NOT TESTED |
+| validation/old input/redaction واستجابات الخطأ HTML/JSON | A07/A12/A13 | NOT TESTED |
+| صفحات رفع/تصدير/تحقق ورسائل RTL والثيمات | A08/A09 | VISUAL_NOT_TESTED |
+[العقود](../04-modules/controllers/import-export-validation-scopes.md). لا تشغيل.

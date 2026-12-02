@@ -4,11 +4,11 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A05-N18",
+  "last_batch": "A05-N19",
   "current_unit": "A05",
   "next_action": {
-    "id": "A05-N19",
-    "description": "App 289/305 (16 متبقية)، Models 54/54، Providers 5/5، Events 6/6، Http 128/128، Services 65/65. الجرد المثبت للمتبقي: Exceptions/Handler.php, Exports/CardServiceExport.php, Exports/CodeExport.php, Exports/TopUpServiceExport.php, Imports/CardServiceImport.php, Imports/CodeImport.php, Imports/TopUpServiceImport.php, Mail/SendMail.php, Mail/TestMail.php, Mail/sendTestMail.php, Rules/AlphaDashWithoutSlashes.php, Rules/PhoneLength.php, Scopes/EnsureCardIdScope.php, Scopes/EnsureCategoryIdScope.php, Scopes/EnsureTopUpIdScope.php, Translation/CatalogLoader.php. ابدأ Exports/Imports الستة وRules/Scopes الخمسة وExceptions/Handler (12 ملفًا)، ثم Mail الثلاثة وTranslation/CatalogLoader. اربط وثائق A02/A03/A07/A09/A12 السابقة بدل التكرار؛ طبق COMPREHENSIVE-AUDIT §8. A05-M11 A07/A12، M12 A07/A11/A13، M08/Q06/S01/SMS01/02 قائمة. ثم config/migrations/DDL وSOURCE-DELTA الرأس 55e2865 (12 ملفًا فرق)؛ قارن الرأس قبل نقل target. A05 PARTIAL؛ لا تعديل أو نشر.",
+    "id": "A05-N20",
+    "description": "App 301/305 (4 متبقية). اقرأ Mail/SendMail.php وMail/TestMail.php وMail/sendTestMail.php وTranslation/CatalogLoader.php، ثم اجرد config من SHA الهدف وقارن قائمة 7 ملفات المقروءة لتحديد 33 ملفًا متبقيًا دون تكرار. اربط A09/A11/A12/A13 ووثائق التعريب؛ طبق COMPREHENSIVE-AUDIT §8. A05-M13 A02/A03/A07/A12، M14 A09، M15 A07/A09، M16 A02/A03/A12، ومخاطر M02-I04/A03-S04/S05 قائمة. بعد app تابع config/migrations/DDL وSOURCE-DELTA الرأس 55e2865 (12 ملفًا فرق)؛ قارن الرأس قبل نقل target. A05 PARTIAL؛ لا تعديل أو نشر.",
     "source_paths": [
       "project/project/app/Http",
       "project/project/app/Services",
@@ -19,6 +19,7 @@
       "project/SQL/install.sql"
     ],
     "read_first": [
+      "docs/04-modules/controllers/import-export-validation-scopes.md",
       "docs/04-modules/models/user-identity-broadcast.md",
       "docs/04-modules/models/marketplace-support-transactions.md",
       "docs/04-modules/models/order-page-notification-payout-role.md",
@@ -48,7 +49,7 @@
     },
     {
       "id": "A05-RUNTIME",
-      "reason": "A05-N01..N18 STATIC_ONLY؛ 289/305 app PHP scan (16 متبقية)، Models 54/54، Providers 5/5، Events 6/6، Http 128/128، Services 65/65، config 7/40، migrations 5 بالهدف؛ أثر فرق الرأس متبقٍ. عقود ومستهلكون جزئيون؛ لا checkout/validator Python أو DB/HTTP/queue/browser أو مزود حي/عميل API؛ A05 PARTIAL."
+      "reason": "A05-N01..N19 STATIC_ONLY؛ 301/305 app PHP scan (4 متبقية)، Models 54/54، Providers 5/5، Events 6/6، Http 128/128، Services 65/65، config 7/40، migrations 5 بالهدف؛ أثر فرق الرأس متبقٍ. عقود ومستهلكون جزئيون؛ لا checkout/validator Python أو DB/HTTP/queue/browser أو مزود حي/عميل API؛ A05 PARTIAL."
     }
   ],
   "remaining_units": [
