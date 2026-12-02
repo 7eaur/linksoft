@@ -413,3 +413,6 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 ## A06-N03b — NOT_RUN
 - TEST:finance-gateway-second-adapters-contract — synthetic SDK/HTTP responses، CinetPay/Coinbase Commerce/CoinGate/eCitizen/FastPay، رد موحد ومصالحة pending/late/unknown/repeated، بيانات خادمية منفصلة، تطابق مرجع/عملة/مبلغ/بيئة وledger once، لا مزود فعلي.
 - TEST:finance-coinpayments-attempt-contract — fake fiat/crypto checkout، إعادة عرض محاولة قائمة، precision/expiry/over-underpayment policy، نقل موثوق وصلاحيات منفصلة، مرجع دائم وإتمام واحد، no actual wallet/transfer.
+## A06-N03c — NOT_RUN
+- TEST:finance-gateway-third-adapters-contract — mock transport/SDK لسبعة موصلات، test/live configuration، pending/unknown/late/repeated وmalformed response، minor units، مرجع/مبلغ/عملة/حالة نهائية، ledger once، إعدادات مملوكة؛ دون أسرار أو مزود فعلي.
+- TEST:finance-gateway-widget-route-contract — isolated route:list ثم WEB/mobile fixtures لـFlutterwave/Khalti/Mercado؛ SDK mocked، route names/response/view data، cancel/retry/RTL/mobile/desktop؛ لا دفع حي.
