@@ -207,3 +207,14 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 | فصل payment reconciliation عن fulfillment reconciliation | A05-P01/P04 | NOT IMPLEMENTED/NOT TESTED |
 | عرض حالات الانتظار والعودة والفشل ar/en/RTL ومقاسات الأجهزة | A04/A08/A09 | VISUAL_NOT_TESTED |
 [الدليل](../10-integrations/topup-provider-source-scan.md). لا اتصال مالي حي.
+
+## A05-N12 — قبول مقترح لإكمال Gateway (غير منفذ)
+| الحالة | المرجع | النتيجة |
+|---|---|---|
+| mapping عملة الدفع المستقلة عن معرف البوابة ومطابقة DDL/عقد المزود | A05-G10 | NOT TESTED |
+| مبلغ كسري وتحويل minor units ودقة عملات مختلفة | A05-G04 | NOT TESTED |
+| response fake ناقص/فارغ/غير مطابق ونتائج pending/failed/unknown | A05-G03/D06 | NOT TESTED |
+| مراجعة timeout لكل بوابة ومصدر التأكيد والمرجع والحالة وعدم تكرار الأثر | A05-G05/D06/A02-P01 | NOT TESTED |
+| فصل تأكيد الدفع عن تنفيذ المورد وreconciliation المستقل | A05-P01/P04 | NOT IMPLEMENTED/NOT TESTED |
+| توافق واجهات الدفع والرسائل والعودة ar/en/RTL ومقاسات الأجهزة | A04/A08/A09 | VISUAL_NOT_TESTED |
+[الدليل](../10-integrations/topup-provider-source-scan.md). لا اتصال مالي حي ولا قبول A06.
