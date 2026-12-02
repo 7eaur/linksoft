@@ -4,23 +4,24 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A06-N03g",
+  "last_batch": "A07-N01",
   "current_unit": "A07",
   "next_action": {
-    "id": "A07-N01",
-    "description": "ابدأ A07 من D06/A02-P01/A05-W03 وF31–33، لا تعد المسح المالي إلا لحارس/فجوة محددة. احصر الأدوار الفعلية وauth guards/session/Sanctum وroute middleware وملكية السجل وصلاحيات الإدارة؛ ثبت routes/providers/config/auth.php والمستهلكين ثم سجل ROLE/JOURNEY وأدلة الحراس واختبارات منع معزولة. راجع فرق target/observed قبل تغيير خط الأساس. A06 PARTIAL؛ لا إصلاح.",
+    "id": "A07-N02",
+    "description": "تابع رحلة المصادقة WEB/API: Login/Register/ForgotPassword/ResetPassword وApi/AuthController وVerification و2FA؛ اقرأ المصدر والـroutes والموديلات والقوالب الفعلية، وثق مدخلات/حالات/استجابة/جلسة/token/OTP/تقييد المحاولات/reset brokers ومستهلكيها، ومصالحة A07-S03/A05-M21 وD06. لا تعد إدارة الموظفين إلا لفجوة. ثم A07-N03 KYC/حالة الحساب وملكية الموارد. لا اختبار حي.",
     "source_paths": [
+      "project/project/app/Http/Controllers/Auth",
+      "project/project/app/Http/Controllers/Admin/Auth",
+      "project/project/app/Http/Controllers/Api/AuthController.php",
+      "project/project/app/Http/Controllers/Api/VerificationController.php",
+      "project/project/app/Http/Controllers/User/VerificationController.php",
       "project/project/routes",
-      "project/project/config/auth.php",
-      "project/project/app/Http/Middleware",
-      "project/project/app/Providers/RouteServiceProvider.php",
-      "project/project/app/Http/Controllers",
-      "docs/17-indexes/registry"
+      "project/project/resources/views"
     ],
     "read_first": [
+      "docs/11-security/PERMISSIONS.md",
+      "docs/01-project-overview/ROLES.md",
       "docs/KNOWN-ISSUES.md",
-      "docs/07-scenarios/business/wallet-funding-ledger.md",
-      "docs/00-governance/COMPREHENSIVE-AUDIT.md",
       "docs/13-testing/TEST-MATRIX.md"
     ]
   },
@@ -44,6 +45,10 @@
     {
       "id": "A06-RUNTIME",
       "reason": "A06-N01/N02a–h/N03a–g STATIC_ONLY؛ 305/305 app PHP، 45/45 Gateway و7/7 Payout في المسح المالي الموجه؛ لا UI/runtime/DDL/route:list أو إنتاج. A06 PARTIAL؛ A07/A08/A09/A12/A13/A14 للتغطية المتبقية."
+    },
+    {
+      "id": "A07-RUNTIME",
+      "reason": "N01 STATIC_ONLY: 5 ROLE و2 JOURNEY أولية، 12 مجال config، 4 قوالب إدارة؛ لا route:list/DB/HTTP/browser/validator Python، لا إثبات صلاحيات حية. بقية الرحلات والحراس والملكية والمزودون/العامل الآلي متبقية."
     }
   ],
   "remaining_units": [

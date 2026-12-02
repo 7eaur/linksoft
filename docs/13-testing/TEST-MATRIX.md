@@ -429,3 +429,6 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:finance-final-gateway-contract — fake HTTP/SDK، بيئة ومرجع ومبلغ وعملة وتوقيع وحالة نهائية، رفض رد غير موثوق/ناقص، replay/late، hosted/WEB/mobile؛ لا دفع حي.
 - TEST:finance-payout-adapter-contract — fake SDK/transport لجميع السبعة، مستلم وهمي، DTO/decimal وبيئة ونتيجة typed، unknown/pending/final ورفض/timeout، مرجع دائم؛ لا تحويل حي.
 - TEST:finance-payout-ledger-reconciliation — fixture خصم واحد/ledger، انتقالات معتمدة، callback موثوق، تكرار/تأخير وترتيب متغير وفشل، رد رصيد مرة واحدة ومصالحة؛ لا DB إنتاج.
+## A07-N01 — NOT_RUN
+- TEST:security-role-policy — fixtures أدوار صريحة/فارغة/معطلة/مفقودة، مجال مسموح وممنوع، تطابق التفويض الخادمي مع الواجهة، فصل web/admin/API، منع توسعة غير مفوضة، لا إنتاج.
+- TEST:security-staff-lifecycle — إنشاء/تعديل/تعطيل/حذف الدور، بريد فريد ودور نشط مسموح، كلمة مرور، جلسة قديمة/جديدة وتبديل الهوية بتفويض وتدقيق، أخطاء 422/redirect، ar/en و360/768/1440 للقوالب الأربعة؛ لا حساب حقيقي.
