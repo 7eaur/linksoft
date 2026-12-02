@@ -356,3 +356,9 @@ A05-P01/P02: 24 متحكمًا إداريًا إضافيًا، CouponController 
 - A05-M35 [متوسطة، SOURCE_ONLY مشروط؛ A08/A09/A13]: GD/resize/encode وMIME المسموحة تحتاج اختبار توافق SVG/WebP والامتداد ونسبة الأبعاد. لا نتيجة تشغيل أو تشوه بصري مثبت. A03-C02/M23 قائمة.
 - A05-M36 [عالية للتحقق، SOURCE_ONLY مشروط؛ A07/A09/A11/A12]: تنقية عامة للمدخلات مع استثناءات محتوى غني ومفاتيح قاموس؛ تحقق من عقد كل renderer/validation وعدم تغيير قيم غير HTML. لا إثبات حقن أو تلف حي.
 - A05-M15 توسعة: phone_code مشترك بين دول بينما PhoneLength يأخذ أول تطابق، تحقق الدولة/الطول. A05-M17/M11/A03-W04/W10 قائمة. [الدليل](09-settings/content-presentation-config-contracts.md).
+
+## A05-N24 — السحب والتثبيت
+- A05-M37 [عالية للتحقق قبل السحب الآلي، SOURCE_ONLY مشروط؛ A06/A07/A12]: banks.Zambia Momo بلا validation key، والمستهلكان WEB/API يقرآن القواعد ديناميكيًا؛ تحقق من schema/allowlist/rules لكل نوع وحقول meta. لا دليل فشل أو أثر مالي حي، A05-W02/W03 قائمة.
+- A05-M38 [متوسطة، SOURCE_ONLY؛ A06/A09/A13]: أيام السحب من date('l') وملف config يعاد كتابته من الإدارة؛ تحقق timezone وحد اليوم والاتساق بين WEB/API وconfig cache/restart. لا إثبات خلل حي.
+- A05-M39 [متوسطة، SOURCE_ONLY؛ A13]: requirements يحدد PHP 8.2.0 وComposer ^8.1؛ تحقق الحد الفعلي للإصدار والامتدادات والصلاحيات قبل اعتماد التثبيت. مستهلك installer غير مثبت في هذه الدفعة.
+- D02 قائم: test.php يبدأ PHP مباشرة في SHA الهدف؛ لا إعادة اختبار 419 ولا ID مكرر. [الدليل](09-settings/payout-demo-install-config-contracts.md).

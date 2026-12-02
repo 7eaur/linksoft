@@ -346,3 +346,13 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 | Purify rich-text/structured/non-HTML/placeholder وrenderer | A05-M36/M17/A07 | NOT TESTED |
 | theme/preview/compiled views وRTL/LTR وأحجام العرض | A08/A09/A13 | VISUAL_NOT_TESTED |
 [العقود](../09-settings/content-presentation-config-contracts.md). لا تشغيل.
+
+## A05-N24 — قبول مقترح
+| الحالة | النطاق | النتيجة |
+|---|---|---|
+| fake payout: أنواع التحويل وvalidation/meta/رفض | A05-M37/W02/W03 | NOT TESTED |
+| withdrawal day/timezone/boundaries/config cache/restart | A05-M38/A06/A13 | NOT TESTED |
+| demo middleware/route coverage وPHP version/extensions/permissions | A05-M39/A07/A13 | NOT TESTED |
+| test.php config load وheaders/CSRF ومطابقة العبارات | D02/A09/A13 | NOT TESTED |
+| واجهات السحب والإدارة ar/en والثيمين | A08/A09 | VISUAL_NOT_TESTED |
+[العقود](../09-settings/payout-demo-install-config-contracts.md). لا تشغيل.

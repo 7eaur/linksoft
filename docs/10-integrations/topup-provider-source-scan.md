@@ -631,3 +631,14 @@ ID A05-N23 | 2026-12-02 UTC | PARTIAL / STATIC_ONLY_TARGETED_SCAN | source b405d
 | [config/themes.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/config/themes.php#L1-L11) | 11 | تعريف الثيمين ومعايناتهما |
 | [config/view.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/config/view.php#L1-L36) | 36 | مسارات Blade والكاش المترجم |
 app 305/305، config 35/40؛ 5 متبقية. 26 مفاتيح محتوى و2 مساعدة. A05-M31–M36 مشروطة، M15/M23/A03-C02 قائمة. لا عقد مورد جديد مثبت ولا تشغيل. A05 PARTIAL.
+
+## A05-N24 — إتمام config وجرد migrations
+ID A05-N24 | 2026-12-02 UTC | PARTIAL / STATIC_ONLY_TARGETED_SCAN | source b405dd9107583929ea280e091a945f0ced4ccba8 | parent ef0f07f30bec277a67ba52ec32d05266bb2843d9 | observed 55e286591ac09b60129153c364212d4d5f1067aa. [العقود](../09-settings/payout-demo-install-config-contracts.md). 5 قراءات كاملة.
+| المسار | آخر سطر مصدر | الوظيفة |
+|---|---:|---|
+| [config/banks.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/config/banks.php#L1-L262) | 262 | مخطط حقول السحب البنكي |
+| [config/demo.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/config/demo.php#L1-L4) | 4 | مفتاح وضع العرض |
+| [config/requirements.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/config/requirements.php#L1-L18) | 18 | متطلبات التثبيت |
+| [config/test.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/config/test.php#L1-L584) | 584 | قائمة عبارات إنجليزية |
+| [config/withdrawaldays.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/config/withdrawaldays.php#L1-L9) | 9 | أيام إتاحة السحب |
+app 305/305، config 40/40؛ migrations 5/60 (55 متبقية) وinstall.sql حصر metadata. [الجرد](../03-database/migration-inventory-a05.md). A05-M37–39 مشروطة، D02/W02/W03 قائمة. لا عقد مورد جديد مثبت ولا تشغيل. A05 PARTIAL.

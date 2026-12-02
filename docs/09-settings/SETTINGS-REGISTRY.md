@@ -42,3 +42,6 @@ T3-SET-AUTH-GOOGLE: google_recaptcha + google_recaptcha_admin_login + GOOGLE_REC
 
 ## A05-N23 — إعدادات المحتوى والعرض والوسائط والتحقق (SOURCE_ONLY)
 [العقود التفصيلية وجدول الحقول والقواعد](content-presentation-config-contracts.md): contents.* (26 مفاتيح أقسام و2 مساعدة)، country، datatables.*، dateformat، filelocation.*، image.driver، purify.*، themes، view.*. UI writer للمحتوى ContentController، dateformat option من BasicControlController، theme runtime منفصل (session/basicControl/preview). المستهلكون والحدود موثقون؛ القيم الحية والقبول A07/A08/A09/A12/A13 غير متحققين.
+
+## A05-N24 — إعدادات السحب والتثبيت والعرض (SOURCE_ONLY)
+[العقود](payout-demo-install-config-contracts.md): banks.* (16 نوعًا)، withdrawaldays.* (7 أيام، writer PayoutMethodController)، demo.IS_DEMO، requirements.*، test قائمة عبارات لا اختبار آلي مثبت. لا قيمة حية، لا بيانات اعتماد أو تحويل أو تثبيت. A06/A07/A09/A12/A13 للقبول.
