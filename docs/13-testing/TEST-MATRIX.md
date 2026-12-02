@@ -175,3 +175,13 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 | رفض التحقق الخارجي بطريقة موحدة وحماية الرحلة | D06 | NOT TESTED |
 | إعدادات الترجمة والرسائل، ar/en/RTL، الهاتف/اللوحي/سطح المكتب | A09/A11 | VISUAL_NOT_TESTED |
 لا اتصال بمزود أو إرسال رسائل أو تشغيل تطبيق. [الدليل](../10-integrations/topup-provider-source-scan.md).
+
+## A05-N09 — قبول مقترح للدفعة الأولى من Gateway
+| الحالة | المرجع | النتيجة |
+|---|---|---|
+| fake SDK initiation / pending / confirmed / rejected / malformed response / timeout | A05-G01/G03/D06 | NOT TESTED |
+| تطابق المبلغ والعملة والمرجع والحالة، وعدم تكرار الأثر المالي عند إعادة الإشعار | D06/A02-P01 | NOT TESTED |
+| direct/hosted card flow ومرجع المحاولة والخصوصية، دون بيانات حقيقية | A05-G02 | NOT TESTED |
+| الفصل بين payment confirmation وsupplier fulfillment، refund مقابل reconcile | A05-P01/P04 | NOT IMPLEMENTED/NOT TESTED |
+| واجهة الدفع والredirect ورسائل الفشل ar/en/RTL والأجهزة | A04-UI05/A08 | VISUAL_NOT_TESTED |
+لا تشغيل دفع أو سحب أو اتصال بمزود. [الدليل](../10-integrations/topup-provider-source-scan.md).
