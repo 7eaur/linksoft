@@ -419,3 +419,6 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 ## A06-N03d — NOT_RUN
 - TEST:finance-gateway-fourth-adapters-contract — mock SDK/HTTP، سبعة موصلات، test/live/units/rounding، حقول Deposit، pending/failed/paid/unknown وrefundable state، مرجع دائم وتطابق مالي وledger once، WEB/mobile SDK mocked.
 - TEST:finance-gateway-reconciliation-contract — synthetic MyPay/NOWPayments/Mollie attempts، session expiry، حجم دفعات محدود، مرجع دائم وcallback مملوك، retry/late/repeated/timeout ومصالحة آمنة، no live transfers/refunds.
+## A06-N03e — NOT_RUN
+- TEST:finance-gateway-fifth-adapters-contract — mock SDK/HTTP للبوابات الخمس، تطابق checkout/merchant/local reference/currency/amount/state/environment، رفض رد ناقص/غير مؤكد، late/repeat/unknown وledger once؛ WEB/mobile widgets mocked؛ لا دفع حي.
+- TEST:finance-legacy-payment-runtime-contract — isolated php lint/autoload/Composer compatibility وfake transport لـPaystack/PayTM/helper/checksum، نتائج نوعية موحدة وأخطاء آمنة، مراجعة عدم استدعاء refund فعليًا وعدم إرسال بيانات اعتماد.

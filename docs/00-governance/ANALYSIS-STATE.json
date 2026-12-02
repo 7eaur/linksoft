@@ -4,11 +4,11 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A06-N03d",
+  "last_batch": "A06-N03e",
   "current_unit": "A06",
   "next_action": {
-    "id": "A06-N03e",
-    "description": "تابع N03: 281/305 app، Gateway 28/45، Payout 0/7؛ ابدأ paypal/paystack/paytm (Payment.php وPayTM.php وPaytmChecksum.php)/payumoney/peachpayments (7 files). وثق initiate/confirm/state/settlement/units/transport/config/UI/API/dependencies، VIEW registry، بلا أسرار أو اتصال حي. فجوات FILE الثلاثة السابقة تمت مصالحتها. A06 PARTIAL.",
+    "id": "A06-N03f",
+    "description": "تابع N03: 288/305 app، Gateway 35/45، Payout 0/7؛ ابدأ perfectmoney/razorpay/shkeeper/skrill/stripe/swagger/toyyibpay (7 files)، ثم twocheckout/uddoktapay/voguepay ثم Payout 7. وثق initiate/confirm/state/settlement/units/transport/config/UI/API/dependencies؛ VIEW registry لكل قالب. لا أسرار أو اتصال حي. A06 PARTIAL.",
     "source_paths": [
       "project/project/app/Services/Gateway",
       "project/project/resources/views/payment",
@@ -42,7 +42,7 @@
     },
     {
       "id": "A06-RUNTIME",
-      "reason": "A06-N01/N02a–h/N03a–d STATIC_ONLY؛ 281/305 app، 28/45 Gateway و0/7 Payout؛ 24 adapter files متبقية، لا UI/runtime/DDL/route:list أو إنتاج. A06 PARTIAL."
+      "reason": "A06-N01/N02a–h/N03a–e STATIC_ONLY؛ 288/305 app، 35/45 Gateway و0/7 Payout؛ 17 adapter files متبقية، لا UI/runtime/DDL/route:list أو إنتاج. A06 PARTIAL."
     }
   ],
   "remaining_units": [

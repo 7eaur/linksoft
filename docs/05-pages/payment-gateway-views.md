@@ -51,3 +51,5 @@ PaymentController::depositConfirm يختار extends ويستدعي Gateway code
 توسعة [العقد المالي](../07-scenarios/business/wallet-funding-ledger.md): قراءة 4 قوالب WEB/mobile، تحديد data/SDK/route contracts، F23/F24. Khalti: route names غير مثبتة في 6 route files؛ Mercado: preference/redirect والبيئة؛ Flutterwave: SDK/verify. VISUAL_NOT_TESTED، لا اعتماد وظيفي أو اتصال حقيقي.
 ## A06-N03d — Midtrans / Monnify
 قراءة WEB/mobile Midtrans وWEB Monnify (3 قوالب)، عقد environment/token/SDK/callback وحقول عرض المبلغ؛ باقي المجموعة hosted/redirect/crypto وفق [العقد المالي](../07-scenarios/business/wallet-funding-ledger.md). F24–F26 وA05-G06/G07/G08؛ VISUAL_NOT_TESTED، لا قبول تشغيلي.
+## A06-N03e — PayPal / Paystack / Peach Payments
+أربعة قوالب WEB/mobile مقروءة، عقد widget/SDK وبيانات المرجع والبيئة والمبلغ والعملة، والرجوع إلى الإتمام server-side وفق [العقد المالي](../07-scenarios/business/wallet-funding-ledger.md). PayTM/PayUMoney يستخدمان redirect المشترك. F27/F28 وA05-G04/G09 قائمة. VISUAL_NOT_TESTED، لا قبول تشغيلي.
