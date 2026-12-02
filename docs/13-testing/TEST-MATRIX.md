@@ -407,3 +407,6 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 ## A06-N02h — NOT_RUN / extension to existing cases
 - S06/Q04: fixture إيداع status0 قديم وحديث، رد خارجي متأخر/غير معروف، pruning dry-run، اتساق المرجع والسجل، والتحقق من عقد Order؛ لا حذف حي.
 - A03-S04/S05: fixture import خام وتقرير export منسق؛ تحقق كل صف والخصم والحالة، ومنع خلط الصيغ. لا تنفيذ.
+## A06-N03a — NOT_RUN
+- TEST:finance-gateway-dispatch-contract — fake Deposit/Gateway configs، manual/automatic، WEB/API، layout/redirect/error/view/result contract، ownership/guard/state/active mode، currency/fee bounds، no real credentials، route:list/RTL/device acceptance مؤجلة.
+- TEST:finance-gateway-first-adapters-contract — 7 adapters مع fake SDK/HTTP، نجاح/رفض/pending/unknown/late/repeated، تطابق المرجع والمبلغ والعملة والبيئة، ledger once، bKash refund منفصل، card scope/privacy/PCI وcrypto precision، لا اتصال أو بطاقات حقيقية.
