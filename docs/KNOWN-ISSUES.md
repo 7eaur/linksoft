@@ -312,3 +312,8 @@ A05-P01/P02: 24 متحكمًا إداريًا إضافيًا، CouponController 
 - A05-M09 [متوسطة، SOURCE_ONLY؛ A11/A12]: callback map لمرفقات API الدعم يضبط البيانات دون return؛ تحقق من عقد الاستجابة والمرفقات المتعددة ومنع الإخلال بالتوافق. لا اختبار API حي.
 - A05-M10 [متوسطة، SOURCE_ONLY مشروط؛ A11/A12]: SupportTicket.lastMessage يفترض وجود lastReply، وusername يعيد name لا علاقة المستخدم. تحقق من المخطط والمستهلكين وحالة تذكرة بلا رسالة أو مستخدم محذوف وإظهار fallback؛ لا فشل حي مثبت.
 - S01/A05-S01/A05-SMS01/02/A04-O07 تبقى قائمة؛ لا تكرار. [الدليل](04-modules/models/marketplace-support-transactions.md).
+
+## A05-N18 — هوية العميل والأحداث
+- A05-M11 [عالية للتحقق، SOURCE_ONLY؛ A07/A12]: User.hidden يقتصر على password/remember_token بينما توجد حقول مفاتيح/رموز في مسارات الحساب. احصر serialization الفعلي وresources/select والحقول المسموح بها، واختبر عزل الدور والمالك ببيانات وهمية. لا دليل تسريب حي ولا قيم مفاتيح.
+- A05-M12 [عالية قبل تفعيل البث، SOURCE_ONLY؛ A07/A11/A13]: أحداث الإشعارات والمحادثة الستة تعيد قنوات نصية دون PrivateChannel/PresenceChannel صريحة، وبعضها يحمل message model؛ مزود البث معلق في config. تحقق من التفويض الفعلي وdriver وتسجيل القنوات وتقليل الحمولة، وفشل النقل وعزل المشتركين باختبار fake. لا إثبات تفعيل أو كشف حي.
+- A05-M08 توسعة: User::funds وtopUp تشير إلى Fund وTopUpSell غير موجودين في جرد Models؛ تحقق class aliases والمستهلكين قبل اعتماد العقد. Q06/A05-S01/M02 تبقى قائمة. [الدليل](04-modules/models/user-identity-broadcast.md).

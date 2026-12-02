@@ -276,3 +276,14 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 | مرجع الحركة والتزامن ووصف المعاملات ar/en | A06/A09/A12 | NOT TESTED |
 | عرض الحالات والثيمات واللغات والأجهزة | A08/A09 | VISUAL_NOT_TESTED |
 [العقود](../04-modules/models/marketplace-support-transactions.md). لا تشغيل.
+
+## A05-N18 — قبول مقترح
+| الحالة | النطاق | النتيجة |
+|---|---|---|
+| User serialization/soft delete/restore/ملكية/رموز وهمية/cache | A05-M11/A07/A12/A13 | NOT TESTED |
+| User avatar وpresence وتعدد العلاقات واللغة | A08/A09/A11 | NOT TESTED/VISUAL_NOT_TESTED |
+| KYC قالب/مستند وهمي/صلاحيات وحالات وكاش | A07/A09/A12 | NOT TESTED |
+| login/tracking موقع غائب وبيانات وهمية وتقليل الاحتفاظ | Q06/A05-S01/A07/A13 | NOT TESTED |
+| علاقات Fund/TopUpSell وتحميلها عند الاستعمال | A05-M08/A06/A12 | NOT TESTED |
+| fake broadcast: تفويض القناة وpayload وأدوار وإعادة تحميل وفشل النقل | A05-M12/A07/A11/A13 | NOT TESTED |
+[العقود](../04-modules/models/user-identity-broadcast.md). لا تشغيل.
