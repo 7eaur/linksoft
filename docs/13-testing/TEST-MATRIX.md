@@ -218,3 +218,13 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 | فصل تأكيد الدفع عن تنفيذ المورد وreconciliation المستقل | A05-P01/P04 | NOT IMPLEMENTED/NOT TESTED |
 | توافق واجهات الدفع والرسائل والعودة ar/en/RTL ومقاسات الأجهزة | A04/A08/A09 | VISUAL_NOT_TESTED |
 [الدليل](../10-integrations/topup-provider-source-scan.md). لا اتصال مالي حي ولا قبول A06.
+
+## A05-N13 — قبول مقترح لخدمات السحب
+| الحالة | المرجع | النتيجة |
+|---|---|---|
+| مطابقة Payout DTO/DDL وinformation والعملة/وحدات المبلغ والسجلات القديمة | A05-W01/A05-G04 | NOT TESTED |
+| fake Razorpay: contact جديد/قائم/فشل ونتيجة موحدة | A05-W02 | NOT TESTED |
+| fake payout: accepted/pending/settled/failed/unknown، تكرار وتأخر الرد ومصالحة الرصيد | A05-W03/D06/A02-P01 | NOT TESTED |
+| مطابقة admin/user/API وحفظ المرجع واستعلام الحالة، worker/reconcile | A06/A13 | NOT TESTED |
+| عرض حالات السحب والفشل والانتظار في ar/en/RTL والأجهزة | A08/A09 | VISUAL_NOT_TESTED |
+[الدليل](../10-integrations/topup-provider-source-scan.md). لا تنفيذ سحب أو اتصال مالي حي.

@@ -4,11 +4,11 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A05-N12",
+  "last_batch": "A05-N13",
   "current_unit": "A05",
   "next_action": {
-    "id": "A05-N13",
-    "description": "Services 58/65 ممسوحة، Gateway 45/45 مكتملة مسحًا موجّهًا. تابع 7 Payout: binance/coinbase/flutterwave/paypal/paystack/perfectmoney/razorpay، ملف Card.php لكل منها، في دفعة مستقلة. ميّز payout/reconciliation من supplier fulfillment؛ ثم استخرج باقي app tree وقارن N02..N13 لبدء Models/Providers وبقية app/config/migrations/DDL. A05-G10/G04/G03 إلى A06/A12؛ D06 دفاعي دون تفاصيل استغلال. SOURCE-DELTA رأس 55e2865، 12 ملفًا فرق؛ CSS/JS/layout/start.sh والأثر غير المباشر متبقية. قارن الرأس قبل نقل target. A05 PARTIAL؛ لا تعديل أو نشر.",
+    "id": "A05-N14",
+    "description": "Services 65/65 وHttp 128/128 مسح موجّه مكتمل. App 231/305، 74 متبقية (Models 50، Providers 2، Events 6، Exceptions 1، Exports 3، Imports 3، Mail 3، Rules 2، Scopes 3، Translation 1). ابدأ Models: ActivityLog/Admin/BasicControl/Blog/BlogCategory/BlogDetails/Campaign/Card/CardService/Category/Code/Content (≤12)، ثم بقية Models alphabetic. طابق المسارات المدرجة صراحة في bullet/table مع الشجرة؛ الذكر السياقي مثل Currency ليس scan. ثم Providers وبقية app/config/migrations/DDL. A05-W01..W03 إلى A06/A07/A12/A13، لا تفاصيل استغلال. SOURCE-DELTA رأس 55e2865، 12 ملفًا فرق؛ CSS/JS/layout/start.sh والأثر غير المباشر متبقية. قارن الرأس قبل نقل target. A05 PARTIAL؛ لا تعديل أو نشر.",
     "source_paths": [
       "project/project/app/Http",
       "project/project/app/Services",
@@ -42,7 +42,7 @@
     },
     {
       "id": "A05-RUNTIME",
-      "reason": "A05-N01..N12 STATIC_ONLY؛ 224/305 app PHP scan (81 متبقية)، Http 128/128، Services 58/65 (Gateway 45/45)، config 7/40، migrations 5 بالهدف؛ أثر فرق الرأس متبقٍ. لا checkout/validator Python أو DB/HTTP/queue/browser أو مزود حي/عميل API؛ A05 PARTIAL."
+      "reason": "A05-N01..N13 STATIC_ONLY؛ 231/305 app PHP scan (74 متبقية)، Http 128/128، Services 65/65، config 7/40، migrations 5 بالهدف؛ أثر فرق الرأس متبقٍ. لا checkout/validator Python أو DB/HTTP/queue/browser أو مزود حي/عميل API؛ A05 PARTIAL."
     }
   ],
   "remaining_units": [
