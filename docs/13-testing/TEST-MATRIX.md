@@ -154,3 +154,13 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 | التسجيل/الدخول/التحقق والإشعارات لا تطلق fulfillment؛ تتبع الأحداث ومستهلكيها | A05-P01/P02 | NOT TESTED |
 | تبديل theme صالح/غير صالح، session/cache وar/en، معاينة 360/768/1440 | A09 | VISUAL_NOT_TESTED |
 لا تشغيل PHP/DB/queue/browser أو خدمة خارجية. [المصدر](../10-integrations/topup-provider-source-scan.md).
+
+## A05-N07 — قبول مقترح (غير منفذ)
+| الحالة | المرجع | النتيجة |
+|---|---|---|
+| اتساق رفض الحساب والتحقق والأدوار/KYC بين WEB/API، module off، route alias resolution | D06/A05-P01 | NOT TESTED |
+| canonical input/signature، callback منع التكرار والتحويل غير المقصود، حماية مستقلة | D06/A05-P04 | NOT IMPLEMENTED/NOT TESTED |
+| أسعار صرف ناقصة/غير رقمية/غير موجبة، precision وDB والـcheckout | A05-F01/A04-O05 | NOT TESTED |
+| query count وlatency في authenticated AJAX/polling والحضور وlast_seen | A05-R01 | NOT TESTED |
+| رسائل المنع واللغة والثيم والـredirect وloading/error في الأجهزة المختلفة | A07/A08/A09 | VISUAL_NOT_TESTED |
+[الدليل](../10-integrations/topup-provider-source-scan.md). لا تشغيل تطبيق أو DB أو خدمة حية.
