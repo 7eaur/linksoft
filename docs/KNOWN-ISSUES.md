@@ -407,3 +407,9 @@ A05-P01/P02: 24 متحكمًا إداريًا إضافيًا، CouponController 
 - A05-D03 [متوسطة/عالية مشروطة؛ A13]: chown لمجلد identity غير مشروط مع set -eu؛ إذا غاب المجلد مع migration مسجلة قد يتوقف الإقلاع. backup DB لا يثبت استعادة الملف؛ اختبر volume/restore معزولًا، راجع D01. لا عطل حي مثبت.
 - A05-D04 [متوسطة للتحقق؛ A07/A08/A12]: تغيير DataTables errMode إلى none في سياق صفحة المستخدمين مع alert محلي؛ تحقق نطاقه وأحداث HTTP/JSON/permission/loading وعدم كتمان أخطاء أخرى. مرتبط M33/N05؛ لا ادعاء قياس الأداء.
 [الأدلة](14-audit/SOURCE-DELTA.md).
+
+## A06-N01 — عقد التمويل والمحفظة
+[الدليل](07-scenarios/business/wallet-funding-ledger.md)؛ SOURCE_ONLY/PARTIAL.
+- A06-F01 [عالية للتحقق؛ A06/A12]: فرق حقول تمويل WEB/API؛ API يكتب charge_base_currency الغائب من DDL dump ولا يكتب charge، والكاتبان لا يحفظان payment_crypto_currency من quote؛ تحقق المخطط الفعلي والعقد المالي والتسوية قبل تعديل؛ M46/A04-O05 قائمة، لا إثبات فشل حي.
+- A06-F02 [متوسطة/عالية للتحقق؛ A06/A08/A09/A12]: quote يميز precision 2/8 لكن nightfall يعرض payable/base بمنزلتين، daybreak يعرض response مباشرة؛ userCurrencyPosition تقريب 2 للعرض. تحقق منع خلط العرض مع قيمة الدفع وسياسة دقة العملة؛ M47/A05-F01 قائمة.
+- A06-F03 [عالية للتحقق؛ A06/A12]: سجل Transaction يمثل حركات شراء خارجي كذلك لا خصم wallet فقط؛ لا يمكن اعتباره كشف رصيد قابلًا للمصالحة دون تمييز نوع الحركة ومصدرها. اقترح عقد ledger واضح وربط المراجع وتسوية snapshot قبل اعتماد تقارير مالية. A04-O07/A02-P01 قائمة؛ لا إثبات اختلاف رصيد حي.

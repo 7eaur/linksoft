@@ -1518,3 +1518,6 @@ modified، +1 / -1. مواضع الأسطر في @@؛ الفرق الأصلي:
 
 ## A05-N30 — فرق المصدر المرصود والانتقال إلى A06
 - 2026-12-02 UTC؛ target b405dd9107583929ea280e091a945f0ced4ccba8، observed 55e286591ac09b60129153c364212d4d5f1067aa، parent f92d8e38acdc0d2c85bf594f4ad894e400817bd0. 12 ملفًا (11 patches نصية وbinary metadata)، أدلة overlay في 12 سجلًا مباشرًا، DB:basic_controls وTEST:catalog-campaign و3 TEST جديدة؛ A05-D02–04. [SOURCE-DELTA](14-audit/SOURCE-DELTA.md). target مجمد؛ لا ادعاء نقل أو حداثة الإنتاج، A01 ومستهلكون غير مباشرون متبقون. تحقق جزئي JSON/تفرد IDs في الأجزاء المقروءة/المراجع الجديدة والمعدلة/حالة الاستئناف/نطاق الكتابة؛ لا validator Python كامل أو اختبارات وظيفية/بصرية، لا تعديل تطبيق/DB/Railway أو نشر. A05 PARTIAL؛ A06-N01 التالي.
+
+## A06-N01 — عقد تمويل المحفظة وحركة الأموال
+- 2026-12-03 UTC؛ target b405dd9107583929ea280e091a945f0ced4ccba8، observed 55e286591ac09b60129153c364212d4d5f1067aa، parent 95c3fd9e5855f461d72de3c0f35dd91cde85e56e. [عقد التمويل](07-scenarios/business/wallet-funding-ledger.md): quote/formula والـWEB/API mapping والرصيد/ledger والواجهتان daybreak/nightfall، 11 FILE و3 DB وسعت أدلتها و3 TEST جديدة؛ F01–F03. source-only؛ light paths غير مثبتة، لا runtime/visual/validator Python كامل. تحقق جزئي JSON/تفرد IDs في الأجزاء المقروءة والاعتماديات الجديدة وstate/نطاق الكتابة. لا تطبيق/DB/Railway أو نشر. الاستئناف A06-N02.

@@ -4,29 +4,30 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A05-N30",
+  "last_batch": "A06-N01",
   "current_unit": "A06",
   "next_action": {
-    "id": "A06-N01",
-    "description": "ابدأ A06 الدفع والمحفظة: حصر عقود المال الأساسية (Deposit/Transaction/User/Order/Gateway/Currency وMakeOrder، PaymentController وWallet/AddFund/Checkout حسب الجرد)، توثيق وحدة المبلغ وعملة الأساس/الدفع والرسوم/الخصم/العمولة والرصيد وانتقالات الحالة والـledger، readers/writers وtransaction boundaries؛ ابدأ مسارات الإيداع والدفع من المحفظة ثم callbacks والتسويات والسحب في دفعات لاحقة. اربط A04/A05-F01/M40/M44/M46/M47/S01/S04/S05 دون تكرار. لا مدفوعات حية أو تعديل. target مجمد؛ observed overlay N30 موثق؛ A01 مصالحة المصدر الكاملة مؤجلة مع الفجوات الأخرى. A05 PARTIAL.",
+    "id": "A06-N02",
+    "description": "استكمل عقود writers/readers للرصيد والledger: اقرأ updateBalance consumers من الجرد، Admin/UsersController تعديل الرصيد وAdmin/TransactionLogController وUser/HomeController وAPI dashboard/history؛ ثم User/Api/Admin Payout ومسار SellPostPaymentRelease وTopUp/card refund؛ وثق جدول انتقالات مالية ومقامات فعلية، لا تكرر A06-N01/A04/A05؛ callbacks adapter-by-adapter في دفعة لاحقة. اربط F01–F03 وA02-P01/P02/S01/A05-W03/A04-O07/M40/M47. لا مدفوعات حية أو تعديل. A06 PARTIAL.",
     "source_paths": [
-      "project/project/app/Models",
-      "project/project/app/Http/Controllers",
-      "project/project/app/Traits/MakeOrder.php",
-      "project/project/app/Services",
-      "project/project/routes",
-      "project/SQL/install.sql"
+      "project/project/app/Helpers/helpers.php",
+      "project/project/app/Http/Controllers/Admin/UsersController.php",
+      "project/project/app/Http/Controllers/Admin/TransactionLogController.php",
+      "project/project/app/Http/Controllers/User",
+      "project/project/app/Http/Controllers/Api",
+      "project/project/app/Models/Payout.php",
+      "project/project/app/Console/Commands/SellPostPaymentRelease.php",
+      "project/project/app/Services/BasicService.php"
     ],
     "read_first": [
+      "docs/07-scenarios/business/wallet-funding-ledger.md",
+      "docs/07-scenarios/business/order-payment-confirmation.md",
       "docs/03-database/TABLES.md",
+      "docs/04-modules/models/order-page-notification-payout-role.md",
       "docs/04-modules/models/marketplace-support-transactions.md",
-      "docs/04-modules/models/content-finance-settings-notifications.md",
-      "docs/10-integrations/topup-provider-source-scan.md",
-      "docs/10-integrations/topup-provider-readiness.md",
       "docs/KNOWN-ISSUES.md",
       "docs/13-testing/TEST-MATRIX.md",
-      "docs/00-governance/COMPREHENSIVE-AUDIT.md",
-      "docs/14-audit/SOURCE-DELTA.md"
+      "docs/10-integrations/topup-provider-source-scan.md"
     ]
   },
   "blocked": [
@@ -45,6 +46,10 @@
     {
       "id": "A05-RUNTIME",
       "reason": "A05-N01..N30 STATIC_ONLY؛ app 305/305، config 40/40، migrations 60/60 target؛ 12 ملفًا observed overlay موثقة، لا نقل target قبل مصالحة A01 الكاملة؛ المستهلكون والمخطط الحي وجرد dump/seeders جزئيون. لا checkout/validator Python أو DB/HTTP/queue/browser/SMTP أو مزود حي/عميل API؛ A05 PARTIAL؛ تابع A06."
+    },
+    {
+      "id": "A06-RUNTIME",
+      "reason": "A06-N01 STATIC_ONLY؛ عقد funding/wallet/ledger جزئي، writers/readers والسحب والتسوية وadapters/DDL/اختبارات PHP/DB/HTTP/browser غير مكتملة. لا اتصال بالإنتاج أو مدفوعات. A06 PARTIAL."
     }
   ],
   "remaining_units": [

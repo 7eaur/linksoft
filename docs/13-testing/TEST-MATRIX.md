@@ -375,3 +375,11 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 | TEST:observed-identity-startup | volume وbackup و4 migrations، فقدان مجلد identity بعد تسجيل migration، فشل file/DB، restore DB+asset/cache | NOT_TESTED |
 
 [الدليل](../14-audit/SOURCE-DELTA.md). TEST:catalog-campaign يبقى PENDING ويضاف له دليل carousel؛ لا عد مزدوج أو إثبات نجاح.
+
+## A06-N01 — التمويل والمحفظة (غير منفذة)
+| ID | حالة القبول | النتيجة |
+|---|---|---|
+| TEST:finance-funding-units | fake rate/fees/limits 2/8، quote/submit، مطابقة WEB/API وحقول DDL | NOT_TESTED |
+| TEST:finance-wallet-ledger-reconcile | funding/wallet/external purchase، balance/transaction/order reconciliation، rollback/retry | NOT_TESTED |
+| TEST:finance-funding-ui-precision | daybreak/nightfall × ar/en × 360/768/1440، decimal/validation/loading/error/modal focus | VISUAL_NOT_TESTED |
+[الدليل](../07-scenarios/business/wallet-funding-ledger.md).
