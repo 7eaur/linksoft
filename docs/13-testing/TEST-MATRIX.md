@@ -196,3 +196,14 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 | فصل التأكيد المالي عن تنفيذ طلب المورد، حالات pending/unknown | A05-P01/P04 | NOT IMPLEMENTED/NOT TESTED |
 | واجهة الدفع ورسائل الانتظار/الفشل والعودة ar/en/RTL والأجهزة | A04/A08/A09 | VISUAL_NOT_TESTED |
 [الدليل](../10-integrations/topup-provider-source-scan.md). لا اتصال حي أو تنفيذ معاملات.
+
+## A05-N11 — قبول مقترح لدفعة Gateway الثالثة
+| الحالة | المرجع | النتيجة |
+|---|---|---|
+| مصالحة دفعات كبيرة اصطناعية وحدود الموارد وإعادة المحاولة دون أثر مالي مكرر | A05-G07/A02-P01 | NOT TESTED |
+| مطابقة حقل مرجع الدفع مع DDL واستعلام السجلات المؤهلة | A05-G08 | NOT TESTED |
+| رفض نقل غير موثوق عبر fake transport/بيئة TLS محلية دون مزود حي | A05-G09 | NOT TESTED |
+| minor units/rounding، timeout/unknown، نتيجة موحدة ورفض تأكيد غير مطابق | A05-G04/G05/G03/D06 | NOT TESTED |
+| فصل payment reconciliation عن fulfillment reconciliation | A05-P01/P04 | NOT IMPLEMENTED/NOT TESTED |
+| عرض حالات الانتظار والعودة والفشل ar/en/RTL ومقاسات الأجهزة | A04/A08/A09 | VISUAL_NOT_TESTED |
+[الدليل](../10-integrations/topup-provider-source-scan.md). لا اتصال مالي حي.
