@@ -416,3 +416,6 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 ## A06-N03c — NOT_RUN
 - TEST:finance-gateway-third-adapters-contract — mock transport/SDK لسبعة موصلات، test/live configuration، pending/unknown/late/repeated وmalformed response، minor units، مرجع/مبلغ/عملة/حالة نهائية، ledger once، إعدادات مملوكة؛ دون أسرار أو مزود فعلي.
 - TEST:finance-gateway-widget-route-contract — isolated route:list ثم WEB/mobile fixtures لـFlutterwave/Khalti/Mercado؛ SDK mocked، route names/response/view data، cancel/retry/RTL/mobile/desktop؛ لا دفع حي.
+## A06-N03d — NOT_RUN
+- TEST:finance-gateway-fourth-adapters-contract — mock SDK/HTTP، سبعة موصلات، test/live/units/rounding، حقول Deposit، pending/failed/paid/unknown وrefundable state، مرجع دائم وتطابق مالي وledger once، WEB/mobile SDK mocked.
+- TEST:finance-gateway-reconciliation-contract — synthetic MyPay/NOWPayments/Mollie attempts، session expiry، حجم دفعات محدود، مرجع دائم وcallback مملوك، retry/late/repeated/timeout ومصالحة آمنة، no live transfers/refunds.

@@ -49,3 +49,5 @@ PaymentController::depositConfirm يختار extends ويستدعي Gateway code
 [العقد المالي ومصفوفة 13 بوابة/14 ملفًا](../07-scenarios/business/wallet-funding-ledger.md) يتضمن عقود direct/hosted/crypto/redirect، نموذج الإدارة المشترك وحقول العملة/الحدود/البيئة، وقوالب card/cashonex/crypto/redirect/cinetpay/mobile-payment crypto/redirect/layout. قراءة مصدر فقط؛ VISUAL_NOT_TESTED لكل viewport/theme/locale. F19–F22 وA04-UI08 مفتوحة. لا اعتماد على صفحة نجاح لإثبات الدفع.
 ## A06-N03c — Flutterwave / Khalti / Mercado
 توسعة [العقد المالي](../07-scenarios/business/wallet-funding-ledger.md): قراءة 4 قوالب WEB/mobile، تحديد data/SDK/route contracts، F23/F24. Khalti: route names غير مثبتة في 6 route files؛ Mercado: preference/redirect والبيئة؛ Flutterwave: SDK/verify. VISUAL_NOT_TESTED، لا اعتماد وظيفي أو اتصال حقيقي.
+## A06-N03d — Midtrans / Monnify
+قراءة WEB/mobile Midtrans وWEB Monnify (3 قوالب)، عقد environment/token/SDK/callback وحقول عرض المبلغ؛ باقي المجموعة hosted/redirect/crypto وفق [العقد المالي](../07-scenarios/business/wallet-funding-ledger.md). F24–F26 وA05-G06/G07/G08؛ VISUAL_NOT_TESTED، لا قبول تشغيلي.
