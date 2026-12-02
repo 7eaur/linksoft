@@ -356,3 +356,13 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 | test.php config load وheaders/CSRF ومطابقة العبارات | D02/A09/A13 | NOT TESTED |
 | واجهات السحب والإدارة ar/en والثيمين | A08/A09 | VISUAL_NOT_TESTED |
 [العقود](../09-settings/payout-demo-install-config-contracts.md). لا تشغيل.
+
+## A05-N25 — قبول مقترح
+| الحالة | النطاق | النتيجة |
+|---|---|---|
+| migration vs dump vs isolated schema/constraints/rollback | A12/A13 | NOT TESTED |
+| fake account uniqueness/roles/brokers/token lifecycle/balance precision | A05-M40/M19/M21/A06/A07 | NOT TESTED |
+| fake storage schema/parameters and config restore | A05-M41/M23 | NOT TESTED |
+| language uniqueness/default/transaction/locale | A05-M42/A09 | NOT TESTED |
+| ticket/message/attachment FK/index/ownership/deletion | A05-M43/A11/A12 | NOT TESTED |
+| queue failed payload/retention/redaction وواجهات الهوية والدعم | A13/A08/A09 | NOT TESTED/VISUAL_NOT_TESTED |

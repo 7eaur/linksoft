@@ -362,3 +362,10 @@ A05-P01/P02: 24 متحكمًا إداريًا إضافيًا، CouponController 
 - A05-M38 [متوسطة، SOURCE_ONLY؛ A06/A09/A13]: أيام السحب من date('l') وملف config يعاد كتابته من الإدارة؛ تحقق timezone وحد اليوم والاتساق بين WEB/API وconfig cache/restart. لا إثبات خلل حي.
 - A05-M39 [متوسطة، SOURCE_ONLY؛ A13]: requirements يحدد PHP 8.2.0 وComposer ^8.1؛ تحقق الحد الفعلي للإصدار والامتدادات والصلاحيات قبل اعتماد التثبيت. مستهلك installer غير مثبت في هذه الدفعة.
 - D02 قائم: test.php يبدأ PHP مباشرة في SHA الهدف؛ لا إعادة اختبار 419 ولا ID مكرر. [الدليل](09-settings/payout-demo-install-config-contracts.md).
+
+## A05-N25 — مصالحة الهوية والإعدادات والدعم
+- A05-M40 [عالية للتحقق، SOURCE_ONLY؛ A06/A07/A12]: users.balance double، username/phone بلا unique في DDL، time_zone وtimezone معًا؛ تحقق سياسة دقة الرصيد والتفرد والتزامن والمستهلكين، لا إثبات ازدواج أو فساد مالي حي. M15/M22 قائمة.
+- A05-M41 [متوسطة، SOURCE_ONLY مشروط؛ A09/A12/A13]: file_storages create/model يعرفان logo/driver، dump لا يحويهما؛ تحقق تسلسل الترحيلات وحقول الكتابة دون قيم parameters أو ادعاء فشل حي. M23 قائم.
+- A05-M42 [متوسطة، SOURCE_ONLY مشروط؛ A09/A12]: languages.short_name/default_status دون قيد DB فريد/افتراضي واحد في DDL؛ الإدارة تستخدم transactions/locks؛ تحقق invariant في كل مسار كتابة. لا إثبات تكرار حي.
+- A05-M43 [متوسطة/عالية للتحقق، SOURCE_ONLY؛ A07/A11/A12]: support_ticket_message_id int signed بلا index معلن مقابل parent bigint unsigned، لا FK في DDL المستخرج؛ تحقق الأنواع والفهرسة والحذف والملكية والملفات، لا دليل orphan أو تسريب. M09/M10/M23 قائمة.
+[الأدلة](03-database/TABLES.md). لا تعديل أو اختبار DB.
