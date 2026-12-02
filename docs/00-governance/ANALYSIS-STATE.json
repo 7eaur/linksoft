@@ -4,17 +4,16 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A07-N01",
+  "last_batch": "A07-N02a",
   "current_unit": "A07",
   "next_action": {
-    "id": "A07-N02",
-    "description": "تابع رحلة المصادقة WEB/API: Login/Register/ForgotPassword/ResetPassword وApi/AuthController وVerification و2FA؛ اقرأ المصدر والـroutes والموديلات والقوالب الفعلية، وثق مدخلات/حالات/استجابة/جلسة/token/OTP/تقييد المحاولات/reset brokers ومستهلكيها، ومصالحة A07-S03/A05-M21 وD06. لا تعد إدارة الموظفين إلا لفجوة. ثم A07-N03 KYC/حالة الحساب وملكية الموارد. لا اختبار حي.",
+    "id": "A07-N02b",
+    "description": "استكمل API AuthController وWEB/API VerificationController و2FA وsocial sign-in؛ توثيق التسجيل/الدخول/إصدار وإبطال tokens واستعادة API وOTP/2FA والحراس والحقول والأخطاء والواجهات. لا تعد N02a إلا لفجوة. مصالحة A05-M60/M21 وD06/S03/S05–07؛ ثم N03 حالة الحساب وKYC وملكية الموارد. لا اختبار حي.",
     "source_paths": [
-      "project/project/app/Http/Controllers/Auth",
-      "project/project/app/Http/Controllers/Admin/Auth",
       "project/project/app/Http/Controllers/Api/AuthController.php",
       "project/project/app/Http/Controllers/Api/VerificationController.php",
       "project/project/app/Http/Controllers/User/VerificationController.php",
+      "project/project/app/Http/Controllers",
       "project/project/routes",
       "project/project/resources/views"
     ],
@@ -48,7 +47,7 @@
     },
     {
       "id": "A07-RUNTIME",
-      "reason": "N01 STATIC_ONLY: 5 ROLE و2 JOURNEY أولية، 12 مجال config، 4 قوالب إدارة؛ لا route:list/DB/HTTP/browser/validator Python، لا إثبات صلاحيات حية. بقية الرحلات والحراس والملكية والمزودون/العامل الآلي متبقية."
+      "reason": "N01/N02a STATIC_ONLY؛ الأدوار والصلاحيات وWEB/admin auth/recovery موثقة جزئيًا، API/OTP/2FA/social/KYC/ownership متبقية. لا route:list/DB/HTTP/browser/validator Python أو حساب حي."
     }
   ],
   "remaining_units": [

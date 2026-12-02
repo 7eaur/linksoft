@@ -432,3 +432,6 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 ## A07-N01 — NOT_RUN
 - TEST:security-role-policy — fixtures أدوار صريحة/فارغة/معطلة/مفقودة، مجال مسموح وممنوع، تطابق التفويض الخادمي مع الواجهة، فصل web/admin/API، منع توسعة غير مفوضة، لا إنتاج.
 - TEST:security-staff-lifecycle — إنشاء/تعديل/تعطيل/حذف الدور، بريد فريد ودور نشط مسموح، كلمة مرور، جلسة قديمة/جديدة وتبديل الهوية بتفويض وتدقيق، أخطاء 422/redirect، ar/en و360/768/1440 للقوالب الأربعة؛ لا حساب حقيقي.
+## A07-N02a — NOT_RUN
+- TEST:security-web-auth-contract — fixtures guest/active/disabled، registration flag، email/username/phone، captcha mock، lockout/remember/session regeneration، UserLogin وjob/event fake، عدم إعادة عرض أسرار، ar/en و3 viewport للقوالب، لا حساب أو رسالة حقيقية.
+- TEST:security-password-recovery-contract — fake mail وisolated DB، broker/user/admin منفصل، رمز صالح/منتهي/مستهلك/غير صحيح، تغيير كلمة المرور وإبطال الجلسة والسياسة، رسائل لا تكشف وجود الحساب، لا رمز أو بيانات حقيقية.
