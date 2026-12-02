@@ -4,18 +4,17 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A06-N02f",
+  "last_batch": "A06-N02g",
   "current_unit": "A06",
   "next_action": {
-    "id": "A06-N02g",
-    "description": "تابع مسح A06 المالي 140/305 app؛ جميع Http/Controllers مقروءة، Jobs/Commands/Traits كاملة في المقام الموجه، Models 15/54. ابدأ Models المتبقية (39)، Services خارج Gateway/Payout، Providers/Middleware/Requests وبقية app؛ اقرأ جدول N02c–f لتجنب التكرار. وثق matches/no-hit بقاعدة مالية موسعة (raw SQL/aliases/relationship writes حيث يلزم). ثم N03 adapters/callbacks. لا route:list أو runtime/DDL حي؛ A06 PARTIAL.",
+    "id": "A06-N02h",
+    "description": "تابع المسح المالي 205/305 app؛ Models 54/54، Providers 5/5، Requests 9/9، Services خارج Gateway/Payout 13/13، Controllers/Traits/Jobs/Commands مقروءة. ابدأ Http/Middleware 22 ملفًا وبقية app خارج adapters، استخرج root/tree بلا trailing slash ومطابقته مع جداول N02c–g؛ صالح FILE IDs المفقودة من N02d/e/g عبر registry قبل إضافتها. ثم N03 Gateway/Payout adapter-by-adapter (42 Gateway dirs و7 Payout dirs، لا تخلط directories بعدد الملفات). A06 PARTIAL.",
     "source_paths": [
-      "project/project/app/Models",
-      "project/project/app/Services",
-      "project/project/app/Providers",
       "project/project/app/Http/Middleware",
-      "project/project/app/Http/Requests",
-      "project/project/app"
+      "project/project/app",
+      "project/project/app/Services/Gateway",
+      "project/project/app/Services/Payout",
+      "docs/17-indexes/registry"
     ],
     "read_first": [
       "docs/07-scenarios/business/wallet-funding-ledger.md",
@@ -43,7 +42,7 @@
     },
     {
       "id": "A06-RUNTIME",
-      "reason": "A06-N01/N02a–f STATIC_ONLY؛ 140/305 app مسح مالي موجه، جميع controllers مقروءة، 11 قالبًا جزئية؛ لا اكتمال global/adapter callbacks/DDL/route:list/UI/runtime. لا إنتاج. A06 PARTIAL."
+      "reason": "A06-N01/N02a–g STATIC_ONLY؛ 205/305 app مسح مالي موجه، Controllers/Models/Traits/Jobs/Commands/Providers/Requests مقروءة؛ adapters وglobal/DDL/UI/runtime لم تستكمل. لا إنتاج. A06 PARTIAL."
     }
   ],
   "remaining_units": [

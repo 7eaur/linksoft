@@ -439,3 +439,6 @@ A05-P01/P02: 24 متحكمًا إداريًا إضافيًا، CouponController 
 - A05-P03 توسعة: لم يثبت تسجيل مباشر لـ Api/TopUpController::topUpOrder في ملفات routes الثمانية وRouteServiceProvider؛ route:list وdynamic registration غير متحققين. لا تكرار معرف. [الدليل](07-scenarios/business/wallet-funding-ledger.md).
 ## A06-N02f — ضوابط الإعدادات المالية
 - A06-F18 [عالية قبل تغيير إعدادات المال؛ SOURCE_ONLY؛ A06/A09/A12/A13]: عقد تحديث base_currency/currency_symbol/fraction_number ومدد payment_released/payment_expired يحتاج سياسة تحويل/ثبات عملة الأساس مع أرصدة قائمة وضوابط رقمية موجبة ووحدات وحدود، ومصالحة سجل تاريخي. لا إجراء تحويل أرصدة ظاهر في جسم basicControlUpdate؛ لا إثبات أن الإعداد تغيّر أو أصاب بيانات حية. مرتبط F02/M40/M47/A05-F01؛ [الدليل](07-scenarios/business/wallet-funding-ledger.md).
+## A06-N02g — توسعة نطاق مخاطر مشتركة
+- A03-S02/A04-O02/F02 توسعة: CardService/TopUpService والطلبات المقابلة؛ فرق التقريب المحلي وضرورة حدود الخصم حسب النوع، ومصالحة quote والسلة والطلب.
+- S04/S05/A05-G05 توسعة: BasicCurl transport المشترك وبعض إعدادات التحقق من المضيف/المهلة/التحويل؛ تحقق دفاعي للرد ونتيجة unknown دون إعادة أثر، لا تعميم على جميع الموصلات. لا معرف مشكلة جديد لنفس الأصل. [الدليل](07-scenarios/business/wallet-funding-ledger.md).
