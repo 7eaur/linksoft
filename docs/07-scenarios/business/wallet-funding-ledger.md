@@ -385,3 +385,120 @@ TEST:finance-base-currency-settings-contract (PENDING)، N02g: Models المتب
 [Services/BasicCurl.php L7-L130](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Services/BasicCurl.php#L7-L130) يحتوي wrappers GET/POST/JSON وعمليات خاصة بمزودي دفع/سحب. بعض wrappers تخفف تحقق اسم المضيف، وبعضها يفتقر إلى مهلة طلب محدودة؛ يجب اعتماد TLS موثوق، مهلات اتصال/طلب، سياسة redirects مقيدة، تحقق رد ونقل موحد، نتيجة unknown ثم reconciliation دون إعادة أثر مالي. توسعة S04/A05-G05؛ لا تعميم على جميع الطرق، ولا اتصال حي أو قيم اعتماد. [Services/CurrencyLayerService.php L12-L44](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Services/CurrencyLayerService.php#L12-L44) يجلب سعر الصرف؛ S04/S05 وA05-F01 قائمة، لا كتابة مباشرة للرصيد هنا. الخدمات SMS/Translate/Google/Localization لا تطابق القاعدة المالية المباشرة؛ لها آثار تشغيلية/خصوصية/تحقق/عرض موثقة A05/A09/A11/A13 ولا نستنتج صلاحيتها من عدم match. مزودو التطبيق والطلبات يحددون التسجيل والحراس وعقد البيانات؛ لا تحقق runtime. 
 ### استكمال المسح
 TEST:finance-shared-transport-contract (PENDING) للـfake transport، ويستفاد من خطط التسعير السابقة دون تكرار. N02h: Http/Middleware 22 ملفًا من الجرد، بقية app غير الممسوحة باستثناء Gateway/Payout (جرد root/tree بلا trailing slash)، مصالحة فجوات FILE IDs من N02d/e، ثم N03 لكل موصل على حدة وتثبيت المقام؛ لا إدعاء إغلاق A06.
+## A06-N02h — إتمام مسح الملفات خارج موصلات الدفع والسحب
+2026-12-03 | target b405dd9107583929ea280e091a945f0ced4ccba8 | observed 55e286591ac09b60129153c364212d4d5f1067aa ثابت | parent a5336828779941be86311cd0452ab0182482bb22 | PARTIAL / STATIC_ONLY.
+مصالحة شجرة app 4c44934fd70c31181bed7617050e4b6706f6a49e عبر Git tree recursive، truncated=false: 305 PHP blobs. استخراج روابط جداول N02d–g وإضافة مسارات N02c العشرة =205 مسارًا فريدًا، كلها في الشجرة؛ إضافة 48 ملفًا مقروءًا كاملاً في N02h =253/305، بلا تكرار أو مسار خارج الشجرة. المتبقي 52 ملفًا بالضبط: 45 Gateway و7 Payout. بذلك اكتملت قراءة المسح الموجه لكل app خارج هذين المجلدين (253/253)، وليس اختبار وظائفه. لا AST/checkout/runtime.
+نمط N02e–g: استدعاءات الكتابة/القراءة المالية والرصيد، أسماء Transaction/Deposit/Payout/SellPostPayment، العلاقات المحددة وDB::table/raw/from/join وincrement/decrement/forceDelete؛ 47 بلا تطابق حرفي، Console/Kernel.php L38 يطابق Deposit::class في قائمة prune لا كتابة رصيد. الأدلة المساندة من قراءة الملف/الأسطر. — تعني عدم match فقط؛ لا نفي الأثر غير المباشر.
+| المصدر المثبت | أسطر split newline | نتيجة النمط / دليل مساند |
+|---|---:|---|
+| [Http/Middleware/ActivityByUser.php L1-L41](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Middleware/ActivityByUser.php#L1-L41) | 41 | — |
+| [Http/Middleware/AdminAuthorizeMiddleware.php L1-L29](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Middleware/AdminAuthorizeMiddleware.php#L1-L29) | 29 | L16–26: admin permissions |
+| [Http/Middleware/Authenticate.php L1-L23](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Middleware/Authenticate.php#L1-L23) | 23 | — |
+| [Http/Middleware/CheckModule.php L1-L26](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Middleware/CheckModule.php#L1-L26) | 26 | L17–23: module flag |
+| [Http/Middleware/CheckModuleApi.php L1-L28](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Middleware/CheckModuleApi.php#L1-L28) | 28 | L20–25: module flag |
+| [Http/Middleware/CheckStatusApi.php L1-L76](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Middleware/CheckStatusApi.php#L1-L76) | 76 | L23–72: status/verification |
+| [Http/Middleware/CheckUserStatus.php L1-L33](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Middleware/CheckUserStatus.php#L1-L33) | 33 | — |
+| [Http/Middleware/Demo.php L1-L26](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Middleware/Demo.php#L1-L26) | 26 | — |
+| [Http/Middleware/EncryptCookies.php L1-L18](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Middleware/EncryptCookies.php#L1-L18) | 18 | — |
+| [Http/Middleware/KYC.php L1-L42](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Middleware/KYC.php#L1-L42) | 42 | L20–36: KYC |
+| [Http/Middleware/Language.php L1-L77](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Middleware/Language.php#L1-L77) | 77 | — |
+| [Http/Middleware/MaintenanceMode.php L1-L25](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Middleware/MaintenanceMode.php#L1-L25) | 25 | — |
+| [Http/Middleware/PreventRequestsDuringMaintenance.php L1-L18](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Middleware/PreventRequestsDuringMaintenance.php#L1-L18) | 18 | — |
+| [Http/Middleware/Preview.php L1-L24](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Middleware/Preview.php#L1-L24) | 24 | — |
+| [Http/Middleware/RedirectIfAuthenticated.php L1-L36](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Middleware/RedirectIfAuthenticated.php#L1-L36) | 36 | — |
+| [Http/Middleware/TrimStrings.php L1-L20](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Middleware/TrimStrings.php#L1-L20) | 20 | — |
+| [Http/Middleware/TrustHosts.php L1-L21](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Middleware/TrustHosts.php#L1-L21) | 21 | — |
+| [Http/Middleware/TrustProxies.php L1-L29](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Middleware/TrustProxies.php#L1-L29) | 29 | — |
+| [Http/Middleware/ValidateRequestData.php L1-L34](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Middleware/ValidateRequestData.php#L1-L34) | 34 | — |
+| [Http/Middleware/ValidateSignature.php L1-L23](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Middleware/ValidateSignature.php#L1-L23) | 23 | — |
+| [Http/Middleware/VerifyCsrfToken.php L1-L25](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Middleware/VerifyCsrfToken.php#L1-L25) | 25 | L14–22: exclusions; A07 |
+| [Http/Middleware/apiKYC.php L1-L42](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Middleware/apiKYC.php#L1-L42) | 42 | L23–39: KYC |
+| [Http/Kernel.php L1-L86](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Kernel.php#L1-L86) | 86 | L63–82: aliases |
+| [Console/Kernel.php L1-L52](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Console/Kernel.php#L1-L52) | 52 | L31–39: schedule / Deposit::class / Order::class |
+| [Events/AdminNotification.php L1-L36](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Events/AdminNotification.php#L1-L36) | 36 | — |
+| [Events/OfferChatNotification.php L1-L33](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Events/OfferChatNotification.php#L1-L33) | 33 | — |
+| [Events/UpdateAdminNotification.php L1-L34](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Events/UpdateAdminNotification.php#L1-L34) | 34 | — |
+| [Events/UpdateOfferChatNotification.php L1-L37](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Events/UpdateOfferChatNotification.php#L1-L37) | 37 | — |
+| [Events/UpdateUserNotification.php L1-L31](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Events/UpdateUserNotification.php#L1-L31) | 31 | — |
+| [Events/UserNotification.php L1-L28](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Events/UserNotification.php#L1-L28) | 28 | — |
+| [Exceptions/Handler.php L1-L31](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Exceptions/Handler.php#L1-L31) | 31 | — |
+| [Exports/CardServiceExport.php L1-L56](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Exports/CardServiceExport.php#L1-L56) | 56 | L21–51: formatted net price/discount/status |
+| [Exports/CodeExport.php L1-L46](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Exports/CodeExport.php#L1-L46) | 46 | — |
+| [Exports/TopUpServiceExport.php L1-L57](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Exports/TopUpServiceExport.php#L1-L57) | 57 | L21–51: formatted net price/discount/status |
+| [Helpers/GoogleAuthenticator.php L1-L197](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Helpers/GoogleAuthenticator.php#L1-L197) | 197 | — |
+| [Helpers/UserSystemInfo.php L1-L169](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Helpers/UserSystemInfo.php#L1-L169) | 169 | — |
+| [Imports/CardServiceImport.php L1-L46](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Imports/CardServiceImport.php#L1-L46) | 46 | L21–35: raw price/discount/status |
+| [Imports/CodeImport.php L1-L44](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Imports/CodeImport.php#L1-L44) | 44 | — |
+| [Imports/TopUpServiceImport.php L1-L47](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Imports/TopUpServiceImport.php#L1-L47) | 47 | L22–36: raw price/discount/status |
+| [Mail/SendMail.php L1-L45](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Mail/SendMail.php#L1-L45) | 45 | — |
+| [Mail/TestMail.php L1-L55](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Mail/TestMail.php#L1-L55) | 55 | — |
+| [Mail/sendTestMail.php L1-L69](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Mail/sendTestMail.php#L1-L69) | 69 | — |
+| [Rules/AlphaDashWithoutSlashes.php L1-L27](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Rules/AlphaDashWithoutSlashes.php#L1-L27) | 27 | — |
+| [Rules/PhoneLength.php L1-L52](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Rules/PhoneLength.php#L1-L52) | 52 | — |
+| [Scopes/EnsureCardIdScope.php L1-L16](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Scopes/EnsureCardIdScope.php#L1-L16) | 16 | — |
+| [Scopes/EnsureCategoryIdScope.php L1-L16](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Scopes/EnsureCategoryIdScope.php#L1-L16) | 16 | — |
+| [Scopes/EnsureTopUpIdScope.php L1-L16](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Scopes/EnsureTopUpIdScope.php#L1-L16) | 16 | — |
+| [Translation/CatalogLoader.php L1-L38](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Translation/CatalogLoader.php#L1-L38) | 38 | — |
+### العقود المالية غير المباشرة
+- [Console/Kernel.php L29-L39](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Console/Kernel.php#L29-L39): جدولة تحرير مستحقات السوق كل ساعة، الحملات كل دقيقة، المراجعات كل ساعة، وتحديث أسعار الصرف وتنظيف النماذج. [Models/Deposit.php L103-L105](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/Deposit.php#L103-L105) يحدد Prunable للسجلات status0 الأقدم من يومين؛ Order لا يعلن Prunable/MassPrunable في [Models/Order.php L1-L81](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/Order.php#L1-L81). تأكيد S06/Q04: لا حذف مؤكد للطلبات بهذا الأمر؛ تحقق من مصالحة إيداع غير مكتمل مع بوابة متأخرة وسجل التسوية والاحتفاظ، واختبار جدول التشغيل معزول. لا تشغيل scheduler.
+- [Http/Kernel.php L63-L82](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Kernel.php#L63-L82) يربط الحراس؛ CheckModule/CheckModuleApi يمنعان الوصول بحسب إعداد الوحدة، CheckStatusApi وCheckUserStatus يطبقان حالة الحساب، KYC/apiKYC يحددان شرط التحقق، AdminAuthorizeMiddleware صلاحية الإدارة. لا نستنتج صحة التفويض لكل endpoint من وجود middleware؛ A07 route/guard/ownership. VerifyCsrfToken وValidateSignature: مصالحة نطاق الاستثناءات مع مسارات callback والحماية المخصصة في A07/N03؛ لا تفاصيل استغلال أو اختبار حي.
+- [Imports/CardServiceImport.php L21-L35](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Imports/CardServiceImport.php#L21-L35) و[Imports/TopUpServiceImport.php L22-L36](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Imports/TopUpServiceImport.php#L22-L36) يقرآن أعمدة price/discount/discount_type/status الخام؛ [Exports/CardServiceExport.php L21-L51](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Exports/CardServiceExport.php#L21-L51) و[Exports/TopUpServiceExport.php L21-L51](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Exports/TopUpServiceExport.php#L21-L51) يخرجان السعر الصافي المنسق بوحدة العملة والخصم والقيمة والحالة والتاريخ؛ ليس عقد round-trip خام. توسعة A03-S02/S04/S05: توحيد التحقق لكل صف والسعر والتقريب وتمييز report عن template import، واختبار مخزون/سعر معزول قبل الاستيراد الفعلي. لا ID جديد لنفس السبب.
+- بقية الأحداث والبريد والـScopes والـHelpers وRules وCatalogLoader تؤثر على الإشعار والتصفية والهوية/العرض، ولا تطابق النمط المالي المباشر؛ راجع A05/A07/A09/A11/A13. لا إثبات سلامة تشغيلية.
+### مصالحة الفهرس
+فحص الأجزاء الـ17 النشطة لمعرفات الملفات الثمانية المفقودة من N02d/e: لا FILE IDs مطابقة، تم إنشاء سجلات مستقلة PARTIAL بأدلة القراءة السابقة المثبتة في الجداول (لا إعادة عدّ في المقام). لا تغيير manifests التاريخية.
+### قائمة N03 — الملفات المتبقية المثبتة
+- Gateway 45 ملفًا:
+  - Services/Gateway/authorizenet/Payment.php
+  - Services/Gateway/binance/Payment.php
+  - Services/Gateway/bkash/Payment.php
+  - Services/Gateway/blockchain/Payment.php
+  - Services/Gateway/cashmaal/Payment.php
+  - Services/Gateway/cashonex/Payment.php
+  - Services/Gateway/cashonexHosted/Payment.php
+  - Services/Gateway/cinetpay/Payment.php
+  - Services/Gateway/coinbasecommerce/Payment.php
+  - Services/Gateway/coingate/Payment.php
+  - Services/Gateway/coinpayments/CoinPaymentHosted.php
+  - Services/Gateway/coinpayments/Payment.php
+  - Services/Gateway/eCitizen/Payment.php
+  - Services/Gateway/fastpay/Payment.php
+  - Services/Gateway/flutterwave/Payment.php
+  - Services/Gateway/freekassa/Payment.php
+  - Services/Gateway/imepay/Payment.php
+  - Services/Gateway/instamojo/Payment.php
+  - Services/Gateway/khalti/Payment.php
+  - Services/Gateway/konnect/Payment.php
+  - Services/Gateway/mercadopago/Payment.php
+  - Services/Gateway/midtrans/Payment.php
+  - Services/Gateway/mollie/Payment.php
+  - Services/Gateway/monnify/Payment.php
+  - Services/Gateway/mypay/Payment.php
+  - Services/Gateway/nagad/Payment.php
+  - Services/Gateway/nowpayments/Payment.php
+  - Services/Gateway/payeer/Payment.php
+  - Services/Gateway/paypal/Payment.php
+  - Services/Gateway/paystack/Payment.php
+  - Services/Gateway/paytm/PayTM.php
+  - Services/Gateway/paytm/Payment.php
+  - Services/Gateway/paytm/PaytmChecksum.php
+  - Services/Gateway/payumoney/Payment.php
+  - Services/Gateway/peachpayments/Payment.php
+  - Services/Gateway/perfectmoney/Payment.php
+  - Services/Gateway/razorpay/Payment.php
+  - Services/Gateway/shkeeper/Payment.php
+  - Services/Gateway/skrill/Payment.php
+  - Services/Gateway/stripe/Payment.php
+  - Services/Gateway/swagger/Payment.php
+  - Services/Gateway/toyyibpay/Payment.php
+  - Services/Gateway/twocheckout/Payment.php
+  - Services/Gateway/uddoktapay/Payment.php
+  - Services/Gateway/voguepay/Payment.php
+- Payout 7 ملفات:
+  - Services/Payout/binance/Card.php
+  - Services/Payout/coinbase/Card.php
+  - Services/Payout/flutterwave/Card.php
+  - Services/Payout/paypal/Card.php
+  - Services/Payout/paystack/Card.php
+  - Services/Payout/perfectmoney/Card.php
+  - Services/Payout/razorpay/Card.php
+N03a: ابدأ بنقطة الربط PaymentController/route contract ثم أول مجموعة adapters بحسب قائمة الشجرة؛ لكل موصل initiate/verify/callback/settlement، نوع العملة والوحدات والمرجع وحالة الإيداع وحدود التأكيد والاستعادة، التبعيات والنقل والفشل، قوالب الويب وAPI/إعدادات لوحة الإدارة ومصادر DDL عند الحاجة. لا اتصال خارجي، لا أسرار، لا اختبار استغلال. حافظ على المقام 253/305 وأضف الملفات الممسوحة في N03 فقط. A06 PARTIAL.

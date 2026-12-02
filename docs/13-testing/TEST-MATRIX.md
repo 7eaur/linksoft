@@ -404,3 +404,6 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:finance-base-currency-settings-contract — fake database with existing balance/ledger/quotes/pending payout/market lock؛ تغيير symbol فقط أو base currency وفق policy، رفض precision والمدد غير الصالحة، وحدات minutes/days، اتساق العرض والتاريخ والتدقيق/cache، اختبار معزول لا تشغيل إنتاج.
 ## A06-N02g — NOT_RUN
 - TEST:finance-shared-transport-contract — fake transport only، TLS hostname/trust policy، bounded connection/request، redirects policy، status/malformed response/network failure، تصنيف unknown/reconciliation وعدم تكرار الحركة، دون مفاتيح أو اتصال مزود حقيقي.
+## A06-N02h — NOT_RUN / extension to existing cases
+- S06/Q04: fixture إيداع status0 قديم وحديث، رد خارجي متأخر/غير معروف، pruning dry-run، اتساق المرجع والسجل، والتحقق من عقد Order؛ لا حذف حي.
+- A03-S04/S05: fixture import خام وتقرير export منسق؛ تحقق كل صف والخصم والحالة، ومنع خلط الصيغ. لا تنفيذ.

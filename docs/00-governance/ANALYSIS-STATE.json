@@ -4,17 +4,17 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A06-N02g",
+  "last_batch": "A06-N02h",
   "current_unit": "A06",
   "next_action": {
-    "id": "A06-N02h",
-    "description": "تابع المسح المالي 205/305 app؛ Models 54/54، Providers 5/5، Requests 9/9، Services خارج Gateway/Payout 13/13، Controllers/Traits/Jobs/Commands مقروءة. ابدأ Http/Middleware 22 ملفًا وبقية app خارج adapters، استخرج root/tree بلا trailing slash ومطابقته مع جداول N02c–g؛ صالح FILE IDs المفقودة من N02d/e/g عبر registry قبل إضافتها. ثم N03 Gateway/Payout adapter-by-adapter (42 Gateway dirs و7 Payout dirs، لا تخلط directories بعدد الملفات). A06 PARTIAL.",
+    "id": "A06-N03a",
+    "description": "ابدأ تحليل موصلات الدفع والسحب بحسب قائمة N02h المثبتة: 45 Gateway PHP و7 Payout PHP =52 ملفًا متبقيًا؛ 253/305 من مسح app خارج الموصلات مكتملة قراءة موجهة. ابدأ عقد PaymentController/route dispatcher ثم authorizenet/binance/bkash/blockchain/cashmaal/cashonex/cashonexHosted (7 ملفات Payment.php) أو دفعة أصغر بمقام صريح. لكل موصل وثق initiate/confirm/settlement/callback trust/state/reference/units/transport/error/reconciliation وUI/إعدادات/WEB/API وتبعيات، لا إعادة تكرار A05 سوى العقد التفصيلي A06. لا اتصال مزود/أسرار/اختبار استغلال. A06 PARTIAL.",
     "source_paths": [
-      "project/project/app/Http/Middleware",
-      "project/project/app",
       "project/project/app/Services/Gateway",
       "project/project/app/Services/Payout",
-      "docs/17-indexes/registry"
+      "project/project/app/Http/Controllers/PaymentController.php",
+      "project/project/routes",
+      "project/project/resources/views"
     ],
     "read_first": [
       "docs/07-scenarios/business/wallet-funding-ledger.md",
@@ -42,7 +42,7 @@
     },
     {
       "id": "A06-RUNTIME",
-      "reason": "A06-N01/N02a–g STATIC_ONLY؛ 205/305 app مسح مالي موجه، Controllers/Models/Traits/Jobs/Commands/Providers/Requests مقروءة؛ adapters وglobal/DDL/UI/runtime لم تستكمل. لا إنتاج. A06 PARTIAL."
+      "reason": "A06-N01/N02a–h STATIC_ONLY؛ مصالحة 253/305 app، 52 adapters متبقية (45 Gateway/7 Payout)، لا runtime/DDL حي أو route:list أو UI acceptance؛ A06 PARTIAL. لا إنتاج."
     }
   ],
   "remaining_units": [
