@@ -164,3 +164,14 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 | query count وlatency في authenticated AJAX/polling والحضور وlast_seen | A05-R01 | NOT TESTED |
 | رسائل المنع واللغة والثيم والـredirect وloading/error في الأجهزة المختلفة | A07/A08/A09 | VISUAL_NOT_TESTED |
 [الدليل](../10-integrations/topup-provider-source-scan.md). لا تشغيل تطبيق أو DB أو خدمة حية.
+
+## A05-N08 — اختبارات مقترحة (غير منفذة)
+| الحالة | المرجع | النتيجة |
+|---|---|---|
+| Azure fake: دفعات وحدود/token/لغة خاطئة/timeout ورد ناقص وتعديل catalog متزامن، لا partial publish | A09 | NOT TESTED |
+| Google legacy: غياب القاموس والهدف وناتج SDK، تحقق المستهلكين | A05-L01 | NOT TESTED |
+| SMS fake: كل adapter، الوجهة/النص، قبول/رفض/timeout/نتيجة مجهولة، منع تكرار الإرسال | A05-SMS01/02 | NOT TESTED |
+| FX fake: رد فشل/ناقص/سعر غير صالح/قديم، حفظ آخر قيمة سليمة | S04/S05/A05-F01 | NOT TESTED |
+| رفض التحقق الخارجي بطريقة موحدة وحماية الرحلة | D06 | NOT TESTED |
+| إعدادات الترجمة والرسائل، ar/en/RTL، الهاتف/اللوحي/سطح المكتب | A09/A11 | VISUAL_NOT_TESTED |
+لا اتصال بمزود أو إرسال رسائل أو تشغيل تطبيق. [الدليل](../10-integrations/topup-provider-source-scan.md).
