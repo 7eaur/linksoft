@@ -4,11 +4,11 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A05-N27",
+  "last_batch": "A05-N28",
   "current_unit": "A05",
   "next_action": {
-    "id": "A05-N28",
-    "description": "App 305/305، config 40/40، migrations 43/60 (17 متبقية). اقرأ أول 12 غير ممسوحة: 2024_09_03_103145_create_collections_table.php, 2024_11_11_113154_create_campaigns_table.php, 2024_12_26_111104_create_sell_posts_table.php, 2024_12_26_111232_create_sell_post_categories_table.php, 2024_12_26_111315_create_sell_post_category_details_table.php, 2024_12_26_111417_create_sell_post_chats_table.php, 2024_12_26_111549_create_sell_post_offers_table.php, 2024_12_26_111956_create_activity_logs_table.php, 2025_01_02_105204_create_currencies_table.php, 2025_01_12_122246_add_social_to_users_table.php, 2025_01_20_155048_add_app_settings_to_basic_controls_table.php, 2025_01_22_131841_add_field_to_deposits_table.php. طابق CREATE/ALTER دون INSERT مع up/down والحقول/القيود/المستهلكين؛ استكمل TABLES وFILE/DB/COLUMN دون تكرار. الترحيلان create_notification_settings (2024-12-23) وadd_slug_to_blogs (2025-01-20) حُسما N27 فلا تكرار. COMPREHENSIVE-AUDIT §6/8؛ تابع M50–54 والسابقة في A06–A13. ثم آخر 5 وSOURCE-DELTA الرأس 55e2865 (12 ملفًا فرق)، قارن الرأس قبل نقل target. A05 PARTIAL؛ لا تعديل أو نشر.",
+    "id": "A05-N29",
+    "description": "App 305/305، config 40/40، migrations 55/60 (5 متبقية). اقرأ الخمسة: 2025_01_30_114415_add_another_field_to_users_table.php, 2025_02_27_131453_add_colours_to_basic_controls_table.php, 2026_11_28_000000_enable_arabic_locale.php, 2026_11_29_000000_create_language_catalog_overrides.php, 2026_11_29_010000_add_arabic_store_content.php. طابق CREATE/ALTER/عمليات البيانات دون نسخ قيم حساسة، up/down والحقول/القيود/المستهلكين؛ استكمل TABLES وFILE/DB/COLUMN دون تكرار؛ COMPREHENSIVE-AUDIT §6/8. ثم SOURCE-DELTA الرأس 55e2865 (12 ملفًا فرق)، قارن الرأس قبل نقل target. M55–59 والسابقة في A06–A13؛ A05 PARTIAL؛ لا تعديل أو نشر.",
     "source_paths": [
       "project/project/app/Http",
       "project/project/app/Services",
@@ -57,7 +57,7 @@
     },
     {
       "id": "A05-RUNTIME",
-      "reason": "A05-N01..N27 STATIC_ONLY؛ app 305/305، config 40/40، migrations 43/60 (17 متبقية)؛ N27 12 جدولًا و141 عمودًا مطابقة (81 جديدة)؛ أثر فرق الرأس والمستهلكون جزئيون؛ لا checkout/validator Python أو DB/HTTP/queue/browser/SMTP أو مزود حي/عميل API؛ A05 PARTIAL."
+      "reason": "A05-N01..N28 STATIC_ONLY؛ app 305/305، config 40/40، migrations 55/60 (5 متبقية)؛ N28 8 جداول dump و1 migration-only و3 alter؛ 87 COLUMN جديدة؛ أثر فرق الرأس والمستهلكون جزئيون؛ لا checkout/validator Python أو DB/HTTP/queue/browser/SMTP أو مزود حي/عميل API؛ A05 PARTIAL."
     }
   ],
   "remaining_units": [
