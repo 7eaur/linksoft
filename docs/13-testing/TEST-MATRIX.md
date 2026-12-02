@@ -228,3 +228,13 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 | مطابقة admin/user/API وحفظ المرجع واستعلام الحالة، worker/reconcile | A06/A13 | NOT TESTED |
 | عرض حالات السحب والفشل والانتظار في ar/en/RTL والأجهزة | A08/A09 | VISUAL_NOT_TESTED |
 [الدليل](../10-integrations/topup-provider-source-scan.md). لا تنفيذ سحب أو اتصال مالي حي.
+
+## A05-N14 — قبول وظيفي للنماذج (غير منفذ)
+| الحالة | النطاق | النتيجة |
+|---|---|---|
+| ActivityLog polymorphic، Admin role/presence/profile/serialization والإشعارات | A07/A11 | NOT TESTED |
+| BasicControl cache hit/miss وتعديل الإعداد وmetaKeywords وrestart | A09/A13 | NOT TESTED |
+| Blog category/detail eager load، ar/en fallback، إدارة التصنيف وslug/SEO والبحث | A09/A12 | NOT TESTED |
+| Content single/multiple/media/locale create/edit/delete والعرض | A08/A09 | NOT TESTED/VISUAL_NOT_TESTED |
+| Card/Category/Service/Code scopes/events/soft delete/discount/campaign/stock | A02/A03/A10 | NOT TESTED؛ اختبارات الوحدات السابقة لا تكرر |
+[عقود النماذج](../04-modules/models/core-admin-content-catalog.md). لا تشغيل.
