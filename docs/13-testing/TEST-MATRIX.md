@@ -580,3 +580,8 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:storefront-auth-ui-field-parity — PENDING / NOT_RUN: fixtures ar/en وdark/light، 360/768/1440، تطابق fields/labels/unique IDs/keyboard/RTL، phone initial/countrychange/JS failure وcaptcha fake، منع إعادة تعبئة secret وform errors، asset duplicate/absence؛ لا حساب أو اتصال حي.
 - TEST:storefront-password-form-action-parity — PENDING / NOT_RUN: recovery/reset/confirm action وmethod/CSRF، confirm view resolver وحارس auth، خطأ validation وbroker fake وold secret redaction؛ لا بريد أو token حي.
 48 تركيبة VISUAL_NOT_TESTED و12 confirm BLOCKED_RENDER؛ reuse security-web-auth-contract/security-password-recovery-contract/web-auth-generated-route-parity. [الواجهة](../05-pages/storefront-auth-ui-map.md).
+
+## A08-N08b
+- TEST:storefront-cms-render-section-contract — PENDING / NOT_RUN: fixtures local: theme/locale fallback، slug/status/custom_link، marker known/unknown/repeated/empty/order، media null/HTML policy، section data/provider، preview وroute cache؛ لا DB حي.
+- TEST:storefront-cms-contact-cta-parity — PENDING / NOT_RUN: dark/light contact validation/old/error مع mock mail، hero CTA وblog category، missing content/link، keyboard/RTL/viewport؛ لا إرسال أو نقر حي.
+12 تركيبة CMS renderer VISUAL_NOT_TESTED؛ reuse admin-page-static-render-save/web-cms-fallback-route-precedence/catalog-campaign. [الدليل](../05-pages/storefront-cms-ui-map.md).
