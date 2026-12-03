@@ -561,3 +561,8 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:admin-market-category-language-fields — PENDING / NOT_RUN: fixtures لغات متعددة، language missing/invalid، اسم وترتيب قواعد الحقول، إزالة آخر حقل، تصادم الأسماء، حفظ صورة/فشل وrollback؛ اختبار حقول credential/specification دون بيانات حساسة.
 - TEST:admin-market-post-moderation-contract — PENDING / NOT_RUN: fixtures إعلان/صورة اصطناعية، price/date/category/required dynamic fields، تحقق من ملف وإبقاء الصور السابقة عند الخطأ، انتقالات حالة/تفويض ورفض غير المخول، عرض العرض دون أثر كتابة غير متوقع؛ لا طلبات أو رسائل حية.
 72 تركيبة عرض مخططة لست صفحات، VISUAL_NOT_TESTED؛ reuse security-marketplace-ownership وsecurity-broadcast-privacy؛ لا تشغيل.
+
+## A08-N06e2
+- TEST:admin-market-settlement-report-parity — PENDING / NOT_RUN: تطابق هوية seller/buyer والروابط والصورة مع طرفين وهميين، aggregate فارغ وحالات release 0/1/2 وdate range، غياب العلاقة، حل handlerين، رفض انتقال hold/unhold غير صالح وتزامن worker وهمي، صلاحية/إخفاء credential وإخراج نص آمن؛ لا مال حي.
+- TEST:admin-user-activity-filter-privacy — PENDING / NOT_RUN: fixtures نشاط وهمي: search وfilterName/IP/Other منفردة ومركبة، scope and grouping، pagination/empty/error، حماية البيانات وraw HTML، تحقق عدم تفعيل listeners غير ذات الصلة؛ لا IP أو بيانات فعلية.
+إعادة استعمال security-marketplace-ownership وsecurity-broadcast-privacy واختبارات التسوية القائمة للمحادثة والحارس المالي؛ 24 تركيبة عرض جديدة و12 مرجعية، VISUAL_NOT_TESTED. لا PHP/DB/HTTP/browser أو خدمات حية.
