@@ -457,3 +457,8 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:security-card-stock-custody — synthetic vouchers فقط، service scope، import/export authorization، atomic allocation and retries، shortage/duplicate/reconciliation، no real codes.
 - TEST:security-order-admin-authorization — isolated roles وorder types/states/paid flag، complete/cancel/codeSend/hold، audit and fake ledger/notify؛ no real orders.
 - TEST:security-provider-principal-boundary — fake client tokens and provider identities، scope/status/revocation، signed fake responses/amount/reference/idempotency، no external requests.
+## A07-N04a — NOT_RUN
+- TEST:security-support-ticket-ownership — synthetic owner/other/guest/support/admin، list/view/reply/close/download وfile fixtures، state/atomicity/rollback؛ no real files.
+- TEST:security-notification-isolation — overlapping user/admin IDs وfake device tokens/templates، read/readAll/settings/opt-out/recipient، no real pushes.
+- TEST:security-broadcast-privacy — fake Pusher/FCM broadcaster، authorized member/other/admin، minimal payload/subscribe/auth/revoke، no external calls.
+- TEST:security-tracking-minimization — fake location null/error وsynthetic IP، association/retention/authorization/redaction، no external request.

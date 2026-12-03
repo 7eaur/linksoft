@@ -4,19 +4,17 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A07-N03c2",
+  "last_batch": "A07-N04a",
   "current_unit": "A07",
   "next_action": {
-    "id": "A07-N04",
-    "description": "حلل ملكية الدعم الفني وتذاكر الدعم والمرفقات والمحادثات والإشعارات وقنوات broadcast/Firebase/Pusher وخصوصية بيانات العميل والسجلات؛ قارن WEB/API/admin والـroles والحالة وسياسات الاحتفاظ. اقرأ ChatNotificationController وInAppNotificationController وSupportTicketController لكل namespace وNotificationController وNotify وroutes/channels.php وEvents/Jobs/Models ذات الصلة، ثم A07-N05 ملخص قبول ومصفوفة الفجوات. راجع S24–29 وD06/M23/M28/M43/M49؛ لا تكرر إلا لفجوة. لا اختبار حي أو تعديل التطبيق.",
+    "id": "A07-N04b",
+    "description": "راجع مستهلكي الدعم والمحادثة والإشعارات في القوالب والـJS والثيمات، إعدادات Firebase/Pusher/broadcast/location وأسماء المفاتيح فقط دون أسرار، خصوصية سجل النشاط في الإدارة، الربط بين القنوات والأدوار وS30–36. وثق حالات UI والحقول والتبعيات واختبارات معزولة. ثم A07-N05 مصفوفة القبول والفجوات قبل A08؛ لا إعادة تحليل N04a إلا لفجوة ولا تعديل التطبيق.",
     "source_paths": [
-      "project/project/app/Http/Controllers",
-      "project/project/app/Traits/Notify.php",
-      "project/project/routes/channels.php",
-      "project/project/app/Events",
-      "project/project/app/Jobs",
-      "project/project/app/Models",
-      "project/project/resources/views"
+      "project/project/resources/views",
+      "project/project/public",
+      "project/project/config",
+      "project/project/app/Http/Controllers/Admin",
+      "project/project/app/Providers"
     ],
     "read_first": [
       "docs/11-security/PERMISSIONS.md",
@@ -47,7 +45,7 @@
     },
     {
       "id": "A07-RUNTIME",
-      "reason": "N01/N02a/N02b/N03a/N03b/N03c1/N03c2 STATIC_ONLY؛ جرد 22/22 middleware، الحسابات/KYC/auth والطلبات والمعاملات والسوق ومخزون الأكواد وحدود هوية المزود موثقة جزئيًا؛ الدعم/الإشعارات والخصوصية وقبول A07 متبقية. لا route:list/DB/HTTP/browser/validator Python أو حساب حي."
+      "reason": "N01/N02a/N02b/N03a/N03b/N03c1/N03c2/N04a STATIC_ONLY؛ جرد middleware والحسابات/KYC/auth والملكية المالية والسوق ومخزون الأكواد والدعم والبث والإشعارات والخصوصية جزئيًا؛ N04b مستهلكو الواجهات والإعدادات والسجلات وN05 قبول. لا route:list/DB/HTTP/browser/validator Python أو حساب حي."
     }
   ],
   "remaining_units": [
