@@ -560,3 +560,12 @@ A05-P01/P02: 24 متحكمًا إداريًا إضافيًا، CouponController 
 - A08-U11 [عالية للتحقق؛ SOURCE_MISMATCH؛ A07/A08/A09]: أسماء flags CAPTCHA للإدارة في الكتّاب لا تطابق admin login، وhidden0 في Google form يحمل أسماءmanual. تحقق من schema/aliases والتبديل off والخادم والكاش؛ A07-S02/S05/D06، لا تعطيل أمان حي مثبت. [العرض](05-pages/admin-notification-language-map.md).
 - A08-U12 [متوسطة/عالية للتحقق؛ SOURCE_ONLY؛ A09/A11]: manual SMS يحول أزواج arrays عبرarray_combine دون count/parent-array rules ظاهرة، وrequired_with يشير لأسماء غيرinputs الفعلية. اقتراح validation بنيوي لأزواج متساوية ورسائل آمنة؛ لا خطأPHP منفذ أو اتصال خارجي.
 - M17/M23/M25/M27/M50/SMS01/SMS02/S34/S37 قائمة؛ rich editor مقابلstrip_tags وحفظ status للقالب الهدف وصلاحيةprovider/missingkeys إلىالاختبارات. لا تكرار لمعرفاتها ولا تعديل تطبيق.
+
+## A08-N05c1 — مصالحة المسارات و CMS
+- توسعة A08-U06: SupportTicketController::ticketDelete و ManageMenuController::editCustomLink معرفان في routes دون method محلي أو function مطابق فيبحث app المثبت؛ لا مستهلكواجهةمباشر أوفشلحي مثبت. [المصفوفة](05-pages/admin-support-website-map.md).
+- A08-U13 [عالية للتحقق؛ SOURCE_MISMATCH ؛ A07/A08/A09]: تعريفان لإعداد سعر الصرف لهما overlap في GET والاسم والـ URI معحراسةمختلفة؛ ترتيبتسجيل framework يستبدل mapping. اقتراح تعريفموحد واختبار route cache/permissions ونوعالرد،لا إثبات تجاوزحي. [الدليل](04-modules/controllers/admin-support-website-contracts.md).
+- A08-U14 [عالية لسلامةالملاحة؛ SOURCE_MISMATCH ؛ A08/A09/A12]: تعطيل صفحة يكتب footer menu_items في header record ،قبل validate لبقيةالطلب؛اقترح تحديدالسجل والثيم الصحيحين والتحقققبلالتعديل وحفظمتسق واختبارفشل/ثيمين. W10 للعزلحسبالثيم قائم،لا قوائمتضررتحيًا مثبتة.
+- A08-U15 [متوسطة/عالية للتحقق؛ SOURCE_ONLY ؛ A08/A09]: editStaticPage لايمرر theme محليًا بينماقالب edit_static يستخدمه للنصوالـ form ؛ الحقنالمشترك غيرمحسوم كليًا. تحقق render/route بياناتلغةوثيم،لاخطأ browser مثبت.
+- توسعة S30/S31/S33: transaction/message/file/notification failure والتفريقبين GETread والحذف وعزل notification owner. F19 لمصفوفاتالعملات/fields ، manual status وتوقيت upload/validation ؛ M14/M23/M34/M35/C02 قائمة. لا تطبيقأو DB أواتصالاتخارجية عُدلت.
+
+- A08-U16 [متوسطة للتحقق؛ SOURCE_MISMATCH؛ A08/A09/A13]: PageController يلتقط نوع Http\Client\Exception المستورد في بعض عمليات الحفظ، بدلاً من catch عام مماثل لبقية الفروع؛ قد يختلف مسار الخطأ والتعويض عند فشلDB/رفع. اقتراح عقد استثناء وتعويض متسق واختبار failure معزول؛ لا500 حي مثبت. [الدليل](04-modules/controllers/admin-support-website-contracts.md).

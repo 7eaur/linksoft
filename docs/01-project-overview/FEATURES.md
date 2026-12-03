@@ -56,3 +56,14 @@ Web lists/details وAJAX وnav search، Home sections، API reading (Shop وCard
 | FEATURE:admin-plugin-configuration | تهيئة widgets وAnalytics وCAPTCHA؛ JSON للمفتاحين العامين وforms لبقية الحقول. | [العقود](../09-settings/notification-language-plugin-writers.md)؛ [الرحلات](../07-scenarios/admin-notification-language-settings.md) |
 | FEATURE:admin-language-catalog-management | إدارة اللغة والـdefault وRTL وoverride الكلمات والاستيراد ومعاينة/نشر الترجمة، مع حمايةcore. | [العقود](../09-settings/notification-language-plugin-writers.md)؛ [الرحلات](../07-scenarios/admin-notification-language-settings.md) |
 | FEATURE:admin-translation-config-status | عرض حالة Azure وتعليمات البيئة؛ POSTقديم redirect/warning بلاwriter للاعتماد. | [العقود](../09-settings/notification-language-plugin-writers.md)؛ [الرحلات](../07-scenarios/admin-notification-language-settings.md) |
+
+## A08-N05c1 — ميزات الدعم وتهيئة الدفع و CMS (PARTIAL)
+2026-12-03 UTC | target b405dd9107583929ea280e091a945f0ced4ccba8. الأدوار ROLE:admin و ROLE:admin-staff ، الإتاحة الحية UNKNOWN والتشغيل NOT_TESTED.
+
+| ID | الغرض والحدود | الصلاحية المصدرية |
+|---|---|---|
+| FEATURE:admin-support-ticket-management | عرض وبحث التذاكر والرد والمرفقات والإغلاق؛ حذف route غير محسوم، والتنزيل والإشعارات خارج القبول. | Support Ticket ؛ [الدليل](../04-modules/controllers/admin-support-website-contracts.md) |
+| FEATURE:admin-payment-method-configuration | تهيئة بوابات automatic/manual والعملات والحدود والحقول وترتيب الحالة؛ لا إثبات دفع أو تفعيل حي. | Payment Methods ؛ [الدليل](../04-modules/controllers/admin-support-website-contracts.md) |
+| FEATURE:admin-cms-page-management | إدارة صفحات الثيم وتفاصيل اللغة والمحتوى و slug و breadcrumb و SEO ؛ U14/U15 و W10 مفتوحة. | Website Management ؛ [الدليل](../04-modules/controllers/admin-support-website-contracts.md) |
+| FEATURE:admin-navigation-menu-management | قوائم الرأس والتذييل وروابط Page type3 وأسماء اللغات؛ route edit محلي غير محسوم بينما UI يستعمل modal. | Website Management ؛ [الدليل](../04-modules/controllers/admin-support-website-contracts.md) |
+| FEATURE:admin-content-schema-management | محتوى single/multiple من config مع وسائط وحقول مترجمة؛ جرد كل schema/field والمستهلكين غير كامل. | Website Management ؛ [الدليل](../04-modules/controllers/admin-support-website-contracts.md) |

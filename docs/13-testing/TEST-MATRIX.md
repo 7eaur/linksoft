@@ -499,3 +499,12 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:ui-admin-language-catalog-workflow — PENDING: core/default/link constraints، duplicate/rename/flag failure، keyword base64UTF8/placeholder/markup، import/overwrite/delete fallback، sessions/cache/DB rollback بعينات مصطنعة.
 - TEST:ui-admin-translation-preview-publish — PENDING: configured/missing/unsupported/en، single preview بلاحفظ ثمsave، bulk snapshot conflict وعدم نشرpartial، Azure fake بلا تكلفة.
 [العقود](../05-pages/admin-notification-language-map.md) و[الرحلات](../07-scenarios/admin-notification-language-settings.md). 288 تركيبة عرض مخططة لا تختزل حالاتالمزودينواللغاتوالأدوار؛ VISUAL_NOT_TESTED. validator الوثائق فقط منفذ، لاPHP/DB/browser/HTTP أو رسالة/ترجمة خارجية.
+
+## A08-N05c1 — الدعم وطرق الدفع و CMS (NOT_RUN)
+- TEST:admin-route-registration-precedence — PENDING: overlap تسجيل GET/MATCH و name/guard مع route cache ،وحل handlers غيرالمحسومة؛لااستدعاءإنتاج.
+- TEST:admin-ticket-reply-failure-consistency — PENDING: role/status/owner و message/attachments ،فشل DB/file/notifications قبلوبعد commit ،وعدمإرسالردمكرر؛قنوات fake.
+- TEST:admin-gateway-schema-roundtrip — PENDING: automatic/manual scopes ،تغيير test/live/active ، rate/limits/fees والعملاتوأطوال fields ، validation-before-upload/failure ،حمايةاعتماداتبقيموهمية؛لادفع.
+- TEST:admin-page-static-render-save — PENDING: missingtheme/lang/page ،عرض static وحفظه، slug/sections/SEO/breadcrumb ،فشلالرفع/DB وحفظ details ،رفضغيرمخول.
+- TEST:admin-menu-isolation-validation — PENDING: header/footer وثيمان،تعطيلصفحةمع invalidinput ، nestedmenu/customlink وتغييرلغة/URL/حذف،تناسق cache و rollback.
+- TEST:admin-content-schema-localization — PENDING: single/multiple/schema-name/id/type/language ،قيمةغائبةوصورةمشتركة،فشلالوسائط/details والحذف و publicconsumer.
+[الواجهات](../05-pages/admin-support-website-map.md) و[الرحلات](../07-scenarios/admin-support-website-management.md). 192 تركيبةعرضجديدةمخططة،لا كلالحالات؛ VISUAL_NOT_TESTED. Python validator فحصتوثيق فقط،لا PHP/DB/HTTP/browser/payment/SMTP.

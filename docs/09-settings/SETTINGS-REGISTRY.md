@@ -57,3 +57,12 @@ T3-SET-AUTH-GOOGLE: google_recaptcha + google_recaptcha_admin_login + GOOGLE_REC
 
 ## A08-N05b2 — الإشعارات وSMS والإضافات واللغة
 [الحقول والمصادر والقراء](notification-language-plugin-writers.md): أضيفت SETTING:basic-controls.google_recaptcha وSETTING:sms.default وSETTING:languages.default_status وSETTING:translation.provider. source-only، لا مقام جميع الخيارات؛ credentials الترجمة تدار بالبيئة، وليست قابلة للحفظ منواجهة الإدارة الحالية. بقية الحقول تنتظر مصالحة منفردة/DDL/consumers.
+
+## A08-N05c1 — إعدادات Gateway و CMS (PARTIAL)
+[عقود الكاتب والقارئ والحقول](../04-modules/controllers/admin-support-website-contracts.md). ثلاثة خيارات مسجلة، ليست مقامكلإعداداتالموقع؛ default DDL/كل consumers/runtime متبقية.
+
+| ID | المصدر والسلوك |
+|---|---|
+| SETTING:gateway.environment | اختيار test/live من test_environment ؛ update في Gateway.environment ؛ الأثر فيموصلات A06 ، لا تغيير بيئة فعلي. |
+| SETTING:cms.page-breadcrumb-status | breadcrumb_status0/1 وصورة؛ خيار لكل Page وليس global ، المستهلك FrontendController و pageSeo. |
+| SETTING:cms.header-menu-items | menu_item nullable array إلى ManageMenu.menu_items للقسم header والثيم الحالي؛ saved hook يبطل cache ، القارئ الثيمان. |

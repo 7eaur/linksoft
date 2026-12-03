@@ -47,3 +47,6 @@
 
 ## A08-N05b2 — قوالب الإشعارات والإضافات واللغة
 [المصفوفة](admin-notification-language-map.md) و[كتّاب الحقول](../09-settings/notification-language-plugin-writers.md): ربط routes بالقوالب وWeb AJAX/redirect وmodals، وفصل معاينة الترجمة عن الحفظ، مع اختبارات معلقة. لا مقام PAGE نهائي أو قبول بصري.
+
+## A08-N05c1 — الدعم وطرق الدفع وإدارة الموقع
+[المصفوفة](admin-support-website-map.md) و[عقود المصدر](../04-modules/controllers/admin-support-website-contracts.md): ربط العرض/البيانات/actions والتعريف المكرر، مع إعادة استخدام عقد سعر الصرف و A06/A07. لا مقام PAGE نهائي أو نجاح بصري/وظيفي.

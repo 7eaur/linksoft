@@ -4,22 +4,22 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A08-N05b2",
+  "last_batch": "A08-N05c1",
   "current_unit": "A08",
   "next_action": {
-    "id": "A08-N05c",
-    "description": "استكمل admin.php L266–486: Support Ticket ثم Website Management وUser Management وTransactions/Payment/Payout بحسب المجموعات الفعلية؛ طابق ROUTE→controller→VIEW/JSON/redirect مع registry دون تكرار A02/A03/A06/A07. لا تعِد L53–264 أو L488/L490 التي صولحت في N05a/b1/b2. بعدها module/admin-module.php ثم API والتسجيل الديناميكي وPAGE/UI/partials والاختبارات. راجع U10/U11/U12 ومقامات FEATURE/JOURNEY/SETTING الجديدة دون حسابها تغطية المشروع.",
+    "id": "A08-N05c2",
+    "description": "استكمل admin.php L347–486 من User Management إلى بقية معاملات/بوابات/سحب ومحتوى حسب المجموعات الفعلية، ثم module/admin-module.php. صولحت L266–345 فيN05c1؛ لا تكرر العقود السابقة إلا فجوة أو فرقsource. حل methods/traits الموروثة وVIEW/JSON/AJAX/action، سجل route identities دون تشويه المقامات. بعدالإدارة API والتسجيل الديناميكي وPAGE/UI والاختبارات؛ راجع U06/U13/U14/U15/U16 وF19/S30/S31/S33/W10.",
     "source_paths": [
       "project/project/routes/admin.php",
-      "project/project/app/Http/Controllers/Admin/SupportTicketController.php",
+      "project/project/app/Http/Controllers/Admin/UsersController.php",
       "project/project/app/Http/Controllers/Admin",
       "project/project/resources/views/admin"
     ],
     "read_first": [
-      "docs/05-pages/admin-notification-language-map.md",
-      "docs/09-settings/notification-language-plugin-writers.md",
-      "docs/07-scenarios/admin-notification-language-settings.md",
-      "docs/05-pages/admin-control-panel-map.md",
+      "docs/05-pages/admin-support-website-map.md",
+      "docs/04-modules/controllers/admin-support-website-contracts.md",
+      "docs/07-scenarios/admin-support-website-management.md",
+      "docs/05-pages/admin-route-view-map.md",
       "docs/11-security/PERMISSIONS.md",
       "docs/17-indexes/registry"
     ]
@@ -51,7 +51,7 @@
     },
     {
       "id": "A08-RUNTIME",
-      "reason": "A08-N01: 433 VIEW path identities matched، 1900 assets blobs منها 61 CSS/103 JS؛ الجرد فقط، PAGE/UI/consumers غير مكتملة؛ لا browser/Node build/PHP/HTTP/validator Python، جميع النتائج VISUAL_NOT_TESTED؛ استكمال N02 وما بعده. N02: 20 VIEW updated، 3 TEST PENDING؛ تفصيل CSS/JS والمستهلكين وPAGE/UI متبقٍ N03. N03: 7 assets mapped, 2 Light consumer UNKNOWN، 3 TEST PENDING؛ chart double initialization source risk؛ route→PAGE/UI ومستهلكو selectors كاملة متبقية. N04: 129 explicit WEB definitions؛ dynamic routes وPAGE/fields/VIEW edges/test plan pending؛ التالي N05 admin. N05a: route/VIEW links للمصادقة/profile/dashboard/staff مصدرية؛ 3 TEST PENDING، جميع108 تركيبات العرض المخططة VISUAL_NOT_TESTED. validator Python متاح ونفذ في هذه الدفعة؛ قيود عدم تنفيذه أعلاه تاريخية، لا PHP أو DB/HTTP/browser. N05b1: لوحة الإعدادات ومستهلكو الحفظ موثقون STATIC_ONLY؛ 3 TEST PENDING و144 تركيبة عرض مخططة VISUAL_NOT_TESTED؛ لا PHP/DB/HTTP أو اتصالات خدمة. N05b2: notification/SMS/plugin/language routes والـUI/حقول الحفظ مصدرية، 5 TEST PENDING و288 تركيبة عرض مخططة VISUAL_NOT_TESTED؛ لا PHP/DB/HTTP/browser/SMS/Azure."
+      "reason": "A08-N01: 433 VIEW path identities matched، 1900 assets blobs منها 61 CSS/103 JS؛ الجرد فقط، PAGE/UI/consumers غير مكتملة؛ لا browser/Node build/PHP/HTTP/validator Python، جميع النتائج VISUAL_NOT_TESTED؛ استكمال N02 وما بعده. N02: 20 VIEW updated، 3 TEST PENDING؛ تفصيل CSS/JS والمستهلكين وPAGE/UI متبقٍ N03. N03: 7 assets mapped, 2 Light consumer UNKNOWN، 3 TEST PENDING؛ chart double initialization source risk؛ route→PAGE/UI ومستهلكو selectors كاملة متبقية. N04: 129 explicit WEB definitions؛ dynamic routes وPAGE/fields/VIEW edges/test plan pending؛ التالي N05 admin. N05a: route/VIEW links للمصادقة/profile/dashboard/staff مصدرية؛ 3 TEST PENDING، جميع108 تركيبات العرض المخططة VISUAL_NOT_TESTED. validator Python متاح ونفذ في هذه الدفعة؛ قيود عدم تنفيذه أعلاه تاريخية، لا PHP أو DB/HTTP/browser. N05b1: لوحة الإعدادات ومستهلكو الحفظ موثقون STATIC_ONLY؛ 3 TEST PENDING و144 تركيبة عرض مخططة VISUAL_NOT_TESTED؛ لا PHP/DB/HTTP أو اتصالات خدمة. N05b2: notification/SMS/plugin/language routes والـUI/حقول الحفظ مصدرية، 5 TEST PENDING و288 تركيبة عرض مخططة VISUAL_NOT_TESTED؛ لا PHP/DB/HTTP/browser/SMS/Azure. N05c1: دعم/إشعارات/طرق دفع/صفحات وقوائم ومحتوى مصدرية؛ handlers2 غير محسومين، 6 TEST PENDING و192 تركيبة عرض جديدة VISUAL_NOT_TESTED؛ no PHP/DB/HTTP/browser/payment/message."
     }
   ],
   "remaining_units": [

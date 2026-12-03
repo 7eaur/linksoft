@@ -1593,3 +1593,6 @@ modified، +1 / -1. مواضع الأسطر في @@؛ الفرق الأصلي:
 
 ## A08-N05b2 — Notification, SMS, plugin and language route/UI contracts
 2026-12-03 UTC | parent 26c43a2ccb8ca60a041aa49aeeaced6ccf390f6f | target b405dd9107583929ea280e091a945f0ced4ccba8 | observed 55e286591ac09b60129153c364212d4d5f1067aa ثابت. ربط المسارات بالعرض/الحفظ، 5 FEATURE و3 JOURNEY و4 SETTING و5 TEST PENDING؛ U10/U11/U12 مع حفظ المراجع السابقة. [المصفوفة](05-pages/admin-notification-language-map.md) و[العقود](09-settings/notification-language-plugin-writers.md). فحص Python validator والروابط المحلية وتعريفاتroutes/targetpaths؛ لاPHP/DB/HTTP/browser أو إرسالSMS/Azure. docs فقط، نقطة التاليSTATE.
+
+## A08-N05c1 — Support, gateway and CMS route/UI reconciliation
+2026-12-03 UTC | parent 2de0e3f713325fdf8f3028e8f3d85a61724c728e | target b405dd9107583929ea280e091a945f0ced4ccba8 | observed 55e286591ac09b60129153c364212d4d5f1067aa ثابت. مصدر الدعم/الإشعارات وتهيئة Gateway و CMS ربطبالـ VIEW/actions والحقول والمستهلكين؛ 5 FEATURE و 4 JOURNEY جديدة وتوسعة journey الدعم، 3 SETTING و 6 TEST PENDING. U06 توسع و U13/U14/U15/U16 ،بقاء A06/A07/W10 ومخاطرالوسائط دونتكرار. [المصفوفة](05-pages/admin-support-website-map.md). فحص Python validator والروابطو targetpaths/route identities ؛لا PHP/DB/HTTP/browser أوإرسال/دفع. docs فقط؛نقطةالتالي STATE.
