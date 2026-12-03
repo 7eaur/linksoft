@@ -4,21 +4,25 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A07-N03b",
+  "last_batch": "A07-N03c1",
   "current_unit": "A07",
   "next_action": {
-    "id": "A07-N03c",
-    "description": "استكمل تحليل ملكية الموارد والحماية في مسارات الطلبات والسلة والمحفظة والإيداع والسحب وبطاقات الشحن والمزودين. اقرأ وثائق A02/A03/A04/A05/A06 واستهدف فجوات التفويض والحالة فقط، ثم اربط routes/controllers/queries/models/consumers وD06 وA02-P01 وA06-F31–33؛ وثق مصفوفة الملكية بحسب الدور والمورد واختبارات رفض معزولة. لا تفاصيل استغلالية أو حساب حي أو تعديل التطبيق. ثم A07-N04 دعم/إشعارات/خصوصية وملخص قبول A07.",
+    "id": "A07-N03c2",
+    "description": "استكمل ملكية سوق الحسابات والعروض والشراء والبيع والمرفقات والتسوية وإدارة مخزون أكواد البطاقات والمزودين: User/SellPostController وApi/SellPostController وApi/BuyController وSellPostTrait وAdmin/Module/{SellPostCategoryController,SellSummaryController,CardServiceCodeController,CardOrderController,TopUpOrderController} وطرق ApiValidation ومستهلكي مفاتيح المزود، مع routes/module وAPI. راجع S21–23 وD06 وA05/A06؛ وثق حدود المالك/طرفي العرض/دور الإدارة والمزود ومصفوفة الرفض واختبارات معزولة. لا تفاصيل استغلالية أو اختبار حي أو تعديل التطبيق. ثم A07-N04 الدعم/الإشعارات والخصوصية وملخص القبول.",
     "source_paths": [
-      "project/project/routes",
-      "project/project/app/Http/Controllers",
-      "project/project/app/Models",
-      "project/project/app/Http/Middleware"
+      "project/project/routes/module",
+      "project/project/routes/api.php",
+      "project/project/app/Http/Controllers/User/SellPostController.php",
+      "project/project/app/Http/Controllers/Api",
+      "project/project/app/Http/Controllers/Admin/Module",
+      "project/project/app/Traits",
+      "project/project/app/Models"
     ],
     "read_first": [
       "docs/11-security/PERMISSIONS.md",
       "docs/KNOWN-ISSUES.md",
       "docs/07-scenarios/business/wallet-funding-ledger.md",
+      "docs/10-integrations/topup-provider-source-scan.md",
       "docs/13-testing/TEST-MATRIX.md"
     ]
   },
@@ -45,7 +49,7 @@
     },
     {
       "id": "A07-RUNTIME",
-      "reason": "N01/N02a/N02b/N03a/N03b STATIC_ONLY؛ جرد 22/22 ملفات Middleware، الحسابات وKYC وauth/OTP/2FA/social وإدارة مفاتيح API موثقة جزئيًا؛ ownership للموارد المالية والدعم/الإشعارات والخصوصية متبقية. لا route:list/DB/HTTP/browser/validator Python أو حساب حي."
+      "reason": "N01/N02a/N02b/N03a/N03b/N03c1 STATIC_ONLY؛ جرد 22/22 middleware، الحسابات/KYC/auth والطلبات والإيداع والسحب وملكية المعاملات موثقة جزئيًا؛ السوق والمخزون والمزودون والدعم/الإشعارات والخصوصية متبقية. لا route:list/DB/HTTP/browser/validator Python أو حساب حي."
     }
   ],
   "remaining_units": [

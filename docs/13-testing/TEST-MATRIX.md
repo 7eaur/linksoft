@@ -448,3 +448,7 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:security-account-management-contract — owner/other/admin role fixtures، profile/contact/image/password/status/verification/impersonation؛ validation/reauth/audit/session revocation وar/en/viewport.
 - TEST:security-account-deletion-contract — fake queue/storage/DB، ID serialization، rollback/failure/retention financial records، duplicate jobs/FCM؛ لا بيانات حقيقية.
 - TEST:security-api-credential-contract — fake keys، first view/rotate/revoke/derived tokens، projection وعدم تسجيل أو عرض خارج المالك؛ لا مفاتيح حية.
+## A07-N03c1 — NOT_RUN
+- TEST:security-checkout-ownership — fixtures guest/owner/other/disabled/unverified، WEB/API، cart/session switch، module flags، نوع الطلب/حالة الدفع، fake wallet/gateway، لا دفع فعلي.
+- TEST:security-financial-attempt-ownership — isolated DB وfake gateway/clock، principal/attempt binding، signed scoped link إن اعتمد، callbacks verified/rejected/repeated، حالة الإيداع والسحب ومطابقة الأثر المالي، عدم عرض بيانات شخصية.
+- TEST:security-financial-history-isolation — fixtures متعددة المالكين والأدوار، كافة search/filter/status/pagination والعلاقات، projection للأكواد/المرفقات/المؤشرات؛ لا بيانات حقيقية، لا اختبار حي.
