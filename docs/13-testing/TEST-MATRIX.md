@@ -616,3 +616,6 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 
 ## A08-N08e3b
 - TEST:marketplace-offer-list-filter-action-parity — PENDING / NOT_RUN: fake seller/buyer/other user, state 0–3, lock expiry, combined query, missing data, modals, notification failure, RTL/keyboard/viewport. 12 VISUAL_NOT_TESTED؛ [الواجهة](../05-pages/customer-marketplace-offers-ui-map.md).
+
+## A08-N08e3c
+- TEST:marketplace-chat-lock-ui-parity — PENDING / NOT_RUN: mocked history/send/realtime/reconnect/dedup, participant/lock/expiry/amount, nested form, resolver, keyboard/RTL/viewport. 12 VISUAL_NOT_TESTED؛ [الواجهة](../05-pages/customer-marketplace-chat-ui-map.md).
