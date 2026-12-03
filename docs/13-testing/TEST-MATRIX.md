@@ -547,3 +547,7 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 ## A08-N06b
 - TEST:admin-card-stock-selection-contract — PENDING / NOT_RUN: في fixtures محلية لأكواد غير قابلة للصرف: تحديد صف/إلغاء/تحديد الكل وتغيير صفحة/فلتر؛ تحديث حالة الرأس وعدد العناصر المحددة، لا تغيير خارج نطاق الخدمة أو الصفحة المقصودة، منع الإجراء الجماعي غير المقصود، اختبار النسخ دون عرض قيمة الكود في الإشعار. no real codes.
 إعادة استعمال اختبارات catalog-admin-ui وsecurity-card-stock-custody؛ 72 تركيبة مرجعية للصفحات السابقة VISUAL_NOT_TESTED، لا مقام جديد.
+
+## A08-N06c
+- TEST:admin-order-list-detail-parity — PENDING / NOT_RUN: fixtures طلبات card/topup المدفوعة وغير المدفوعة وحالات 0/1/2/3؛ تطابق نطاق list/search/view وعدادات status، breadcrumb إلى قائمة النوع، route الإجراء حسب النوع، filter/date ونتيجة فارغة، snapshot بعد حذف الخدمة، ar/en وثيمات الإدارة؛ fake ledger/notify فقط، لا طلبات حية.
+48 تركيبة عرض مرجعية سابقة، لا مقام جديد؛ إعادة استعمال اختبارات التفويض والمخزون، لا تشغيل.
