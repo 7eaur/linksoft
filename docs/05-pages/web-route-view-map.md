@@ -188,3 +188,5 @@ VIEW notation: T=themes/dark وthemes/light، U=themes/dark/user/daybreak وnigh
 - A08-N08e3b: GET user/sell-post/offerList → sell_post/sell-post-offer مثبت في dashboard variants؛ POST accept/reject/remove → redirect/flash بحسب controller، accept يضيف أول chat وnotification بعد commit. [PAGE/UI](customer-marketplace-offers-ui-map.md). لا route:list/dispatch حي.
 
 - A08-N08e3c: GET offerChat → sell_post/sell-post-offer-chat في dashboard variants؛ lock POST redirect/flash، history/send AJAX منفصلان عن module:sell_post؛ resolver helper وnav/sidebar evidence، U06 PARTIAL. [PAGE/UI](customer-marketplace-chat-ui-map.md).
+
+- A08-N08e3d: GET sellPost.payment.url → sell_post/sell-post-payment في dashboard variants، start/makePayment redirect/flash أو validation/422، supported.currency GET وajaxCheckSellPostCalc POST quote؛ no dispatch/runtime. [PAGE/UI](customer-marketplace-payment-ui-map.md).
