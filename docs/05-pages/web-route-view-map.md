@@ -194,3 +194,5 @@ VIEW notation: T=themes/dark وthemes/light، U=themes/dark/user/daybreak وnigh
 - A08-N08f1: GET profile → profile/my_profile في dashboard variants، POST profile.update/image → redirect/flash، ANY updatePassword → GET profile/password وPOST validation/hash/save/redirect؛ partial password daybreak فارغ وليس PAGE. [PAGE/UI](customer-account-profile-password-ui-map.md).
 
 - A08-N08f2: GET notification.permission.list → profile/notification_settings في dashboard variants (daybreak partial)، POST notification.permission → persist أربع مصفوفات ثم redirect/flash؛ Notify consumer contract في [PAGE/UI](customer-notification-preferences-ui-map.md). لا dispatch/runtime.
+
+- A08-N08f3: GET kyc.settings → profile/kyc في dashboard variants (daybreak partial)، GET kycFrom.details → JSON، POST kyc.verification.submit → validation/upload/persist/redirect، GET kyc.history → profile/kyc_history؛ [PAGE/UI](customer-kyc-ui-map.md). لا dispatch/runtime.

@@ -628,3 +628,6 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 
 ## A08-N08f2
 - TEST:customer-notification-preferences-channel-parity — PENDING / NOT_RUN: mock channel roundtrip/none/all/subset/null/missing/invalid shape/locale/status/owner/verification policy/browser permission/RTL/keyboard. 12 VISUAL_NOT_TESTED؛ [الواجهة](../05-pages/customer-notification-preferences-ui-map.md).
+
+## A08-N08f3
+- TEST:customer-kyc-submission-history-parity — PENDING / NOT_RUN: mock dynamic schema/validation/file storage/status/latest/multi-type guard/history/error/RTL/keyboard. 24 VISUAL_NOT_TESTED؛ [الواجهات](../05-pages/customer-kyc-ui-map.md).
