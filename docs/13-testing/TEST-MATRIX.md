@@ -543,3 +543,7 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:admin-currency-crud-ui — PENDING / NOT_RUN: currency list/filter/modal/old values/sort/status/bulk/delete؛ سعر موجب ودقة/رمز/كود وتفرد وعلاقات، رفض غير المخول؛ fake DB فقط.
 - TEST:admin-currency-rate-refresh-failure — PENDING / NOT_RUN: fake rate provider success/partial/error/timeout؛ لا success عند failure، حفظ آخر قيمة سليمة، unblock UI عند خطأ الشبكة، لا اتصالات أو أسعار حية.
 12 تركيبة عرض لصفحة العملات VISUAL_NOT_TESTED؛ قوالب A03 السابقة ليست مقامًا جديدًا.
+
+## A08-N06b
+- TEST:admin-card-stock-selection-contract — PENDING / NOT_RUN: في fixtures محلية لأكواد غير قابلة للصرف: تحديد صف/إلغاء/تحديد الكل وتغيير صفحة/فلتر؛ تحديث حالة الرأس وعدد العناصر المحددة، لا تغيير خارج نطاق الخدمة أو الصفحة المقصودة، منع الإجراء الجماعي غير المقصود، اختبار النسخ دون عرض قيمة الكود في الإشعار. no real codes.
+إعادة استعمال اختبارات catalog-admin-ui وsecurity-card-stock-custody؛ 72 تركيبة مرجعية للصفحات السابقة VISUAL_NOT_TESTED، لا مقام جديد.
