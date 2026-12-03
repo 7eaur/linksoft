@@ -4,21 +4,23 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A08-N06c",
+  "last_batch": "A08-N06d",
   "current_unit": "A08",
   "next_action": {
-    "id": "A08-N06d",
-    "description": "استكمل admin-module.php مجموعة permission:All Marketing L162–196 (ReviewController/CouponController/CampaignController)، طابق العقود والسجلات والقوالب السابقة A03/A04/A06/A07 دون تكرار، ثم Market وSellSummary وChat/UserActivity حتى نهاية الملف. N06c: 11 endpoint مصالحة، 4 VIEW، توسعة A04-UI04 وA02-UI01/UI07 وS28.",
+    "id": "A08-N06e",
+    "description": "استكمل admin-module.php من L198 حتى نهاية الملف: SellPostCategoryController/SellSummaryController/ChatNotificationController/UserActivity. ابدأ بفئات وإعلانات السوق ثم التسويات والمحادثة والنشاط حسب حجم الدفعة. اربط A06/A07/A08 السابقة ولا تكرر. N06d L161–196: 16 endpoint جديدة، 5 VIEW، U30/U31.",
     "source_paths": [
       "project/project/routes/module/admin-module.php",
-      "project/project/app/Http/Controllers/Admin/Module/ReviewController.php",
-      "project/project/app/Http/Controllers/Admin/Module/CouponController.php",
-      "project/project/app/Http/Controllers/Admin/Module/CampaignController.php"
+      "project/project/app/Http/Controllers/Admin/Module/SellPostCategoryController.php",
+      "project/project/app/Http/Controllers/Admin/Module/SellSummaryController.php",
+      "project/project/app/Http/Controllers/ChatNotificationController.php",
+      "project/project/app/Http/Controllers/Admin/UsersController.php"
     ],
     "read_first": [
-      "docs/05-pages/admin-module-orders-map.md",
-      "docs/KNOWN-ISSUES.md",
+      "docs/05-pages/admin-module-marketing-map.md",
+      "docs/04-modules/controllers/admin-marketing-contracts.md",
       "docs/11-security/PERMISSIONS.md",
+      "docs/KNOWN-ISSUES.md",
       "docs/17-indexes/registry"
     ]
   },
@@ -49,7 +51,7 @@
     },
     {
       "id": "A08-RUNTIME",
-      "reason": "A08-N01: 433 VIEW path identities matched، 1900 assets blobs منها 61 CSS/103 JS؛ الجرد فقط، PAGE/UI/consumers غير مكتملة؛ لا browser/Node build/PHP/HTTP/validator Python، جميع النتائج VISUAL_NOT_TESTED؛ استكمال N02 وما بعده. N02: 20 VIEW updated، 3 TEST PENDING؛ تفصيل CSS/JS والمستهلكين وPAGE/UI متبقٍ N03. N03: 7 assets mapped, 2 Light consumer UNKNOWN، 3 TEST PENDING؛ chart double initialization source risk؛ route→PAGE/UI ومستهلكو selectors كاملة متبقية. N04: 129 explicit WEB definitions؛ dynamic routes وPAGE/fields/VIEW edges/test plan pending؛ التالي N05 admin. N05a: route/VIEW links للمصادقة/profile/dashboard/staff مصدرية؛ 3 TEST PENDING، جميع108 تركيبات العرض المخططة VISUAL_NOT_TESTED. validator Python متاح ونفذ في هذه الدفعة؛ قيود عدم تنفيذه أعلاه تاريخية، لا PHP أو DB/HTTP/browser. N05b1: لوحة الإعدادات ومستهلكو الحفظ موثقون STATIC_ONLY؛ 3 TEST PENDING و144 تركيبة عرض مخططة VISUAL_NOT_TESTED؛ لا PHP/DB/HTTP أو اتصالات خدمة. N05b2: notification/SMS/plugin/language routes والـUI/حقول الحفظ مصدرية، 5 TEST PENDING و288 تركيبة عرض مخططة VISUAL_NOT_TESTED؛ لا PHP/DB/HTTP/browser/SMS/Azure. N05c1: دعم/إشعارات/طرق دفع/صفحات وقوائم ومحتوى مصدرية؛ handlers2 غير محسومين، 6 TEST PENDING و192 تركيبة عرض جديدة VISUAL_NOT_TESTED؛ no PHP/DB/HTTP/browser/payment/message. N05c2a: users/transactions/payments/subscribers route/VIEW/partials مصدرية، handlers3 وقالبpayout غيرمحسومة؛6 TEST PENDING و204 تركيباتعرضمخططة. observed userlist/UserprofilePicture فرقsource فقط،وتجربةPython URL parsing ليستPHP/browsertest. N05c2b1: المدونة7VIEW و21endpoint (14resource-derived/7explicit)،4methods محلية غيرمحلولة،U20–U23 و5TEST PENDING و84تركيبةعرضمخططة؛STATIC_ONLY،لا PHP/DB/HTTP/browser/upload أونشر. N05c2b2a: 8 explicit و6 VIEW و3 TEST PENDING و72 تركيبة عرض مخططة؛ STATIC_ONLY؛ لا PHP/DB/HTTP/browser/OAuth/upload؛ بقية L453–490 معلقة. N05c2b2b: 25 explicit جديدة و2 سبق تسجيلها، 11 VIEW (10 صفحات+modal) و3 handlers غير محلولة و3 TEST PENDING، 120 تركيبة عرض مخططة؛ لا PHP/DB/HTTP/browser/مال. حصر tail مكتمل مصدرًا فقط؛ التالي admin-module. N06a: admin-module L21–84؛ 10 endpoint جديدة و29 مصالحة من A03، 2 VIEW للعملات، 2 TEST PENDING، 12 تركيبة عرض مخططة؛ STATIC_ONLY، لا PHP/DB/HTTP/browser أو خدمة صرف. Card L87–135 التالي. N06b: admin-module L87–135؛ 32 endpoint موجودة مصالحة، 8 على SHA قديم جرى تثبيتها، 3 VIEW أدلة، 1 TEST PENDING، U29، 72 تركيبة مرجعية لا مقام جديد؛ STATIC_ONLY بلا PHP/DB/HTTP/browser/CSV أو أكواد حية. التالي Orders. N06c: admin-module L138–159؛ 11 endpoint قائمة مصالحة، 4 VIEW evidence، 1 TEST PENDING، توسعة A04-UI04/D06/S28؛ 48 تركيبة مرجعية سابقة لا مقام جديد؛ STATIC_ONLY دون PHP/DB/HTTP/browser/مال/أكواد. التالي Marketing."
+      "reason": "A08-N01: 433 VIEW path identities matched، 1900 assets blobs منها 61 CSS/103 JS؛ الجرد فقط، PAGE/UI/consumers غير مكتملة؛ لا browser/Node build/PHP/HTTP/validator Python، جميع النتائج VISUAL_NOT_TESTED؛ استكمال N02 وما بعده. N02: 20 VIEW updated، 3 TEST PENDING؛ تفصيل CSS/JS والمستهلكين وPAGE/UI متبقٍ N03. N03: 7 assets mapped, 2 Light consumer UNKNOWN، 3 TEST PENDING؛ chart double initialization source risk؛ route→PAGE/UI ومستهلكو selectors كاملة متبقية. N04: 129 explicit WEB definitions؛ dynamic routes وPAGE/fields/VIEW edges/test plan pending؛ التالي N05 admin. N05a: route/VIEW links للمصادقة/profile/dashboard/staff مصدرية؛ 3 TEST PENDING، جميع108 تركيبات العرض المخططة VISUAL_NOT_TESTED. validator Python متاح ونفذ في هذه الدفعة؛ قيود عدم تنفيذه أعلاه تاريخية، لا PHP أو DB/HTTP/browser. N05b1: لوحة الإعدادات ومستهلكو الحفظ موثقون STATIC_ONLY؛ 3 TEST PENDING و144 تركيبة عرض مخططة VISUAL_NOT_TESTED؛ لا PHP/DB/HTTP أو اتصالات خدمة. N05b2: notification/SMS/plugin/language routes والـUI/حقول الحفظ مصدرية، 5 TEST PENDING و288 تركيبة عرض مخططة VISUAL_NOT_TESTED؛ لا PHP/DB/HTTP/browser/SMS/Azure. N05c1: دعم/إشعارات/طرق دفع/صفحات وقوائم ومحتوى مصدرية؛ handlers2 غير محسومين، 6 TEST PENDING و192 تركيبة عرض جديدة VISUAL_NOT_TESTED؛ no PHP/DB/HTTP/browser/payment/message. N05c2a: users/transactions/payments/subscribers route/VIEW/partials مصدرية، handlers3 وقالبpayout غيرمحسومة؛6 TEST PENDING و204 تركيباتعرضمخططة. observed userlist/UserprofilePicture فرقsource فقط،وتجربةPython URL parsing ليستPHP/browsertest. N05c2b1: المدونة7VIEW و21endpoint (14resource-derived/7explicit)،4methods محلية غيرمحلولة،U20–U23 و5TEST PENDING و84تركيبةعرضمخططة؛STATIC_ONLY،لا PHP/DB/HTTP/browser/upload أونشر. N05c2b2a: 8 explicit و6 VIEW و3 TEST PENDING و72 تركيبة عرض مخططة؛ STATIC_ONLY؛ لا PHP/DB/HTTP/browser/OAuth/upload؛ بقية L453–490 معلقة. N05c2b2b: 25 explicit جديدة و2 سبق تسجيلها، 11 VIEW (10 صفحات+modal) و3 handlers غير محلولة و3 TEST PENDING، 120 تركيبة عرض مخططة؛ لا PHP/DB/HTTP/browser/مال. حصر tail مكتمل مصدرًا فقط؛ التالي admin-module. N06a: admin-module L21–84؛ 10 endpoint جديدة و29 مصالحة من A03، 2 VIEW للعملات، 2 TEST PENDING، 12 تركيبة عرض مخططة؛ STATIC_ONLY، لا PHP/DB/HTTP/browser أو خدمة صرف. Card L87–135 التالي. N06b: admin-module L87–135؛ 32 endpoint موجودة مصالحة، 8 على SHA قديم جرى تثبيتها، 3 VIEW أدلة، 1 TEST PENDING، U29، 72 تركيبة مرجعية لا مقام جديد؛ STATIC_ONLY بلا PHP/DB/HTTP/browser/CSV أو أكواد حية. التالي Orders. N06c: admin-module L138–159؛ 11 endpoint قائمة مصالحة، 4 VIEW evidence، 1 TEST PENDING، توسعة A04-UI04/D06/S28؛ 48 تركيبة مرجعية سابقة لا مقام جديد؛ STATIC_ONLY دون PHP/DB/HTTP/browser/مال/أكواد. التالي Marketing. N06d: admin-module L161–196؛ 16 endpoint جديدة، 5 VIEW منها4 PENDING سابقًا، 2 TEST PENDING، U30/U31 وتوسعة U29؛ 60 تركيبة مخططة منها48 جديدة؛ STATIC_ONLY بلا PHP/DB/HTTP/browser أو مال. التالي السوق."
     }
   ],
   "remaining_units": [

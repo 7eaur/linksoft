@@ -606,3 +606,8 @@ A05-P01/P02: 24 متحكمًا إداريًا إضافيًا، CouponController 
 ## A08-N06c — طلبات الإدارة
 - توسعة A04-UI04: breadcrumb Orders في Card detail L11 أيضًا يربط view دون orderId بدل list، كما TopUp detail L11. وحّد الرجوع إلى القائمة الصحيحة مع الحفاظ على نوع الطلب والفلتر عند الإمكان. لا اختبار نقر حي. [الدليل](05-pages/admin-module-orders-map.md).
 - تثبيت A02-UI01/UI07 على SHA الهدف (Card detail L49/56 وCard index L174 وcontroller L21–31)، وتوسعة D06/S28: اتساق paid/type scope بين list/search/view/actions والـPaid badge في القالبين؛ تجميع فروع البحث داخل حدود النوع والحالة، توحيد تعريف الحالة والعدادات، وعدم كشف بيانات غير لازمة. لا معرف مشكلة مكرر أو إثبات حادث. A02-UI08/P02 وA06 تبقى مفتوحة.
+
+## A08-N06d — التسويق
+- A08-U30 [عالية للتحقق قبل اعتماد الكوبونات؛ SOURCE_ONLY؛ A06/A08/A12]: CouponController L25–43/L57–76 discount required|min:0 بلا numeric صريح، ولا قواعد محلية واضحة للحدود وused_limit وشكل/ترتيب التواريخ وflags؛ parsing مباشر. اقترح قواعد رقمية/حدود وسياسة مدة وعدد استخدامات صريحة واختبار حفظ/عرض/checkout. Coupon::discountFor L30–38 يقيد القيمة، فلا يدعى خصم سالب/فوق subtotal مثبت. [العقد](04-modules/controllers/admin-marketing-contracts.md).
+- A08-U31 [متوسطة/عالية للتحقق؛ SOURCE_ONLY؛ A08/A12]: CouponController L116–190 عمليات permitted/not_permitted لا ترجع ردًا صريحًا عند coupon مفقود أو type غير معروف، ولا تحقق محلي من قائمة معرفات المنتجات حسب النوع. اقترح عقد نتيجة موحدًا وvalidation للمصفوفة والكيان وتأكيد النتيجة في الواجهة؛ لا قبول حي أو أثر مالي مثبت.
+- توسعة U29: review/index L419–430، coupon/edit L277/426 مقابل L551/553 و604/606؛ نفس نمط اختلاف selector، راجع coupon/list أيضًا. لا معرف مكرر؛ S03/Q02 لتجميع التقييمات وA03-CA01–06 للحملة مستمرة دون تكرار. [الخريطة](05-pages/admin-module-marketing-map.md).

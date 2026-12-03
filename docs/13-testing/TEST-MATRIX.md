@@ -551,3 +551,8 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 ## A08-N06c
 - TEST:admin-order-list-detail-parity — PENDING / NOT_RUN: fixtures طلبات card/topup المدفوعة وغير المدفوعة وحالات 0/1/2/3؛ تطابق نطاق list/search/view وعدادات status، breadcrumb إلى قائمة النوع، route الإجراء حسب النوع، filter/date ونتيجة فارغة، snapshot بعد حذف الخدمة، ar/en وثيمات الإدارة؛ fake ledger/notify فقط، لا طلبات حية.
 48 تركيبة عرض مرجعية سابقة، لا مقام جديد؛ إعادة استعمال اختبارات التفويض والمخزون، لا تشغيل.
+
+## A08-N06d
+- TEST:admin-coupon-validation-and-scope — PENDING / NOT_RUN: fixtures اصطناعية: create/edit title/code/discount/type/limit/start/end/unlimited/no expiry، تاريخ غير صالح أو نهاية قبل البداية، حدود الخصم، allowlist parent IDs لكل نوع، رد صريح عند غياب coupon أو type غير معروف، تطابق أهلية الطلب وواجهة الإدارة؛ لا خصم حي.
+- TEST:admin-marketing-bulk-selection — PENDING / NOT_RUN: تحديد صفوف review/coupon/list وcoupon/edit للجدولين، استقلال التحديد والعد والفلترة، فشل شبكة/رد JSON، تحقق إعادة التجميع بعد تعديل مراجعات؛ لا بيانات عملاء حقيقية.
+60 تركيبة عرض مخططة؛ 12 للحملة مرجعية سابقة و48 للصفحات الأربع الجديدة؛ VISUAL_NOT_TESTED. إعادة استعمال catalog-campaign وcatalog-ratings.
