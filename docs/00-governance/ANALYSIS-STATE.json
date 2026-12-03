@@ -4,22 +4,23 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A07-N04a",
+  "last_batch": "A07-N04b",
   "current_unit": "A07",
   "next_action": {
-    "id": "A07-N04b",
-    "description": "راجع مستهلكي الدعم والمحادثة والإشعارات في القوالب والـJS والثيمات، إعدادات Firebase/Pusher/broadcast/location وأسماء المفاتيح فقط دون أسرار، خصوصية سجل النشاط في الإدارة، الربط بين القنوات والأدوار وS30–36. وثق حالات UI والحقول والتبعيات واختبارات معزولة. ثم A07-N05 مصفوفة القبول والفجوات قبل A08؛ لا إعادة تحليل N04a إلا لفجوة ولا تعديل التطبيق.",
+    "id": "A07-N05",
+    "description": "راجع قبول A07 دون إعادة مسح: طابق A07-N01..N04b مع ROLES/PERMISSIONS وKNOWN-ISSUES وtest-plan/journey/file/view registry، احصر المعرفات والفجوات المستقلة ودور العميل/الإدارة/المزود/العامل، راجع تعارضات الأدلة والروابط والاختبارات المؤجلة. لا تدّع قبول نهائي مع نقص runtime/DB/route:list/UI. وثق مصفوفة تغطية وموانع A07 وخطة استكمال A08 وفق COMPREHENSIVE-AUDIT، حدّث الحالة مع إبقاء A07 PARTIAL إذا لم تتحقق الشروط. لا تعديل التطبيق.",
     "source_paths": [
-      "project/project/resources/views",
-      "project/project/public",
-      "project/project/config",
-      "project/project/app/Http/Controllers/Admin",
-      "project/project/app/Providers"
+      "project/project/app/Http/Middleware",
+      "project/project/routes",
+      "project/project/resources/views"
     ],
     "read_first": [
+      "docs/00-governance/COMPREHENSIVE-AUDIT.md",
+      "docs/01-project-overview/ROLES.md",
       "docs/11-security/PERMISSIONS.md",
       "docs/KNOWN-ISSUES.md",
-      "docs/13-testing/TEST-MATRIX.md"
+      "docs/13-testing/TEST-MATRIX.md",
+      "docs/17-indexes/registry"
     ]
   },
   "blocked": [
@@ -45,7 +46,7 @@
     },
     {
       "id": "A07-RUNTIME",
-      "reason": "N01/N02a/N02b/N03a/N03b/N03c1/N03c2/N04a STATIC_ONLY؛ جرد middleware والحسابات/KYC/auth والملكية المالية والسوق ومخزون الأكواد والدعم والبث والإشعارات والخصوصية جزئيًا؛ N04b مستهلكو الواجهات والإعدادات والسجلات وN05 قبول. لا route:list/DB/HTTP/browser/validator Python أو حساب حي."
+      "reason": "N01/N02a/N02b/N03a/N03b/N03c1/N03c2/N04a/N04b STATIC_ONLY؛ middleware والحسابات/KYC/auth والملكية المالية والسوق والمخزون والدعم والبث والإشعارات وواجهاتها وإعداداتها وخصوصية السجلات موثقة جزئيًا؛ N05 قبول وفجوات. لا route:list/DB/HTTP/browser/validator Python أو حساب حي، public JS/service worker ومزود Location الفعلي غير محققين."
     }
   ],
   "remaining_units": [

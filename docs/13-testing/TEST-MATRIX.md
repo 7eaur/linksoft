@@ -462,3 +462,7 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:security-notification-isolation — overlapping user/admin IDs وfake device tokens/templates، read/readAll/settings/opt-out/recipient، no real pushes.
 - TEST:security-broadcast-privacy — fake Pusher/FCM broadcaster، authorized member/other/admin، minimal payload/subscribe/auth/revoke، no external calls.
 - TEST:security-tracking-minimization — fake location null/error وsynthetic IP، association/retention/authorization/redaction، no external request.
+## A07-N04b — NOT_RUN
+- TEST:security-notification-ui-contract — ar/en، daybreak/nightfall/admin/partial light عند ثبوت المستهلك، 360/768/1440، mock axios/events، owner/other ورفض الخادم، loading/empty/error/read/clear/chat/download/opt-out، لا اتصال حي.
+- TEST:security-connection-config-custody — fake env/config/cache/files، roles/rotation/rollback/public projection، no real secrets or provider calls.
+- TEST:security-activity-log-privacy — synthetic location/IP/device/remarks، roles/filter/search/escaped output/redaction/retention، no real logs.
