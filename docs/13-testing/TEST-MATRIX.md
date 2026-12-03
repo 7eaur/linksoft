@@ -600,3 +600,8 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:wallet-funding-payment-logs-ui-parity — PENDING / NOT_RUN: fake funding quote valid/invalid/stale، anchor submit state، precision/fees، history filters/empty/info/feedback/privacy، dashboard parity.
 - TEST:payment-confirmation-gateway-ui-contract — PENDING / NOT_RUN: manual upload mock / pending2، gateway SDK stubs/redirect without external calls، Square label/ENV، result pages not settlement، locale/viewport/script order.
 36 base visual combinations + conditional provider/layout variants؛ VISUAL_NOT_TESTED. [الواجهة](../05-pages/wallet-deposit-payment-ui-map.md).
+
+## A08-N08e
+- TEST:marketplace-public-list-filter-parity — PENDING / NOT_RUN: search/category locale/range/currency/sort/page/empty/own offer parity
+- TEST:marketplace-public-detail-action-parity — PENDING / NOT_RUN: missing/disabled/guest/owner/buyer/offer states/lock/price/modal/RTL; mock only
+24 VISUAL_NOT_TESTED؛ [الواجهة](../05-pages/storefront-marketplace-ui-map.md).

@@ -1660,3 +1660,6 @@ modified، +1 / -1. مواضع الأسطر في @@؛ الفرق الأصلي:
 
 ## A08-N08d2 — wallet funding, deposit history and gateway UI
 2026-12-03 UTC | parent `1d4a81a10ac1a7095eb11d2f7836f41b292863b3` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` ثابت. PARTIAL / STATIC_ONLY. 6 PAGE/59 UI-ELEMENT/30 VIEW evidence (4 PENDING→PARTIAL)، 2 TEST PENDING، U46–U48. [الدليل](05-pages/wallet-deposit-payment-ui-map.md). تحقق JS جزئي 1380 سجلًا؛ IDs/aliases/required fields/CURRENT/JSONL وروابط PAGE/UI/TEST الجديدة؛ لا Python validator الكامل أو كل الاعتماديات لعدم checkout. 36 base VISUAL_NOT_TESTED + conditional gateway variants؛ no PHP/DB/HTTP/browser/payment/SDK calls. docs فقط؛ STATE التالي marketplace.
+
+## A08-N08e — public marketplace UI
+2026-12-03 UTC | parent `7538606c01d6283eeb436a6cfa191cdf66f04c81` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | PARTIAL / STATIC_ONLY. 2 PAGE/48 UI-ELEMENT/4 VIEW، 2 TEST PENDING، U49–U51. [الدليل](05-pages/storefront-marketplace-ui-map.md). تحقق JS جزئي 405 سجلًا في 5 أجزاء معدلة؛ IDs/aliases/required fields/CURRENT/JSONL وروابط UI/TEST الجديدة داخل الأجزاء. لا Python validator الكامل أو تحقق كامل من PAGE dependencies أو كل shards. 24 VISUAL_NOT_TESTED؛ لا PHP/DB/browser/HTTP/offer/chat/payment. docs فقط؛ التالي N08e2.

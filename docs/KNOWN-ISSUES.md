@@ -659,3 +659,8 @@ A05-P01/P02: 24 متحكمًا إداريًا إضافيًا، CouponController 
 - A08-U46 [عالية وظيفيًا للتحقق؛ SOURCE_MISMATCH؛ A08/A06]: تمويل المحفظة daybreak/nightfall يستخدم anchor #submitBtn مع disabled attr وclick submit بلا amountStatus guard محلي. وحّد pending/valid/error/disabled وحارس الإرسال، مع تحقق خادمي مستقل واختبار mock؛ لا تجاوز مالي مثبت. توسعة A02-UI03/U45.
 - A08-U47 [عالية قبل تفعيل Square؛ SOURCE_MISMATCH؛ A08/A06/A12]: payment/square L45 يعرض مبلغ/عملة متغيرين، L51 زر literal Pay $1.00 وL71 sandbox script. طابق label والبيئة والـquote مع adapter، no real SDK/card/payment؛ لا رسوم خاطئة مثبتة. F20/A05-G02 قائمة.
 - A08-U48 [عالية للتحقق؛ SOURCE_ONLY؛ A08/A07/A12]: تفاصيل المدفوعات اليدوية في سجل العميل تبني HTML من حقول ديناميكية مع Object.entries بلا null guard؛ تحقق safe DOM/text وattachment URL policy وملكية/حماية الملفات، واختبار empty/invalid fixture؛ لا استغلال أو بيانات حقيقية. D06/S31 قائمة. [الدليل](05-pages/wallet-deposit-payment-ui-map.md).
+
+## A08-N08e
+- A08-U49 [عالية للتحقق؛ SOURCE_MISMATCH؛ A08/A07]: dark list Make Offer بلا data-user_id الذي يستهلكه JS لمنع عرض المالك؛ light يمرره. وحّد أهلية العرض والـlock خادميًا وفي UI؛ S25 قائمة، لا اختبار تجاوز أو عرض حي.
+- A08-U50 [عالية وظيفيًا؛ SOURCE_ONLY؛ A08/A12]: FrontendController::sellPostDetails L254–266 يصل إلى pluck index وخصائص الإعلان قبل null guard ظاهر؛ اختبر unknown/disabled/owner/non-owner و404؛ لا 500 حي مثبت.
+- A08-U51 [متوسطة/عالية؛ SOURCE_MISMATCH؛ A08/A07]: detail buy CTA لا يعكس lock-for-other/status3 المحروس في sellPostPayment/Url وlist offer modal لا يطابق unpaid/unlocked detail؛ وحّد حالات التوفر والإرشاد والتفويض، S25/U49 قائمة. توسعة U43/M57/F02. [الدليل](05-pages/storefront-marketplace-ui-map.md).
