@@ -190,3 +190,5 @@ VIEW notation: T=themes/dark وthemes/light، U=themes/dark/user/daybreak وnigh
 - A08-N08e3c: GET offerChat → sell_post/sell-post-offer-chat في dashboard variants؛ lock POST redirect/flash، history/send AJAX منفصلان عن module:sell_post؛ resolver helper وnav/sidebar evidence، U06 PARTIAL. [PAGE/UI](customer-marketplace-chat-ui-map.md).
 
 - A08-N08e3d: GET sellPost.payment.url → sell_post/sell-post-payment في dashboard variants، start/makePayment redirect/flash أو validation/422، supported.currency GET وajaxCheckSellPostCalc POST quote؛ no dispatch/runtime. [PAGE/UI](customer-marketplace-payment-ui-map.md).
+
+- A08-N08f1: GET profile → profile/my_profile في dashboard variants، POST profile.update/image → redirect/flash، ANY updatePassword → GET profile/password وPOST validation/hash/save/redirect؛ partial password daybreak فارغ وليس PAGE. [PAGE/UI](customer-account-profile-password-ui-map.md).

@@ -622,3 +622,6 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 
 ## A08-N08e3d
 - TEST:marketplace-payment-quote-ui-parity — PENDING / NOT_RUN: mock wallet/external quote/precision/currency, allowlist, eligibility, stale responses/resize/modal/error, repeat submit/server revalidation, callback stub/delivery/settlement. 12 VISUAL_NOT_TESTED؛ [الواجهة](../05-pages/customer-marketplace-payment-ui-map.md).
+
+## A08-N08f1
+- TEST:customer-account-profile-password-parity — PENDING / NOT_RUN: fake contact/phone/locale/timezone/upload failure/password validation/no secret flash/session policy/keyboard/RTL. 24 VISUAL_NOT_TESTED؛ [الواجهات](../05-pages/customer-account-profile-password-ui-map.md).
