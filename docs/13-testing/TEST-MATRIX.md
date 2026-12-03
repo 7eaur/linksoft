@@ -566,3 +566,7 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:admin-market-settlement-report-parity — PENDING / NOT_RUN: تطابق هوية seller/buyer والروابط والصورة مع طرفين وهميين، aggregate فارغ وحالات release 0/1/2 وdate range، غياب العلاقة، حل handlerين، رفض انتقال hold/unhold غير صالح وتزامن worker وهمي، صلاحية/إخفاء credential وإخراج نص آمن؛ لا مال حي.
 - TEST:admin-user-activity-filter-privacy — PENDING / NOT_RUN: fixtures نشاط وهمي: search وfilterName/IP/Other منفردة ومركبة، scope and grouping، pagination/empty/error، حماية البيانات وraw HTML، تحقق عدم تفعيل listeners غير ذات الصلة؛ لا IP أو بيانات فعلية.
 إعادة استعمال security-marketplace-ownership وsecurity-broadcast-privacy واختبارات التسوية القائمة للمحادثة والحارس المالي؛ 24 تركيبة عرض جديدة و12 مرجعية، VISUAL_NOT_TESTED. لا PHP/DB/HTTP/browser أو خدمات حية.
+
+## A08-N07a
+- TEST:api-registration-handler-scope-parity — PENDING / NOT_RUN: route:list محلي ومصالحة 95 تعريفًا، prefix/verbs/handler resolution والـtraits، رفض آمن للعقود غير المحلولة، مصفوفة guest/token/account verification/KYC/module والـfallback/JSON status؛ fixtures محلية فقط، لا أموال أو رسائل أو طلبات حية.
+إعادة استخدام اختبارات A07/A04/A06/A03 للملكية والحماية والتسوية والخصومات؛ لا مقام عرض جديد ولا عميل مثبت.
