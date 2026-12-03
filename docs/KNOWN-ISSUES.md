@@ -628,3 +628,8 @@ A05-P01/P02: 24 متحكمًا إداريًا إضافيًا، CouponController 
 ## A08-N07a
 - توسعة A08-U06: L201 HomeController::makePayment مسجل بلا تعريف method محلي في الملف الكامل، ولا في ApiValidation/Notify المقروءتين؛ حل الميراث الديناميكي وdispatch غير منفذ. L162 walletPayment يبقى A04-O09؛ L163–166 ليست مفقودة بل trait ApiPayment. اقترح مصالحة قائمة المسارات مع عقود العميل واختبار dispatch محلي قبل اعتمادها؛ لا فشل أو خسارة حية.
 - توسعة A07-S08/S10/S14/S21: مصالحة حراس API على 95 تعريفًا، تحقق من توحيد قرار الوصول وحالة الحساب وإلزام كل نوع KYC وmodule flags والسياسة المقصودة؛ لا إثبات تجاوز أو اتصال. [العقود](10-integrations/API-CONTRACTS.md).
+
+## A08-N07b
+- توسعة A08-U06 وA07-S05/S06: Auth::routes() في web L198 يولّد 4 تعريفات تتداخل مع GET/POST login وGET reset/reset token الصريحة؛ اختلاف name POST login وموضع maintenance/guest لبعض المسارات يحتاج اختبار فهرس الأسماء والحراس مع/دون route cache، ومصالحة مساري الاستعادة دون تعطيل حماية. لا إثبات فشل أو تجاوز حي.
+- توسعة A08-U06: ConfirmPasswordController::showConfirmForm عبر ConfirmsPasswords L17–19 يطلب auth.passwords.confirm بينما المسار الجذري للقالب أعاد 404 على target؛ القوالب ذات namespace/theme لا تثبت render. تحقق view resolver واختبار confirm محلي.
+- توسعة A05-M14: CMS GET /{slug?} العادي L200 يحتاج سياسة slugs المحجوزة مع مسارات HTTP وadmin_prefix؛ استثناء api للـfallback لا يقيّد CMS نفسه. تحقق route:list وfallback status/type مع قيم اصطناعية دون اتصال حي. [الدليل](05-pages/web-route-view-map.md).

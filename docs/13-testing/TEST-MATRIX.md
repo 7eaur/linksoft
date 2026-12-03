@@ -570,3 +570,8 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 ## A08-N07a
 - TEST:api-registration-handler-scope-parity — PENDING / NOT_RUN: route:list محلي ومصالحة 95 تعريفًا، prefix/verbs/handler resolution والـtraits، رفض آمن للعقود غير المحلولة، مصفوفة guest/token/account verification/KYC/module والـfallback/JSON status؛ fixtures محلية فقط، لا أموال أو رسائل أو طلبات حية.
 إعادة استخدام اختبارات A07/A04/A06/A03 للملكية والحماية والتسوية والخصومات؛ لا مقام عرض جديد ولا عميل مثبت.
+
+## A08-N07b
+- TEST:web-auth-generated-route-parity — PENDING / NOT_RUN: route:list مع وبدون cache في بيئة معزولة، GET/POST login وأسماء route('login')/login.submit وregister/logout، reset المخصص والمولّد والـconfirm view resolution، maintenance/guest/auth، CSRF واللغة والثيم؛ لا بريد أو حساب حي.
+- TEST:web-cms-fallback-route-precedence — PENDING / NOT_RUN: fixtures slugs محجوزة وغير موجودة ومعروفة وتغييرات admin_prefix وهمية؛ تحقق ترتيب route/cache والـ404 للـCMS وfallback وAPI status/content-type، حماية module مع الحالات off، لا DB حي.
+إعادة استعمال security-auth وpassword recovery/module gates القائمة بحسب النطاق؛ لا claim render أو route cache أو أموال أو خدمات حية.
