@@ -469,3 +469,8 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 
 ## A07-N05 — قرار قبول الاختبارات
 تظل اختبارات security-* الثمانية والعشرون في test-plan-01 بحالة PENDING، وجميع حالات الدفعات N01..N04b NOT_RUN. ترتيب القبول المقترح: أولًا سياسة الدور والجلسة والملكية وإبطال الاعتماد وحماية مستندات الهوية؛ ثم التسويات والمخزون والدعم والبث والاحتفاظ؛ ثم المصفوفة البصرية واللغة والأجهزة. لا تغيير لحالات الاختبار؛ الربط التفصيلي في [مراجعة القبول](../11-security/PERMISSIONS.md).
+
+## A08-N02 — NOT_RUN
+- TEST:ui-theme-navigation-contract — fixtures dark/light، preview/normal، daybreak/nightfall وقيمة قديمة/فارغة، admin auto/appearance، role/module flags، ar/en × 360/768/1440؛ verify logo/menu/footer/routes/active state/locale/currency/sidebar/dropdown/keyboard focus, fake cache and two sessions.
+- TEST:ui-dashboard-appearance-contract — fake authenticated users، enum validation/JSON/error/reload، mobile/desktop triggers وEscape/outside click/focus/aria، pending/failed request؛ no live account.
+- TEST:ui-shared-asset-order — fake network/local browser، jQuery double loading وplugin init/stack order، missing CSS/JS/RTL cascade، no external calls.

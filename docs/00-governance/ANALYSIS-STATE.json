@@ -4,22 +4,21 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A08-N01",
+  "last_batch": "A08-N02",
   "current_unit": "A08",
   "next_action": {
-    "id": "A08-N02",
-    "description": "حل اختيار الثيم/لوحة الحساب عبر template/getTheme/getDash والـconfig/DB/cache ومستهلكيها؛ اقرأ فقط فجوات الأغلفة الأربعة وpartials.style/script/nav/topbar/sidebar/bottomNav/customSidebar وsections/locale-styles حسب الدليل، اربط VIEW/FILE dependencies وstacks وasset path مع الشجرة المثبتة؛ لا تكرر تفاصيل A07 أو القوالب السابقة دون فجوة. وثق أثر التغيير والمقامات وحالات الاختبار.",
+    "id": "A08-N03",
+    "description": "حلل dashboard.css/js في daybreak/nightfall وassets/global/css/localization.css من الهدف، تحقق من selectors/events وتفاعل sidebar/nav/appearance/preloader/locale/RTL والـstacks، ومطابقة light/dashboard assets مع مستهلك فعلي إن ثبت. سجل FILE/dependencies وعقود UI واختبارات mock؛ لا تكرر N02 أو تدّع معاينة. ثم انتقل إلى جرد route→view→page.",
     "source_paths": [
-      "project/project/app/Helpers/helpers.php",
-      "project/project/resources/views/admin/layouts",
-      "project/project/resources/views/themes",
-      "project/project/assets"
+      "project/project/assets/themes/dark/user/daybreak",
+      "project/project/assets/themes/dark/user/nightfall",
+      "project/project/assets/global/css/localization.css",
+      "project/project/assets/themes/light"
     ],
     "read_first": [
-      "docs/05-pages/PAGE-CATALOG.md",
       "docs/06-components/IMPACT-MATRIX.md",
-      "docs/06-components/frontend/root-views-batch-01.md",
-      "docs/14-audit/VIEW-ROW-RECONCILIATION.md",
+      "docs/05-pages/PAGE-CATALOG.md",
+      "docs/13-testing/TEST-MATRIX.md",
       "docs/17-indexes/registry"
     ]
   },
@@ -50,7 +49,7 @@
     },
     {
       "id": "A08-RUNTIME",
-      "reason": "A08-N01: 433 VIEW path identities matched، 1900 assets blobs منها 61 CSS/103 JS؛ الجرد فقط، PAGE/UI/consumers غير مكتملة؛ لا browser/Node build/PHP/HTTP/validator Python، جميع النتائج VISUAL_NOT_TESTED؛ استكمال N02 وما بعده."
+      "reason": "A08-N01: 433 VIEW path identities matched، 1900 assets blobs منها 61 CSS/103 JS؛ الجرد فقط، PAGE/UI/consumers غير مكتملة؛ لا browser/Node build/PHP/HTTP/validator Python، جميع النتائج VISUAL_NOT_TESTED؛ استكمال N02 وما بعده. N02: 20 VIEW updated، 3 TEST PENDING؛ تفصيل CSS/JS والمستهلكين وPAGE/UI متبقٍ N03."
     }
   ],
   "remaining_units": [

@@ -48,3 +48,6 @@ T3-SET-AUTH-GOOGLE: google_recaptcha + google_recaptcha_admin_login + GOOGLE_REC
 
 ## A05-N30 — هوية المتجر في الرأس المرصود
 [دليل الفرق](../14-audit/SOURCE-DELTA.md)؛ observed 55e286591ac09b60129153c364212d4d5f1067aa. migration الهوية يكتب site_title/logo/logo_driver/admin_logo/admin_logo_driver/admin_dark_mode_logo/admin_dark_mode_logo_driver على أول basic_controls ويستخدم local disk، ثم ConfigureSetting cache invalidation. nav للثيمين يقرأ logo/driver، light alt من site_title؛ لا إثبات كل مستهلكي الإدارة وSEO أو القيم الحية. D01/D03، A09/A12/A13؛ down لا يستعيد القيم. لا تغيير تعريف DDL.
+
+## A08-N02 — استكمال مستهلكي الثيم والمظهر
+[مصفوفة الأثر](../06-components/IMPACT-MATRIX.md) مرجع الواجهات: basic_controls.theme عبر TempleteController (config dark/light، حفظ DB، إزالة session theme الحالية)؛ User.active_dashboard عبر customSidebar radio/POST (daybreak/nightfall، حفظ DB/reload)؛ session themeMode للإدارة (auto افتراضي، GET writer)، مستقلة عن locale وcurrency. A03-W04 توسعة cache footer/header؛ لا قيم حية أو اختبار استمرار. A09 يراجع كافة الحقول والكتابة/التخزين والـcache.

@@ -528,3 +528,9 @@ A05-P01/P02: 24 متحكمًا إداريًا إضافيًا، CouponController 
 ## A08-N01 — توسعة دليل الإشعارات والأصول
 - A07-S35/S37: وجد موضع worker الفعلي في جذر التطبيق؛ إعداد web ثابت وSDK خارجي ومسار click/background يحتاج مصالحة مع إعداد الإدارة وscope/validation/cache. لا حادث مثبت ولا أسرار. [الدليل](06-components/IMPACT-MATRIX.md).
 - لا يعد غياب public من الشجرة وحده عطلًا؛ A13 يتحقق من document root وحماية الأصول/الاعتمادات ومن مسار maintenance. لا معرف خطر جديد قبل مصالحة الأدلة القائمة.
+
+## A08-N02 — مصالحة مخاطر الملاحة والمظهر
+- A03-W04 توسعة: footerMenu أيضًا key عام وbasicControl.theme، بينما template يقدم session؛ TempleteController يحفظ BasicControl الذي يبطل ConfigureSetting فقط، ManageMenu saved يمحو القائمتين. اختبار تبديل الثيم والـpreview والتعديل عبر جلستين؛ لا عطل حي مثبت.
+- A03-CA11 تأكيد مصدر تحميل jQuery مرتين للثيمين، لا إثبات أثر runtime.
+- A08-U01 [متوسطة؛ SOURCE_ONLY؛ A08/A09/A12]: اختلاف ظهور رابط تفضيلات الإشعار بين topbar التخطيطين، وgetDash يستخدم قيمة DB غير null مباشرةً؛ توحيد إمكان الوصول/fallback للبيانات القديمة واختبار الحراس؛ لا ادعاء غياب كامل للوظيفة.
+- A08-U02 [متوسطة؛ SOURCE_ONLY؛ A08/A09]: بعض عقود ظهور اللغة/المحتوى تعتمد اختيار أول PageDetail أو ContentDetails دون قيد locale صريح في المقاطع المقروءة؛ تتبع getSectionsData وprepareContentData وcache/DB قبل الحكم. راجع A05-M45. [الدليل](06-components/IMPACT-MATRIX.md).
