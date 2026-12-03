@@ -540,3 +540,7 @@ A05-P01/P02: 24 متحكمًا إداريًا إضافيًا، CouponController 
 - A08-U04 [عالية للتحقق من سلامة مؤشرات العميل؛ SOURCE_ONLY؛ A08/A12]: Nightfall dashboard.js يهيئ #columnChart بقيم ثابتة مع تهيئة أخرى لطلبات Top Up/Card من قالب dashboard نفسه. فصل demo وإدارة مثيل الرسم واختبار البيانات المعزولة وعدم ظهور مؤشرات غير حقيقية؛ لا إثبات أن بيانات ثابتة ظهرت في الإنتاج.
 - A08-U05 [متوسطة؛ SOURCE_ONLY؛ A08]: عقود Select2/image formatter وrelative flag path وmodal parent مختلفة بين التخطيطات؛ تحقق من provenance/escaping وDOM/assets وتوحيد التهيئة، دون ادعاء استغلال أو عطل حي.
 - A08-U01 توسعة: Nightfall carousel RTL معلق، طبقة CSS RTL تعالج sidebar، وLight dashboard assets بلا consumer مثبت؛ تحقق مرئي مع اتجاهين وأحجام مختلفة. [الدليل](06-components/IMPACT-MATRIX.md).
+
+## A08-N04 — فجوات عقود المسارات
+- A08-U06 [متوسطة/عالية بحسب الإتاحة؛ SOURCE_ONLY؛ A08/A12]: بعض handlers السوق والسحب لا يظهر method محلي في المصدر؛ أسماء قوالب offerList/myOffer غير مطابقة في فهرس VIEW. تحقق من حل traits/handlers والقوالب وroute:list؛ لا فشل حي مثبت. [الدليل](05-pages/web-route-view-map.md).
+- A04-UI05: payment/view من ApiPayment trait لا method محلي؛ لا يصنف handler مفقودًا. Auth::routes() مقابل login صريح يحتاج مصالحة التسجيل الفعلي.

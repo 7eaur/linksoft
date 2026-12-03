@@ -35,3 +35,6 @@
 
 ## A08-N03 — التفاعلات والـRTL
 [مصفوفة الأثر](../06-components/IMPACT-MATRIX.md) توثق CSS/JS لتخطيطي الحساب، مظهر Daybreak المحلي، القوائم وdatepicker/select2/slider، وتهيئة الرسم المتعارضة في Nightfall. Light dashboard assets موجودة دون consumer مثبت. لا تساوي الأصول صفحات أو نتائج تشغيل. التالي A08-N04 route→view→PAGE.
+
+## A08-N04 — مسارات المتجر والحساب
+[المصفوفة](web-route-view-map.md): 129 تعريفًا صريحًا في ثلاثة ملفات، 23 موجودة و106 جديدة، 100 VIEW فريدة مطابقة في مسح السجل؛ الفصل بين HTML/JSON/action/callback/dynamic/unknown. لا مقام PAGE نهائي ولا route:list. N05 الإدارة.
