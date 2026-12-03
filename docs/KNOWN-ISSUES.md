@@ -569,3 +569,10 @@ A05-P01/P02: 24 متحكمًا إداريًا إضافيًا، CouponController 
 - توسعة S30/S31/S33: transaction/message/file/notification failure والتفريقبين GETread والحذف وعزل notification owner. F19 لمصفوفاتالعملات/fields ، manual status وتوقيت upload/validation ؛ M14/M23/M34/M35/C02 قائمة. لا تطبيقأو DB أواتصالاتخارجية عُدلت.
 
 - A08-U16 [متوسطة للتحقق؛ SOURCE_MISMATCH؛ A08/A09/A13]: PageController يلتقط نوع Http\Client\Exception المستورد في بعض عمليات الحفظ، بدلاً من catch عام مماثل لبقية الفروع؛ قد يختلف مسار الخطأ والتعويض عند فشلDB/رفع. اقتراح عقد استثناء وتعويض متسق واختبار failure معزول؛ لا500 حي مثبت. [الدليل](04-modules/controllers/admin-support-website-contracts.md).
+
+## A08-N05c2a — المستخدمون وقوائم السجلات
+- توسعة A08-U06: userBalanceUpdate/emailToUsers/sendEmailToUsers بلا method محلي أو function مطابقفي app ؛ payout يرجع admin.user_management.payout_log غيرموجودبشجرة target. تصنيف UNRESOLVED/UNMATCHED لا فشلحي؛لا VIEW مخترع. [الدليل](04-modules/controllers/admin-customer-ledger-contracts.md).
+- A08-U17 [عالية قبلإرسالالبريد؛ SOURCE_ONLY ؛ A07/A11]: sendMailUser يختارالجمهورالجماعيعندعدموجودالهدف،وليسفقطعنداختيارنمطعامصريح؛افصلالنمطوالهدفواختبر fake ألايتسعالجمهورعند invalidid. لارسائلأومستلمينحقيقيين،مرتبط S18.
+- A08-U18 [منخفضة/متوسطة؛ SOURCE_MISMATCH ؛ A08]: نصاالعودةللمستخدمين وإضافةمستخدم فيصفحةالنجاحيرتبطانبالوجهتينبالعكس؛طابقهماواختبرالرجوعبالثيمينواللغتين. لااختبارنقرحي.
+- A08-U19 [متوسطة؛ SOURCE_ONLY ؛ A08/A12]: URLfilter يضيف? جديدةبعد route قدتحمل reqVal query ؛فصلالحقلينوالـ encoding مطلوب،والشكلباقٍفي observed. تجربة Python parsing مصطنعةفقط،لا Laravel/browser ؛اقتراح URL/querybuilder واختبار query موجودة/فارغةوالاسمبالعربية.
+- F10 يتسعلاستدعاء Firebase عندرفض PaymentLog دونمالكبالشكلالمتوقع؛ S17/S18/S20/F04/F07 و Q04/S36/S38 قائمة. observed أصلح profilePicture/errorUI فيمصدرقائمةالعملاء،لا إثبات runtime أوإصلاحجميعالجداول.

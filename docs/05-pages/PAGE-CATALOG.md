@@ -50,3 +50,6 @@
 
 ## A08-N05c1 — الدعم وطرق الدفع وإدارة الموقع
 [المصفوفة](admin-support-website-map.md) و[عقود المصدر](../04-modules/controllers/admin-support-website-contracts.md): ربط العرض/البيانات/actions والتعريف المكرر، مع إعادة استخدام عقد سعر الصرف و A06/A07. لا مقام PAGE نهائي أو نجاح بصري/وظيفي.
+
+## A08-N05c2a — المستخدمون والسجلات والمشتركون
+[المصفوفة](admin-customer-ledger-map.md) و[العقود](../04-modules/controllers/admin-customer-ledger-contracts.md): ربط 17 هدف VIEW و 13partial وفجوةقالب payout ،معفصل overlay المنشور عن target. success_message هنا return مستقلرغممجلد components. لا مقام PAGE نهائي أو قبولبصري.

@@ -508,3 +508,12 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:admin-menu-isolation-validation — PENDING: header/footer وثيمان،تعطيلصفحةمع invalidinput ، nestedmenu/customlink وتغييرلغة/URL/حذف،تناسق cache و rollback.
 - TEST:admin-content-schema-localization — PENDING: single/multiple/schema-name/id/type/language ،قيمةغائبةوصورةمشتركة،فشلالوسائط/details والحذف و publicconsumer.
 [الواجهات](../05-pages/admin-support-website-map.md) و[الرحلات](../07-scenarios/admin-support-website-management.md). 192 تركيبةعرضجديدةمخططة،لا كلالحالات؛ VISUAL_NOT_TESTED. Python validator فحصتوثيق فقط،لا PHP/DB/HTTP/browser/payment/SMTP.
+
+## A08-N05c2a — المستخدمون والسجلات والمشتركون (NOT_RUN)
+- TEST:admin-customer-lifecycle-contract — PENDING: add/edit/contact/preferences/password/2FA/status ، validation وفشل upload/DB/job ،نجاح/رجوع/حذف/جلسات ببياناتوهمية وصلاحياتمختلفة.
+- TEST:admin-customer-mail-target-scope — PENDING: جمهورصريحوفردصالح/مفقود/invalidid ، Mailfake وعددالمستلمينالمتوقع،منعالتوسعوالتكرار؛لاإرسال.
+- TEST:admin-customer-datatable-query-utf8 — PENDING: target/observed وأسماء UTF8 و reqVal فارغ/موجود، filters0/1 و encoding ، error/retry ؛تجربة Python parsing الضيقةموثقةولا تحتسب PHP/UI PASS.
+- TEST:admin-financial-review-transition — PENDING: حالة pending والهدفوالصلاحيةومنعالتكرار،فشل ledger أو notification قبل/بعدالحفظ و projection/filters/precision ، A06 ؛لابوابة/مال.
+- TEST:admin-subscriber-filter-empty-boundaries — PENDING: empty/zero totals ،تواريخحديةومعطوبة، email/search/pagination/locale/role و JSONfailure.
+- TEST:admin-customer-missing-payout-render — PENDING: حل handlers الثلاثة وقالب payout/أيبديلمثبت،ثم render ورجوعآمنلمعرفغيرموجود،لااستدعاءإنتاج.
+[الواجهات](../05-pages/admin-customer-ledger-map.md) و[الرحلات](../07-scenarios/admin-customer-ledger-review.md). 204 تركيباتعرضمخططة؛ VISUAL_NOT_TESTED. كل PHP/DB/HTTP/browser/queue/mail والمال NOT_RUN ؛ Python validator توثيقفقط.

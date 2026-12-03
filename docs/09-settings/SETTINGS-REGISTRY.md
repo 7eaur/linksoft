@@ -66,3 +66,11 @@ T3-SET-AUTH-GOOGLE: google_recaptcha + google_recaptcha_admin_login + GOOGLE_REC
 | SETTING:gateway.environment | اختيار test/live من test_environment ؛ update في Gateway.environment ؛ الأثر فيموصلات A06 ، لا تغيير بيئة فعلي. |
 | SETTING:cms.page-breadcrumb-status | breadcrumb_status0/1 وصورة؛ خيار لكل Page وليس global ، المستهلك FrontendController و pageSeo. |
 | SETTING:cms.header-menu-items | menu_item nullable array إلى ManageMenu.menu_items للقسم header والثيم الحالي؛ saved hook يبطل cache ، القارئ الثيمان. |
+
+## A08-N05c2a — تفضيلات لكل مستخدم (PARTIAL)
+[الحقول والكاتب والقارئ وحدودالقيم](../04-modules/controllers/admin-customer-ledger-contracts.md). خيارانمن User ،لاإعدادانعامان ولا مقامكلالحقول.
+
+| ID | العقد |
+|---|---|
+| SETTING:users.language_id | قائمةمن Language::all ،تكتب preferencesUpdate في User ؛لا تثبتتفعيلاللغةأو default الموقع. |
+| SETTING:users.time_zone | string1–100 في preferencesUpdate إلى User ؛ membership في timezone list و defaults DDL غيرمحسومة. |

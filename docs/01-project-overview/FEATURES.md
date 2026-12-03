@@ -67,3 +67,12 @@ Web lists/details وAJAX وnav search، Home sections، API reading (Shop وCard
 | FEATURE:admin-cms-page-management | إدارة صفحات الثيم وتفاصيل اللغة والمحتوى و slug و breadcrumb و SEO ؛ U14/U15 و W10 مفتوحة. | Website Management ؛ [الدليل](../04-modules/controllers/admin-support-website-contracts.md) |
 | FEATURE:admin-navigation-menu-management | قوائم الرأس والتذييل وروابط Page type3 وأسماء اللغات؛ route edit محلي غير محسوم بينما UI يستعمل modal. | Website Management ؛ [الدليل](../04-modules/controllers/admin-support-website-contracts.md) |
 | FEATURE:admin-content-schema-management | محتوى single/multiple من config مع وسائط وحقول مترجمة؛ جرد كل schema/field والمستهلكين غير كامل. | Website Management ؛ [الدليل](../04-modules/controllers/admin-support-website-contracts.md) |
+
+## A08-N05c2a — ثلاث ميزات إدارية (PARTIAL)
+2026-12-03 UTC | target b405dd9107583929ea280e091a945f0ced4ccba8. ROLE:admin و ROLE:admin-staff بصلاحيةالمجال،إتاحةالإنتاج UNKNOWN والتشغيل NOT_TESTED.
+
+| ID | الوظيفة والحدود | الصلاحية |
+|---|---|---|
+| FEATURE:admin-customer-management | حسابات المستخدمين وحقولها وسجلاتها و modals ؛ مع 3 handlers غيرمحسومة وقالب payout غيرمطابق. | User Management ؛ [العقود](../04-modules/controllers/admin-customer-ledger-contracts.md) |
+| FEATURE:admin-financial-log-review | قراءة المعاملات والإيداعات ومراجعة pending ؛ لا مصالحة أوتسويةمالية معتمدة. | All Transactions ؛ [العقود](../04-modules/controllers/admin-customer-ledger-contracts.md) |
+| FEATURE:admin-subscriber-review | قراءة المشتركين والمؤشرات والفلاتر فقط، لا إرسال Campaign مثبت. | All Marketing ؛ [العقود](../04-modules/controllers/admin-customer-ledger-contracts.md) |

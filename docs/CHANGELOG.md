@@ -1596,3 +1596,6 @@ modified، +1 / -1. مواضع الأسطر في @@؛ الفرق الأصلي:
 
 ## A08-N05c1 — Support, gateway and CMS route/UI reconciliation
 2026-12-03 UTC | parent 2de0e3f713325fdf8f3028e8f3d85a61724c728e | target b405dd9107583929ea280e091a945f0ced4ccba8 | observed 55e286591ac09b60129153c364212d4d5f1067aa ثابت. مصدر الدعم/الإشعارات وتهيئة Gateway و CMS ربطبالـ VIEW/actions والحقول والمستهلكين؛ 5 FEATURE و 4 JOURNEY جديدة وتوسعة journey الدعم، 3 SETTING و 6 TEST PENDING. U06 توسع و U13/U14/U15/U16 ،بقاء A06/A07/W10 ومخاطرالوسائط دونتكرار. [المصفوفة](05-pages/admin-support-website-map.md). فحص Python validator والروابطو targetpaths/route identities ؛لا PHP/DB/HTTP/browser أوإرسال/دفع. docs فقط؛نقطةالتالي STATE.
+
+## A08-N05c2a — Customer and financial-log route/UI reconciliation
+2026-12-03 UTC | parent 883bb3dc0d1d736caacdb66554510b1c6f5cac2c | target b405dd9107583929ea280e091a945f0ced4ccba8 | observed 55e286591ac09b60129153c364212d4d5f1067aa ثابت. 48 تعريفًا (47 جديدة و action بهويتهالمحفوظة)، 3FEATURE و 2JOURNEY جديدةوتوسعةرحلةالمستخدم، 2SETTING و 6TEST PENDING ؛ U06 توسع و U17/U18/U19 و F10 تفصيل. [المصفوفة](05-pages/admin-customer-ledger-map.md). ربط observedUser/list دونتبديل target ؛ Python validator/links/identities فحصت،لا PHP/DB/HTTP/browser/queue/mail أومال. docs فقط؛نقطةالتالي STATE.
