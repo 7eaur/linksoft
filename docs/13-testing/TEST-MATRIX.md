@@ -556,3 +556,8 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:admin-coupon-validation-and-scope — PENDING / NOT_RUN: fixtures اصطناعية: create/edit title/code/discount/type/limit/start/end/unlimited/no expiry، تاريخ غير صالح أو نهاية قبل البداية، حدود الخصم، allowlist parent IDs لكل نوع، رد صريح عند غياب coupon أو type غير معروف، تطابق أهلية الطلب وواجهة الإدارة؛ لا خصم حي.
 - TEST:admin-marketing-bulk-selection — PENDING / NOT_RUN: تحديد صفوف review/coupon/list وcoupon/edit للجدولين، استقلال التحديد والعد والفلترة، فشل شبكة/رد JSON، تحقق إعادة التجميع بعد تعديل مراجعات؛ لا بيانات عملاء حقيقية.
 60 تركيبة عرض مخططة؛ 12 للحملة مرجعية سابقة و48 للصفحات الأربع الجديدة؛ VISUAL_NOT_TESTED. إعادة استعمال catalog-campaign وcatalog-ratings.
+
+## A08-N06e1
+- TEST:admin-market-category-language-fields — PENDING / NOT_RUN: fixtures لغات متعددة، language missing/invalid، اسم وترتيب قواعد الحقول، إزالة آخر حقل، تصادم الأسماء، حفظ صورة/فشل وrollback؛ اختبار حقول credential/specification دون بيانات حساسة.
+- TEST:admin-market-post-moderation-contract — PENDING / NOT_RUN: fixtures إعلان/صورة اصطناعية، price/date/category/required dynamic fields، تحقق من ملف وإبقاء الصور السابقة عند الخطأ، انتقالات حالة/تفويض ورفض غير المخول، عرض العرض دون أثر كتابة غير متوقع؛ لا طلبات أو رسائل حية.
+72 تركيبة عرض مخططة لست صفحات، VISUAL_NOT_TESTED؛ reuse security-marketplace-ownership وsecurity-broadcast-privacy؛ لا تشغيل.
