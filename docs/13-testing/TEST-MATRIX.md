@@ -575,3 +575,8 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:web-auth-generated-route-parity — PENDING / NOT_RUN: route:list مع وبدون cache في بيئة معزولة، GET/POST login وأسماء route('login')/login.submit وregister/logout، reset المخصص والمولّد والـconfirm view resolution، maintenance/guest/auth، CSRF واللغة والثيم؛ لا بريد أو حساب حي.
 - TEST:web-cms-fallback-route-precedence — PENDING / NOT_RUN: fixtures slugs محجوزة وغير موجودة ومعروفة وتغييرات admin_prefix وهمية؛ تحقق ترتيب route/cache والـ404 للـCMS وfallback وAPI status/content-type، حماية module مع الحالات off، لا DB حي.
 إعادة استعمال security-auth وpassword recovery/module gates القائمة بحسب النطاق؛ لا claim render أو route cache أو أموال أو خدمات حية.
+
+## A08-N08a
+- TEST:storefront-auth-ui-field-parity — PENDING / NOT_RUN: fixtures ar/en وdark/light، 360/768/1440، تطابق fields/labels/unique IDs/keyboard/RTL، phone initial/countrychange/JS failure وcaptcha fake، منع إعادة تعبئة secret وform errors، asset duplicate/absence؛ لا حساب أو اتصال حي.
+- TEST:storefront-password-form-action-parity — PENDING / NOT_RUN: recovery/reset/confirm action وmethod/CSRF، confirm view resolver وحارس auth، خطأ validation وbroker fake وold secret redaction؛ لا بريد أو token حي.
+48 تركيبة VISUAL_NOT_TESTED و12 confirm BLOCKED_RENDER؛ reuse security-web-auth-contract/security-password-recovery-contract/web-auth-generated-route-parity. [الواجهة](../05-pages/storefront-auth-ui-map.md).
