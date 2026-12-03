@@ -544,3 +544,7 @@ A05-P01/P02: 24 متحكمًا إداريًا إضافيًا، CouponController 
 ## A08-N04 — فجوات عقود المسارات
 - A08-U06 [متوسطة/عالية بحسب الإتاحة؛ SOURCE_ONLY؛ A08/A12]: بعض handlers السوق والسحب لا يظهر method محلي في المصدر؛ أسماء قوالب offerList/myOffer غير مطابقة في فهرس VIEW. تحقق من حل traits/handlers والقوالب وroute:list؛ لا فشل حي مثبت. [الدليل](05-pages/web-route-view-map.md).
 - A04-UI05: payment/view من ApiPayment trait لا method محلي؛ لا يصنف handler مفقودًا. Auth::routes() مقابل login صريح يحتاج مصالحة التسجيل الفعلي.
+
+## A08-N05a — ربط إدارة الحساب والموظفين
+- A08-U07 [عالية للتحقق؛ SOURCE_ONLY؛ A08/A07/A12]: RolePermissionController::getStaffList يقص أول بايت من الاسم عند غياب الصورة ثم يعيد DataTables؛ الأسماء متعددة البايت مرشحة لإفساد UTF-8/JSON. مصدر observed مطابق للدالة؛ إصلاح User::profilePicture لا يشمل الموظفين. اقتراح حرف كامل مع escaping/fallback ورسالة فشل AJAX واختبار معزول؛ لا عطل حي مثبت. [الدليل](05-pages/admin-route-view-map.md).
+- توسعة A07-S02/S07/S34: profile يكتب status في NotificationTemplate العام، وإرشادات strong_password في UI تختلف عن min5 المحلي؛ تحقق سياسة الإعدادات والتفويض وقواعد الحقول. A06-F15 للمؤشرات، A07-S01/S04/A05-M05 للأدوار والحراس والحذف؛ لا معرفات مكررة.

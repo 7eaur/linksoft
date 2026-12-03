@@ -4,11 +4,11 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A08-N04",
+  "last_batch": "A08-N05a",
   "current_unit": "A08",
   "next_action": {
-    "id": "A08-N05",
-    "description": "جرد admin.php وmodule/admin-module.php: طابق explicit routes وprefix/group/permissions مع endpoint registry وcontroller→VIEW/JSON/redirect، سجل handlers unresolved، اقسم حسب الحجم؛ لا تكرر A02/A03/A06/A07. بعدها API وdynamic Auth::routes/PAGE/fields وتثبيت VIEW edges وtest plan لهذه الدفعة؛ لا route:list أو browser مزعوم.",
+    "id": "A08-N05b",
+    "description": "استكمل admin.php L149–494 (بدء Control Panel) ثم module/admin-module.php L24–243؛ مصالحة ROUTE→controller→VIEW/JSON/redirect مع registry، واستعمل admin-route-view-map.md والأدلة السابقة دون تكرار. N05a غطى44 تعريفًا L53–144 فقط. لاحقًا API والتسجيل الديناميكي وPAGE/UI والـpartials والحقول واختبارات الإدارة المعلقة. لا route:list أو نجاح بصري مزعوم.",
     "source_paths": [
       "project/project/routes/admin.php",
       "project/project/routes/module/admin-module.php",
@@ -16,6 +16,7 @@
       "project/project/resources/views/admin"
     ],
     "read_first": [
+      "docs/05-pages/admin-route-view-map.md",
       "docs/05-pages/web-route-view-map.md",
       "docs/05-pages/PAGE-CATALOG.md",
       "docs/11-security/PERMISSIONS.md",
@@ -49,7 +50,7 @@
     },
     {
       "id": "A08-RUNTIME",
-      "reason": "A08-N01: 433 VIEW path identities matched، 1900 assets blobs منها 61 CSS/103 JS؛ الجرد فقط، PAGE/UI/consumers غير مكتملة؛ لا browser/Node build/PHP/HTTP/validator Python، جميع النتائج VISUAL_NOT_TESTED؛ استكمال N02 وما بعده. N02: 20 VIEW updated، 3 TEST PENDING؛ تفصيل CSS/JS والمستهلكين وPAGE/UI متبقٍ N03. N03: 7 assets mapped, 2 Light consumer UNKNOWN، 3 TEST PENDING؛ chart double initialization source risk؛ route→PAGE/UI ومستهلكو selectors كاملة متبقية. N04: 129 explicit WEB definitions؛ dynamic routes وPAGE/fields/VIEW edges/test plan pending؛ التالي N05 admin."
+      "reason": "A08-N01: 433 VIEW path identities matched، 1900 assets blobs منها 61 CSS/103 JS؛ الجرد فقط، PAGE/UI/consumers غير مكتملة؛ لا browser/Node build/PHP/HTTP/validator Python، جميع النتائج VISUAL_NOT_TESTED؛ استكمال N02 وما بعده. N02: 20 VIEW updated، 3 TEST PENDING؛ تفصيل CSS/JS والمستهلكين وPAGE/UI متبقٍ N03. N03: 7 assets mapped, 2 Light consumer UNKNOWN، 3 TEST PENDING؛ chart double initialization source risk؛ route→PAGE/UI ومستهلكو selectors كاملة متبقية. N04: 129 explicit WEB definitions؛ dynamic routes وPAGE/fields/VIEW edges/test plan pending؛ التالي N05 admin. N05a: route/VIEW links للمصادقة/profile/dashboard/staff مصدرية؛ 3 TEST PENDING، جميع108 تركيبات العرض المخططة VISUAL_NOT_TESTED. validator Python متاح ونفذ في هذه الدفعة؛ قيود عدم تنفيذه أعلاه تاريخية، لا PHP أو DB/HTTP/browser."
     }
   ],
   "remaining_units": [

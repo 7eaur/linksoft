@@ -479,3 +479,9 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:ui-dashboard-local-interactions — synthetic DOM فيه/بلا toggle-btn/moon/sun/preloader، storage denied/empty/0/1، click/keyboard/focus/aria، sidebar 1199/1200، RTL/LTR، لا حساب حي.
 - TEST:ui-dashboard-chart-single-instance — mock ApexCharts/HTTP وfixture order counts، assert instance واحد وTopUp/Card actual mock data ووحدات order count، loading/empty/failure/locale، no production.
 - TEST:ui-dashboard-plugin-locale-cascade — local mock libraries وoptions/flags آمنة، select2/modal/datepicker/Owl/Swiper، 0/1/many، ar/en و360/375/576/768/992/1199/1200/1440، font offline/fallback وmixed text/overflow، no CDN.
+
+## A08-N05a — اختبارات الإدارة المخططة
+- TEST:ui-admin-route-response-contract — PENDING/NOT_RUN: تحقق route/prefix/guard وHTML/JSON/204/redirect/403/404/422، وفشل DB والجدول والأدوار. [العقود](../05-pages/admin-route-view-map.md).
+- TEST:ui-admin-staff-utf8-json — PENDING/NOT_RUN: أسماء مصطنعة عربية ولاتينية متعددة البايت وفارغة ومع صورة/بدونها، escaping وJSON وDataTables failure/retry؛ لا حسابات حقيقية.
+- TEST:ui-admin-profile-notification-scope — PENDING/NOT_RUN: حفظ profile/password والقنوات0/1 وempty/invalid id، عزل صلاحية القوالب العامة وآثار الحفظ الجزئي والتحقق الخادمي.
+مصفوفة108 تركيبات عرض في مرجع الدفعة، VISUAL_NOT_TESTED. تجربة Python معزولة على أول بايت من «إلياس/محمد/Émile» أعطت UnicodeDecodeError في UTF-8 strict، وAlice صالح؛ هذا إثبات خاصية بايتات فقط، ليس اختبار PHP أو Laravel أو endpoint. PHP غير متاح. بوابة validate_docs.py تخص سلامة التوثيق فقط.

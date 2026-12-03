@@ -1584,3 +1584,6 @@ modified، +1 / -1. مواضع الأسطر في @@؛ الفرق الأصلي:
 
 ## A08-N04 — WEB route/view reconciliation
 2026-12-03 UTC | parent 03c5a7565d2dd71f61dd3fd781066544e785b2b4 | target b405dd9107583929ea280e091a945f0ced4ccba8 | observed 55e286591ac09b60129153c364212d4d5f1067aa ثابت. 129 definitions/3 files، 23 existing +106 ROUTE، 100 VIEW candidates matched in initial scan، A08-U06؛ حفظ دفعة مخففة بعد حد tool calls، VIEW edges/test plan pending. تحقق JS من identity/JSONL/dependencies المضافة إلى FILE؛ لا validator Python أو route:list/browser. [المصفوفة](05-pages/web-route-view-map.md). التالي N05. لا تعديل تطبيق.
+
+## A08-N05a — Admin route/view reconciliation (auth/profile/dashboard/staff)
+2026-12-03 UTC | parent 3f76da13b36f63a0e5149dfc54923e344fd33425 | target b405dd9107583929ea280e091a945f0ced4ccba8 | observed 55e286591ac09b60129153c364212d4d5f1067aa ثابت. ربط ROUTE/FILE/VIEW و3 TEST PENDING؛ A08-U07 وفجوات profile مع إعادة استخدام معرفات الأمن والمؤشرات. [الدليل](05-pages/admin-route-view-map.md). تحقق Python validator فعلي قبل/بعد الدفعة، مع مراجعة الروابط المحلية والمعرفات؛ لا PHP/DB/HTTP/browser أو إنتاج. لا تعديل التطبيق؛ التالي STATE. قيود validator غير المتاح في الدفعات القديمة تاريخية.
