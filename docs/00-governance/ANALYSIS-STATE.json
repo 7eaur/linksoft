@@ -4,25 +4,25 @@
   "documentation_branch": "docs/security-operational-independence",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "SEC-AUDIT-B10",
+  "last_batch": "SEC-AUDIT-B11",
   "current_unit": "SEC-AUDIT",
   "next_action": {
-    "id": "SEC-AUDIT-B11",
-    "description": "استكمل مسارات التحكم الخارجي المتبقية من إعدادات التخزين وSMS/الرفع إلى المستهلكين، واحصر الصلاحيات والأشخاص والرموز المتاحة دون قيم أسرار، وسجل ما يتعذر UNKNOWN. المشاركة والحراس ولقطة المنصة موثقة في B10؛ لا تعدها إلا لفجوة أو تغير SHA، وتبقى اختبارات debug/IP/report ورصد runtime غير منفذة. تابع بعدها deferred_action_after_user_steering لمصالحة Gateway الـ42 وثلاثة مساعدات، ثم الأصول والملفات الثنائية والتغطية الدلالية المفتوحة. لا تشغيل أدوات تشخيص مغيرة أو DB/نشر أو اتصال ترخيص أو مالي حقيقي.",
+    "id": "SEC-AUDIT-B12",
+    "description": "استأنف مصالحة Gateway المحفوظة: راجع الموجه PaymentController وBasicService ثم محولات الإيداع الـ42 وثلاثة المساعدات على دفعات، مع سجل لكل محول للتوقيع/الاستعلام والمبلغ والعملة وملكية الطلب والتاجر والمرجع والحالة والتكرار والتزامن. التخزين وSMS موثقان في B11؛ لا تعدهما إلا لفجوة محددة، وتبقى هوية حسابات الخدمات وكل نقاط نقل SDK والرصد والاختبارات المعزولة وقرص runtime غير متحققة. راجع لاحقًا صلاحيات قراءة/تنزيل التذاكر وكل مستهلك وثيقة حساسة؛ قراءة المقاطع السابقة لا تغلقها. تابع الأصول والملفات الثنائية والتغطية الدلالية. لا تطبيق/DB/نشر أو تراخيص/رسائل/مدفوعات حقيقية.",
     "source_paths": [
-      "project/project/app/Http/Controllers/Admin/StorageController.php",
-      "project/project/app/Http/Controllers/Admin/SmsConfigController.php",
-      "project/project/app/Traits/Notify.php",
-      "project/project/config/filesystems.php",
       "project/project/app/Services/Gateway",
-      "project/project/app/Http/Controllers/PaymentController.php"
+      "project/project/app/Http/Controllers/PaymentController.php",
+      "project/project/app/Services/BasicService.php",
+      "project/project/app/Traits/MakeOrder.php",
+      "project/project/app/Models/Deposit.php",
+      "project/project/routes/web.php"
     ],
     "read_first": [
-      "docs/11-security/DIAGNOSTICS-SHARING-AND-DEPLOYMENT.md",
-      "docs/12-infrastructure/foundation/SECURITY-PLATFORM-METADATA.json",
-      "docs/11-security/VENDOR-CONTROL-AND-DATA-FLOWS.md",
-      "docs/10-integrations/SECURITY-EXTERNAL-CONNECTIONS.md",
+      "docs/11-security/STORAGE-SMS-AND-CONFIG-BOUNDARIES.md",
       "docs/11-security/FINANCIAL-ADAPTERS-AND-AUTH.md",
+      "docs/11-security/PAYOUT-SETTLEMENT-AUDIT.md",
+      "docs/10-integrations/FINANCIAL-ADAPTER-SOURCE-INDEX.tsv",
+      "docs/11-security/OPERATIONAL-INDEPENDENCE.md",
       "docs/KNOWN-ISSUES.md"
     ]
   },
@@ -125,5 +125,5 @@
       "docs/00-governance/REGISTRY.md"
     ]
   },
-  "last_verified_utc": "2026-12-03T02:45:05Z"
+  "last_verified_utc": "2026-12-03T02:54:52Z"
 }

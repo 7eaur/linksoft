@@ -77,3 +77,9 @@ python3 docs/13-testing/checks/security_source_inventory.py . 55e286591ac09b6012
 راجعت الدفعة مسارات مشاركة Ignition وعميل Flare وحجب الحقول وسياق HTTP واختيار الحلول القابلة للتنفيذ، وبعض الحلول الأصلية وقدرة AI المشروطة. [تقرير B10](../11-security/DIAGNOSTICS-SHARING-AND-DEPLOYMENT.md) يحدد ملفات وأرقام أسطر الأدلة، ومقاطع provider وrenderer وLaravel Handler، وإزاحات بايتات JS على السطر 6. لم تُقرأ كل وظائف JS المجمّع أو كل الحزم دلاليًا، ولا تُضاف إلى مقام القراءة الكاملة بسبب فحص مقطع.
 
 استعلامات GitHub/Railway الوصفية منفذة، وتثبت نطاقها وحدودها [لقطة المنصة](../12-infrastructure/foundation/SECURITY-PLATFORM-METADATA.json). لا قراءات DB أو env values أو سجلات عملاء أو اختبار PHP/HTTP. لا تتغير نسب الجرد الكلي أو مطابقة مراجع الحزم بهذه الدفعة، ولا يجوز تحويل عدد المخاطر إلى نسبة تغطية.
+
+## SEC-AUDIT-B11 — مقام متحكمي التخزين والرسائل
+
+قرئت عشرة ملفات كاملة، 520 فاصل LF، في [سجل القراءة ذي البصمات](../11-security/STORAGE-SMS-SOURCE-COVERAGE.tsv). تضم متحكمي التخزين وSMS ونموذجي إعداد وخمسة محولات رسائل وSMSConfig. تغطية القراءة لهذا النطاق 10/10؛ لا تمثل نسبة تغطية أمنية للمشروع أو قراءة كل SDK.
+
+مقاطع من Upload وNotify وhelpers وBasicService والتوجيه والحارس وKYC والإيداع والدعم وApache/config موثقة في [تقرير B11](../11-security/STORAGE-SMS-AND-CONFIG-BOUNDARIES.md). لا تحسب ملفات المقاطع مقروءة كاملة. أُجري نموذج تركيب نصي وهمي محدود فقط، ولم ينفذ PHP أو Dotenv أو HTTP أو رفع أو رسالة. الجرد العام ومطابقة أصل vendor لهما مقامان منفصلان لم يتغيرا.
