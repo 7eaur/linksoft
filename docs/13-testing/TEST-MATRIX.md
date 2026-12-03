@@ -590,3 +590,8 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:storefront-catalog-list-detail-ui-parity — PENDING / NOT_RUN: fixtures list search/category/sort/page/empty، total/page count، detail empty/stock/selection/quantity/currency/dynamic field، theme/RTL/viewport؛ mock فقط.
 - TEST:storefront-review-ui-contract — PENDING / NOT_RUN: topup/card form field parity، eligibility للمنتج الصحيح، approved/zero/stale counts، منع عرض بيانات شخصية غير لازمة، no pagination/large set، fake notify/job؛ لا تقييم حي.
 60 تركيبة VISUAL_NOT_TESTED؛ reuse catalog-visibility/catalog-cache/catalog-ratings وA02/A07. [الواجهة](../05-pages/storefront-catalog-ui-map.md).
+
+## A08-N08d
+- TEST:storefront-cart-state-parity — PENDING / NOT_RUN: fake cart fetch/update/remove، quantity/stock/empty، last remove mini-cart light/dark، loader/failure/feedback، session count وprice snapshot.
+- TEST:storefront-checkout-ui-async-parity — PENDING / NOT_RUN: mock supported currencies/fee/coupon delayed/reject/stale، wallet conversion، validation submit/note، resize 991px، CSRF/guest، no payment.
+36 تركيبة VISUAL_NOT_TESTED؛ reuse A04/A02؛ [الواجهة](../05-pages/storefront-cart-checkout-ui-map.md).

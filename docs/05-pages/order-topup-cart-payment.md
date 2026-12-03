@@ -19,3 +19,6 @@ HEAD السابق a1d8fc1a314bb4437494f257cca145e004db09d0؛ رأس railway-depl
 routes/api.php L162 يسجل ShopController::walletPayment؛ قرئ جسم ShopController وtraits ApiValidation/Upload/ApiPayment/Rating/MakeOrder والمتداخلة Notify/PaymentValidationCheck وController المحلي، لا method بهذا الاسم. لا حسم vendor BaseController/macro/dynamic dispatch أو route:list؛ A04-O09 مرشح handler غير مربوط، تحقق معزول A06.
 ## القبول والمصفوفة
 14 قالبًا مقروءًا (4 storefront، 2 customer index و2 modal، 2 admin، manual، mobile layout، success/failed) وsidebar دليل مشترك. modal/layout ليست صفحات مستقلة. storefront 4×2 locale×3 viewport=24 (سابقة A04-N01 لا جمع مكرر)، customer 2×2×3=12، admin 2×2 appearance×2×3=24، manual 2 storefront themes+2 dashboard layouts candidate ×2×3=24 مشروطة، root results 2×2×3=12. جميعها VISUAL_NOT_TESTED؛ لا PHP/HTTP/DB/browser. 22 قالب gateway غير مقروءة. تبعيات CartController session، Order/OrderDetail، Gateway/Deposit، layouts وglobal JS/CSS؛ حراس A07، حصر عناصر CSS/global JS وقاموس كل مفتاح A08/A09. [المشكلات](../KNOWN-ISSUES.md)، [الاختبارات](../13-testing/TEST-MATRIX.md). A04 PARTIAL.
+
+## A08-N08d — PAGE/UI reconciliation
+[عقد السلة والدفع](storefront-cart-checkout-ui-map.md): 3 PAGE، 55 UI-ELEMENT، 8 VIEW evidence؛ U44/U45 وتوسعة A04-UI01/02 وA02-UI03/04 دون تكرار. لا اختبار تشغيل.
