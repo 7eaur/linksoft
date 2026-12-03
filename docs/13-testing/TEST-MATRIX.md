@@ -613,3 +613,6 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 
 ## A08-N08e3a
 - TEST:marketplace-purchase-history-delivery-parity — PENDING / NOT_RUN: mock paid/ownership, missing relation, null/structured credential, safe text, filter route/date/page parity, repeated copy, keyboard/RTL/viewport. 12 VISUAL_NOT_TESTED؛ [الواجهة](../05-pages/customer-marketplace-purchases-ui-map.md).
+
+## A08-N08e3b
+- TEST:marketplace-offer-list-filter-action-parity — PENDING / NOT_RUN: fake seller/buyer/other user, state 0–3, lock expiry, combined query, missing data, modals, notification failure, RTL/keyboard/viewport. 12 VISUAL_NOT_TESTED؛ [الواجهة](../05-pages/customer-marketplace-offers-ui-map.md).

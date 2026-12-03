@@ -184,3 +184,5 @@ VIEW notation: T=themes/dark وthemes/light، U=themes/dark/user/daybreak وnigh
 [PAGE/UI source map](storefront-auth-ui-map.md): 5 PAGE (confirm غير محسومة)، 57 UI-ELEMENT، 10 VIEW جزئية؛ لا إضافة routes أو مقام CMS أو تكرار الثيم.
 
 - A08-N08e3a: user/post/order → gameSell/orderList مثبت في daybreak/nightfall، [PAGE/UI](customer-marketplace-purchases-ui-map.md). gameSell.offerList/myOffer غير موجودين في جرد الدليلين على target، resolver/fallback متبقٍ U06؛ لا route:list أو فشل حي.
+
+- A08-N08e3b: GET user/sell-post/offerList → sell_post/sell-post-offer مثبت في dashboard variants؛ POST accept/reject/remove → redirect/flash بحسب controller، accept يضيف أول chat وnotification بعد commit. [PAGE/UI](customer-marketplace-offers-ui-map.md). لا route:list/dispatch حي.
