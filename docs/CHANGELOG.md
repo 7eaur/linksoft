@@ -1663,3 +1663,6 @@ modified، +1 / -1. مواضع الأسطر في @@؛ الفرق الأصلي:
 
 ## A08-N08e — public marketplace UI
 2026-12-03 UTC | parent `7538606c01d6283eeb436a6cfa191cdf66f04c81` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | PARTIAL / STATIC_ONLY. 2 PAGE/48 UI-ELEMENT/4 VIEW، 2 TEST PENDING، U49–U51. [الدليل](05-pages/storefront-marketplace-ui-map.md). تحقق JS جزئي 405 سجلًا في 5 أجزاء معدلة؛ IDs/aliases/required fields/CURRENT/JSONL وروابط UI/TEST الجديدة داخل الأجزاء. لا Python validator الكامل أو تحقق كامل من PAGE dependencies أو كل shards. 24 VISUAL_NOT_TESTED؛ لا PHP/DB/browser/HTTP/offer/chat/payment. docs فقط؛ التالي N08e2.
+
+## A08-N08e2 — seller listings create/edit/list/SEO UI
+2026-12-03 UTC | parent `b2a774ccaec6c3b4e8d2fdc0d599e44a853ef249` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | PARTIAL / STATIC_ONLY. 4 PAGE/64 UI-ELEMENT/8 VIEW، 2 TEST PENDING، U52–U54. [الدليل](05-pages/customer-marketplace-listings-ui-map.md). تحقق JS جزئي 327 سجلًا في 4 أجزاء معدلة؛ IDs/aliases/required fields/CURRENT/JSONL وروابط UI/TEST داخل الأجزاء؛ PAGE route/DB verified previously/targeted IDs، no full validator/all shards. 48 VISUAL_NOT_TESTED؛ no PHP/DB/browser/HTTP/upload. docs فقط؛ التالي N08e3.

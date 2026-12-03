@@ -605,3 +605,8 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:marketplace-public-list-filter-parity — PENDING / NOT_RUN: search/category locale/range/currency/sort/page/empty/own offer parity
 - TEST:marketplace-public-detail-action-parity — PENDING / NOT_RUN: missing/disabled/guest/owner/buyer/offer states/lock/price/modal/RTL; mock only
 24 VISUAL_NOT_TESTED؛ [الواجهة](../05-pages/storefront-marketplace-ui-map.md).
+
+## A08-N08e2
+- TEST:marketplace-seller-listing-form-parity — PENDING / NOT_RUN: mock create/edit schema, text/textarea/file persistence, old/new/changed image, validation/fee/ownership
+- TEST:marketplace-seller-list-seo-parity — PENDING / NOT_RUN: mock list/status/filters/pagination/SEO restore fields and robots/locale/RTL
+48 VISUAL_NOT_TESTED؛ [الواجهة](../05-pages/customer-marketplace-listings-ui-map.md).

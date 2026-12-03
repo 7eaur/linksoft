@@ -664,3 +664,8 @@ A05-P01/P02: 24 متحكمًا إداريًا إضافيًا، CouponController 
 - A08-U49 [عالية للتحقق؛ SOURCE_MISMATCH؛ A08/A07]: dark list Make Offer بلا data-user_id الذي يستهلكه JS لمنع عرض المالك؛ light يمرره. وحّد أهلية العرض والـlock خادميًا وفي UI؛ S25 قائمة، لا اختبار تجاوز أو عرض حي.
 - A08-U50 [عالية وظيفيًا؛ SOURCE_ONLY؛ A08/A12]: FrontendController::sellPostDetails L254–266 يصل إلى pluck index وخصائص الإعلان قبل null guard ظاهر؛ اختبر unknown/disabled/owner/non-owner و404؛ لا 500 حي مثبت.
 - A08-U51 [متوسطة/عالية؛ SOURCE_MISMATCH؛ A08/A07]: detail buy CTA لا يعكس lock-for-other/status3 المحروس في sellPostPayment/Url وlist offer modal لا يطابق unpaid/unlocked detail؛ وحّد حالات التوفر والإرشاد والتفويض، S25/U49 قائمة. توسعة U43/M57/F02. [الدليل](05-pages/storefront-marketplace-ui-map.md).
+
+## A08-N08e2
+- A08-U52 [عالية وظيفيًا للتحقق؛ SOURCE_MISMATCH؛ A08/A09/A12]: قوالب create/edit dynamic required blocks فارغة في بعض الحقول؛ edit textarea old(k) بلا saved fallback وtext trans(field_value) بلا old fallback؛ طابق snapshot/schema/required/old values وحفظ الملفات القائمة دون تحويل بيانات الحساب، اختبار معزول. S24/S32/U32 قائمة، لا فقد بيانات حي مثبت.
+- A08-U53 [متوسطة؛ SOURCE_MISMATCH؛ A08/A09]: SEO meta_description وog_description يستعيدان old('details') بدل مفاتيحهما؛ لا control meta_robots في القالبين بينما handler يكتب null عند غيابه. تحقق حفظ القيم بعد رفض أو تعديل جزئي وترجمة tags؛ لا تغيير SEO حي.
+- A08-U54 [عالية للتحقق؛ SOURCE_ONLY؛ A08/A12]: create/update تختلف قواعد title/details وgallery image per-item limits غير مثبتة في rules الأولية؛ وحّد contract للحقول الديناميكية والملفات والـUI، مع U33/S24، no upload أو تجاوز مثبت. [الدليل](05-pages/customer-marketplace-listings-ui-map.md).
