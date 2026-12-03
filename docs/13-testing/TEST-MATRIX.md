@@ -532,3 +532,9 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:admin-oauth-settings-persistence — PENDING / NOT_RUN: اعتمادات وهمية فقط، عدم إعادة كشف السر، فشل الكتابة أو مفتاح غائب، restart/cache، رفض غير المخول.
 - TEST:admin-cookie-settings-roundtrip — PENDING / NOT_RUN: النص والرابط والصورة والflag، نوع/حجم الملف، فشل التخزين، consent في الثيمين واللغتين.
 72 تركيبة عرض VISUAL_NOT_TESTED.
+
+## A08-N05c2b2b
+- TEST:admin-payout-method-config-roundtrip — PENDING / NOT_RUN: حفظ يدوي/آلي ببيانات وهمية، status/validation، اتساق الرسوم بعد validation error، حدود رقمية وعلاقة min/max، credentials redaction، ترتيب الطرق وعقد auto update مع fake service فقط.
+- TEST:admin-payout-log-ui-contract — PENDING / NOT_RUN: فلترة الحالة والوسيلة والمرجع والتاريخ، السجل الفارغ، HTML/JSON projection، modal والقرار والتزامن وفشل الاتصال، no real payout.
+- TEST:admin-tail-route-resolution — PENDING / NOT_RUN: تحقق route:list للمعالجات searchKyc/manualEdit/pending، وأسماء البحث وإعادة التحميل، منع غير المخول؛ إعادة استعمال اختبارات KYC وapp-control السابقة.
+120 تركيبة عرض مخططة VISUAL_NOT_TESTED (10 صفحات؛ تشمل بعض قوالب A07/A06 السابقة، لا تضاف كنطاق فريد).
