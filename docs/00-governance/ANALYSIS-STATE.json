@@ -4,22 +4,22 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A07-N04b",
-  "current_unit": "A07",
+  "last_batch": "A07-N05",
+  "current_unit": "A08",
   "next_action": {
-    "id": "A07-N05",
-    "description": "راجع قبول A07 دون إعادة مسح: طابق A07-N01..N04b مع ROLES/PERMISSIONS وKNOWN-ISSUES وtest-plan/journey/file/view registry، احصر المعرفات والفجوات المستقلة ودور العميل/الإدارة/المزود/العامل، راجع تعارضات الأدلة والروابط والاختبارات المؤجلة. لا تدّع قبول نهائي مع نقص runtime/DB/route:list/UI. وثق مصفوفة تغطية وموانع A07 وخطة استكمال A08 وفق COMPREHENSIVE-AUDIT، حدّث الحالة مع إبقاء A07 PARTIAL إذا لم تتحقق الشروط. لا تعديل التطبيق.",
+    "id": "A08-N01",
+    "description": "ابدأ جرد A08 من شجرة target المثبتة: احصر resources/views ومواضع الأصول JS/CSS/service worker الفعلية وlayouts والثيمات واللغة، طابق VIEW/PAGE/FILE/ROUTE القائمة دون إعادة قراءة النطاق الموثق. افصل الصفحات عن partial/layout/email، وثق المقامات الفعلية والفجوات ومسار اعتماد الواجهة الأول؛ لا ادعاء اختبار بصري دون browser. راجع فرق observed ولا تنقل target تلقائيًا.",
     "source_paths": [
-      "project/project/app/Http/Middleware",
+      "project/project/resources/views",
       "project/project/routes",
-      "project/project/resources/views"
+      "project/project"
     ],
     "read_first": [
       "docs/00-governance/COMPREHENSIVE-AUDIT.md",
-      "docs/01-project-overview/ROLES.md",
+      "docs/05-pages/PAGE-CATALOG.md",
+      "docs/06-components/IMPACT-MATRIX.md",
+      "docs/14-audit/VIEW-ROW-RECONCILIATION.md",
       "docs/11-security/PERMISSIONS.md",
-      "docs/KNOWN-ISSUES.md",
-      "docs/13-testing/TEST-MATRIX.md",
       "docs/17-indexes/registry"
     ]
   },
@@ -46,7 +46,7 @@
     },
     {
       "id": "A07-RUNTIME",
-      "reason": "N01/N02a/N02b/N03a/N03b/N03c1/N03c2/N04a/N04b STATIC_ONLY؛ middleware والحسابات/KYC/auth والملكية المالية والسوق والمخزون والدعم والبث والإشعارات وواجهاتها وإعداداتها وخصوصية السجلات موثقة جزئيًا؛ N05 قبول وفجوات. لا route:list/DB/HTTP/browser/validator Python أو حساب حي، public JS/service worker ومزود Location الفعلي غير محققين."
+      "reason": "A07-N01..N05 STATIC_ONLY؛ قبول جزئي: 5 ROLE و25 JOURNEY PARTIAL، 28 security TEST PENDING، 38 A07-Sxx مفتوحة. لا route:list/DB/PHP/HTTP/queue/browser/validator Python؛ public JS/service worker ومزود Location الفعلي ومقامات UI/DDL/consumers متبقية. A08/A09/A11/A12/A13/A14 لاستكمال الفجوات؛ يبقى A07 PARTIAL."
     }
   ],
   "remaining_units": [

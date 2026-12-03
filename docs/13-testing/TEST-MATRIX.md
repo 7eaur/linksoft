@@ -466,3 +466,6 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:security-notification-ui-contract — ar/en، daybreak/nightfall/admin/partial light عند ثبوت المستهلك، 360/768/1440، mock axios/events، owner/other ورفض الخادم، loading/empty/error/read/clear/chat/download/opt-out، لا اتصال حي.
 - TEST:security-connection-config-custody — fake env/config/cache/files، roles/rotation/rollback/public projection، no real secrets or provider calls.
 - TEST:security-activity-log-privacy — synthetic location/IP/device/remarks، roles/filter/search/escaped output/redaction/retention، no real logs.
+
+## A07-N05 — قرار قبول الاختبارات
+تظل اختبارات security-* الثمانية والعشرون في test-plan-01 بحالة PENDING، وجميع حالات الدفعات N01..N04b NOT_RUN. ترتيب القبول المقترح: أولًا سياسة الدور والجلسة والملكية وإبطال الاعتماد وحماية مستندات الهوية؛ ثم التسويات والمخزون والدعم والبث والاحتفاظ؛ ثم المصفوفة البصرية واللغة والأجهزة. لا تغيير لحالات الاختبار؛ الربط التفصيلي في [مراجعة القبول](../11-security/PERMISSIONS.md).
