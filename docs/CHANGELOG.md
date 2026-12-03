@@ -1578,3 +1578,6 @@ modified، +1 / -1. مواضع الأسطر في @@؛ الفرق الأصلي:
 
 ## A08-N02 — theme selection, shared navigation and dashboard layouts
 2026-12-03 UTC | parent 3523ac56e4054e2cb7713e4c012ed162313cf0a5 | target b405dd9107583929ea280e091a945f0ced4ccba8 | observed 55e286591ac09b60129153c364212d4d5f1067aa ثابت. 20 VIEW updated (source ranges/consumer dependencies)، 3 TEST PENDING، A08-U01/U02 وتوسعة A03-W04/CA11. فصل storefront theme/customer dashboard/admin appearance/locale، menu/cache/stack/roles. تحقق JS لتفرد IDs في الأجزاء السبعة المقروءة ومراجع الاعتماديات المضافة وJSON/JSONL، لا validator Python أو browser/runtime. A08 PARTIAL، التالي N03. [الأثر](06-components/IMPACT-MATRIX.md). لا تعديل تطبيق.
+
+## A08-N03 — dashboard asset and interaction contracts
+2026-12-03 UTC | parent 471819709dbd4f06742007d9f217e0358007348e | target b405dd9107583929ea280e091a945f0ced4ccba8 | observed 55e286591ac09b60129153c364212d4d5f1067aa ثابت. 7 assets (3 CSS طويلة مسح selectors، 3 JS وlocale CSS قراءة)، +6 FILE، 7 VIEW/9 روابط، 3 TEST PENDING، A08-U03–05 وتوسعة U01. تعارض chart Nightfall مثبت مصدريًا لا ظهور حي؛ Light asset consumers UNKNOWN. تحقق JS لتفرد IDs في 7 أجزاء ومراجع مضافة وJSON/JSONL؛ لا validator Python أو browser/runtime. A08 PARTIAL، التالي N04. [الأثر](06-components/IMPACT-MATRIX.md). لا تعديل تطبيق.

@@ -534,3 +534,9 @@ A05-P01/P02: 24 متحكمًا إداريًا إضافيًا، CouponController 
 - A03-CA11 تأكيد مصدر تحميل jQuery مرتين للثيمين، لا إثبات أثر runtime.
 - A08-U01 [متوسطة؛ SOURCE_ONLY؛ A08/A09/A12]: اختلاف ظهور رابط تفضيلات الإشعار بين topbar التخطيطين، وgetDash يستخدم قيمة DB غير null مباشرةً؛ توحيد إمكان الوصول/fallback للبيانات القديمة واختبار الحراس؛ لا ادعاء غياب كامل للوظيفة.
 - A08-U02 [متوسطة؛ SOURCE_ONLY؛ A08/A09]: بعض عقود ظهور اللغة/المحتوى تعتمد اختيار أول PageDetail أو ContentDetails دون قيد locale صريح في المقاطع المقروءة؛ تتبع getSectionsData وprepareContentData وcache/DB قبل الحكم. راجع A05-M45. [الدليل](06-components/IMPACT-MATRIX.md).
+
+## A08-N03 — مخاطر التفاعلات المشتركة
+- A08-U03 [متوسطة؛ SOURCE_ONLY؛ A08/A09]: مظهر Daybreak المحلي عبر localStorage وDOM IDs دون guard ظاهر، منفصل عن active_dashboard؛ تحقق من غياب عناصر DOM وفشل storage وإتاحة زر المظهر وحفظه. لا فشل حي مثبت.
+- A08-U04 [عالية للتحقق من سلامة مؤشرات العميل؛ SOURCE_ONLY؛ A08/A12]: Nightfall dashboard.js يهيئ #columnChart بقيم ثابتة مع تهيئة أخرى لطلبات Top Up/Card من قالب dashboard نفسه. فصل demo وإدارة مثيل الرسم واختبار البيانات المعزولة وعدم ظهور مؤشرات غير حقيقية؛ لا إثبات أن بيانات ثابتة ظهرت في الإنتاج.
+- A08-U05 [متوسطة؛ SOURCE_ONLY؛ A08]: عقود Select2/image formatter وrelative flag path وmodal parent مختلفة بين التخطيطات؛ تحقق من provenance/escaping وDOM/assets وتوحيد التهيئة، دون ادعاء استغلال أو عطل حي.
+- A08-U01 توسعة: Nightfall carousel RTL معلق، طبقة CSS RTL تعالج sidebar، وLight dashboard assets بلا consumer مثبت؛ تحقق مرئي مع اتجاهين وأحجام مختلفة. [الدليل](06-components/IMPACT-MATRIX.md).

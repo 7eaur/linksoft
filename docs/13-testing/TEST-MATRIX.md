@@ -474,3 +474,8 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:ui-theme-navigation-contract — fixtures dark/light، preview/normal، daybreak/nightfall وقيمة قديمة/فارغة، admin auto/appearance، role/module flags، ar/en × 360/768/1440؛ verify logo/menu/footer/routes/active state/locale/currency/sidebar/dropdown/keyboard focus, fake cache and two sessions.
 - TEST:ui-dashboard-appearance-contract — fake authenticated users، enum validation/JSON/error/reload، mobile/desktop triggers وEscape/outside click/focus/aria، pending/failed request؛ no live account.
 - TEST:ui-shared-asset-order — fake network/local browser، jQuery double loading وplugin init/stack order، missing CSS/JS/RTL cascade، no external calls.
+
+## A08-N03 — NOT_RUN
+- TEST:ui-dashboard-local-interactions — synthetic DOM فيه/بلا toggle-btn/moon/sun/preloader، storage denied/empty/0/1، click/keyboard/focus/aria، sidebar 1199/1200، RTL/LTR، لا حساب حي.
+- TEST:ui-dashboard-chart-single-instance — mock ApexCharts/HTTP وfixture order counts، assert instance واحد وTopUp/Card actual mock data ووحدات order count، loading/empty/failure/locale، no production.
+- TEST:ui-dashboard-plugin-locale-cascade — local mock libraries وoptions/flags آمنة، select2/modal/datepicker/Owl/Swiper، 0/1/many، ar/en و360/375/576/768/992/1199/1200/1440، font offline/fallback وmixed text/overflow، no CDN.

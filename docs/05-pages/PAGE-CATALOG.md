@@ -32,3 +32,6 @@
 
 ## A08-N02 — الأغلفة والملاحة
 وثقت عقود ثيم المتجر ومظهر الإدارة وتخطيط حساب العميل Daybreak/Nightfall و20 VIEW في [مصفوفة الأثر](../06-components/IMPACT-MATRIX.md). هذه مكونات مشتركة وليست 20 صفحة مستقلة؛ التغطية الفعلية للصفحات والحقول تبقى PARTIAL. لا نتيجة بصرية.
+
+## A08-N03 — التفاعلات والـRTL
+[مصفوفة الأثر](../06-components/IMPACT-MATRIX.md) توثق CSS/JS لتخطيطي الحساب، مظهر Daybreak المحلي، القوائم وdatepicker/select2/slider، وتهيئة الرسم المتعارضة في Nightfall. Light dashboard assets موجودة دون consumer مثبت. لا تساوي الأصول صفحات أو نتائج تشغيل. التالي A08-N04 route→view→PAGE.

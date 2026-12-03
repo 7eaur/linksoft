@@ -4,21 +4,22 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A08-N02",
+  "last_batch": "A08-N03",
   "current_unit": "A08",
   "next_action": {
-    "id": "A08-N03",
-    "description": "حلل dashboard.css/js في daybreak/nightfall وassets/global/css/localization.css من الهدف، تحقق من selectors/events وتفاعل sidebar/nav/appearance/preloader/locale/RTL والـstacks، ومطابقة light/dashboard assets مع مستهلك فعلي إن ثبت. سجل FILE/dependencies وعقود UI واختبارات mock؛ لا تكرر N02 أو تدّع معاينة. ثم انتقل إلى جرد route→view→page.",
+    "id": "A08-N04",
+    "description": "ابدأ مصالحة route→controller→VIEW/PAGE من شجرة routes والـendpoint registry: احصر ملفات المسار وطرق التسجيل وميّز HTML pages عن JSON/AJAX/API/callback/redirect؛ ابدأ web storefront/auth/user route groups واربط الأدلة الحالية دون تكرار A02/A03/A04/A07. لا route:list أو browser مزعوم، resolve dynamic template/getDash والـcontent pages كمرشحات لا صفحات منفصلة بلا دليل. سجل المقامات والفجوات ثم استكمل admin/module.",
     "source_paths": [
-      "project/project/assets/themes/dark/user/daybreak",
-      "project/project/assets/themes/dark/user/nightfall",
-      "project/project/assets/global/css/localization.css",
-      "project/project/assets/themes/light"
+      "project/project/routes",
+      "project/project/app/Providers/RouteServiceProvider.php",
+      "project/project/app/Http/Controllers",
+      "project/project/resources/views"
     ],
     "read_first": [
-      "docs/06-components/IMPACT-MATRIX.md",
       "docs/05-pages/PAGE-CATALOG.md",
-      "docs/13-testing/TEST-MATRIX.md",
+      "docs/06-components/IMPACT-MATRIX.md",
+      "docs/14-audit/VIEW-ROW-RECONCILIATION.md",
+      "docs/11-security/PERMISSIONS.md",
       "docs/17-indexes/registry"
     ]
   },
@@ -49,7 +50,7 @@
     },
     {
       "id": "A08-RUNTIME",
-      "reason": "A08-N01: 433 VIEW path identities matched، 1900 assets blobs منها 61 CSS/103 JS؛ الجرد فقط، PAGE/UI/consumers غير مكتملة؛ لا browser/Node build/PHP/HTTP/validator Python، جميع النتائج VISUAL_NOT_TESTED؛ استكمال N02 وما بعده. N02: 20 VIEW updated، 3 TEST PENDING؛ تفصيل CSS/JS والمستهلكين وPAGE/UI متبقٍ N03."
+      "reason": "A08-N01: 433 VIEW path identities matched، 1900 assets blobs منها 61 CSS/103 JS؛ الجرد فقط، PAGE/UI/consumers غير مكتملة؛ لا browser/Node build/PHP/HTTP/validator Python، جميع النتائج VISUAL_NOT_TESTED؛ استكمال N02 وما بعده. N02: 20 VIEW updated، 3 TEST PENDING؛ تفصيل CSS/JS والمستهلكين وPAGE/UI متبقٍ N03. N03: 7 assets mapped, 2 Light consumer UNKNOWN، 3 TEST PENDING؛ chart double initialization source risk؛ route→PAGE/UI ومستهلكو selectors كاملة متبقية."
     }
   ],
   "remaining_units": [
