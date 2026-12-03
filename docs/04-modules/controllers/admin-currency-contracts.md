@@ -1,0 +1,14 @@
+# A08-N06a — عقود إدارة العملات
+
+2026-12-03 UTC | المالك: محلل التوثيق | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | parent `80f74d3457f836a3ace712764e52ba14e57c1ab9` | PARTIAL / STATIC_ONLY / VISUAL_NOT_TESTED.
+
+[خريطة العرض](../../05-pages/admin-module-currency-catalog-map.md) و[الرحلة](../../07-scenarios/admin-currency-management.md). قراءة CurrencyController كاملًا وCurrencyStoreRequest وCurrency model، وربط A05-F01 وS04/S05؛ لا تكرار عقد quote المالي A06.
+
+| الدليل | المدخل والعملية | المخرج والأثر |
+|---|---|---|
+| [CurrencyController L18–127](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Controllers/Admin/CurrencyController.php#L18) | عرض، DataTables search/name/status/date، ترتيب sort_by، أعمدة name/code/rate/status/date/action، BasicControl للعرض | HTML/JSON؛ توحيد date validation والتنسيق/اللغة، لا تنفيذ استعلام |
+| [L130–150](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Controllers/Admin/CurrencyController.php#L130) و[CurrencyStoreRequest](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Requests/CurrencyStoreRequest.php#L22) | create/edit عبر fill(request except token)، name required 1–255، code length3، symbol/rate required؛ Currency guarded id فقط | back success/error؛ domain rate موجب ودقة وتفرد غير مثبتة محليًا، A05-F01؛ لا استنتاج DDL |
+| [L154–219](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Controllers/Admin/CurrencyController.php#L154) | حالة بمفردها، sort من array، delete، bulk strIds delete/status | back/JSON+flash، sort no explicit body؛ أثر حذف العملة على المستهلكين التاريخيين A06/A12؛ GET write U24، bulk scope/validation يحتاج اختبار |
+| [L223–255](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Controllers/Admin/CurrencyController.php#L223) | يقرأ id/code/rate للصفوف المختارة، يمرر base_currency وقائمة codes إلى fiatRateUpdate، يطابق suffix آخر ثلاثة أحرف ثم يحفظ rate | إذا رد الخدمة غير ناجح يضع error flash ثم يستمر إلى success flash وJSON success؛ لا تمييز جزئي أو تحقق rate المحلي قبل الكتابة. U28/S04/A05-F01؛ لا اتصال حي |
+
+Currency model guarded id، الحقول name/code/symbol/rate/status/sort_by؛ مصدر الحقيقة الأساسي BasicControl.base_currency، لا افتراض وحدة سعر معتمدة عبر كل مستهلك. روابط المستهلكين الماليين في [wallet-funding-ledger](../../07-scenarios/business/wallet-funding-ledger.md)، A12 DDL/قيود/جرد القراء والكتاب وA09 إعدادات العملات. مقارنة source للـTopUp/Category تؤكد الاستجابات في [خريطة الوحدة](../../05-pages/admin-module-currency-catalog-map.md)؛ العقود التفصيلية الأصلية تبقى A03. لا تعديل أو إصلاح.

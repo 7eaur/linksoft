@@ -538,3 +538,8 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:admin-payout-log-ui-contract — PENDING / NOT_RUN: فلترة الحالة والوسيلة والمرجع والتاريخ، السجل الفارغ، HTML/JSON projection، modal والقرار والتزامن وفشل الاتصال، no real payout.
 - TEST:admin-tail-route-resolution — PENDING / NOT_RUN: تحقق route:list للمعالجات searchKyc/manualEdit/pending، وأسماء البحث وإعادة التحميل، منع غير المخول؛ إعادة استعمال اختبارات KYC وapp-control السابقة.
 120 تركيبة عرض مخططة VISUAL_NOT_TESTED (10 صفحات؛ تشمل بعض قوالب A07/A06 السابقة، لا تضاف كنطاق فريد).
+
+## A08-N06a
+- TEST:admin-currency-crud-ui — PENDING / NOT_RUN: currency list/filter/modal/old values/sort/status/bulk/delete؛ سعر موجب ودقة/رمز/كود وتفرد وعلاقات، رفض غير المخول؛ fake DB فقط.
+- TEST:admin-currency-rate-refresh-failure — PENDING / NOT_RUN: fake rate provider success/partial/error/timeout؛ لا success عند failure، حفظ آخر قيمة سليمة، unblock UI عند خطأ الشبكة، لا اتصالات أو أسعار حية.
+12 تركيبة عرض لصفحة العملات VISUAL_NOT_TESTED؛ قوالب A03 السابقة ليست مقامًا جديدًا.
