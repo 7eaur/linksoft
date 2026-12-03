@@ -4,21 +4,24 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A08-N05a",
+  "last_batch": "A08-N05b1",
   "current_unit": "A08",
   "next_action": {
-    "id": "A08-N05b",
-    "description": "استكمل admin.php L149–494 (بدء Control Panel) ثم module/admin-module.php L24–243؛ مصالحة ROUTE→controller→VIEW/JSON/redirect مع registry، واستعمل admin-route-view-map.md والأدلة السابقة دون تكرار. N05a غطى44 تعريفًا L53–144 فقط. لاحقًا API والتسجيل الديناميكي وPAGE/UI والـpartials والحقول واختبارات الإدارة المعلقة. لا route:list أو نجاح بصري مزعوم.",
+    "id": "A08-N05b2",
+    "description": "استكمل admin.php L195–264: NotificationTemplate/SmsConfig/Plugin/TranslateAPISetting/Language ثم بقية L266–486 وmodule/admin-module.php. لا تعِد L149–193 أو L488/L490 فقد صولحت في N05b1؛ اربط المسارات بالمتحكم/VIEW/JSON/redirect مع الأدلة القائمة، وحقول UI/settings/الاعتماديات. بعد الإدارة API والتسجيل الديناميكي وPAGE/UI وpartials؛ اختبارات N05b1 معلقة.",
     "source_paths": [
       "project/project/routes/admin.php",
-      "project/project/routes/module/admin-module.php",
-      "project/project/app/Http/Controllers/Admin",
-      "project/project/resources/views/admin"
+      "project/project/app/Http/Controllers/Admin/NotificationTemplateController.php",
+      "project/project/app/Http/Controllers/Admin/SmsConfigController.php",
+      "project/project/app/Http/Controllers/Admin/PluginController.php",
+      "project/project/app/Http/Controllers/Admin/TranslateAPISettingController.php",
+      "project/project/app/Http/Controllers/Admin/LanguageController.php"
     ],
     "read_first": [
+      "docs/05-pages/admin-control-panel-map.md",
+      "docs/09-settings/control-panel-writers.md",
       "docs/05-pages/admin-route-view-map.md",
-      "docs/05-pages/web-route-view-map.md",
-      "docs/05-pages/PAGE-CATALOG.md",
+      "docs/09-settings/SETTINGS-REGISTRY.md",
       "docs/11-security/PERMISSIONS.md",
       "docs/17-indexes/registry"
     ]
@@ -50,7 +53,7 @@
     },
     {
       "id": "A08-RUNTIME",
-      "reason": "A08-N01: 433 VIEW path identities matched، 1900 assets blobs منها 61 CSS/103 JS؛ الجرد فقط، PAGE/UI/consumers غير مكتملة؛ لا browser/Node build/PHP/HTTP/validator Python، جميع النتائج VISUAL_NOT_TESTED؛ استكمال N02 وما بعده. N02: 20 VIEW updated، 3 TEST PENDING؛ تفصيل CSS/JS والمستهلكين وPAGE/UI متبقٍ N03. N03: 7 assets mapped, 2 Light consumer UNKNOWN، 3 TEST PENDING؛ chart double initialization source risk؛ route→PAGE/UI ومستهلكو selectors كاملة متبقية. N04: 129 explicit WEB definitions؛ dynamic routes وPAGE/fields/VIEW edges/test plan pending؛ التالي N05 admin. N05a: route/VIEW links للمصادقة/profile/dashboard/staff مصدرية؛ 3 TEST PENDING، جميع108 تركيبات العرض المخططة VISUAL_NOT_TESTED. validator Python متاح ونفذ في هذه الدفعة؛ قيود عدم تنفيذه أعلاه تاريخية، لا PHP أو DB/HTTP/browser."
+      "reason": "A08-N01: 433 VIEW path identities matched، 1900 assets blobs منها 61 CSS/103 JS؛ الجرد فقط، PAGE/UI/consumers غير مكتملة؛ لا browser/Node build/PHP/HTTP/validator Python، جميع النتائج VISUAL_NOT_TESTED؛ استكمال N02 وما بعده. N02: 20 VIEW updated، 3 TEST PENDING؛ تفصيل CSS/JS والمستهلكين وPAGE/UI متبقٍ N03. N03: 7 assets mapped, 2 Light consumer UNKNOWN، 3 TEST PENDING؛ chart double initialization source risk؛ route→PAGE/UI ومستهلكو selectors كاملة متبقية. N04: 129 explicit WEB definitions؛ dynamic routes وPAGE/fields/VIEW edges/test plan pending؛ التالي N05 admin. N05a: route/VIEW links للمصادقة/profile/dashboard/staff مصدرية؛ 3 TEST PENDING، جميع108 تركيبات العرض المخططة VISUAL_NOT_TESTED. validator Python متاح ونفذ في هذه الدفعة؛ قيود عدم تنفيذه أعلاه تاريخية، لا PHP أو DB/HTTP/browser. N05b1: لوحة الإعدادات ومستهلكو الحفظ موثقون STATIC_ONLY؛ 3 TEST PENDING و144 تركيبة عرض مخططة VISUAL_NOT_TESTED؛ لا PHP/DB/HTTP أو اتصالات خدمة."
     }
   ],
   "remaining_units": [

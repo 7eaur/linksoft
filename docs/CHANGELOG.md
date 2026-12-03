@@ -1587,3 +1587,6 @@ modified، +1 / -1. مواضع الأسطر في @@؛ الفرق الأصلي:
 
 ## A08-N05a — Admin route/view reconciliation (auth/profile/dashboard/staff)
 2026-12-03 UTC | parent 3f76da13b36f63a0e5149dfc54923e344fd33425 | target b405dd9107583929ea280e091a945f0ced4ccba8 | observed 55e286591ac09b60129153c364212d4d5f1067aa ثابت. ربط ROUTE/FILE/VIEW و3 TEST PENDING؛ A08-U07 وفجوات profile مع إعادة استخدام معرفات الأمن والمؤشرات. [الدليل](05-pages/admin-route-view-map.md). تحقق Python validator فعلي قبل/بعد الدفعة، مع مراجعة الروابط المحلية والمعرفات؛ لا PHP/DB/HTTP/browser أو إنتاج. لا تعديل التطبيق؛ التالي STATE. قيود validator غير المتاح في الدفعات القديمة تاريخية.
+
+## A08-N05b1 — Control Panel route/UI/settings writer contracts
+2026-12-03 UTC | parent 24290e1490e37843ea7d08998305e4aa98d5bf0e | target b405dd9107583929ea280e091a945f0ced4ccba8 | observed 55e286591ac09b60129153c364212d4d5f1067aa ثابت. ربط مسارات إعدادات الإدارة وواجهاتها وكتّاب DB/env والمستهلكين؛ أول3 SETTING field records و3 TEST PENDING؛ U08/U09 وتوسعة مخاطر M01/M23/M27/S37 دون تكرار. [الصفحات](05-pages/admin-control-panel-map.md) و[العقود](09-settings/control-panel-writers.md). Python validator/روابط محلية/target paths فحصت، لا تشغيل PHP أو DB/HTTP/browser/SMTP/S3/Pusher/Firebase. جميع التغييرات docs فقط؛ نقطة التالي STATE.

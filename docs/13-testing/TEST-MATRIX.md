@@ -485,3 +485,9 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:ui-admin-staff-utf8-json — PENDING/NOT_RUN: أسماء مصطنعة عربية ولاتينية متعددة البايت وفارغة ومع صورة/بدونها، escaping وJSON وDataTables failure/retry؛ لا حسابات حقيقية.
 - TEST:ui-admin-profile-notification-scope — PENDING/NOT_RUN: حفظ profile/password والقنوات0/1 وempty/invalid id، عزل صلاحية القوالب العامة وآثار الحفظ الجزئي والتحقق الخادمي.
 مصفوفة108 تركيبات عرض في مرجع الدفعة، VISUAL_NOT_TESTED. تجربة Python معزولة على أول بايت من «إلياس/محمد/Émile» أعطت UnicodeDecodeError في UTF-8 strict، وAlice صالح؛ هذا إثبات خاصية بايتات فقط، ليس اختبار PHP أو Laravel أو endpoint. PHP غير متاح. بوابة validate_docs.py تخص سلامة التوثيق فقط.
+
+## A08-N05b1 — إعدادات لوحة التحكم (NOT_RUN)
+- TEST:ui-admin-control-panel-save-consistency — PENDING: validation/empty/id/method/guard وCSRF، حفظ ثم إعادة قراءة DB/config، فشل file/DB والـcache/restart بعينات مصطنعة؛ لا إنتاج.
+- TEST:ui-admin-control-panel-preview-locale — PENDING: 12 VIEW رئيسية ×default/dark ×ar/en ×360/768/1440 =144 تركيبة عرض مخططة، والـsidebar داخل الصفحات؛ صورة/امتداد/حجم/preview، focus/ID/label/overflow، empty/error/success والرسائل.
+- TEST:ui-admin-control-panel-transport-isolation — PENDING: مطابقة SES fields→env وS3 defaults وcase Pusher وmissing env key، حفظ مزود غير نشط وتدوير cache بعقود fake؛ لا SMTP أو تخزين/بث خارجي.
+[العقود](../05-pages/admin-control-panel-map.md) و[الحقول والأثر](../09-settings/control-panel-writers.md). validator Python فحص توثيق فقط؛ لا تحويل هذه الخطط إلى VERIFIED_TEST.

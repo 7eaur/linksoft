@@ -51,3 +51,6 @@ T3-SET-AUTH-GOOGLE: google_recaptcha + google_recaptcha_admin_login + GOOGLE_REC
 
 ## A08-N02 — استكمال مستهلكي الثيم والمظهر
 [مصفوفة الأثر](../06-components/IMPACT-MATRIX.md) مرجع الواجهات: basic_controls.theme عبر TempleteController (config dark/light، حفظ DB، إزالة session theme الحالية)؛ User.active_dashboard عبر customSidebar radio/POST (daybreak/nightfall، حفظ DB/reload)؛ session themeMode للإدارة (auto افتراضي، GET writer)، مستقلة عن locale وcurrency. A03-W04 توسعة cache footer/header؛ لا قيم حية أو اختبار استمرار. A09 يراجع كافة الحقول والكتابة/التخزين والـcache.
+
+## A08-N05b1 — كتّاب لوحة التحكم (PARTIAL)
+[العقود والحقول والتحميل والأثر](control-panel-writers.md)؛ SETTING:basic-controls.admin_prefix وSETTING:basic-controls.is_maintenance_mode وSETTING:filesystems.default ثلاثة حقول منفصلة مسجلة، لا جميع إعدادات المشروع. باقي حقول الجداول في المرجع تنتظر مصالحة فردية للسجل/DDL/كل المستهلكين. [الواجهات](../05-pages/admin-control-panel-map.md)؛ لا قيم حية أو نجاح اتصال.
