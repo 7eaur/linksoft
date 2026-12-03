@@ -31,3 +31,6 @@
 
 ## A05-N30 — أثر فرق واجهة الهاتف في الرأس المرصود
 [دليل المصدر](../14-audit/SOURCE-DELTA.md)؛ observed 55e286591ac09b60129153c364212d4d5f1067aa مستقل عن target. light exclusive rail أفقي 46% تحت 768، light topup col-6، flash-sale-carousel dotsEach=2 لا تغيير items؛ CSS مشترك مع dark لكن dark exclusive لا rail وdark topup يختلف markup. اختبر 360/768/1440 وar/en وlight/dark وحالات 0/1/2/4/5+ منتجات وfocus/scroll/overflow. VISUAL_NOT_TESTED؛ لا تغيير بيانات أو قبول حل العرض.
+
+## A08-N08c — مصالحة PAGE/UI
+[تفاصيل العناصر](storefront-catalog-ui-map.md): 5 PAGE/60 UI-ELEMENT و16 VIEW source evidence؛ تصحيح dark related include عبر card/review L143؛ W01–W06/W09 قائمة. لا render أو تغيير تصميم.

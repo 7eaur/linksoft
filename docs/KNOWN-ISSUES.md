@@ -643,3 +643,10 @@ A05-P01/P02: 24 متحكمًا إداريًا إضافيًا، CouponController 
 - A08-U37 [عالية قبل اعتماد CMS؛ SOURCE_MISMATCH؛ A08/A09/A12]: PageController يكتب status لكن FrontendController L37/L44–47 لا يقيّد query العام بـstatus؛ getPageSections يعتمد template() لا theme المحرر، وحفظ markers/render الديناميكي يحتاج allowlist وfallback آمن. اقترح سياسة نشر موحدة وعزل الثيمات والتحقق من بنية المحتوى قبل الحفظ/العرض. لا إثبات ظهور صفحة معطلة حيًا. M14/M48/U14 قائمة.
 - A08-U38 [عالية وظيفيًا؛ SOURCE_MISMATCH؛ A08/A11]: dark_contact L65–66 email مقابل con_email في FrontendController L123؛ light L77 يرسل الصحيح لكن old('email'). وحّد أسماء المدخلات والأخطاء وold state واختبر mail وهمي؛ لا إرسال حي.
 - A08-U39 [متوسطة؛ SOURCE_MISMATCH؛ A08/A10]: dark hero L24 href فارغ مقابل light hero L29 media.button_link؛ dark blog L28 يربط تصنيفًا بـslug المقال مقابل category.slug في light L23. وحّد CTA/route وراجع بيانات فارغة؛ لا نقر حي. توسعة A03-W07/W09/U23 وA12 docx، بلا تكرار IDs. [الدليل](05-pages/storefront-cms-ui-map.md).
+
+## A08-N08c
+- A08-U40 [عالية وظيفيًا؛ SOURCE_MISMATCH؛ A08/A07]: light frontend/topUp/review L65 يرسل cardId بدل topUpId المطلوب في TopUpController L222، dark L101 مطابق؛ وحّد العقد واختبر الرفض/النجاح مع بيانات اصطناعية. لا تقييم حي.
+- A08-U41 [عالية للتحقق؛ SOURCE_MISMATCH؛ A08/A12]: light frontend/review يقسم على total_review بلا حارس صفر في خمس نسب؛ dark يحرس الصفر. وحّد الصفر/العدادات ونسبة العرض واختبر empty/stale، S03/Q02 قائمة؛ لا 500 حي مثبت.
+- A08-U42 [عالية للخصوصية؛ SOURCE_ONLY؛ A08/A07/A12]: كلا all-reviews يحتوي mailto من user.email للعرض العام؛ قلّل بيانات العميل وحدد سياسة إتاحة صريحة واختبر عدم عرض بيانات غير لازمة؛ لا بيانات فعلية أو إثبات إفشاء حي.
+- A08-U43 [متوسطة؛ SOURCE_ONLY؛ A08/A09]: Items found يعتمد count الصفحة لا total، sort form لا يحفظ search/category محليًا؛ وحّد دلالة العد واستمرار query. توسعة W01/W02/W03/W05/W06 وA02-UI04؛ لا قياس حي.
+- توسعة D06/M54: تحقق أهلية التقييم للمنتج المحدد في UI والكاتب؛ S03/Q02 للعداد والـjob؛ لا تكرار المعرفات أو اختبار استغلال. [الدليل](05-pages/storefront-catalog-ui-map.md).

@@ -585,3 +585,8 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:storefront-cms-render-section-contract — PENDING / NOT_RUN: fixtures local: theme/locale fallback، slug/status/custom_link، marker known/unknown/repeated/empty/order، media null/HTML policy، section data/provider، preview وroute cache؛ لا DB حي.
 - TEST:storefront-cms-contact-cta-parity — PENDING / NOT_RUN: dark/light contact validation/old/error مع mock mail، hero CTA وblog category، missing content/link، keyboard/RTL/viewport؛ لا إرسال أو نقر حي.
 12 تركيبة CMS renderer VISUAL_NOT_TESTED؛ reuse admin-page-static-render-save/web-cms-fallback-route-precedence/catalog-campaign. [الدليل](../05-pages/storefront-cms-ui-map.md).
+
+## A08-N08c
+- TEST:storefront-catalog-list-detail-ui-parity — PENDING / NOT_RUN: fixtures list search/category/sort/page/empty، total/page count، detail empty/stock/selection/quantity/currency/dynamic field، theme/RTL/viewport؛ mock فقط.
+- TEST:storefront-review-ui-contract — PENDING / NOT_RUN: topup/card form field parity، eligibility للمنتج الصحيح، approved/zero/stale counts، منع عرض بيانات شخصية غير لازمة، no pagination/large set، fake notify/job؛ لا تقييم حي.
+60 تركيبة VISUAL_NOT_TESTED؛ reuse catalog-visibility/catalog-cache/catalog-ratings وA02/A07. [الواجهة](../05-pages/storefront-catalog-ui-map.md).
