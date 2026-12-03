@@ -1,0 +1,55 @@
+{
+  "observed_utc": "2026-12-03T02:45:05Z",
+  "source_sha": "55e286591ac09b60129153c364212d4d5f1067aa",
+  "scope": "READ_ONLY_PLATFORM_METADATA_NO_VARIABLE_VALUES",
+  "github": {
+    "repository": "7eaur/linksoft",
+    "visibility": "public",
+    "owner": "7eaur",
+    "queried_permission": {
+      "7eaur": "admin",
+      "uncannyMBM": "read"
+    },
+    "complete_collaborator_inventory": false,
+    "apps_keys_webhooks_branch_protection": "NOT_INSPECTED"
+  },
+  "railway": {
+    "service": "linksoft-web",
+    "environment": "production",
+    "state": "live",
+    "source_repo": "7eaur/linksoft",
+    "source_branch": "railway-deployment",
+    "source_check_suites": false,
+    "builder": "DOCKERFILE",
+    "latest_deployment_status": "SUCCESS",
+    "latest_deployment_source_sha": "55e286591ac09b60129153c364212d4d5f1067aa",
+    "staged_changes": 0,
+    "volume_mount_paths": [
+      "/data"
+    ],
+    "tracing_enabled": false,
+    "ipv6_egress_enabled": false,
+    "project_webhooks_count": 0,
+    "security_variable_names_present": [
+      "APP_DEBUG",
+      "APP_ENV",
+      "APP_KEY",
+      "LOG_CHANNEL"
+    ],
+    "security_variable_names_not_returned": [
+      "FLARE_KEY",
+      "IGNITION_SHARING_ENABLED",
+      "IGNITION_ENABLE_RUNNABLE_SOLUTIONS",
+      "IGNITION_OPEN_AI_KEY"
+    ],
+    "variable_values": "NOT_READ",
+    "effective_runtime_config": "UNKNOWN",
+    "complete_member_token_inventory": false
+  },
+  "limits": [
+    "Public repository read response does not establish collaborator membership.",
+    "Variable name inventory is not proof of resolved runtime values or cached config.",
+    "Platform tracing and webhook absence are not application egress monitoring.",
+    "No service changes, deploys, database access, report sharing or diagnostic solution execution."
+  ]
+}

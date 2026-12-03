@@ -4,26 +4,25 @@
   "documentation_branch": "docs/security-operational-independence",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "SEC-AUDIT-B09",
+  "last_batch": "SEC-AUDIT-B10",
   "current_unit": "SEC-AUDIT",
   "next_action": {
-    "id": "SEC-AUDIT-B10",
-    "description": "تابع مسارات التحكم الخارجي المتبقية: راجع debugger/Flare share وأوامر التحديث/التنزيل ومستهلكي الوجهات المركبة في config/DB والتخزين وSMS. استخرج ملكية GitHub/Railway والخدمات من بيانات وصفية متاحة فقط دون كشف قيم env؛ سجل كل صلاحية لا يمكن الوصول إليها UNKNOWN. قائمة 49 vendor صُنفت في B09؛ لا تعدها دون فجوة محددة، وتبقى إعادة بناء المخرجات المولدة وأصل CinetPay غير متحققين. أكمل بعدها مصالحة محولات Gateway في deferred_action_after_user_steering، ثم الأصول والملفات الثنائية وبقية التغطية الدلالية. لا اختبارات إنتاج أو تغييرات تطبيق/DB/نشر أو اتصال ترخيص بمفاتيح حقيقية.",
+    "id": "SEC-AUDIT-B11",
+    "description": "استكمل مسارات التحكم الخارجي المتبقية من إعدادات التخزين وSMS/الرفع إلى المستهلكين، واحصر الصلاحيات والأشخاص والرموز المتاحة دون قيم أسرار، وسجل ما يتعذر UNKNOWN. المشاركة والحراس ولقطة المنصة موثقة في B10؛ لا تعدها إلا لفجوة أو تغير SHA، وتبقى اختبارات debug/IP/report ورصد runtime غير منفذة. تابع بعدها deferred_action_after_user_steering لمصالحة Gateway الـ42 وثلاثة مساعدات، ثم الأصول والملفات الثنائية والتغطية الدلالية المفتوحة. لا تشغيل أدوات تشخيص مغيرة أو DB/نشر أو اتصال ترخيص أو مالي حقيقي.",
     "source_paths": [
-      "project/project/vendor/spatie/laravel-ignition",
-      "project/project/vendor/spatie/flare-client-php",
-      "project/project/config",
-      "project/project/app/Services",
+      "project/project/app/Http/Controllers/Admin/StorageController.php",
+      "project/project/app/Http/Controllers/Admin/SmsConfigController.php",
       "project/project/app/Traits/Notify.php",
-      "railway",
-      ".github"
+      "project/project/config/filesystems.php",
+      "project/project/app/Services/Gateway",
+      "project/project/app/Http/Controllers/PaymentController.php"
     ],
     "read_first": [
-      "docs/11-security/AUTOLOAD-AND-OUTBOUND-BOUNDARIES.md",
+      "docs/11-security/DIAGNOSTICS-SHARING-AND-DEPLOYMENT.md",
+      "docs/12-infrastructure/foundation/SECURITY-PLATFORM-METADATA.json",
       "docs/11-security/VENDOR-CONTROL-AND-DATA-FLOWS.md",
       "docs/10-integrations/SECURITY-EXTERNAL-CONNECTIONS.md",
-      "docs/11-security/SUPPLY-CHAIN-LICENSE.md",
-      "docs/13-testing/SECURITY-INDEPENDENCE-TEST-PLAN.md",
+      "docs/11-security/FINANCIAL-ADAPTERS-AND-AUTH.md",
       "docs/KNOWN-ISSUES.md"
     ]
   },
@@ -126,5 +125,5 @@
       "docs/00-governance/REGISTRY.md"
     ]
   },
-  "last_verified_utc": "2026-12-02T22:55:31Z"
+  "last_verified_utc": "2026-12-03T02:45:05Z"
 }
