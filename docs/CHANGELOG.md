@@ -1590,3 +1590,6 @@ modified، +1 / -1. مواضع الأسطر في @@؛ الفرق الأصلي:
 
 ## A08-N05b1 — Control Panel route/UI/settings writer contracts
 2026-12-03 UTC | parent 24290e1490e37843ea7d08998305e4aa98d5bf0e | target b405dd9107583929ea280e091a945f0ced4ccba8 | observed 55e286591ac09b60129153c364212d4d5f1067aa ثابت. ربط مسارات إعدادات الإدارة وواجهاتها وكتّاب DB/env والمستهلكين؛ أول3 SETTING field records و3 TEST PENDING؛ U08/U09 وتوسعة مخاطر M01/M23/M27/S37 دون تكرار. [الصفحات](05-pages/admin-control-panel-map.md) و[العقود](09-settings/control-panel-writers.md). Python validator/روابط محلية/target paths فحصت، لا تشغيل PHP أو DB/HTTP/browser/SMTP/S3/Pusher/Firebase. جميع التغييرات docs فقط؛ نقطة التالي STATE.
+
+## A08-N05b2 — Notification, SMS, plugin and language route/UI contracts
+2026-12-03 UTC | parent 26c43a2ccb8ca60a041aa49aeeaced6ccf390f6f | target b405dd9107583929ea280e091a945f0ced4ccba8 | observed 55e286591ac09b60129153c364212d4d5f1067aa ثابت. ربط المسارات بالعرض/الحفظ، 5 FEATURE و3 JOURNEY و4 SETTING و5 TEST PENDING؛ U10/U11/U12 مع حفظ المراجع السابقة. [المصفوفة](05-pages/admin-notification-language-map.md) و[العقود](09-settings/notification-language-plugin-writers.md). فحص Python validator والروابط المحلية وتعريفاتroutes/targetpaths؛ لاPHP/DB/HTTP/browser أو إرسالSMS/Azure. docs فقط، نقطة التاليSTATE.

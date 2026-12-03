@@ -54,3 +54,6 @@ T3-SET-AUTH-GOOGLE: google_recaptcha + google_recaptcha_admin_login + GOOGLE_REC
 
 ## A08-N05b1 — كتّاب لوحة التحكم (PARTIAL)
 [العقود والحقول والتحميل والأثر](control-panel-writers.md)؛ SETTING:basic-controls.admin_prefix وSETTING:basic-controls.is_maintenance_mode وSETTING:filesystems.default ثلاثة حقول منفصلة مسجلة، لا جميع إعدادات المشروع. باقي حقول الجداول في المرجع تنتظر مصالحة فردية للسجل/DDL/كل المستهلكين. [الواجهات](../05-pages/admin-control-panel-map.md)؛ لا قيم حية أو نجاح اتصال.
+
+## A08-N05b2 — الإشعارات وSMS والإضافات واللغة
+[الحقول والمصادر والقراء](notification-language-plugin-writers.md): أضيفت SETTING:basic-controls.google_recaptcha وSETTING:sms.default وSETTING:languages.default_status وSETTING:translation.provider. source-only، لا مقام جميع الخيارات؛ credentials الترجمة تدار بالبيئة، وليست قابلة للحفظ منواجهة الإدارة الحالية. بقية الحقول تنتظر مصالحة منفردة/DDL/consumers.

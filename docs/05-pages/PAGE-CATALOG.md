@@ -44,3 +44,6 @@
 
 ## A08-N05b1 — إعدادات الإدارة والبنية المتصلة
 [الواجهات والمسارات](admin-control-panel-map.md) و[كتّاب الإعدادات](../09-settings/control-panel-writers.md): حل طرق العرض والحفظ والتنزيل والحقول ومصفوفة العرض؛ جرد PAGE/كل UI-ELEMENT والمستهلكين العالميين غير مكتمل. مرجع الاستكمال STATE؛ لا قبول تشغيل/بصر.
+
+## A08-N05b2 — قوالب الإشعارات والإضافات واللغة
+[المصفوفة](admin-notification-language-map.md) و[كتّاب الحقول](../09-settings/notification-language-plugin-writers.md): ربط routes بالقوالب وWeb AJAX/redirect وmodals، وفصل معاينة الترجمة عن الحفظ، مع اختبارات معلقة. لا مقام PAGE نهائي أو قبول بصري.

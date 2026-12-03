@@ -491,3 +491,11 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:ui-admin-control-panel-preview-locale — PENDING: 12 VIEW رئيسية ×default/dark ×ar/en ×360/768/1440 =144 تركيبة عرض مخططة، والـsidebar داخل الصفحات؛ صورة/امتداد/حجم/preview، focus/ID/label/overflow، empty/error/success والرسائل.
 - TEST:ui-admin-control-panel-transport-isolation — PENDING: مطابقة SES fields→env وS3 defaults وcase Pusher وmissing env key، حفظ مزود غير نشط وتدوير cache بعقود fake؛ لا SMTP أو تخزين/بث خارجي.
 [العقود](../05-pages/admin-control-panel-map.md) و[الحقول والأثر](../09-settings/control-panel-writers.md). validator Python فحص توثيق فقط؛ لا تحويل هذه الخطط إلى VERIFIED_TEST.
+
+## A08-N05b2 — إعدادات القوالب والإضافات واللغة (NOT_RUN)
+- TEST:ui-admin-template-identity-language — PENDING: قوالب متعددة فيلغة واحدة وجمهورين، ترتيب/نقص اللغات، target ID وtemplate_key/notify_for، حفظ قناة مع بقاء الأخرى، rich/plain/short_keys، validation والفشل والعودة.
+- TEST:ui-admin-sms-manual-pair-validation — PENDING: غياب/null/empty/اختلاف أطوال كلزوج، مفاتيح مكررة، تحويلJSON، provider allowlist/failure وconfig restart؛ transport fake فقط.
+- TEST:ui-admin-captcha-setting-roundtrip — PENDING: read→UI→checked/unchecked→writer→server لكلadmin/customer login/register، validation وcache، JSON success:false وnetwork failure؛ لا CAPTCHA حقيقي.
+- TEST:ui-admin-language-catalog-workflow — PENDING: core/default/link constraints، duplicate/rename/flag failure، keyword base64UTF8/placeholder/markup، import/overwrite/delete fallback، sessions/cache/DB rollback بعينات مصطنعة.
+- TEST:ui-admin-translation-preview-publish — PENDING: configured/missing/unsupported/en، single preview بلاحفظ ثمsave، bulk snapshot conflict وعدم نشرpartial، Azure fake بلا تكلفة.
+[العقود](../05-pages/admin-notification-language-map.md) و[الرحلات](../07-scenarios/admin-notification-language-settings.md). 288 تركيبة عرض مخططة لا تختزل حالاتالمزودينواللغاتوالأدوار؛ VISUAL_NOT_TESTED. validator الوثائق فقط منفذ، لاPHP/DB/browser/HTTP أو رسالة/ترجمة خارجية.

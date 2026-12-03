@@ -45,3 +45,14 @@ Web lists/details وAJAX وnav search، Home sections، API reading (Shop وCard
 
 ## A05-N14 — توسيع الأدلة الوظيفية لا إنشاء ميزات مكررة
 [عقود نماذج الإدارة والمحتوى والكتالوج](../04-modules/models/core-admin-content-catalog.md) تربط خصائص إدارة المقالات والتصنيفات وSEO وترجمة التفاصيل والبحث، إدارة المحتوى الفردي والمتعدد والوسائط، الإعدادات العامة والكاش، هوية الإدارة والأدوار والحضور والإشعارات، والحملات والكتالوج والمخزون بمصادرها الفعلية. FEATURE-CARDS-CATALOG/CARDS-ORDER/TOPUP-CATALOG تبقى مراجع الميزات الموجودة. النطاق الجديد evidence أولي لA07/A09/A10/A11/A12؛ جرد كل خيار وصفحة ودور/صلاحية وحقل وميزة بمعرف ثابت واستقلال الإتاحة عن التنفيذ لا يزال مطلوبًا. SOURCE_ONLY/PARTIAL؛ لا إثبات مرئي أو تشغيلي.
+
+## A08-N05b2 — خمس ميزات إدارية بهويات مستقلة (PARTIAL)
+2026-12-03 UTC | target b405dd9107583929ea280e091a945f0ced4ccba8. هذه أول سجلات FEATURE مستقلة في registry الحالي، ولا تستبدل أدلة المميزات التاريخية أو تمثل مقام المشروع. ROLE:admin وROLE:admin-staff بإذن Control Panel؛ implemented من وجود التنفيذ، إتاحتها الحية UNKNOWN وتشغيلها NOT_TESTED.
+
+| ID | الغرض والحدود | الرحلة/الدليل |
+|---|---|---|
+| FEATURE:admin-notification-template-management | إدارة قوالب البريد وSMS والإشعارات الداخلية وPush لكل لغة؛ المصدر يشمل القراءة والتعديل وwrapper، مع فجوة U10 في الهوية. | [العقود](../09-settings/notification-language-plugin-writers.md)؛ [الرحلات](../07-scenarios/admin-notification-language-settings.md) |
+| FEATURE:admin-sms-configuration | تهيئة ناقل SMS أوmanual وflags واختيارdefault، دون إرسال اختباري مثبت. | [العقود](../09-settings/notification-language-plugin-writers.md)؛ [الرحلات](../07-scenarios/admin-notification-language-settings.md) |
+| FEATURE:admin-plugin-configuration | تهيئة widgets وAnalytics وCAPTCHA؛ JSON للمفتاحين العامين وforms لبقية الحقول. | [العقود](../09-settings/notification-language-plugin-writers.md)؛ [الرحلات](../07-scenarios/admin-notification-language-settings.md) |
+| FEATURE:admin-language-catalog-management | إدارة اللغة والـdefault وRTL وoverride الكلمات والاستيراد ومعاينة/نشر الترجمة، مع حمايةcore. | [العقود](../09-settings/notification-language-plugin-writers.md)؛ [الرحلات](../07-scenarios/admin-notification-language-settings.md) |
+| FEATURE:admin-translation-config-status | عرض حالة Azure وتعليمات البيئة؛ POSTقديم redirect/warning بلاwriter للاعتماد. | [العقود](../09-settings/notification-language-plugin-writers.md)؛ [الرحلات](../07-scenarios/admin-notification-language-settings.md) |
