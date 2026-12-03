@@ -654,3 +654,8 @@ A05-P01/P02: 24 متحكمًا إداريًا إضافيًا، CouponController 
 ## A08-N08d
 - A08-U44 [متوسطة/عالية وظيفيًا؛ SOURCE_MISMATCH؛ A08/A10]: light nav L197–229 لا يفرغ السلة المصغرة ولا يعيد totals/count الداخلي للصفر عند cartCount=0؛ dark L196–233 يطبق reset. وحّد empty/error state واختبر إزالة آخر بند وfeedback (remove JSON success بلا message). لا عطل حي مثبت.
 - A08-U45 [عالية للتحقق قبل اعتماد الدفع؛ SOURCE_ONLY؛ A08/A04/A12]: checkout supportedCurrency/checkAmount/coupon لا يثبت lifecycle موحدًا للطلب المتأخر/المرفوض، بعض الفروع console فقط؛ اختبر اختيار سريع للبوابة/العملة وإلغاء الرد القديم وpending/error، وresize listener/reflow. تحقق من منع stale quote وsubmit state مع mock؛ لا ادعاء دفع خاطئ. A02-UI03/04 وA04-UI02 قائمة. [الدليل](05-pages/storefront-cart-checkout-ui-map.md).
+
+## A08-N08d2
+- A08-U46 [عالية وظيفيًا للتحقق؛ SOURCE_MISMATCH؛ A08/A06]: تمويل المحفظة daybreak/nightfall يستخدم anchor #submitBtn مع disabled attr وclick submit بلا amountStatus guard محلي. وحّد pending/valid/error/disabled وحارس الإرسال، مع تحقق خادمي مستقل واختبار mock؛ لا تجاوز مالي مثبت. توسعة A02-UI03/U45.
+- A08-U47 [عالية قبل تفعيل Square؛ SOURCE_MISMATCH؛ A08/A06/A12]: payment/square L45 يعرض مبلغ/عملة متغيرين، L51 زر literal Pay $1.00 وL71 sandbox script. طابق label والبيئة والـquote مع adapter، no real SDK/card/payment؛ لا رسوم خاطئة مثبتة. F20/A05-G02 قائمة.
+- A08-U48 [عالية للتحقق؛ SOURCE_ONLY؛ A08/A07/A12]: تفاصيل المدفوعات اليدوية في سجل العميل تبني HTML من حقول ديناميكية مع Object.entries بلا null guard؛ تحقق safe DOM/text وattachment URL policy وملكية/حماية الملفات، واختبار empty/invalid fixture؛ لا استغلال أو بيانات حقيقية. D06/S31 قائمة. [الدليل](05-pages/wallet-deposit-payment-ui-map.md).

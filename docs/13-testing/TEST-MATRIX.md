@@ -595,3 +595,8 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:storefront-cart-state-parity — PENDING / NOT_RUN: fake cart fetch/update/remove، quantity/stock/empty، last remove mini-cart light/dark، loader/failure/feedback، session count وprice snapshot.
 - TEST:storefront-checkout-ui-async-parity — PENDING / NOT_RUN: mock supported currencies/fee/coupon delayed/reject/stale، wallet conversion، validation submit/note، resize 991px، CSRF/guest، no payment.
 36 تركيبة VISUAL_NOT_TESTED؛ reuse A04/A02؛ [الواجهة](../05-pages/storefront-cart-checkout-ui-map.md).
+
+## A08-N08d2
+- TEST:wallet-funding-payment-logs-ui-parity — PENDING / NOT_RUN: fake funding quote valid/invalid/stale، anchor submit state، precision/fees، history filters/empty/info/feedback/privacy، dashboard parity.
+- TEST:payment-confirmation-gateway-ui-contract — PENDING / NOT_RUN: manual upload mock / pending2، gateway SDK stubs/redirect without external calls، Square label/ENV، result pages not settlement، locale/viewport/script order.
+36 base visual combinations + conditional provider/layout variants؛ VISUAL_NOT_TESTED. [الواجهة](../05-pages/wallet-deposit-payment-ui-map.md).
