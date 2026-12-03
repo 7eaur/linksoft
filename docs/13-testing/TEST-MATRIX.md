@@ -625,3 +625,6 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 
 ## A08-N08f1
 - TEST:customer-account-profile-password-parity — PENDING / NOT_RUN: fake contact/phone/locale/timezone/upload failure/password validation/no secret flash/session policy/keyboard/RTL. 24 VISUAL_NOT_TESTED؛ [الواجهات](../05-pages/customer-account-profile-password-ui-map.md).
+
+## A08-N08f2
+- TEST:customer-notification-preferences-channel-parity — PENDING / NOT_RUN: mock channel roundtrip/none/all/subset/null/missing/invalid shape/locale/status/owner/verification policy/browser permission/RTL/keyboard. 12 VISUAL_NOT_TESTED؛ [الواجهة](../05-pages/customer-notification-preferences-ui-map.md).

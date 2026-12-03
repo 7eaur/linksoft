@@ -192,3 +192,5 @@ VIEW notation: T=themes/dark وthemes/light، U=themes/dark/user/daybreak وnigh
 - A08-N08e3d: GET sellPost.payment.url → sell_post/sell-post-payment في dashboard variants، start/makePayment redirect/flash أو validation/422، supported.currency GET وajaxCheckSellPostCalc POST quote؛ no dispatch/runtime. [PAGE/UI](customer-marketplace-payment-ui-map.md).
 
 - A08-N08f1: GET profile → profile/my_profile في dashboard variants، POST profile.update/image → redirect/flash، ANY updatePassword → GET profile/password وPOST validation/hash/save/redirect؛ partial password daybreak فارغ وليس PAGE. [PAGE/UI](customer-account-profile-password-ui-map.md).
+
+- A08-N08f2: GET notification.permission.list → profile/notification_settings في dashboard variants (daybreak partial)، POST notification.permission → persist أربع مصفوفات ثم redirect/flash؛ Notify consumer contract في [PAGE/UI](customer-notification-preferences-ui-map.md). لا dispatch/runtime.
