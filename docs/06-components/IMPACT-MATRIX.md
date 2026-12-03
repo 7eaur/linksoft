@@ -44,3 +44,33 @@ UTC 2026-11-30T09:48:24.825Z; HEAD evidence 7f08811a77e642bb591bc73c23376703b37e
 - order_details.name/image/price/discount/qty → snapshot المنتجات في القائمة؛ detailable.card يضيف المرجع الحالي؛ حذف المنتج يحتاج توافق تاريخي. [DDL](../03-database/TABLES.md) و[الصفحة](../05-pages/admin-card-orders-list.md).
 - listSearch rawColumns/data-detail ↔ DataTables/JS modal؛ تغيير response يتطلب تغيير جميع الأعمدة المستهلكة والاختبار. shared page-header/localStorage/filter/locale CSS له أثر عابر للشاشات، لا حصر كامل.
 - Nightfall sidebar يوفر فلاتر حساب العميل؛ سجل الرحلة في [صفحة العميل](../05-pages/customer-card-orders.md).
+
+## A08-N01 — جذور الأصول والأغلفة ومسارات التحميل
+2026-12-03 UTC | المالك: محلل التوثيق | target b405dd9107583929ea280e091a945f0ced4ccba8 | observed 55e286591ac09b60129153c364212d4d5f1067aa | parent 26e011083e4dcc06dbe69e7ce539f7ea86b8601f | PARTIAL / STATIC_ONLY.
+### الجرد المثبت
+شجرة جذر التطبيق `7d084871dacda586effd74090aa851cd009b32bb` تحتوي index.php وassets وfirebase-messaging-sw.js مباشرة، ولا تحتوي public كعنصر متعقب. لا تستنتج document root الفعلي في التشغيل من الشجرة وحدها. [assets](https://github.com/7eaur/linksoft/tree/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/assets) `767d1b443783f9b8239703ce3e779b5f971026ff`؛ جرد recursive لكل فرع أدناه غير مبتور، وعد blobs لا dirs.
+| مجموعة | blob | CSS | JS | مرجع tree |
+|---|---:|---:|---:|---|
+| admin | 469 | 17 | 47 | 6b8a61d73b555214bd294b4c7bc75bd0e9c0f8b1 |
+| global | 29 | 8 | 14 | 999cc6cc1e760e9f9e45a986702cfcf1e4178387 |
+| themes | 1263 | 36 | 42 | 2d59bd536373820a9d725c4e697cb678bc3df621 |
+| preview | 28 | 0 | 0 | c44c817420c0be5ea3b334bfd8238b7acbaa0f55 |
+| upload | 105 | 0 | 0 | 6bf0891ba872721059c0626e304492464d01c69a |
+| root blobs | 6 | 0 | 0 | assets root أعلاه |
+| الإجمالي | 1900 | 61 | 103 | امتداد حرفي case-insensitive |
+غير CSS/JS تشمل صورًا وخطوطًا وأرشيفات وJSON/CSV؛ لا حصر محتواها أو استخدامها أو صلاحية نشرها بمجرد وجودها. لم تُفتح ملفات اعتماد أو بيانات upload. assets/theme dark/light وdark/user لهما مجلدات مستقلة. 21 blob آخر تحت resources خارج views: 2 JS و1 CSS فارغ و2 SCSS و16 ملف لغة (JSON/PHP). SW في الجذر خارج المقام. 9 FILE سجلات أصول سابقة (منها 2 observed overlay)، لا اعتبار 1900 سجلاً في registry؛ مطلوب جرد A01/A08 وتصنيف first-party/third-party/generated/risky، لا إنشاء 1900 سجل بلا إثبات استخدام.
+### حدود مسار التنفيذ
+- [index.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/index.php#L16-L55) entrypoint يحمّل vendor/bootstrap من __DIR__ ثم HTTP Kernel، maintenance check يشير إلى ../storage؛ فعالية document root وmaintenance تحتاج A13. 
+- [package.json](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/package.json#L1-L16) Vite dev/build واعتماديات معلنة فقط؛ [vite.config.js](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/vite.config.js#L1-L14) يدخل resources/sass/app.scss وresources/js/app.js. [app.js](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/js/app.js#L1) يستورد [bootstrap.js](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/js/bootstrap.js#L1-L33) يهيئ Bootstrap وAxios global وX-Requested-With، Echo/Pusher فيه تعليق لا تشغيل. [app.scss](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/sass/app.scss#L1-L8) يستورد Nunito من مصدر خارجي وvariables وBootstrap. لا @vite في الأغلفة الأربعة المقروءة؛ لا ادعاء أن Vite غير مستخدم في كل التطبيق أو أن الحزم المنشورة من هذا build.
+### الأغلفة → المكونات/الأصول (اتجاه consumer → dependency)
+| consumer | اعتماد مباشر مثبت | أثر التغيير |
+|---|---|---|
+| [dark storefront](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/themes/dark/layouts/app.blade.php#L18-L62) | seo، template(true) CSS/JS، nav/footer/script/flash-message/cookie/plugins، global axios/notiflix، locale-styles؛ preloader معلق | واجهة المتجر الداكنة وstack css-lib/style/extra_scripts/scripts، مراجعة ترتيب التحميل وحالات التنقل |
+| [light storefront](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/themes/light/layouts/app.blade.php#L15-L37) | seo، template() partials.style/preloader/nav/footer/script/flash-message/cookie/plugins وlocale-styles | الثيم الفاتح، اختلاف توزيع CSS والـpreloader؛ لا تعميم على كل صفحة |
+| [customer dashboard](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/themes/dark/layouts/user.blade.php#L12-L42) | getDash() يختار style/topbar/sidebar/bottomNav/script/flash-message؛ customSidebar وplugins وlocale-styles؛ preloader/cookie عبر template() | daybreak/nightfall، التنقل والتجاوب واتجاه العناصر؛ اعتمادات ديناميكية تحتاج حل helper |
+| [admin](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/layouts/app.blade.php#L17-L137) | theme.min/theme-dark.min/custom.css، header/sidebar/announcement، jQuery/Bootstrap/Vue/Axios/Pusher/Notiflix وmain.js، locale-styles | كل الصفحات الموروثة، menu/theme appearance والـstacks؛ لا خلط بين ثيم الإدارة والمتجر |
+| [locale-styles](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/layouts/locale-styles.blade.php#L1) | assets/global/css/localization.css | كل الأغلفة الأربعة المثبتة؛ RTL/LTR، لا حصر عكسي شامل |
+### Firebase worker — استكمال فجوة A07
+[firebase-messaging-sw.js](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/firebase-messaging-sw.js#L2-L45) موجود في جذر التطبيق. L2–16 click handler يقرأ بنية FCM ويوجه النافذة من payload؛ L17–18 SDK خارجي Firebase 8.3.2؛ L20–31 config web ثابت وinitializeApp/messaging؛ L33–45 background flag ثم showNotification(title/body/icon). لم تُنقل قيم. الإعداد الثابت يحتاج مصالحة مع FirebaseConfigController والإعدادات الإدارية A07-S35/S37 وA09/A11/A13؛ التحقق من مصدر التسجيل وscope، معالجة payload الناقص ووجهة موثوقة وإبطال نسخة cache سابقة؛ لا دليل استخدام حي أو اتصال أو تسريب.
+### حدود القبول والخطوة التالية
+قراءة source موجهة للأغلفة الأربعة وlocale-styles و7 entry/config/source files أعلاه؛ البقية جرد مسارات فقط. حصر reverse consumers وعقود تحميل الأصول والتعارضات والـJS events والحقول والـRTL والثيمات غير مكتمل. التالي A08-N02 helper template/getDash/getTheme وpartials/layout dependencies والـstacks وربط مسارات الأصول الفعلية. لا browser أو Node build أو اتصال خارجي؛ VISUAL_NOT_TESTED.

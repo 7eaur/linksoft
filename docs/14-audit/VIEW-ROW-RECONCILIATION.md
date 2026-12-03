@@ -33,3 +33,16 @@ baseline d166a513988abce8b705de057665f63a3fe04e70 | HEAD 91313617dde5ece54ba182f
 - 0 صفوف غير view خارج مقام هذه المطابقة. لا قبول عام ولا اختبارات تشغيلية.
 
 التالي: تدقيق المستهلكين ومصفوفة الأثر، مع إبقاء T5-G003/G008 مفتوحة.
+
+## A08-N01 — مصالحة الشجرة الحالية مع السجل النشط
+2026-12-03 UTC | target b405dd9107583929ea280e091a945f0ced4ccba8 | parent 26e011083e4dcc06dbe69e7ce539f7ea86b8601f | PARTIAL، تحقق هوية مسار/blob فقط.
+شجرة resources `a870617b1b627222021cf63b85d27f5399c79186` (585 entries شاملة directories، غير مبتورة)، views `95ce0b34e8cd282c16847532b700f4ca8f690fd8` (433 blob)، [مرجع الشجرة](https://github.com/7eaur/linksoft/tree/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views). طابقت جميع الأجزاء الخمسة view-01..05: 433 ID/path فريدة؛ missing=0، extra=0. 351 evidence_ref عبارة عن blob SHA حرفي، 351/351 مطابق للهدف؛ 82 دليل مركب/غير hash حرفي لم تُقارن بهذه الطريقة. لا ترقي freshness أو status لمجرد تطابق الهوية. 
+| الحالة | العدد |
+|---|---:|
+| PARTIAL | 129 |
+| PENDING | 304 |
+| CURRENT | 94 |
+| UNRECONCILED | 334 |
+| STALE | 5 |
+STALE: admin/user_management/list، themes/dark/layouts/app، themes/light/partials/style، themes/light/sections/light_exclusive_card وlight_top_up؛ احتفظ بها وفق SOURCE-DELTA، لا نقل target أو اعتبارها مطابقة للـobserved. [فرق المصدر](SOURCE-DELTA.md).
+97 قالبًا مرشحًا لـpartials/layouts/components/email وفق المجلد فقط؛ يحتاج التحقق من @extends/@include/route/dynamic composition. المقامات PAGE/UI-ELEMENT/consumers لا تزال UNKNOWN؛ لا نسب اكتمال تخمينية. لا تعديل صفوف VIEW في هذه الدفعة.

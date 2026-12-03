@@ -4,22 +4,22 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A07-N05",
+  "last_batch": "A08-N01",
   "current_unit": "A08",
   "next_action": {
-    "id": "A08-N01",
-    "description": "ابدأ جرد A08 من شجرة target المثبتة: احصر resources/views ومواضع الأصول JS/CSS/service worker الفعلية وlayouts والثيمات واللغة، طابق VIEW/PAGE/FILE/ROUTE القائمة دون إعادة قراءة النطاق الموثق. افصل الصفحات عن partial/layout/email، وثق المقامات الفعلية والفجوات ومسار اعتماد الواجهة الأول؛ لا ادعاء اختبار بصري دون browser. راجع فرق observed ولا تنقل target تلقائيًا.",
+    "id": "A08-N02",
+    "description": "حل اختيار الثيم/لوحة الحساب عبر template/getTheme/getDash والـconfig/DB/cache ومستهلكيها؛ اقرأ فقط فجوات الأغلفة الأربعة وpartials.style/script/nav/topbar/sidebar/bottomNav/customSidebar وsections/locale-styles حسب الدليل، اربط VIEW/FILE dependencies وstacks وasset path مع الشجرة المثبتة؛ لا تكرر تفاصيل A07 أو القوالب السابقة دون فجوة. وثق أثر التغيير والمقامات وحالات الاختبار.",
     "source_paths": [
-      "project/project/resources/views",
-      "project/project/routes",
-      "project/project"
+      "project/project/app/Helpers/helpers.php",
+      "project/project/resources/views/admin/layouts",
+      "project/project/resources/views/themes",
+      "project/project/assets"
     ],
     "read_first": [
-      "docs/00-governance/COMPREHENSIVE-AUDIT.md",
       "docs/05-pages/PAGE-CATALOG.md",
       "docs/06-components/IMPACT-MATRIX.md",
+      "docs/06-components/frontend/root-views-batch-01.md",
       "docs/14-audit/VIEW-ROW-RECONCILIATION.md",
-      "docs/11-security/PERMISSIONS.md",
       "docs/17-indexes/registry"
     ]
   },
@@ -47,6 +47,10 @@
     {
       "id": "A07-RUNTIME",
       "reason": "A07-N01..N05 STATIC_ONLY؛ قبول جزئي: 5 ROLE و25 JOURNEY PARTIAL، 28 security TEST PENDING، 38 A07-Sxx مفتوحة. لا route:list/DB/PHP/HTTP/queue/browser/validator Python؛ public JS/service worker ومزود Location الفعلي ومقامات UI/DDL/consumers متبقية. A08/A09/A11/A12/A13/A14 لاستكمال الفجوات؛ يبقى A07 PARTIAL."
+    },
+    {
+      "id": "A08-RUNTIME",
+      "reason": "A08-N01: 433 VIEW path identities matched، 1900 assets blobs منها 61 CSS/103 JS؛ الجرد فقط، PAGE/UI/consumers غير مكتملة؛ لا browser/Node build/PHP/HTTP/validator Python، جميع النتائج VISUAL_NOT_TESTED؛ استكمال N02 وما بعده."
     }
   ],
   "remaining_units": [

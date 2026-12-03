@@ -24,3 +24,8 @@
 
 ## A02-N03 — PARTIAL
 [قائمة إدارة طلبات البطاقات](admin-card-orders-list.md)؛ بحث/إحصاء/عرض المنتجات/حالات/تأكيد، [عقود الإجراءات](../10-integrations/contracts/ADMIN-CARD-ORDER.md).
+
+## A08-N01 — جرد الواجهات المصدرية (PARTIAL)
+2026-12-03 UTC | المالك: محلل التوثيق | target b405dd9107583929ea280e091a945f0ced4ccba8 | observed 55e286591ac09b60129153c364212d4d5f1067aa ثابت | parent 26e011083e4dcc06dbe69e7ce539f7ea86b8601f | STATIC_ONLY.
+الجرد الحالي في [مطابقة VIEW](../14-audit/VIEW-ROW-RECONCILIATION.md)؛ 433 قالب Blade متعقبًا، 181 إدارة، 144 dark، 66 light، 42 خارج هذه المجموعات. dark/user/daybreak=36 وdark/user/nightfall=31 قالبًا؛ لا مجلد user مقابل تحت light. لا تستنتج أن light غير متاح للحساب؛ افحص اختيار getDash/template والـroute والـcontroller. 97 قالبًا تقع تحت مسارات partials/layouts/components/email (تصنيف اسمي أولي)، وsections وغيرها مكونات مرشحة أيضًا؛ لا يُعتبر الباقي عدد صفحات مستقلة. VIEW وليس PAGE هو المقام المثبت حاليًا. رقم 433 لا يعني 433 شاشة.
+الأغلفة الأربعة وموقع الأصول ومسار Firebase/Vite في [مصفوفة الأثر](../06-components/IMPACT-MATRIX.md). الخطوة التالية A08-N02: تحليل اختيار الثيم/لوحة الحساب وربط الأغلفة وpartials/sections وملفاتها المشتركة؛ ثم route→view→page والحقول ومستهلكي JS/CSS والحالات. لا إعادة تحليل صفحات A02/A03/A04/A07 إلا لفجوات أو فرق مصدر. كل نتائج العرض VISUAL_NOT_TESTED.
