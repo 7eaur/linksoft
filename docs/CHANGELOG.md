@@ -1607,3 +1607,7 @@ modified، +1 / -1. مواضع الأسطر في @@؛ الفرق الأصلي:
 
 
 جودة الدفعة: Python validate_docs.py بعد التحديث:2296 records،0 errors،33 warnings (نفس عدد تحذيرات ما قبل الدفعة)؛ فحص روابط الوثائق الثلاث المحلية دون مفقود، ومصالحة21endpoint/14derived/7explicit/4unresolved. لا يثبت ذلك صحة التشغيل أو جميع الروابط الخارجية.
+
+## A08-N05c2b2a — Tail settings reconciliation (part 1)
+2026-12-03 UTC | المالك: محلل التوثيق | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | parent `69754180f25a690b3e67e700c95060c922829f7c` | PARTIAL / STATIC_ONLY / VISUAL_NOT_TESTED.
+8 explicit L438–449، 6 VIEW محدثة، 3 TEST PENDING؛ U24/U25 وتوسعة M29/S12/S37. [المصفوفة](05-pages/admin-tail-settings-map.md). تحقق جزئي JS: 336 سجلًا في الأجزاء الأربعة المعدلة، JSONL صالح، IDs/semantic identities فريدة داخلها، CURRENT مطابق target وروابط VIEW الجديدة محلولة؛ جرد أجزاء endpoint العشرة لم يظهر مطابقات Templete/CookiePolicy أو تعريفات هذه المسارات. لم ينفذ Python validator أو فحص جميع روابط/اعتماديات السجل بسبب حد الاستدعاءات وعدم checkout؛ يجب تشغيله قبل قبول الدفعة الكامل. لا PHP/DB/HTTP/browser/OAuth/upload؛ 72 تركيبة عرض NOT_RUN. docs فقط؛ التالي STATE إلى L453–490.

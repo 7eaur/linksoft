@@ -526,3 +526,9 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:admin-blog-public-visibility — PENDING: status0/1 للمقال والتصنيف، ترجمة locale/fallback، direct slug/popular/sidebar وSEO drivers في light/dark؛ منع ظهور غير منشور وفق سياسة معتمدة.
 
 [المصفوفة](../05-pages/admin-blog-map.md): 84 تركيبة مخططة VISUAL_NOT_TESTED؛ لا PHP/DB/HTTP/browser أو خدمة/إنتاج.
+
+## A08-N05c2b2a
+- TEST:admin-theme-selection-roundtrip — PENDING / NOT_RUN: اختيار الثيم ورفض القيمة غير المعتمدة، فشل الشبكة واستعادة radio، cache/session في جلستين، وسيلة HTTP والتفويض.
+- TEST:admin-oauth-settings-persistence — PENDING / NOT_RUN: اعتمادات وهمية فقط، عدم إعادة كشف السر، فشل الكتابة أو مفتاح غائب، restart/cache، رفض غير المخول.
+- TEST:admin-cookie-settings-roundtrip — PENDING / NOT_RUN: النص والرابط والصورة والflag، نوع/حجم الملف، فشل التخزين، consent في الثيمين واللغتين.
+72 تركيبة عرض VISUAL_NOT_TESTED.
