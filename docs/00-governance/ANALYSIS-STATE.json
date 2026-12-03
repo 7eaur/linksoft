@@ -4,23 +4,21 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A07-N03a",
+  "last_batch": "A07-N03b",
   "current_unit": "A07",
   "next_action": {
-    "id": "A07-N03b",
-    "description": "استكمل بقية middleware الفعلية وحماية الحساب والملكية: اقرأ الحراس غير المفحوصين (CSRF/maintenance/demo/ValidateRequestData/ActivityByUser/Preview/Language/Trust/Module) ونقاط الإدارة والعميل الحساسة (Admin/UsersController وUser/HomeController وApi/ProfileController؛ تعديل الحساب/كلمة المرور/حالة الحساب/تبديل الهوية/المفاتيح والحذف). وثق كل إجراء وملكية ونطاق وصلاحية ومستهلك، ثم N03c الطلبات والمحفظة والمزودون. لا تعد KYC إلا لفجوة، راجع S12–16 وD06. لا اختبار حي أو تعديل التطبيق.",
+    "id": "A07-N03c",
+    "description": "استكمل تحليل ملكية الموارد والحماية في مسارات الطلبات والسلة والمحفظة والإيداع والسحب وبطاقات الشحن والمزودين. اقرأ وثائق A02/A03/A04/A05/A06 واستهدف فجوات التفويض والحالة فقط، ثم اربط routes/controllers/queries/models/consumers وD06 وA02-P01 وA06-F31–33؛ وثق مصفوفة الملكية بحسب الدور والمورد واختبارات رفض معزولة. لا تفاصيل استغلالية أو حساب حي أو تعديل التطبيق. ثم A07-N04 دعم/إشعارات/خصوصية وملخص قبول A07.",
     "source_paths": [
-      "project/project/app/Http/Middleware",
-      "project/project/app/Http/Controllers/Admin/UsersController.php",
-      "project/project/app/Http/Controllers/User/HomeController.php",
-      "project/project/app/Http/Controllers/Api/ProfileController.php",
       "project/project/routes",
-      "project/project/resources/views"
+      "project/project/app/Http/Controllers",
+      "project/project/app/Models",
+      "project/project/app/Http/Middleware"
     ],
     "read_first": [
       "docs/11-security/PERMISSIONS.md",
-      "docs/01-project-overview/ROLES.md",
       "docs/KNOWN-ISSUES.md",
+      "docs/07-scenarios/business/wallet-funding-ledger.md",
       "docs/13-testing/TEST-MATRIX.md"
     ]
   },
@@ -47,7 +45,7 @@
     },
     {
       "id": "A07-RUNTIME",
-      "reason": "N01/N02a/N02b/N03a STATIC_ONLY؛ الأدوار وWEB/admin/API auth/OTP/2FA/social/KYC موثقة جزئيًا؛ بقية الحراس والملكية والحسابات والموارد متبقية. لا route:list/DB/HTTP/browser/validator Python أو حساب حي."
+      "reason": "N01/N02a/N02b/N03a/N03b STATIC_ONLY؛ جرد 22/22 ملفات Middleware، الحسابات وKYC وauth/OTP/2FA/social وإدارة مفاتيح API موثقة جزئيًا؛ ownership للموارد المالية والدعم/الإشعارات والخصوصية متبقية. لا route:list/DB/HTTP/browser/validator Python أو حساب حي."
     }
   ],
   "remaining_units": [

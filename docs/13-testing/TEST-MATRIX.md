@@ -443,3 +443,8 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:security-kyc-state-contract — fixtures أنواع مفعلة/معطلة وmandatory، آخر طلب وحالات pending/approved/rejected وduplicates؛ WEB/API consistency، منع انتقال غير مفوض، fake notifications/cache، atomic save.
 - TEST:security-kyc-document-privacy — fake storage بملفات اصطناعية، owner/authorized reviewer/other/guest، رفض وaudit/retention/rotation، فشل الرفع/الحفظ، منع إرسال بيانات خارجية.
 - TEST:security-kyc-ui-contract — dynamic schema/types، empty/search/date/status، add/edit/decision/filter، route:list، ar/en و360/768/1440 لكل قالب مثبت؛ لا بيانات شخصية أو اختبار حي.
+## A07-N03b — NOT_RUN
+- TEST:security-middleware-contract — isolated routes وfake edge/clock/cache؛ auth/guest/demo/maintenance/module/CSRF/signed/cookie/locale/preview، رفض آمن عند فشل الحارس، تحقق عدم تحويل payload قبل signature، no live calls.
+- TEST:security-account-management-contract — owner/other/admin role fixtures، profile/contact/image/password/status/verification/impersonation؛ validation/reauth/audit/session revocation وar/en/viewport.
+- TEST:security-account-deletion-contract — fake queue/storage/DB، ID serialization، rollback/failure/retention financial records، duplicate jobs/FCM؛ لا بيانات حقيقية.
+- TEST:security-api-credential-contract — fake keys، first view/rotate/revoke/derived tokens، projection وعدم تسجيل أو عرض خارج المالك؛ لا مفاتيح حية.
