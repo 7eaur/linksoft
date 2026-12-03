@@ -452,3 +452,8 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:security-checkout-ownership — fixtures guest/owner/other/disabled/unverified، WEB/API، cart/session switch، module flags، نوع الطلب/حالة الدفع، fake wallet/gateway، لا دفع فعلي.
 - TEST:security-financial-attempt-ownership — isolated DB وfake gateway/clock، principal/attempt binding، signed scoped link إن اعتمد، callbacks verified/rejected/repeated، حالة الإيداع والسحب ومطابقة الأثر المالي، عدم عرض بيانات شخصية.
 - TEST:security-financial-history-isolation — fixtures متعددة المالكين والأدوار، كافة search/filter/status/pagination والعلاقات، projection للأكواد/المرفقات/المؤشرات؛ لا بيانات حقيقية، لا اختبار حي.
+## A07-N03c2 — NOT_RUN
+- TEST:security-marketplace-ownership — synthetic seller/buyer/other/guest/reviewer، listing/edit/delete/media/SEO، offer transitions/chat/payment lock، fake settlement، منع تغير المالك وتكرار الأثر.
+- TEST:security-card-stock-custody — synthetic vouchers فقط، service scope، import/export authorization، atomic allocation and retries، shortage/duplicate/reconciliation، no real codes.
+- TEST:security-order-admin-authorization — isolated roles وorder types/states/paid flag، complete/cancel/codeSend/hold، audit and fake ledger/notify؛ no real orders.
+- TEST:security-provider-principal-boundary — fake client tokens and provider identities، scope/status/revocation، signed fake responses/amount/reference/idempotency، no external requests.
