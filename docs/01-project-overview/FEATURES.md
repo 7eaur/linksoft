@@ -76,3 +76,9 @@ Web lists/details وAJAX وnav search، Home sections، API reading (Shop وCard
 | FEATURE:admin-customer-management | حسابات المستخدمين وحقولها وسجلاتها و modals ؛ مع 3 handlers غيرمحسومة وقالب payout غيرمطابق. | User Management ؛ [العقود](../04-modules/controllers/admin-customer-ledger-contracts.md) |
 | FEATURE:admin-financial-log-review | قراءة المعاملات والإيداعات ومراجعة pending ؛ لا مصالحة أوتسويةمالية معتمدة. | All Transactions ؛ [العقود](../04-modules/controllers/admin-customer-ledger-contracts.md) |
 | FEATURE:admin-subscriber-review | قراءة المشتركين والمؤشرات والفلاتر فقط، لا إرسال Campaign مثبت. | All Marketing ؛ [العقود](../04-modules/controllers/admin-customer-ledger-contracts.md) |
+
+## A08-N05c2b1 — إدارة المدونة (PARTIAL)
+| ID | الوظيفة والإتاحة | الدليل |
+|---|---|---|
+| FEATURE:admin-blog-category-management | CRUD وتصنيف وحالة؛ Website Management؛ U06/M51 مفتوحة | [العقد](../04-modules/controllers/admin-blog-contracts.md) |
+| FEATURE:admin-blog-content-management | مقالات وترجمات وصور وslug وSEO؛ التنفيذ partial مع U20–U23، live UNKNOWN وNOT_TESTED | [العقد](../04-modules/controllers/admin-blog-contracts.md) |

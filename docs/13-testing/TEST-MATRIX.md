@@ -517,3 +517,12 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:admin-subscriber-filter-empty-boundaries — PENDING: empty/zero totals ،تواريخحديةومعطوبة، email/search/pagination/locale/role و JSONfailure.
 - TEST:admin-customer-missing-payout-render — PENDING: حل handlers الثلاثة وقالب payout/أيبديلمثبت،ثم render ورجوعآمنلمعرفغيرموجود،لااستدعاءإنتاج.
 [الواجهات](../05-pages/admin-customer-ledger-map.md) و[الرحلات](../07-scenarios/admin-customer-ledger-review.md). 204 تركيباتعرضمخططة؛ VISUAL_NOT_TESTED. كل PHP/DB/HTTP/browser/queue/mail والمال NOT_RUN ؛ Python validator توثيقفقط.
+
+## A08-N05c2b1 — قبول المدونة (NOT_RUN)
+- TEST:admin-blog-resource-resolution — PENDING: حل 14 إجراء resource و7 explicit؛ الأربع methods غير المحلية؛ رفض غير المخول ووسائل GET/PUT/PATCH/DELETE/ANY في fixtures معزولة.
+- TEST:admin-blog-publish-localization — PENDING: Roundtrip status/breadcrumb واللغة الافتراضية/المجهولة/المعطلة وغياب التصنيف؛ فشل Blog/details والرفع، دون إنتاج.
+- TEST:admin-blog-slug-roundtrip — PENDING: تطابق سياسة create/AJAX/save والـunique/الأحرف؛ رفض/Cancel/فشل شبكة وبقاء النص متسقًا، ببيانات وهمية.
+- TEST:admin-blog-media-seo — PENDING: حقلا SEO المختلفان وbanner في create؛ MIME/حجم/عدم ملف/driver وpreview المظهرين وفشل رفع، دون تخزين حي.
+- TEST:admin-blog-public-visibility — PENDING: status0/1 للمقال والتصنيف، ترجمة locale/fallback، direct slug/popular/sidebar وSEO drivers في light/dark؛ منع ظهور غير منشور وفق سياسة معتمدة.
+
+[المصفوفة](../05-pages/admin-blog-map.md): 84 تركيبة مخططة VISUAL_NOT_TESTED؛ لا PHP/DB/HTTP/browser أو خدمة/إنتاج.

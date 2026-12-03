@@ -1599,3 +1599,11 @@ modified، +1 / -1. مواضع الأسطر في @@؛ الفرق الأصلي:
 
 ## A08-N05c2a — Customer and financial-log route/UI reconciliation
 2026-12-03 UTC | parent 883bb3dc0d1d736caacdb66554510b1c6f5cac2c | target b405dd9107583929ea280e091a945f0ced4ccba8 | observed 55e286591ac09b60129153c364212d4d5f1067aa ثابت. 48 تعريفًا (47 جديدة و action بهويتهالمحفوظة)، 3FEATURE و 2JOURNEY جديدةوتوسعةرحلةالمستخدم، 2SETTING و 6TEST PENDING ؛ U06 توسع و U17/U18/U19 و F10 تفصيل. [المصفوفة](05-pages/admin-customer-ledger-map.md). ربط observedUser/list دونتبديل target ؛ Python validator/links/identities فحصت،لا PHP/DB/HTTP/browser/queue/mail أومال. docs فقط؛نقطةالتالي STATE.
+
+## A08-N05c2b1 — Blog resource expansion and UI/save contracts
+2026-12-03 UTC | المالك: محلل التوثيق | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | parent `619abcf68891743802456f7127c893ee42350e37` | PARTIAL / STATIC_ONLY / VISUAL_NOT_TESTED.
+
+فصل 2resource إلى14إجراء مشتق من framework المثبت و7explicit؛ 7VIEW و2FEATURE و1JOURNEY و5TEST PENDING. توسعةU06 وU20–U23؛ مخططM51/M52 محفوظ دونتكرار. [المصفوفة](05-pages/admin-blog-map.md). Python validator قبل الدفعة:2266 records/0 errors/33warnings؛ نتيجة بعد الدفعة في سجل التحقق أدناه. جميع التغييرات docs فقط؛ PHP/DB/HTTP/browser/upload و84تركيبةعرض NOT_RUN. التالي STATE إلى L438–490 دونإعادة المدونة.
+
+
+جودة الدفعة: Python validate_docs.py بعد التحديث:2296 records،0 errors،33 warnings (نفس عدد تحذيرات ما قبل الدفعة)؛ فحص روابط الوثائق الثلاث المحلية دون مفقود، ومصالحة21endpoint/14derived/7explicit/4unresolved. لا يثبت ذلك صحة التشغيل أو جميع الروابط الخارجية.

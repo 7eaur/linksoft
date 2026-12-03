@@ -1,3 +1,5 @@
 # الفهرس المركزي
 [السجل الموحد](registry/) · [قواعد السجل](../00-governance/REGISTRY.md) · [الحالة والتالي](../00-governance/ANALYSIS-STATE.json) · [الخطة](../00-governance/ANALYSIS-PLAN.md) · [المراجع الرسمية](../00-governance/REGISTRY-MAP.md) · [المشكلات](../KNOWN-ISSUES.md) · [الأثر](../06-components/IMPACT-MATRIX.md) · [الاختبارات](../13-testing/TEST-MATRIX.md) · [فرق المصدر](../14-audit/SOURCE-DELTA.md).
 Manifest القديمة تاريخية مجمدة. السجل ليس جردًا شاملًا بعد.
+
+- A08-N05c2b1: [واجهات المدونة](../05-pages/admin-blog-map.md)، [العقود](../04-modules/controllers/admin-blog-contracts.md)، [الرحلة](../07-scenarios/admin-blog-management.md). مصادر resource وexplicit مفصولة؛ حالات التشغيل في السجل، والاستئناف في STATE.
