@@ -1666,3 +1666,6 @@ modified، +1 / -1. مواضع الأسطر في @@؛ الفرق الأصلي:
 
 ## A08-N08e2 — seller listings create/edit/list/SEO UI
 2026-12-03 UTC | parent `b2a774ccaec6c3b4e8d2fdc0d599e44a853ef249` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | PARTIAL / STATIC_ONLY. 4 PAGE/64 UI-ELEMENT/8 VIEW، 2 TEST PENDING، U52–U54. [الدليل](05-pages/customer-marketplace-listings-ui-map.md). تحقق JS جزئي 327 سجلًا في 4 أجزاء معدلة؛ IDs/aliases/required fields/CURRENT/JSONL وروابط UI/TEST داخل الأجزاء؛ PAGE route/DB verified previously/targeted IDs، no full validator/all shards. 48 VISUAL_NOT_TESTED؛ no PHP/DB/browser/HTTP/upload. docs فقط؛ التالي N08e3.
+
+## A08-N08e3a — customer marketplace purchase history and delivery UI
+2026-12-03 UTC | parent `28b9ca11cf93012a9ac1bbb6a0fb0955d9cff13f` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` ثابت. PARTIAL / STATIC_ONLY. 1 PAGE/21 UI-ELEMENT/2 VIEW، 1 TEST PENDING، U55/U56 وتوسعة U06/S26/S32/S35. [الدليل](05-pages/customer-marketplace-purchases-ui-map.md). تحقق JS جزئي 386 سجلًا في 5 أجزاء معدلة: required fields/IDs/aliases/CURRENT/JSONL وUI/TEST dependencies وPAGE route/views؛ لا Python validator الكامل أو كل shards/links لعدم checkout. 12 VISUAL_NOT_TESTED؛ no PHP/DB/HTTP/browser/live delivery. docs فقط؛ التالي N08e3b.

@@ -182,3 +182,5 @@ VIEW notation: T=themes/dark وthemes/light، U=themes/dark/user/daybreak وnigh
 
 ## A08-N08a — ربط عناصر المصادقة
 [PAGE/UI source map](storefront-auth-ui-map.md): 5 PAGE (confirm غير محسومة)، 57 UI-ELEMENT، 10 VIEW جزئية؛ لا إضافة routes أو مقام CMS أو تكرار الثيم.
+
+- A08-N08e3a: user/post/order → gameSell/orderList مثبت في daybreak/nightfall، [PAGE/UI](customer-marketplace-purchases-ui-map.md). gameSell.offerList/myOffer غير موجودين في جرد الدليلين على target، resolver/fallback متبقٍ U06؛ لا route:list أو فشل حي.
