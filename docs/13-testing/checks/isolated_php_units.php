@@ -16,7 +16,13 @@ namespace Illuminate\Support {
 }
 namespace Maatwebsite\Excel\Concerns { interface ToCollection {} interface FromCollection {} interface WithHeadings {} }
 namespace App\Traits { trait Upload {} trait Notify {} }
+namespace Carbon { class Carbon {public static function now(){return '2000-01-01T00:00:00Z';}} }
+namespace App\Jobs { class UserTrackingJob {public static function dispatch(...$args){$GLOBALS['dispatches'][]=self::class;}} }
 namespace App\Models {
+    #[\AllowDynamicProperties] class Deposit {public $saves=0;public function save(){$this->saves++;}}
+    class Order {public static function create($data){return new \MemoryRecord($data+['id'=>123]);}}
+    class OrderDetail {public static $inserted=[];public static function insert($rows){self::$inserted=$rows;}}
+
     class Code {
         public static $rows=[],$fail=false;
         public static function firstOrCreate($key,$extra) {
@@ -62,6 +68,11 @@ namespace {
         public function orderBy($k,$v){return $this;}
         public function get(){return new \Illuminate\Support\Collection(array_map(fn($r)=>(object)$r,array_values(array_filter(\App\Models\Code::$rows,fn($r)=>array_intersect_assoc($r,$this->filters)==$this->filters))));}
     }
+    function strRandom(){static $i=0;return 'SYNTHETIC-'.++$i;}
+    function auth(){return new class{public function id(){return 101;}};}
+    function request(){return new class{public function ip(){return '192.0.2.1';}};}
+    function dispatch($job){$GLOBALS['dispatches'][]=get_class($job);}
+    function collect($data){return new \Illuminate\Support\Collection($data);}
     function basicControl(){return (object)['date_time_format'=>'Y-m-d','base_currency'=>'USD'];}
     function dateTime($v,$format){return '2000-01-01';}
     function fixture($qty=1,$count=1,$paid=1){
@@ -121,6 +132,42 @@ namespace {
             checkCase($class.'-price-lower-bound','A03-S02',true,str_contains($rules['price'],'numeric|min:0'));
             checkCase($class.'-discount-upper-bound-present','A03-S02',true,str_contains($rules['discount'],'max:')||str_contains($rules['discount'],'lte:'));
         }
+    }
+    if($input['stage']==='A04'){
+        class OrderHarness {
+            use \App\Traits\MakeOrder;
+            public $ledger=0,$notifications=0,$campaignCalls=0,$failNotification=false;
+            public function increaseCampaignSell($order):void{$this->campaignCalls++;}
+            public function newTransaction($userId,$amount,$remark,$trxType='+',$transactionalId=null,$transactionalType=null):void{$this->ledger++;}
+            public function notifyToAll($deposit):void{$this->notifications++;if($this->failNotification)throw new RuntimeException('synthetic notification failure');}
+        }
+        function paymentFixture($balance=10,$amount=3,$type='card'){
+            $GLOBALS['dispatches']=[];
+            $u=new MemoryRecord(['id'=>101,'balance'=>$balance]);
+            $o=new MemoryRecord(['id'=>123,'user_id'=>101,'amount'=>$amount,'payment_status'=>0,'payment_method_id'=>null,'status'=>0,'order_for'=>$type,'coupon_id'=>0,'orderDetails'=>[]]);
+            return [new OrderHarness(),$o,$u];
+        }
+        [$h,$o,$u]=paymentFixture();$r=$h->payByWallet($o,$u);
+        checkCase('wallet-normal-payment','A02-P01',[true,7,1,1,1,2],[$r['status'],$u->balance,$o->payment_status,$h->ledger,$h->notifications,count($GLOBALS['dispatches'])]);
+        [$h,$o,$u]=paymentFixture(2);$r=$h->payByWallet($o,$u);
+        checkCase('wallet-insufficient-no-effects','A02-P01',[false,2,0,0],[$r['status'],$u->balance,$o->payment_status,count($GLOBALS['dispatches'])]);
+        [$h,$o,$u]=paymentFixture();$h->payByWallet($o,$u);$h->payByWallet($o,$u);
+        checkCase('wallet-paid-order-not-charged-again','A02-P01',7,$u->balance);
+        [$h,$o,$u]=paymentFixture();$h->failNotification=true;$r=$h->payByWallet($o,$u);
+        checkCase('notification-failure-propagates-status','A02-P01',false,$r['status']);
+        checkCase('notification-failure-local-atomicity','A02-P01',[10,0],[$u->balance,$o->payment_status]);
+        [$h,$o,$u]=paymentFixture();$o->coupon_id=9;$o->coupon=new MemoryRecord(['total_use'=>0]);
+        $d=(object)['payment_method_id'=>-1];$h->orderCompleteAction($o,$d);$h->orderCompleteAction($o,$d);
+        checkCase('completion-retry-ledger-once','A03-CA09',1,$h->ledger);
+        checkCase('completion-retry-coupon-once','A03-CA09',1,$o->coupon->total_use);
+        $h=new OrderHarness();$o=$h->orderCreate(12,'card',null,'API',(object)['id'=>202]);
+        checkCase('order-api-snapshot','A04-O03',[202,12,0,0,'API'],[$o->user_id,$o->amount,$o->payment_status,$o->status,$o->order_interface]);
+        $o=$h->orderCreate(12,'topup');checkCase('order-web-default-channel','A04-O03',[101,'WEB'],[$o->user_id,$o->order_interface]);
+        $service=new class{public $id=77,$card_id=55,$name='synthetic',$image=null,$image_driver=null,$price=12;public function getDiscount(){return 2;}};
+        $o->order_interface='WEB';$h->orderDetailsCreate($o,$service,'SyntheticService',[77=>4]);
+        checkCase('order-detail-web-id-quantity','A04-O01',[4,12,2,55],array_map(fn($k)=>\App\Models\OrderDetail::$inserted[0][$k],['qty','price','discount','parent_id']));
+        $o->order_interface='API';$h->orderDetailsCreate($o,$service,'SyntheticService',[6]);
+        checkCase('order-detail-api-positional-quantity','A04-O01',6,\App\Models\OrderDetail::$inserted[0]['qty']);
     }
     $pass=count(array_filter($checks,fn($c)=>$c['result']==='PASS_UNIT_PHP'));
     echo json_encode(['stage'=>$input['stage'],'source_sha'=>$input['source_sha'],'php'=>PHP_VERSION,'checks'=>$checks,'pass'=>$pass,'fail'=>count($checks)-$pass,'limits'=>['Actual pinned class methods; DB/ORM/Excel/queue/HTTP/notification dependencies are memory doubles.','Simulated read interleaving is not a MySQL lock/race test. Fault injection is a unit contract, not real rollback.','No app bootstrap/autoload, .env, migration, seeder, queue worker, cron, live account, provider or payment.']],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES),"\n";

@@ -840,3 +840,7 @@ TEST:card-stock-isolated-job-import-export:10حالات،4PASS_UNIT_PHP/6FAIL_UN
 ## A03-R02 — TEST:catalog-isolated-discount-contract
 19حالةعلى4classesأصلية:12PASS_UNIT_PHP/7FAIL_UNIT_PHP/exit1.10PASSللحسابالطبيعي،2PASSلقواعدprice؛4FAILnetnonnegative،2FAILdiscountupperbound،1FAILمقارنةالتقريب(السياسةغيرمحسومة). A03-S02/T03موسعتان،لاشراءفعليأوLaravelvalidation.نتائجA03-R02-isolated-php.json.
 TEST:catalog-visibility/cache/campaign/ratings/admin-ui/ddlلهاقبولمستقلمفتوح؛الوحداتلاترقّيها. لاDB/cache/event/browser/cron tests.
+
+
+## A04-R02 — TEST:order-isolated-create-payment-completion
+11حالةPHPببدائلذاكرة:7PASS/4FAIL/exit1.نجاحالإنشاءWEB/APIوsnapshotالتفاصيلورفضالنقصوحالةالفشل؛إخفاقlocalretry/idempotency/localatomicity. notify/ledger/campaignحدودبديلةوليساختبارخدماتهاأوDB. النتائجA04-R02-isolated-php.json؛فشلوحداتلايثبتفشلtransactionخارجية. route:list/HTTP/ownership/fullcard-topup-marketplace/refund/cancel/browser NOT_RUN؛لاترقيةللقبول.

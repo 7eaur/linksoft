@@ -42,3 +42,25 @@ Cart → session → CardController::buy → MakeOrder → Order/OrderDetail →
 [الناتج المقاس](../../17-indexes/machine/manual/A04-review-target.json) و[الفاحص offline](../../13-testing/checks/review_stage_evidence.py؛ مصدر 2 ملفات فريدة ضمن هذه الدفعة فقط، 2 PASS_STATIC و0 FAIL_STATIC. جميعblobs في هذا النطاق مطابقة للمرصود: 2/2؛ لا يعنيذلك تطابق بقية المشروع أوالإنتاج. locations تربط كلclaim بأسطر وblob؛ وجودالدليل لايعني اجتيازسلوكالتطبيق. لا إضافةمشكلة لهاID سابق ولا تخفيض خطورةدون اختبار.
 
 المتبقي: route:list/inheritance/HTTP/ملكية الطلب/حالات الفشل والإلغاء والاسترداد/التزامن/واجهة الدفع؛ كلها NOT_RUN هنا. المقام الشامل لكلميزة/زر/حقل/اعتمادية/عمود/علاقة/دالة لايزالغيرمحسوم لهذهالمرحلة؛ هذه الملفات ليست مقامهاالكامل. لاتحويلPARTIAL إلىVERIFIED أوادعاءتغطيةشاملة. فحصالتوثيق بهذهالدفعة: exit=0، records=5509،errors=0،warnings=89؛ لا أخطاء بنيوية. A00-D02 موروثة إذا استمرت؛ current_unit/next_action محفوظان. لا تطبيق/DB/HTTP/browser أو خدمةحية أوqueue/cron/migration/seeder.
+
+
+## A04-R02 — تنفيذ الإنشاء والتفاصيل والدفع والإتمام دون التطبيق
+2026-12-04 UTC؛target `b405dd9107583929ea280e091a945f0ced4ccba8`؛parent `1ceac26712873c03e60c69978ca3e9d6628305c9`. [النتائج](../../17-indexes/machine/manual/A04-R02-isolated-php.json) منrun_isolated_php_units.py A04 وPHP8.2.32. MakeOrderالأصليةكاملةمعCodeSendBuyerكتعريفclassفقط؛dispatchيلتقطنوعالمهمةولاينفذها. Order/OrderDetail/Deposit/auth/request/clockوقرّاء/كتّابالبياناتبدائلذاكرة؛harnessيستبدلincreaseCampaignSell/newTransaction/notifyToAllعندحدودالاستدعاءليعدالآثارويحقنفشلًا،فلاتحسبهتنفيذًاكاملًالهذهالتبعيات.
+
+| العقد | الفعل الطبيعي أو invariant | نتيجة الوحدة |
+|---|---|---|
+| payByWallet/رصيدكافٍ |10−3=7؛paid1؛ledger1/notify1/dispatch2(card+tracking)| PASS |
+| رصيدغيركافٍ | رفضبلاخصمأوتسليم | PASS |
+| retryلنفسpaidorder | عدمخصم3ثانية | FAIL؛balance4بدل7 |
+| فشلnotify | status=false | PASS |
+| localatomicityمعفشلnotify | بقاءbalance10/paid0 | FAIL؛7/1ببديلالذاكرة |
+| تكرارorderCompleteAction | ledgerمرةواحدة | FAIL؛مرتان |
+| تكرارالكوبونلنفسالطلب | total_useمرةواحدة | FAIL؛مرتان |
+| orderCreateAPI | user202/amount12/paid0/status0/API | PASS |
+| orderCreateبدونقناة | auth101/WEB | PASS؛هذهdefaultوليستإثباتتسجيلAPIمنcontroller |
+| detailsWEB |qtyمنserviceID77→4؛price12/discount2/parent55 | PASS |
+| detailsAPI |qtyمنindex0→6 | PASS؛هويةربطcollectionفيcontrollerغيرمختبرة |
+
+11حالة=7PASS_UNIT_PHP/4FAIL_UNIT_PHP،exit1. مساراتMakeOrder:orderCreate L23–37،details L40–65،completion L87–109،wallet L208–257؛سجلالأثرQ03/A02-P01/A03-CA09/A04-O01/O03. لااختبارملكيةHTTPأوتحققدفعأوإثباتذريّةقاعدةبيانات؛معاملةخارجيةأوmiddlewareقدتغيرالنتيجةالتكاملية،ولمتُشغل. كلأمثلةالمعرفاتوالرصيداصطناعية؛لاpayableحقيقي.
+
+المتبقيالمحدد:Card/TopUp/Marketplacetransitionsوالفشل/الإلغاء/الاستردادمعledgerوالمخزون،guards/ownership،route:list/runtimecontainerوالواجهات. AppServiceProvider::boot L34–38يحاولDBوالإعدادات؛لمأشغلbootstrapببيئةالمستودعأوأقرأenv،ولميجهزمخططتطبيقاصطناعيمصرح؛وجودPHPوحدهلايبررتشغيلartisanبالتكوينالقائم. route:list NOT_RUN،لاادعاءتعذرهتقنيًاللأبد. إحالةحالاتrefund/DepositإلىدفعةA06المتسلسلةمعحفظروابطالطلب؛A04PARTIAL،لااكتماللكلمستهلكأوtransition.

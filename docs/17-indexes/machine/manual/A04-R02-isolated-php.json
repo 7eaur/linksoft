@@ -1,0 +1,160 @@
+{
+  "stage": "A04",
+  "source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
+  "php": "8.2.32",
+  "checks": [
+    {
+      "id": "wallet-normal-payment",
+      "issue": "A02-P01",
+      "expected": [
+        true,
+        7,
+        1,
+        1,
+        1,
+        2
+      ],
+      "actual": [
+        true,
+        7,
+        1,
+        1,
+        1,
+        2
+      ],
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "wallet-insufficient-no-effects",
+      "issue": "A02-P01",
+      "expected": [
+        false,
+        2,
+        0,
+        0
+      ],
+      "actual": [
+        false,
+        2,
+        0,
+        0
+      ],
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "wallet-paid-order-not-charged-again",
+      "issue": "A02-P01",
+      "expected": 7,
+      "actual": 4,
+      "result": "FAIL_UNIT_PHP"
+    },
+    {
+      "id": "notification-failure-propagates-status",
+      "issue": "A02-P01",
+      "expected": false,
+      "actual": false,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "notification-failure-local-atomicity",
+      "issue": "A02-P01",
+      "expected": [
+        10,
+        0
+      ],
+      "actual": [
+        7,
+        1
+      ],
+      "result": "FAIL_UNIT_PHP"
+    },
+    {
+      "id": "completion-retry-ledger-once",
+      "issue": "A03-CA09",
+      "expected": 1,
+      "actual": 2,
+      "result": "FAIL_UNIT_PHP"
+    },
+    {
+      "id": "completion-retry-coupon-once",
+      "issue": "A03-CA09",
+      "expected": 1,
+      "actual": 2,
+      "result": "FAIL_UNIT_PHP"
+    },
+    {
+      "id": "order-api-snapshot",
+      "issue": "A04-O03",
+      "expected": [
+        202,
+        12,
+        0,
+        0,
+        "API"
+      ],
+      "actual": [
+        202,
+        12,
+        0,
+        0,
+        "API"
+      ],
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "order-web-default-channel",
+      "issue": "A04-O03",
+      "expected": [
+        101,
+        "WEB"
+      ],
+      "actual": [
+        101,
+        "WEB"
+      ],
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "order-detail-web-id-quantity",
+      "issue": "A04-O01",
+      "expected": [
+        4,
+        12,
+        2,
+        55
+      ],
+      "actual": [
+        4,
+        12,
+        2,
+        55
+      ],
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "order-detail-api-positional-quantity",
+      "issue": "A04-O01",
+      "expected": 6,
+      "actual": 6,
+      "result": "PASS_UNIT_PHP"
+    }
+  ],
+  "pass": 7,
+  "fail": 4,
+  "limits": [
+    "Actual pinned class methods; DB/ORM/Excel/queue/HTTP/notification dependencies are memory doubles.",
+    "Simulated read interleaving is not a MySQL lock/race test. Fault injection is a unit contract, not real rollback.",
+    "No app bootstrap/autoload, .env, migration, seeder, queue worker, cron, live account, provider or payment."
+  ],
+  "exit_code": 1,
+  "sources": [
+    {
+      "path": "project/project/app/Traits/MakeOrder.php",
+      "sha256": "f73b0fab0b5799cdba0ac4ae5e25354dedbcad1ae0d7fd4490e63651deaf3009"
+    },
+    {
+      "path": "project/project/app/Jobs/CodeSendBuyer.php",
+      "sha256": "cdc84efc8e664271252c8f3de4359be7c27ecfbe0e1aa5df68280f1078a76b69"
+    }
+  ]
+}

@@ -4,7 +4,7 @@ import argparse,hashlib,json,subprocess
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[3]
 TARGET='b405dd9107583929ea280e091a945f0ced4ccba8'
-SOURCES={'A03':['app/Models/CardService.php','app/Models/TopUpService.php','app/Http/Requests/CardServiceRequest.php','app/Http/Requests/TopUpServiceRequest.php'],'A02':['app/Jobs/CodeSendBuyer.php','app/Imports/CodeImport.php','app/Exports/CodeExport.php']}
+SOURCES={'A04':['app/Traits/MakeOrder.php','app/Jobs/CodeSendBuyer.php'],'A03':['app/Models/CardService.php','app/Models/TopUpService.php','app/Http/Requests/CardServiceRequest.php','app/Http/Requests/TopUpServiceRequest.php'],'A02':['app/Jobs/CodeSendBuyer.php','app/Imports/CodeImport.php','app/Exports/CodeExport.php']}
 def run(stage,php):
  files=[]
  for path in SOURCES[stage]:

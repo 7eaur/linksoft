@@ -191,3 +191,7 @@ A00-R02 مصالحة الحفظ: تغيرHEAD إلى49f628aa8 أثناء الر�
 
 ## A03-R02 — حدود التسعير منفذة جزئيًا
 [عقودالخصم](../04-modules/controllers/admin-card-service.md#a03-r02--تشغيل-عقود-الخصم-وقواعد-الحقول):19حالةPHP/12PASS/7FAILبحدودذاكرة؛اختلافالتقريبيحتاجقرارًا. اختباراتcatalogالستوالظهور/الكاش/الحملات/العملة/DDL/RTL/الواجهةباقية؛A03PARTIAL،لااكتمالدلاليأوبصري.
+
+
+## A04-R02 — انتقالات مشتركة بوحدات معزولة
+[MakeOrder](../07-scenarios/business/order-creation-payment.md#a04-r02--تنفيذ-الإنشاء-والتفاصيل-والدفع-والإتمام-دون-التطبيق):11حالة/7PASS/4FAIL،إنشاءWEB/APIوتفاصيلودفعوretryوفشلnotify. التبعياتبدائل،لاDBatomicityأوHTTPownershipأوكلtransitions. route:listوMarketplaceوالإلغاء/الاستردادوالبصريغيرمنفذة؛A04PARTIAL.

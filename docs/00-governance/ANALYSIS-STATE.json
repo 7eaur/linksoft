@@ -35,7 +35,7 @@
     },
     {
       "id": "A04-RUNTIME",
-      "reason": "A04-N01..N04 STATIC_ONLY؛ القوالب المقصودة مقروءة، PHP/DB/HTTP/queue/browser غير منفذة؛ VISUAL_NOT_TESTED؛ adapter callbacks/settlement A06، guards A07، UI/locale A08/A09، DDL/عميل API A12، scheduler A13، validator كامل A14. A04 PARTIAL ويبقى remaining_units؛ انتقل A05."
+      "reason": "A04-N01..N04 STATIC_ONLY؛ القوالب المقصودة مقروءة، PHP/DB/HTTP/queue/browser غير منفذة؛ VISUAL_NOT_TESTED؛ adapter callbacks/settlement A06، guards A07، UI/locale A08/A09، DDL/عميل API A12، scheduler A13، validator كامل A14. A04 PARTIAL ويبقى remaining_units؛ انتقل A05. A04-R02:11حالةPHPMakeOrder=7PASS/4FAILبحدودبديلة؛retry/atomicity/coupon/ledgerفشلمحلي،لاDB. route:listوالحراسوكلمساراتMarketplace/refund/cancel/browserباقية؛PARTIAL."
     },
     {
       "id": "A05-RUNTIME",
