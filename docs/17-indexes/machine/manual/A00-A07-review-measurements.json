@@ -1,0 +1,82 @@
+{
+  "snapshot_documentation_parent": "cbc3c7c2dca18fd463cde9022db522bf127546e3",
+  "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
+  "observed_source_sha": "55e286591ac09b60129153c364212d4d5f1067aa",
+  "method": "Derived from the sole active registry and pinned-source review evidence; this is not another registry or progress state.",
+  "records": 5535,
+  "by_type": {
+    "architecture": {
+      "PARTIAL": 2
+    },
+    "audit": {
+      "PARTIAL": 9
+    },
+    "column": {
+      "PARTIAL": 647
+    },
+    "endpoint": {
+      "PARTIAL": 624
+    },
+    "feature": {
+      "PARTIAL": 16
+    },
+    "file": {
+      "PARTIAL": 443
+    },
+    "index": {
+      "PARTIAL": 1
+    },
+    "infrastructure": {
+      "PARTIAL": 1
+    },
+    "journey": {
+      "PARTIAL": 35
+    },
+    "page": {
+      "PARTIAL": 62
+    },
+    "role": {
+      "PARTIAL": 5
+    },
+    "scope": {
+      "PARTIAL": 4
+    },
+    "setting": {
+      "PARTIAL": 12
+    },
+    "table": {
+      "PARTIAL": 50
+    },
+    "test-plan": {
+      "PARTIAL": 27,
+      "PENDING": 168,
+      "BLOCKED": 1
+    },
+    "tree": {
+      "PARTIAL": 4
+    },
+    "ui-element": {
+      "PARTIAL": 2991
+    },
+    "view": {
+      "PARTIAL": 433
+    }
+  },
+  "new_review_case_records": 26,
+  "source_unique_rules": 21,
+  "source_assertion_executions": 35,
+  "source_assertion_failed_executions": 0,
+  "application_runtime_executions": 0,
+  "phase_statuses": {
+    "A00": "PARTIAL",
+    "A01": "PARTIAL",
+    "A02": "PARTIAL",
+    "A03": "PARTIAL",
+    "A04": "PARTIAL",
+    "A05": "PARTIAL",
+    "A06": "PARTIAL",
+    "A07": "PARTIAL"
+  },
+  "full_phase_denominators": "UNKNOWN except explicitly measured file/view/asset/package scopes; registered row totals are not actual scope totals.",
+  "unresolved_reference_warnings_at_parent": 89
+}

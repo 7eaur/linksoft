@@ -5,3 +5,5 @@ Manifest القديمة تاريخية مجمدة. السجل ليس جردًا 
 - A08-N05c2b1: [واجهات المدونة](../05-pages/admin-blog-map.md)، [العقود](../04-modules/controllers/admin-blog-contracts.md)، [الرحلة](../07-scenarios/admin-blog-management.md). مصادر resource وexplicit مفصولة؛ حالات التشغيل في السجل، والاستئناف في STATE.
 
 - A01-R01: [جرد الملفات الكامل وقيوده](../02-architecture/FILE-CATALOG.md)، [القياسات](inventory/A01-measurements.json)، [المصدر والفروق](../14-audit/SOURCE-DELTA.md).
+
+- [جدولقبولمراجعة A00–A07 والمقاماتوالاختباراتوالالتزامات](../14-audit/COVERAGE.md) · [قياساتمشتقةمنالسجلالوحيد](machine/manual/A00-A07-review-measurements.json).

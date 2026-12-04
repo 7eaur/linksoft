@@ -738,3 +738,6 @@ validate_docs exit=0: 0errors؛ STATE دون تغيير.
 ## A07-R01 — إعادة تحقق محددة: سياسة الصلاحيات وحدود CSRF من المصدر
 2 PASS_STATIC/0FAIL_STATIC في2ملفات،تطابقblobs معobserved 2/2. [الدليل](../11-security/PERMISSIONS.md). لا اختباروظائف. معلّق: 28 security TEST PENDING ضمن نطاقA07 السابق، role/ownership/session/OTP/KYC/privacy ورفضالمدخلات؛ NOT_RUN؛ لاPHP/DB/HTTP/browser.
 validate_docs exit=0: 0errors؛ STATE دون تغيير.
+
+## تجميعنتائج A00–A07 R01
+أضيف26سجلtest-plan إلىالجزءtest-plan-02 فيالسجلالموحد:21قاعدةمصدرية و5فحوصتوثيق/جرد. التنفيذالمصدري35PASS_STATIC/0FAIL_STATIC،لااختبارتطبيقوظيفي. انظر [الجدولوالحدود](../14-audit/COVERAGE.md) و[القياسات](../17-indexes/machine/manual/A00-A07-review-measurements.json). حالاتالاختبارالسابقة170محفوظةدونتغيير:168PENDING/1BLOCKED/1PARTIAL. لا تحولالفحوصالمصدريةإلىقبولأمنيأومالي.

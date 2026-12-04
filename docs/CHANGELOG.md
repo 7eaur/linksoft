@@ -1772,3 +1772,7 @@ A00-D02 مكتشفة بعد مصالحة parent2e4363b4: next_action.source_path
 
 ## A07-R01 — إعادة تحقق محددة: سياسة الصلاحيات وحدود CSRF من المصدر
 2026-12-04 UTC | parent `7a9a85b3968f88fbfa59d6dec6fb656ee577800a` | source target/observed ثابتة. [الدليل](11-security/PERMISSIONS.md)،machineJSON،TEST-MATRIX/COVERAGE ومعرفT5-AUDIT-GAPSالقائم. 2PASS_STATIC/2ملفات؛ لاruntime أوإغلاق. فحصالتوثيقexit=0 و0errors،89warnings؛ لاSTATE/تطبيق/DB/نشر. التراجع بعكسdocscommit فقط.
+
+## A00–A07-R01-SUMMARY — جدولالقبولوالأدلة
+2026-12-04 UTC | parent `cbc3c7c2dca18fd463cde9022db522bf127546e3` | target/observed ثابتان. أضيفالجدولالمطلوبفيCOVERAGE معالمقاماتالمثبتة/المجهولة،عددالعينةالمراجعة،المشكلاتوالاختباراتوالموانعوالحالاتوروابط8التزامات. أضيف26سجلtest-plan للنتائجoffline فيالسجلالنفسه (statusPARTIAL/test_resultمستقل)،والقياساتالمشتقةوMASTER-INDEX/TEST-MATRIX.35PASS_STATIC/0FAIL_STATIC،صفرapp runtime؛جميعA00–A07PARTIAL. لاتعديلSTATE/تطبيق/DB/إعدادات/نشر.
+فحصالجدولالنهائي:5535سجلًا،0errors/89warnings؛1302رابطملفمحليinline دونهدفمفقود،STATEمطابقللأب؛anchorsوالروابطالخارجيةومراجعةالمعنىليستنتائجPASS.
