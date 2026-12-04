@@ -1805,3 +1805,6 @@ A00-D02 مكتشفة بعد مصالحة parent2e4363b4: next_action.source_path
 
 ## A08-N10e — admin runtime libraries and shared headers
 2026-12-04 UTC | parent `29138182b0ff78c49c31a282bc9e08a915664134` | 23 asset evidence updates، 59 PARTIAL/105 PENDING من 164؛ 10 source/targeted scan +13 headers، 11 direct consumer refs؛ U127/U128 conditional، test NOT_RUN. [الدليل](06-components/IMPACT-MATRIX.md). JS scoped 1029 FILE/VIEW؛ full Python/cross-registry/browser/runtime NOT_RUN. لا تطبيق/DB/نشر. التالي N10f؛ rollback docs commit only.
+
+## A08-N10f — admin theme forms and payment assets
+2026-12-04 UTC | parent `69d82f66a71a933e39c638cf8d5059418d5a99a7` | 14 FILE updated، 67 PARTIAL/97 PENDING من164؛ 16 direct refs؛ 2 exact duplicate pairs؛ U129/U130 conditional، tests NOT_RUN. [الدليل](06-components/IMPACT-MATRIX.md). JS scoped 1029 FILE/VIEW؛ Python/full cross-registry/runtime NOT_RUN. لا تطبيق/DB/نشر. التالي N10g.

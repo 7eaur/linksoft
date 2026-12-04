@@ -96,3 +96,6 @@ ENDPOINT حسب ملف المصدر: api.php95، admin.php269، web.php88، admi
 
 ## A08-N10e — تقدم أصول الإدارة وshared
 2026-12-04 UTC | 23 FILE updated evidence (10 source/targeted scans +13 headers), 59 PARTIAL/105 PENDING من 164؛ 24 CURRENT/139 UNRECONCILED/1 STALE. U127/U128 مشروطان؛ 433 VIEW remains PARTIAL. [الدليل](../06-components/IMPACT-MATRIX.md). لا إغلاق: source/vendor/license وdynamic consumer graph وPAGE/DOM/RTL/accessibility/runtime غير مكتملة، Python validator غير منفذ؛ JS scoped 1029 FILE/VIEW. التالي N10f بقية admin CSS/JS source headers، ثم theme assets.
+
+## A08-N10f — تقدم الأصول الإدارية والدفع
+2026-12-04 UTC | 14 FILE updates؛ 67 PARTIAL/97 PENDING من 164؛ 38 CURRENT/125 UNRECONCILED/1 STALE. 16 direct asset references، U129/U130 مشروطان، 2 pairs identical blobs دون دمج IDs. [الدليل](../06-components/IMPACT-MATRIX.md). لا إغلاق؛ باقي assets/consumers/graph/PAGE/UI/RTL/runtime، Python validator NOT_RUN. JS scoped 1029 FILE/VIEW؛ التالي N10g.

@@ -758,3 +758,7 @@ validate_docs exit=0: 0errors؛ STATE دون تغيير.
 - TEST:ui-theme-navigation-contract / TEST:ui-admin-control-panel-preview-locale: mock CSS load/error/timeout، invalid/null/blocked localStorage، auto OS change وrapid switches، body visibility، sidebar mini string false/null، search clear/menu/keyboard/error وCSP، ar/en/default/dark/360/768/1440. U127.
 - TEST:catalog-admin-ui: تحقق من consumer upload-csv أولًا؛ CSV اصطناعي فارغ/صف فارغ/quoted comma/newline/BOM/multiple rows/invalid extension، FileReader failure، safe text rendering، no import حي. U128.
 - توسعة TEST:admin-ticket-reply-failure-consistency: FilePond unsupported stub/missing plugin fallback، no live upload. U126.
+
+### A08-N10f — توسعة اختبارات قائمة (NOT_RUN)
+- TEST:ui-admin-control-panel-preview-locale / TEST:admin-customer-lifecycle-contract / TEST:admin-gateway-schema-roundtrip: mock FileAttach empty/cancel/clear/reselect/invalid size/type/target، keyboard/RTL وserver validation؛ password toggle state/auto appearance/CSP. U129.
+- TEST:finance-final-gateway-contract: mock payment/card DOM فقط، Card.js icon sprite origin/failure/referrer/CSP وkeyboard/RTL؛ لا PAN/CVC حقيقي أو اتصال دفع. U130.
