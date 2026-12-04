@@ -1,0 +1,139 @@
+{
+  "stage": "A02",
+  "source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
+  "php": "8.2.32",
+  "checks": [
+    {
+      "id": "delivery-exact-stock",
+      "issue": "Q03",
+      "expected": [
+        1,
+        1,
+        0,
+        2,
+        2
+      ],
+      "actual": [
+        1,
+        1,
+        0,
+        2,
+        2
+      ],
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "delivery-short-stock",
+      "issue": "Q03",
+      "expected": [
+        3,
+        3,
+        1,
+        1
+      ],
+      "actual": [
+        3,
+        3,
+        1,
+        1
+      ],
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "missing-service-not-complete",
+      "issue": "M02-I03",
+      "expected": false,
+      "actual": true,
+      "result": "FAIL_UNIT_PHP"
+    },
+    {
+      "id": "retry-preserves-first-delivery",
+      "issue": "M02-I01",
+      "expected": [
+        "SYNTHETIC-0"
+      ],
+      "actual": [
+        "SYNTHETIC-1"
+      ],
+      "result": "FAIL_UNIT_PHP"
+    },
+    {
+      "id": "unpaid-job-no-delivery",
+      "issue": "Q03",
+      "expected": false,
+      "actual": true,
+      "result": "FAIL_UNIT_PHP"
+    },
+    {
+      "id": "simulated-read-interleave-unique-code",
+      "issue": "M02-I02",
+      "expected": false,
+      "actual": true,
+      "result": "FAIL_UNIT_PHP"
+    },
+    {
+      "id": "import-current-stock-deduplicated",
+      "issue": "M02-I04",
+      "expected": [
+        1,
+        1
+      ],
+      "actual": [
+        1,
+        1
+      ],
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "import-write-failure-signaled",
+      "issue": "A03-S04",
+      "expected": false,
+      "actual": true,
+      "result": "FAIL_UNIT_PHP"
+    },
+    {
+      "id": "export-report-headings",
+      "issue": "A03-S05",
+      "expected": [
+        "Code",
+        "Status",
+        "Created At"
+      ],
+      "actual": [
+        "Code",
+        "Status",
+        "Created At"
+      ],
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "export-import-numeric-active-contract",
+      "issue": "A03-S05",
+      "expected": 1,
+      "actual": "Active",
+      "result": "FAIL_UNIT_PHP"
+    }
+  ],
+  "pass": 4,
+  "fail": 6,
+  "limits": [
+    "Actual pinned class methods; DB/ORM/Excel/queue/HTTP/notification dependencies are memory doubles.",
+    "Simulated read interleaving is not a MySQL lock/race test. Fault injection is a unit contract, not real rollback.",
+    "No app bootstrap/autoload, .env, migration, seeder, queue worker, cron, live account, provider or payment."
+  ],
+  "exit_code": 1,
+  "sources": [
+    {
+      "path": "project/project/app/Jobs/CodeSendBuyer.php",
+      "sha256": "cdc84efc8e664271252c8f3de4359be7c27ecfbe0e1aa5df68280f1078a76b69"
+    },
+    {
+      "path": "project/project/app/Imports/CodeImport.php",
+      "sha256": "5bbd236078373de5597afe5a6601a01d27a28c74377b340b93b5ebf498fcab06"
+    },
+    {
+      "path": "project/project/app/Exports/CodeExport.php",
+      "sha256": "6c9cbe98f4c8fe82d57d4ef8b052ba1d665909904ce9d2aa29d69a49ae0fa10b"
+    }
+  ]
+}

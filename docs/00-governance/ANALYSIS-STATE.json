@@ -27,7 +27,7 @@
   "blocked": [
     {
       "id": "A02-RUNTIME",
-      "reason": "PHP/DB/HTTP/queue/CSV/browser لم تنفذ؛ جميع التوليفات البصرية الموثقة VISUAL_NOT_TESTED، ولا اتصال بالإنتاج."
+      "reason": "PHP/DB/HTTP/queue/CSV/browser لم تنفذ؛ جميع التوليفات البصرية الموثقة VISUAL_NOT_TESTED، ولا اتصال بالإنتاج. A02-R04: PHP8.2unitsنفذتدونautoload/DB،4PASS/6FAILعلى3classes؛الـFAILباقية،8FAIL_JSسابقةباقية. CSV/Excel/locking/ownership/browserوالحجزالفعليغيرمنفذة؛PARTIAL،الدليلcard-stock-delivery."
     },
     {
       "id": "A03-RUNTIME",

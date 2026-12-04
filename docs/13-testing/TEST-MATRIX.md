@@ -830,3 +830,8 @@ Mock render known Summernote/FilePond consumers, stack/order/init, ar/en/RTL/dar
 - TEST:composer-package-identity-reconciliation:236/236lock↔inventory↔installed metadata،0mismatch،exit0. لاvulnerability/network/license-compliance test.
 - test_ddl_source_census.py:10PASS؛test_migration_boot_source.py:10PASS(اصطناعيةللأداةفقط).
 - mobile client search:0first-party filename candidatesضمنtarget،client الخارجيUNKNOWN. DDLحي/قيودومستهلكونPENDING؛migrations/seeders NOT_RUNوفقحدودالتفويض.
+
+
+## A02-R04 — وحدات PHP حقيقية ببدائل ذاكرة
+TEST:card-stock-isolated-job-import-export:10حالات،4PASS_UNIT_PHP/6FAIL_UNIT_PHP،exit1. CodeSendBuyer/CodeImport/CodeExport الأصليةعلىtarget؛مصدرودخلومخرجوhashفيA02-R04-isolated-php.json. الحالاتالسعيدةوالنقصوالعناوينوkeyالاستيرادPASS؛retry/missing-service/unpaid-guard/simulated-interleave/import-exception/roundtripstatusFAIL. مفصلتانفيcard-stock-delivery؛لاDBأوExcelأوHTTPأوتزامنفعلي.
+مراجعةFAIL_JSالسابقةلايتبعهاrerunبلامصدرتغير؛تبقى14PASS/8FAILعبرنسختينتاريخيًا،ولايجمععددهاكنتيجةجديدة. testsCSV/حجز/قفل/استرجاع/ownership/browser BLOCKED_INTEGRATION،وليستنجاحًا.

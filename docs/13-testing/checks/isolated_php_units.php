@@ -1,0 +1,107 @@
+<?php
+// Actual pinned classes with memory-only dependencies. No Composer/app/DB/env.
+namespace Illuminate\Bus { trait Queueable {} }
+namespace Illuminate\Contracts\Queue { interface ShouldQueue {} }
+namespace Illuminate\Foundation\Bus { trait Dispatchable {} }
+namespace Illuminate\Queue { trait InteractsWithQueue {} trait SerializesModels {} }
+namespace Illuminate\Database\Eloquent\Factories { trait HasFactory {} }
+namespace Illuminate\Database\Eloquent { #[\AllowDynamicProperties] class Model {} }
+namespace Illuminate\Support {
+    class Collection extends \ArrayObject {
+        public function pluck($field) {return new self(array_map(fn($x)=>$x->$field,$this->getArrayCopy()));}
+        public function each($cb) {foreach($this as $x)$cb($x);return $this;}
+        public function map($cb) {return new self(array_map($cb,$this->getArrayCopy()));}
+    }
+}
+namespace Maatwebsite\Excel\Concerns { interface ToCollection {} interface FromCollection {} interface WithHeadings {} }
+namespace App\Traits { trait Upload {} trait Notify {} }
+namespace App\Models {
+    class Code {
+        public static $rows=[],$fail=false;
+        public static function firstOrCreate($key,$extra) {
+            if(self::$fail)throw new \RuntimeException('synthetic write failure');
+            foreach(self::$rows as $r)if(array_intersect_assoc($r,$key)==$key)return $r;
+            self::$rows[]=array_merge($key,$extra);
+        }
+        public static function where($field,$value){return new \ExportQuery($field,$value);}
+    }
+}
+namespace {
+    #[AllowDynamicProperties] class MemoryRecord {
+        public $saves=0,$failSave=false;
+        public function __construct($data=[]){foreach($data as $k=>$v)$this->$k=$v;}
+        public function save(){$this->saves++;if($this->failSave)throw new RuntimeException('synthetic save failure');}
+    }
+    class StockCode extends MemoryRecord {
+        public $deleted=false;
+        public function delete(){$this->deleted=true;}
+    }
+    class StockService {
+        public $rows,$cardRecord,$onRead=null;
+        public function __construct($rows){$this->rows=$rows;$this->cardRecord=new MemoryRecord(['sell_count'=>0]);}
+        public function codes(){return new StockQuery($this);}
+        public function card(){return new class($this->cardRecord){public function __construct(public $r){} public function select($x){return $this;}public function first(){return $this->r;}};}
+    }
+    class StockQuery {
+        public $active=null,$limit=PHP_INT_MAX;
+        public function __construct(public $service){}
+        public function where($field,$value){if($field!=='status')throw new RuntimeException('unmodeled filter');$this->active=$value;return $this;}
+        public function take($qty){$this->limit=$qty;return $this;}
+        public function get($fields){
+            $snapshot=array_values(array_filter($this->service->rows,fn($r)=>!$r->deleted && $r->status==$this->active));
+            $snapshot=array_slice($snapshot,0,$this->limit);
+            if($this->service->onRead){$cb=$this->service->onRead;$this->service->onRead=null;$cb();}
+            return new \Illuminate\Support\Collection($snapshot);
+        }
+    }
+    class ExportQuery {
+        public $filters=[];
+        public function __construct($k,$v){$this->filters[$k]=$v;}
+        public function where($k,$v){$this->filters[$k]=$v;return $this;}
+        public function orderBy($k,$v){return $this;}
+        public function get(){return new \Illuminate\Support\Collection(array_map(fn($r)=>(object)$r,array_values(array_filter(\App\Models\Code::$rows,fn($r)=>array_intersect_assoc($r,$this->filters)==$this->filters))));}
+    }
+    function basicControl(){return (object)['date_time_format'=>'Y-m-d','base_currency'=>'USD'];}
+    function dateTime($v,$format){return '2000-01-01';}
+    function fixture($qty=1,$count=1,$paid=1){
+        $rows=[];for($i=0;$i<$count;$i++)$rows[]=new StockCode(['id'=>$i+1,'passcode'=>'SYNTHETIC-'.$i,'status'=>1]);
+        $service=new StockService($rows);
+        $detail=new MemoryRecord(['qty'=>$qty,'detailable'=>$service,'card_codes'=>null,'stock_short'=>0,'status'=>0]);
+        $order=new MemoryRecord(['orderDetails'=>[$detail],'payment_status'=>$paid,'status'=>0]);
+        return [$order,$detail,$service];
+    }
+    $input=json_decode(stream_get_contents(STDIN),true,512,JSON_THROW_ON_ERROR);
+    // Inputs are read only from the pinned Git allowlist by the Python runner.
+    foreach($input['sources'] as $source)eval(substr($source['source'],5));
+    $checks=[];
+    function checkCase($id,$issue,$expected,$actual){global $checks;$checks[]=compact('id','issue','expected','actual')+['result'=>$expected===$actual?'PASS_UNIT_PHP':'FAIL_UNIT_PHP'];}
+    if($input['stage']==='A02'){
+        [$o,$d,$s]=fixture(2,2);(new \App\Jobs\CodeSendBuyer($o))->handle();
+        checkCase('delivery-exact-stock','Q03',[1,1,0,2,2],[$o->status,$d->status,$d->stock_short,count($d->card_codes),count(array_filter($s->rows,fn($r)=>$r->deleted))]);
+        [$o,$d,$s]=fixture(2,1);(new \App\Jobs\CodeSendBuyer($o))->handle();
+        checkCase('delivery-short-stock','Q03',[3,3,1,1],[$o->status,$d->status,$d->stock_short,count($d->card_codes)]);
+        [$o,$d,$s]=fixture();$d->detailable=null;(new \App\Jobs\CodeSendBuyer($o))->handle();
+        checkCase('missing-service-not-complete','M02-I03',false,$o->status===1);
+        [$o,$d,$s]=fixture(1,2);$job=new \App\Jobs\CodeSendBuyer($o);$job->handle();$first=$d->card_codes->getArrayCopy();$job->handle();
+        checkCase('retry-preserves-first-delivery','M02-I01',$first,$d->card_codes->getArrayCopy());
+        [$o,$d,$s]=fixture(1,1,0);(new \App\Jobs\CodeSendBuyer($o))->handle();
+        checkCase('unpaid-job-no-delivery','Q03',false,$s->rows[0]->deleted);
+        [$a,$ad,$s]=fixture();[$b,$bd]=fixture();$bd->detailable=$s;$s->onRead=fn()=>(new \App\Jobs\CodeSendBuyer($b))->handle();
+        (new \App\Jobs\CodeSendBuyer($a))->handle();
+        checkCase('simulated-read-interleave-unique-code','M02-I02',false,$ad->card_codes->getArrayCopy()===$bd->card_codes->getArrayCopy());
+        $scope=['codeable_type'=>'App\\Models\\CardService','codeable_id'=>987654];
+        \App\Models\Code::$rows=[];$import=new \App\Imports\CodeImport($scope);
+        $data=new \Illuminate\Support\Collection([['Code','Status'],['SYNTHETIC-IMPORT',1],['SYNTHETIC-IMPORT',0]]);
+        $import->collection($data);checkCase('import-current-stock-deduplicated','M02-I04',[1,1],[count(\App\Models\Code::$rows),\App\Models\Code::$rows[0]['status']]);
+        \App\Models\Code::$rows=[];\App\Models\Code::$fail=true;$returned=$import->collection($data);\App\Models\Code::$fail=false;
+        checkCase('import-write-failure-signaled','A03-S04',false,$returned);
+        \App\Models\Code::$rows=[array_merge($scope,['passcode'=>'SYNTHETIC-EXPORT','status'=>1,'created_at'=>'synthetic'])];
+        $export=new \App\Exports\CodeExport($scope);$report=$export->collection()->getArrayCopy();
+        checkCase('export-report-headings','A03-S05',['Code','Status','Created At'],$export->headings());
+        \App\Models\Code::$rows=[];$import->collection(new \Illuminate\Support\Collection([$export->headings(),array_values($report[0])]));
+        checkCase('export-import-numeric-active-contract','A03-S05',1,\App\Models\Code::$rows[0]['status']);
+    }
+    $pass=count(array_filter($checks,fn($c)=>$c['result']==='PASS_UNIT_PHP'));
+    echo json_encode(['stage'=>$input['stage'],'source_sha'=>$input['source_sha'],'php'=>PHP_VERSION,'checks'=>$checks,'pass'=>$pass,'fail'=>count($checks)-$pass,'limits'=>['Actual pinned class methods; DB/ORM/Excel/queue/HTTP/notification dependencies are memory doubles.','Simulated read interleaving is not a MySQL lock/race test. Fault injection is a unit contract, not real rollback.','No app bootstrap/autoload, .env, migration, seeder, queue worker, cron, live account, provider or payment.']],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES),"\n";
+    exit($pass===count($checks)?0:1);
+}

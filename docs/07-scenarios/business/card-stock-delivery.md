@@ -98,3 +98,26 @@ source_sha: b405dd9107583929ea280e091a945f0ced4ccba8. فحص مصدر فقط، P
 - Q03/M02-I01–04 بقيت ملاحظات مصدرية للتحقق: snapshot قبل الحذف، غياب lock/transaction محلية فيjob، الخدمة الغائبةcontinue، import firstOrCreate ضمن المخزون الحالي فقط. لا يثبت ذلك تخصيصًا مكررًا أو فقدًا حيًا، ولا يثبت نجاح الاستيراد أو الخصم أو التسليم. الاختبار المستقبلي والاقتراح الدفاعي في الجدول القائم؛ لا تكرار IDs.
 
 A02 قبل/بعد PARTIAL؛ المقام الدلالي الكامل لكلUI/DDL/consumer ما زال غير محسوم، والاختبارات الوظيفية والمالية/التزامن والمرئية محجوبة لغيابPHP/MySQL/Composer. لا تشغيلqueue/cron/migration/seeder أو إنتاج. A00-D02 مانع إضافي لفاحص التوثيق عند رأسcb6d؛ نقطةA08 محفوظة.
+
+
+## A02-R04 — تشغيل العامل والاستيراد والتصدير كوحدات PHP معزولة
+2026-12-04 UTC؛target `b405dd9107583929ea280e091a945f0ced4ccba8`؛parent `c7b34737fd64a36264547e0df2a3969a81abe8ba`. [النتائج والمدخلات الاصطناعية](../../17-indexes/machine/manual/A02-R04-isolated-php.json)؛[المشغل](../../13-testing/checks/run_isolated_php_units.py) يقرأ3ملفاتpinned منGit،ويمررها إلىPHP8.2.32 `-n` دونComposer أوautoload أوbootstrap أوenv. وظائفNetwork/process محجوبة وallow_url_fopen=0؛كلالأكوادSYNTHETIC. تحميل تعريفات class الأصلية كاملة،لا إعادة كتابة خوارزمياتها. Collection/query/model/Excel/queue traits بدائل ذاكرة؛لميشغلqueue worker أوSQL أوmigration/seeder.
+
+السلوك الطبيعي: CodeSendBuyer::handle L28–59 يقرأالمخزونالنشطبحسبqty،يحفظcard_codes/stock_short/status،يحذفالمختار،يزيدsell_countثمstatusالطلب؛CodeImport::collection L21–42يتجاوزالرأسويرسلkey(type,id,passcode)إلىfirstOrCreateمعstatusفيقيمالإنشاء؛CodeExport::collection/headings L21–47يصدرتقرير3أعمدةمعحالةنصيةوتاريخمنسق. صلاحياتالاستدعاءالخادميةوعقدCSVالحقيقيخارجالوحدة.
+
+| حالة الوحدة | المتوقع | الفعلي/النتيجة | المرجع |
+|---|---|---|---|
+| مخزون2/طلب2 | اكتمالوتسليم2وحذف2 | مطابق PASS | Q03 |
+| مخزون1/طلب2 | حالة3/نقص1/تسليم1 | مطابق PASS | Q03 |
+| خدمةغيرموجودة | عدمإعلانالاكتمال | order.status=1؛FAIL | M02-I03 |
+| إعادةنفسjob | حفظsnapshotالأول | استبدلبالرمزالثاني؛FAIL | M02-I01 |
+| شرطالدفعفيjob | لاخصمفيfixtureغيرمدفوع | jobيخصمالكود؛FAIL_UNIT فقط | Q03 |
+| interleaveقراءتينمصطنعتين | عدمتخصيصنفسالكود | snapshotمشتركلكلاالتفصيلين؛FAIL_SIMULATED | M02-I02 |
+| تكرارصفimport | نفسkeyلاينشئجديدًا،statusالقائملايتبدل | keyمطابقفيبديلfirstOrCreate؛PASS | M02-I04 |
+| استثناءكتابةimport | نتيجةتفصحعنالفشل | returntrueمع0صف؛FAIL | A03-S04 |
+| عناوينexport | Code/Status/Created At | مطابق PASS | A03-S05 |
+| report→import | statusنشطعددي1 | literalActiveيمرإلىالبديل؛FAIL_CONTRACT | A03-S05 |
+
+المحصلة4PASS_UNIT_PHP/6FAIL_UNIT_PHP،exit1محفوظ. إعادةالتنفيذمتاحةبالأمر `python3 docs/13-testing/checks/run_isolated_php_units.py A02 --php /path/to/php` معمكتباتالمفسرالمناسبة. الأخطاءمانعةلقبولالعقدمقارنةبالتوقعاتالدفاعية،لاادعاءفشلCSV/Eloquent/MySQLحي. العقدالفعليلقاعدةالبياناتقديرفضالنصبدلتمريره؛المثبتعدموجودتحويلبينexport/import. interleaveمحاكاةقابلةللتفسير،لااختبارقفلأوعمليةمتزامنةحقيقية؛المعاملةالخارجيةممكنةوتحتاجاختبارالتكامل.
+
+فشلJSالثمانيالسابقراجعتمنملفيA02-selection-unit-target/observed:4توقعاتمتكررةلكلنسخة(7PASS/4FAIL)،منهاcheckboxخارجيواختلافرأسالتحديدالمحلي؛HSCoreيعوّضالرأسفيثلاثحالاتموثقة. لمأعداختبارًامطابقًابلامصدرتغيرولمأحذفFAIL؛A08-U29تبقىمشروطة. المتبقي:DBunique/locking/rollback،CSVreaderومحاذاةExcel،ownership/HTTP،DOM/DataTablesالحقيقي،RTLوالبصري. لاإصلاح؛A02PARTIAL.
