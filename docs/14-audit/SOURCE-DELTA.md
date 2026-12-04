@@ -115,3 +115,6 @@
 
 ## A08-N05c2a — تثبيت overlay لقائمة المستخدمين دون تحريك target
 2026-12-03 UTC | target b405dd9107583929ea280e091a945f0ced4ccba8 | observed 55e286591ac09b60129153c364212d4d5f1067aa ثابت. أعيدت مطابقة list view: target443 سطرًا/blob354403840b6fc976f702ad1c15ecdc1731a8946e ؛ observed455/blob4a6710721557192b8ce4bb6bc0a6a4cb5bee860f. User.php والقالب لهما 16 إضافة/3 حذففي git diff المجمع؛أصل UTF8/errorUI موثقبأدلةالفرق السابقة. [أثرالمستهلكين](../04-modules/controllers/admin-customer-ledger-contracts.md) يربط DataTables دونإعادةنشر/اختبار أوادعاءصلاحكلالجداول. U19 بقيبمصدر observed ؛لاثنائية source/current تغنيعن runtime.
+
+## A01-R01 — إعادة قياس الفرق من Git محليًا
+2026-12-04 UTC: أعيد قياس الشجرات الكاملة: baseline54283/target54320/observed54324. ثبت الفرق48 (37A/11M) والفرق12 (4A/8M)، مطابقان للوثيقة؛ كلا إعادة بناء metadata النهائية PASS. [القياسات](../17-indexes/inventory/A01-measurements.json) و[شرح إعادة البناء](../02-architecture/FILE-CATALOG.md#a01-r01--المقام-الكامل-للملفات-وفروق-المصدر-2026-12-04-utc). لا تغيير target/observed في STATE ولا مراجعة دلالية جديدة لجميع48 patches.

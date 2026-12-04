@@ -703,3 +703,13 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:api-docs-order-create-payment-contract — PENDING / NOT_RUN: offline create vs payment, dynamic fields, validation/status fixtures; no live order/payment.
 - TEST:api-docs-order-history-review-contract — PENDING / NOT_RUN: offline route/auth/schema/ownership/pagination/review eligibility.
 [الدليل](../05-pages/storefront-api-docs-orders-map.md).
+
+## A01-R01 — فحوص Git فعلية (لا تشغيل التطبيق)
+- PASS: parsing كامل لشجرات baseline54283/target54320/observed54324، دون truncation.
+- PASS: إعادة بناء metadata target من baseline+48delta، ثم observed من target+12delta، تطابق كل path/mode/type/size/blob.
+- PASS: round-trip gzip/CSV baseline54283 صفًا؛ كل مسار مرة واحدة (قواميس Git بلا تكرار).
+- SOURCE_ONLY: مرشحو الرموز1668/1674/1674 عبر305 app PHP؛ لا AST، لا نتيجة completeness.
+- SOURCE_ONLY:236 حزمة lock و236 صف inventory، جميع metadata الرخص موجودة؛ لا قبول تراخيص أو تطابق حزمة بحزمة.
+- BLOCKED: PHP/Composer/MySQL غير متاحة؛ لا app/DB/HTTP/browser/queues/cron/migrations/seeders. A01 PARTIAL.
+
+A01-R01 بعد المصالحة: TEST:governance-registry-integrity **FAIL** علىparent2e4363b4: empty next action (source_paths=[]).5509records/1error/89warnings. الاختبار PASS في A00-R01 السابق يبقى دليلًا تاريخيًا، لا نتيجة HEAD الجديد. TEST:governance-local-link-targets PASS:1218 روابط ملفات inline/0missing. إصلاح نقطة الاستئناف مؤجل للمحرر المتتابع، A00-D02.

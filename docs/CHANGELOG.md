@@ -1741,3 +1741,11 @@ modified، +1 / -1. مواضع الأسطر في @@؛ الفرق الأصلي:
 
 ## A08-N09g2 — API documentation cards, topups, orders
 2026-12-04 UTC | parent `f3925a990a5d9bd241ad6d543f7d590459c70882` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | PARTIAL/STATIC_ONLY. 6 VIEW PENDING→PARTIAL، 36 section instances، 1190 UI-ELEMENT، 2 TEST PENDING، U122–U124؛ آخر 6 VIEW من cursor. [الدليل](05-pages/storefront-api-docs-orders-map.md). تحقق JS جزئي 1934 سجلًا في أربعة أجزاء سابقة + الأجزاء الجديدة: required fields/IDs/aliases/CURRENT/dependencies الجديدة؛ لا Python validator أو كل الروابط والسجل. docs فقط؛ التالي A08-N10 لمصالحة قبول المرحلة.
+
+## A01-R01 — جرد Git الكامل وإثبات فروق المصدر
+2026-12-04 UTC | parent `019e553a352feaee76a8d50f7d5a960cd20a130d` | baseline d166a513/target b405dd91/observed55e28659 ثابتة. أضيف source_inventory.py، baseline CSV.gz و48/12delta ومرشحو رموز app PHP وقياسات JSON. [FILE-CATALOG](02-architecture/FILE-CATALOG.md) يحدد مقامات54283/54320/54324 وحدود الأسطر/الرموز؛ حدّث TREE الأربعة في السجل دون رفعها VERIFIED، وSOURCE-DELTA/COVERAGE/TEST-MATRIX/MASTER-INDEX. لا تعديل التطبيق/STATE أو نشر؛ A01 PARTIAL. ثلاث فحوص جرد وإعادة بناء وCSV ناجحة؛ لا PHP/DB/HTTP/browser. التراجع بعكس التزام docs فقط.
+
+مصالحة A01-R01: الأب الفعلي عند الحفظ `2e4363b49ae5abb6ddf84c09a931c0a5bf5a7bc9` (راجع SHA الكامل بـgit rev-parse HEAD؛ التوثيق السابق019e هو رأس القياس)؛ احتفظت دفعتا A08-N09g1/g2 ونقطة الاستئناف دون تعديل.
+فحص A01-R01 النهائي: 5509 سجلًا،validate_docs FAIL بخطأ واحد موروث empty next action؛ 1218 رابط ملفات محليًا دون هدف مفقود؛ STATE مطابق للأب حرفيًا.
+
+A00-D02 مكتشفة بعد مصالحة parent2e4363b4: next_action.source_paths فارغة في A08-N10؛ validate_docs FAIL/1error و89warnings. لم تغيّر نقطة الاستئناف امتثالًا لتفويض المراجعة؛ لا إغلاق ولا الادعاء بأن HEAD الجديد اجتاز الفحص. نجاح A00-R01 عند parent772dc تاريخي صحيح. حفظ A01 يحتوي الدليل والفجوة؛ لا تمرير مصطنع للفاحص.
