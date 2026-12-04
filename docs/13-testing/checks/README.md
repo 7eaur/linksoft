@@ -12,3 +12,12 @@
 
 
 لعقدمالكالدور: `python3 docs/13-testing/checks/role_owner_source_contract.py`؛يستخرجFKمنDDLالمثبتويطابقسلسلةguard/provider/writer/cleanupمنالمصدر. exit1 الحالييعنيFAIL_SOURCE_CONTRACT،لا نجاحناتجعنإعادةإنتاجتعارضمتوقع. لا حساباتأوDBأوqueueأوHTTP؛محدودبالمصدروافتراضعدموجودruntimeoverride،وشروطهفيPERMISSIONS.
+
+## PHP معزول دون تشغيل التطبيق
+
+- `python3 docs/13-testing/checks/review_packages_symbols.py --php /path/to/php --extension-dir /path/to/php/extensions` يقيس صياغة كل ملفات app والتصريحات المسماة، ويصالح بيانات Composer. يحتاج tokenizer مطابقًا لإصدار PHP؛ لا يحتاج Composer أو DB. لا يشغل محتوى التطبيق.
+- `python3 docs/13-testing/checks/run_isolated_php_units.py A02 --php /path/to/php`؛ استبدل A02 بواحدة من A03 إلى A07. يحتاج PHP CLI 8.2 المتوافق، وتُمرر مكتباته المشتركة عند الحاجة من إعداد البيئة. لا تتصل الأداة بخدمات فعلية ولا تقرأ `.env` أو autoload.
+- المصدر مثبت في allowlist على SHA الهدف، ويحمّل تعريفات class/trait مراجعة إلى عملية مستقلة. helper getAmount وحده يُستخرج في A06. بدائل قاعدة البيانات/HTTP/الإشعارات ليست التطبيق؛ كل نتيجة تحمل هذه الحدود. **exit1 الحالي مقصود للحفاظ على الاختبارات الفاشلة، ولا يعني نجاحها.** لا تغيّر المتوقع أو التطبيق لتصفير الفشل.
+- `PYTHONDONTWRITEBYTECODE=1 python3 docs/13-testing/checks/review_warning_inventory.py` يسرد تحذيرات السجل كلها. `PYTHONDONTWRITEBYTECODE=1 python3 docs/13-testing/checks/security_evidence_bridge.py` يربط أدلة تدقيق SEC القائم ببلوبات Git ومواضع محددة؛ لا يشغل الترخيص/المثبت/الحذف أو ملفات الحالة.
+
+هذه الأوامر لا تفوض migrations أو seeders أو queue أو cron، ولا تحل محل مختبر Laravel/DB/المتصفح أو قبول المنصة.

@@ -1907,3 +1907,9 @@ A00-D01 — استكمال تصحيح الإحالات أثناء A01-R02: أُ�
 
 ## A08-N10n3 — error layouts and API documentation dependencies
 2026-12-04 UTC | parent `18f54587585d8fe1efb50ed372230b1b86a7d00b` | source-read snapshot `30012a1c6bc76ecc796ebf0086f56b39524ed341` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | PARTIAL / STATIC_ONLY. 12 VIEW records enriched (10 previously no-edge, 2 historical refs); 43 new edges, 2 historical report refs reclassified as documentary evidence; 433 VIEW, empty 81→71, unresolved VIEW 50→48, unresolved refs 52→50. [الدليل](06-components/IMPACT-MATRIX.md). Historical report preserved as evidence, not a runtime edge. Scoped JS integrity on 433 VIEW: JSONL/required fields/unique IDs/aliases/source paths/reference lists/current SHA/no self-edge/unchanged unrelated rows; FILE IDs confirmed from 596 FILE rows and ROUTE IDs from endpoint-01/all 11 endpoint shards at same parent. Full Python validator NOT_RUN (connector-only operation, no complete local checkout); global reference validity/doc-path existence not asserted. No PHP/DB/HTTP/browser/clipboard/remote CDN tests or new PAGE/UI/issue IDs. Atomic docs-only update; no application/DB/Railway/deploy changes; next A08-N10n4.
+## 2026-12-04 — تسليم جولة استكمال A00–A07 الجزئية
+
+أضيف إلى COVERAGE تقرير كل مرحلة:السابق،المضاف،الاختبارات،المعايير المحققة والمتبقية،والالتزامات الثمانية المحفوظة.88وحدةPHP جديدة=56PASS/32FAIL؛المقامات المصدرية منفصلة.كل المراحلPARTIAL،وبعض الباقي عمل لم ينفذ وليس مانع بيئة مثبتًا.حُفظت نقطةA08 الأحدث دون تغيير؛لا تطبيق/DB/Railway/نشر أو خدمات حية.
+
+
+بوابة التسليم النهائية: validate_docs.py = 6446 سجلًا،0 أخطاء،79 تحذيرًا؛1501 هدف ملف محلي/0مفقود،ولا فحص anchors أو رابط خارجي. تطابق حقول استئناف A08 مع الأب المتصالح3e6ae36ec،وجميع التعديلات داخل docs؛لقطة الجودة قبل الحفظ في A00-A07-final-review-quality.json.
