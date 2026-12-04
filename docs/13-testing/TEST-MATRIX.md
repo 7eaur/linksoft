@@ -640,3 +640,6 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 
 ## A08-N08g2
 - TEST:customer-support-ticket-conversation-parity — PENDING / NOT_RUN: mock conversation ownership/state/reply/close/storage/file authorization/author attribution/empty/long thread/RTL/keyboard. 12 VISUAL_NOT_TESTED؛ [الواجهة](../05-pages/customer-support-ticket-conversation-ui-map.md).
+
+## A08-N08h1
+- TEST:customer-transaction-ledger-parity — PENDING / NOT_RUN: fake ledger owner/sign/type, decimal/zero/amount/date/locale filters, query restore/pagination, historical base currency, empty/RTL/offcanvas keyboard. 12 VISUAL_NOT_TESTED؛ [الواجهة](../05-pages/customer-transaction-ledger-ui-map.md).
