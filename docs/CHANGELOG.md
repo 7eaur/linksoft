@@ -1866,3 +1866,6 @@ A00-D01 — استكمال تصحيح الإحالات أثناء A01-R02: أُ�
 
 ## A08-N10n1 — targeted asset reachability
 2026-12-04 UTC | parent `351ca0dde04fe6dc8078a73cc27db83c7c2f2355` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | PARTIAL / STATIC_ONLY / VISUAL_NOT_TESTED. 19 VIEW scans، 21 new edges in 10 VIEW، 43 existing/0 unmatched، 5 matched observed blobs. 4 special files unresolved globally, default branch search not exhaustive. [الدليل](06-components/IMPACT-MATRIX.md). No PAGE/UI/issue duplicated, scoped JS IDs/schema/edges/state only; Python/PHP/browser NOT_RUN. next N10n2.
+
+## 2026-12-04 — دليل استكمال مراجعة A00–A07
+أضيف [دليل استكمال الفجوات والقبول](14-audit/A00-A07-CLOSURE-GUIDE.md) وربط بتقرير COVERAGE؛ ترتيب A00→A07، قيود الاختبارات المعزولة ومعايير الأدلة والحفظ المشروط. لا نتائج اختبار جديدة، ولا تعديل STATE أو التطبيق. تحقق بنيوي محدود للنص والروابط؛ Python validator الكامل لم ينفذ في هذه الجلسة.
