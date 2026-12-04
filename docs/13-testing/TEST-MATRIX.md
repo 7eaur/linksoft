@@ -835,3 +835,8 @@ Mock render known Summernote/FilePond consumers, stack/order/init, ar/en/RTL/dar
 ## A02-R04 — وحدات PHP حقيقية ببدائل ذاكرة
 TEST:card-stock-isolated-job-import-export:10حالات،4PASS_UNIT_PHP/6FAIL_UNIT_PHP،exit1. CodeSendBuyer/CodeImport/CodeExport الأصليةعلىtarget؛مصدرودخلومخرجوhashفيA02-R04-isolated-php.json. الحالاتالسعيدةوالنقصوالعناوينوkeyالاستيرادPASS؛retry/missing-service/unpaid-guard/simulated-interleave/import-exception/roundtripstatusFAIL. مفصلتانفيcard-stock-delivery؛لاDBأوExcelأوHTTPأوتزامنفعلي.
 مراجعةFAIL_JSالسابقةلايتبعهاrerunبلامصدرتغير؛تبقى14PASS/8FAILعبرنسختينتاريخيًا،ولايجمععددهاكنتيجةجديدة. testsCSV/حجز/قفل/استرجاع/ownership/browser BLOCKED_INTEGRATION،وليستنجاحًا.
+
+
+## A03-R02 — TEST:catalog-isolated-discount-contract
+19حالةعلى4classesأصلية:12PASS_UNIT_PHP/7FAIL_UNIT_PHP/exit1.10PASSللحسابالطبيعي،2PASSلقواعدprice؛4FAILnetnonnegative،2FAILdiscountupperbound،1FAILمقارنةالتقريب(السياسةغيرمحسومة). A03-S02/T03موسعتان،لاشراءفعليأوLaravelvalidation.نتائجA03-R02-isolated-php.json.
+TEST:catalog-visibility/cache/campaign/ratings/admin-ui/ddlلهاقبولمستقلمفتوح؛الوحداتلاترقّيها. لاDB/cache/event/browser/cron tests.

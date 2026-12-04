@@ -1,0 +1,166 @@
+{
+  "stage": "A03",
+  "source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
+  "php": "8.2.32",
+  "checks": [
+    {
+      "id": "App\\Models\\CardService-percent",
+      "issue": "A03-S02",
+      "expected": 2.5,
+      "actual": 2.5,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "App\\Models\\CardService-flat",
+      "issue": "A03-S02",
+      "expected": 2,
+      "actual": 2,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "App\\Models\\CardService-zero",
+      "issue": "A03-S02",
+      "expected": 0,
+      "actual": 0,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "App\\Models\\CardService-full",
+      "issue": "A03-S02",
+      "expected": 10,
+      "actual": 10,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "App\\Models\\CardService-unknown",
+      "issue": "A03-S02",
+      "expected": 0,
+      "actual": 0,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "App\\Models\\CardService-net-nonnegative-percentage",
+      "issue": "A03-S02",
+      "expected": true,
+      "actual": false,
+      "result": "FAIL_UNIT_PHP"
+    },
+    {
+      "id": "App\\Models\\CardService-net-nonnegative-flat",
+      "issue": "A03-S02",
+      "expected": true,
+      "actual": false,
+      "result": "FAIL_UNIT_PHP"
+    },
+    {
+      "id": "App\\Models\\TopUpService-percent",
+      "issue": "A03-S02",
+      "expected": 2.5,
+      "actual": 2.5,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "App\\Models\\TopUpService-flat",
+      "issue": "A03-S02",
+      "expected": 2,
+      "actual": 2,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "App\\Models\\TopUpService-zero",
+      "issue": "A03-S02",
+      "expected": 0,
+      "actual": 0,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "App\\Models\\TopUpService-full",
+      "issue": "A03-S02",
+      "expected": 10,
+      "actual": 10,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "App\\Models\\TopUpService-unknown",
+      "issue": "A03-S02",
+      "expected": 0,
+      "actual": 0,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "App\\Models\\TopUpService-net-nonnegative-percentage",
+      "issue": "A03-S02",
+      "expected": true,
+      "actual": false,
+      "result": "FAIL_UNIT_PHP"
+    },
+    {
+      "id": "App\\Models\\TopUpService-net-nonnegative-flat",
+      "issue": "A03-S02",
+      "expected": true,
+      "actual": false,
+      "result": "FAIL_UNIT_PHP"
+    },
+    {
+      "id": "card-topup-discount-rounding-parity",
+      "issue": "A03-T03",
+      "expected": 0.33332999999999996,
+      "actual": 0.33,
+      "result": "FAIL_UNIT_PHP"
+    },
+    {
+      "id": "App\\Http\\Requests\\CardServiceRequest-price-lower-bound",
+      "issue": "A03-S02",
+      "expected": true,
+      "actual": true,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "App\\Http\\Requests\\CardServiceRequest-discount-upper-bound-present",
+      "issue": "A03-S02",
+      "expected": true,
+      "actual": false,
+      "result": "FAIL_UNIT_PHP"
+    },
+    {
+      "id": "App\\Http\\Requests\\TopUpServiceRequest-price-lower-bound",
+      "issue": "A03-S02",
+      "expected": true,
+      "actual": true,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "App\\Http\\Requests\\TopUpServiceRequest-discount-upper-bound-present",
+      "issue": "A03-S02",
+      "expected": true,
+      "actual": false,
+      "result": "FAIL_UNIT_PHP"
+    }
+  ],
+  "pass": 12,
+  "fail": 7,
+  "limits": [
+    "Actual pinned class methods; DB/ORM/Excel/queue/HTTP/notification dependencies are memory doubles.",
+    "Simulated read interleaving is not a MySQL lock/race test. Fault injection is a unit contract, not real rollback.",
+    "No app bootstrap/autoload, .env, migration, seeder, queue worker, cron, live account, provider or payment."
+  ],
+  "exit_code": 1,
+  "sources": [
+    {
+      "path": "project/project/app/Models/CardService.php",
+      "sha256": "92f373f2ce7456be4550dcc12a8c3e3cbd46fd42271f1bfc465631f0491854d0"
+    },
+    {
+      "path": "project/project/app/Models/TopUpService.php",
+      "sha256": "3a52f2de40bfb86a547274723c1e859eb4e6e824863ff9eef2b576b41fd024fd"
+    },
+    {
+      "path": "project/project/app/Http/Requests/CardServiceRequest.php",
+      "sha256": "78c0d888d99c927459faec0baefc7bb471a95e395a46625a555e3d253e9cba89"
+    },
+    {
+      "path": "project/project/app/Http/Requests/TopUpServiceRequest.php",
+      "sha256": "f06c918cf291df2f747c94834fb84bbf15c31bee1ed66df5c2dac72b001df7a1"
+    }
+  ]
+}

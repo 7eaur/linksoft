@@ -23,3 +23,13 @@ Card::serviceWithLowestPrice L64–72 يخزن نموذج الخدمة الأق�
 [الناتج المقاس](../../17-indexes/machine/manual/A03-review-target.json) و[الفاحص offline](../../13-testing/checks/review_stage_evidence.py؛ مصدر 4 ملفات فريدة ضمن هذه الدفعة فقط، 4 PASS_STATIC و0 FAIL_STATIC. جميعblobs في هذا النطاق مطابقة للمرصود: 4/4؛ لا يعنيذلك تطابق بقية المشروع أوالإنتاج. locations تربط كلclaim بأسطر وblob؛ وجودالدليل لايعني اجتيازسلوكالتطبيق. لا إضافةمشكلة لهاID سابق ولا تخفيض خطورةدون اختبار.
 
 المتبقي: catalog-visibility/catalog-cache/catalog-campaign/catalog-ratings/catalog-admin-ui/catalog-ddl؛ الستة PENDING/NOT_TESTED في السجل، دون تشغيل. المقام الشامل لكلميزة/زر/حقل/اعتمادية/عمود/علاقة/دالة لايزالغيرمحسوم لهذهالمرحلة؛ هذه الملفات ليست مقامهاالكامل. لاتحويلPARTIAL إلىVERIFIED أوادعاءتغطيةشاملة. فحصالتوثيق بهذهالدفعة: exit=1، records=5509،errors=1،warnings=89؛ ERROR: empty next action. A00-D02 موروثة إذا استمرت؛ current_unit/next_action محفوظان. لا تطبيق/DB/HTTP/browser أو خدمةحية أوqueue/cron/migration/seeder.
+
+
+## A03-R02 — تشغيل عقود الخصم وقواعد الحقول
+2026-12-04 UTC؛target `b405dd9107583929ea280e091a945f0ced4ccba8`؛parent `eeabd9321dd2938ef96332f9c135997e1d3da188`. [النتائج](../../17-indexes/machine/manual/A03-R02-isolated-php.json) معhashوكلexpected/actual؛المشغلrun_isolated_php_units.py A03 يحملCardService/TopUpServiceوFormRequestالخاصبهما. Eloquent/Upload/HasFactory/FormRequestبدائلتعريففقط؛getDiscountوrulesالأصليةتعملبلاautoload/DBأوتشغيلحملات/cron.
+
+السلوك الطبيعي المثبتبالوحدة:price10ونسبة25→discount2.5،flat2→2،discount0→0،percentage100→10،نوعغيرمعروف→0؛الخمسحالاتلكلمنCard/TopUp=10PASS. rulesيرجعprice `required|numeric|min:0` فيالنوعين=2PASSعقدقواعد(لاLaravelvalidationpipeline). consumersالـWeb/API/admin/exportوالحقولوحدودالعملةموثقةأعلاه؛هنااستكملتجربةالدالةفقط.
+
+النتائجالدفاعيةالفاشلة:4حالاتpercent120أوflat12بسعر10تعطيnetسالبًا(-2)،و2حالةلاupperboundفيdiscount rules؛نفسA03-S02. التقريب:A03-T03،price1ونسبة33.333يعطيCard0.33332999999999996وTopUp0.33؛FAILلعقدالتكافؤالمقترح،والسياسةالماليةالمعتمدةغيرمحسومة.لاادعاءتمريرطلبسالبأوخسارةأووجودسياسةتقريبمتفقعليها.
+
+المحصلة19حالة=12PASS_UNIT_PHP/7FAIL_UNIT_PHP،exit1،لاإصلاح. اختباراتcatalogالستةلمتستبدلبهذهالوحدات:visibility/cache/campaign/ratings/admin-ui/ddlتبقىPENDINGأوBLOCKEDINTEGRATION؛العملةوالسعرالنهائيوالحملةوحالةالمنتجوالكاشوالصوروالترجمةوالبصريلهاحراسومستهلكونلمتُشغّلكاملًا. CampaignCheckلميشغلولاcron؛أدلةS02/CA04سابقةمحفوظة. A03PARTIAL؛الانتقالA04بعدتوثيقهذهالموانع،لاادعاءاستنفادكلالتحليلالدلاليالممكن.

@@ -31,7 +31,7 @@
     },
     {
       "id": "A03-RUNTIME",
-      "reason": "A03 PARTIAL لا قبول نهائي؛ PHP/DB/browser/queue غير منفذة، مصفوفة 48 صفحة/12 مكون VISUAL_NOT_TESTED؛ DDL حي وglobal consumers وUI inventory متبقية. حراس A07، UI A08، schema/consumers A12، cache/runtime A13، القبول A14؛ يبقى A03 في remaining_units ويعاد فتح الفجوات فقط."
+      "reason": "A03 PARTIAL لا قبول نهائي؛ PHP/DB/browser/queue غير منفذة، مصفوفة 48 صفحة/12 مكون VISUAL_NOT_TESTED؛ DDL حي وglobal consumers وUI inventory متبقية. حراس A07، UI A08، schema/consumers A12، cache/runtime A13، القبول A14؛ يبقى A03 في remaining_units ويعاد فتح الفجوات فقط. A03-R02:19حالةPHPgetDiscount/rules=12PASS/7FAIL؛بلاORM/validatorpipeline. catalogالست/cache/campaign/ratings/visibility/DDL/browserباقية. FAILالسعرومقارنةالتقريبلايجوزإغلاقها؛المرحلةPARTIAL."
     },
     {
       "id": "A04-RUNTIME",

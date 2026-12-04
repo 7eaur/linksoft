@@ -6,6 +6,7 @@ namespace Illuminate\Foundation\Bus { trait Dispatchable {} }
 namespace Illuminate\Queue { trait InteractsWithQueue {} trait SerializesModels {} }
 namespace Illuminate\Database\Eloquent\Factories { trait HasFactory {} }
 namespace Illuminate\Database\Eloquent { #[\AllowDynamicProperties] class Model {} }
+namespace Illuminate\Foundation\Http { class FormRequest {} }
 namespace Illuminate\Support {
     class Collection extends \ArrayObject {
         public function pluck($field) {return new self(array_map(fn($x)=>$x->$field,$this->getArrayCopy()));}
@@ -100,6 +101,26 @@ namespace {
         checkCase('export-report-headings','A03-S05',['Code','Status','Created At'],$export->headings());
         \App\Models\Code::$rows=[];$import->collection(new \Illuminate\Support\Collection([$export->headings(),array_values($report[0])]));
         checkCase('export-import-numeric-active-contract','A03-S05',1,\App\Models\Code::$rows[0]['status']);
+    }
+    if($input['stage']==='A03'){
+        foreach([\App\Models\CardService::class,\App\Models\TopUpService::class] as $class){
+            foreach([['percent',10,25,'percentage',2.5],['flat',10,2,'flat',2.0],['zero',10,0,'flat',0.0],['full',10,100,'percentage',10.0],['unknown',10,5,'unknown',0.0]] as [$name,$price,$discount,$type,$expected]){
+                $service=new $class();$service->price=$price;$service->discount=$discount;$service->discount_type=$type;
+                checkCase($class.'-'.$name,'A03-S02',$expected,(float)$service->getDiscount());
+            }
+            foreach([['percentage',120],['flat',12]] as [$type,$discount]){
+                $service=new $class();$service->price=10;$service->discount=$discount;$service->discount_type=$type;
+                checkCase($class.'-net-nonnegative-'.$type,'A03-S02',true,($service->price-$service->getDiscount())>=0);
+            }
+        }
+        $a=new \App\Models\CardService();$b=new \App\Models\TopUpService();
+        foreach([$a,$b] as $service){$service->price=1;$service->discount=33.333;$service->discount_type='percentage';}
+        checkCase('card-topup-discount-rounding-parity','A03-T03',(float)$a->getDiscount(),(float)$b->getDiscount());
+        foreach([\App\Http\Requests\CardServiceRequest::class,\App\Http\Requests\TopUpServiceRequest::class] as $class){
+            $rules=(new $class())->rules();
+            checkCase($class.'-price-lower-bound','A03-S02',true,str_contains($rules['price'],'numeric|min:0'));
+            checkCase($class.'-discount-upper-bound-present','A03-S02',true,str_contains($rules['discount'],'max:')||str_contains($rules['discount'],'lte:'));
+        }
     }
     $pass=count(array_filter($checks,fn($c)=>$c['result']==='PASS_UNIT_PHP'));
     echo json_encode(['stage'=>$input['stage'],'source_sha'=>$input['source_sha'],'php'=>PHP_VERSION,'checks'=>$checks,'pass'=>$pass,'fail'=>count($checks)-$pass,'limits'=>['Actual pinned class methods; DB/ORM/Excel/queue/HTTP/notification dependencies are memory doubles.','Simulated read interleaving is not a MySQL lock/race test. Fault injection is a unit contract, not real rollback.','No app bootstrap/autoload, .env, migration, seeder, queue worker, cron, live account, provider or payment.']],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES),"\n";
