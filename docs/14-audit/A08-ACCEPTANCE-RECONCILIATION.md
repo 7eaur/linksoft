@@ -117,3 +117,6 @@ ENDPOINT حسب ملف المصدر: api.php95، admin.php269، web.php88، admi
 
 ## A08-N10k — PAGE reconciliation
 A08-N10k: 13 source-backed PAGE (9 CMS +4 settings), PAGE 62→75/admin 7→20; 24 initial UI-ELEMENT, 34 source ROUTE dependencies; all 27 prior UI shards scanned for matching source paths, no match for 13; legacy 35 preserved; full UI/role/route/visual/runtime acceptance open; full Python NOT_RUN. [الدليل](../05-pages/admin-support-website-map.md).
+
+## A08-N10l1 — Basic Control UI/SETTING partial
+2026-12-04 UTC | parent `6d4957f217fd156a486ccaa58a9511d54204b20e` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | PARTIAL / STATIC_ONLY / VISUAL_NOT_TESTED. 26 UI-ELEMENT و23 SETTING جديدة؛ 24 حقل إعداد متميز، حفظ الجدول وخياراه موثقان؛ U137/U138 مصدرية. [الدليل](../05-pages/admin-support-website-map.md). ما زالت بقية 13 PAGE CMS/Settings وadmin auth/profile/dashboard/staff وspecial assets وgraph/visual/runtime مفتوحة. Scoped JS checks فقط، full Python validator NOT_RUN؛ لا إغلاق.
