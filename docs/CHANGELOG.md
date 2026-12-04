@@ -1729,3 +1729,9 @@ modified، +1 / -1. مواضع الأسطر في @@؛ الفرق الأصلي:
 
 ## A08-N09f2 — shared feedback, preloader, navigation and notifications
 2026-12-04 UTC | parent `a4767bb409252412ba946e3a1542ab0c53625237` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | PARTIAL/STATIC_ONLY. 11 VIEW PENDING→PARTIAL، 104 UI-ELEMENT، 3 TEST PENDING، U117–U118 وتوسعة A02-UI02/S33/S34/S35؛ VIEW PENDING=14. [الدليل](05-pages/shared-feedback-navigation-notification-map.md). تحقق JS جزئي 1333 سجلًا في 11 جزءًا بعد التغيير: JSONL/required fields/IDs/aliases/CURRENT واعتماديات السجلات الجديدة/المحدثة؛ لا Python validator كامل أو كل shards/links لعدم checkout. docs فقط؛ التالي N09g1.
+
+## A00-R01 — مراجعة الحوكمة مع حفظ نقطة A08
+2026-12-04 UTC | parent `a4767bb409252412ba946e3a1542ab0c53625237` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa`. أضيف فاحص حوكمة offline ونتائج [COVERAGE](14-audit/COVERAGE.md)، GOV-01 في السجل النشط، TEST-MATRIX وA00-D01. صحح رابط واحد في RUNTIME دون تعديل التطبيق. validate_docs:3974 سجلًا/0errors/60warnings بعد إضافة GOV-01؛ link check:1185/0missing (قبل مصالحة A08-N09f2) بعد إضافة إحالة الدليل. last_batch/current_unit/next_action لم تتغير. A00 PARTIAL؛ anchors/external/reader/runtime لم تختبر. التراجع بعكس التزام التوثيق فقط؛ لا نشر.
+
+مصالحة A00-R01 قبل الحفظ: أحدث parent `772dc69f9131a0e16166b28cf1650bbc8df71367` أضاف A08-N09f2؛ حُفظت جميع إضافاته ونقطة الاستئناف الأحدث دون تغيير. نتائج الفحص النهائي بعد المصالحة أدناه في commit؛ أرقام3973/3974 لقطات ما قبل/بعد إضافتنا على الأب السابق وليست عداد HEAD المتحرك.
+التحقق النهائي A00-R01 بعد المصالحة: registry=4081؛ local inline links=1191 و0missing؛ validate_docs صفر أخطاء.

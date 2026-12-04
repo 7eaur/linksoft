@@ -688,3 +688,8 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:shared-alternative-topbar-pagination — PENDING / NOT_RUN: resolve consumer, cart placeholder/zero/error, first/current/last, keyboard/RTL.
 - TEST:shared-customer-notification-ui — PENDING / NOT_RUN: mock read/delete status and errors, auth/ownership/events/narrow viewport/locale; no live Pusher.
 [الدليل](../05-pages/shared-feedback-navigation-notification-map.md).
+
+## A00-R01 — تحقق محلي فعلي للتوثيق
+- TEST:governance-registry-integrity: PASS؛ python3 docs/13-testing/checks/validate_docs.py، كل3973 سجلًا، صفر errors،59 warnings. لقطة قبل إضافة سجل هذه المراجعة؛ إعادة الفحص النهائي موثقة في CHANGELOG. لا اختبار تطبيق.
+- TEST:governance-local-link-targets: FAIL ثم PASS؛ 1182 رابط inline محلي خارج code fences؛ رابط واحد في RUNTIME صُحح ثم صفر أهداف مفقودة. لا anchors أو روابط خارجية أو reference-style.
+- نقطة A08 الحالية لا تتغير؛ المقارنة الدقيقة لحقول last_batch/current_unit/next_action مع الأب إلزامية قبل الحفظ. اختبار قارئ جديد شامل PENDING؛ لا بيئة PHP/DB/Composer، ولا تنفيذ إنتاج.
