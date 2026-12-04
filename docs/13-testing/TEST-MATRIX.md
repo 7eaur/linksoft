@@ -878,3 +878,6 @@ TEST:admin-coupon-validation-and-scopeيبقىقبولهالتكامليمفتو
 37وحدةعلىمصدرمثبت:27PASS_UNIT_PHP/10FAIL_UNIT_PHP/exit1.24حالةحراسWEB/API(18PASS/6FAIL)،6حالاتتقديم(5/1)،3metadata(1/2)،4قراراتإدارة(3/1).6إخفاقاتالحارستفترضقبولكلنوعنشطوآخرطلب؛توقعاتدفاعيةمشروطةبسياسةS14،لاحادثتجاوز. fileUploadيرفضالنداءولميُستدعَ؛كلالحقولنصيةاصطناعية. Model/query/Validator/clock/notifyبدائل،ولااختبارvalidationحقيقيأوDBأوHTTPأوORMcachehooks.
 
 TEST:security-kyc-state-contractيحصلعلىدليلجزئيمنفذمعإخفاقاتمحفوظة،ولايُغلق. TEST:security-kyc-document-privacyوTEST:security-kyc-ui-contractومتطلباتخصوصيةالمستندلايترقيانبهذهالوحدة. السجلالجديديرتبطبـDB:kycs/DB:user_kycsوالملفاتالسابقة؛17عمودًاأصبحPARTIALلا17اختبارقاعدةبياناتناجحًا. الأدلةA01-R06-kyc-unit.jsonوkyc-column-source.json.
+
+### A08-N10n10 — payout/marketplace assets and dependency contract (NOT_RUN)
+Reuse existing payout/marketplace visual matrices; mock currency/quote/bank forms and error state, fixture file preview and missing script A08-U155, wallet/loader path resolution, nightfall order filter U55 and date persistence, chat history/send/broadcast failure, payment lock/quote lifecycle; ar/en/RTL/360–768–1440 and both dashboards. No live gateway, provider, payment, chat or browser execution. No test status promoted.
