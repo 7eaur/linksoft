@@ -682,3 +682,9 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:shared-cookie-render-storage — PENDING / NOT_RUN: mock enabled/disabled/denied storage/accept/close/reload/config URL/image/ar/en/keyboard؛ no live tracking.
 - TEST:shared-mail-auth-render — PENDING / NOT_RUN: fake mail escaped/raw/missing msg/locale، auth image empty/desktop/consumer؛ no live SMTP.
 [الدليل](../05-pages/shared-mail-cookie-auth-background-map.md).
+
+## A08-N09f2
+- TEST:shared-feedback-preloader — PENDING / NOT_RUN: session flash, escaping/locale/library/load/DOM/asset and accessibility.
+- TEST:shared-alternative-topbar-pagination — PENDING / NOT_RUN: resolve consumer, cart placeholder/zero/error, first/current/last, keyboard/RTL.
+- TEST:shared-customer-notification-ui — PENDING / NOT_RUN: mock read/delete status and errors, auth/ownership/events/narrow viewport/locale; no live Pusher.
+[الدليل](../05-pages/shared-feedback-navigation-notification-map.md).

@@ -1726,3 +1726,6 @@ modified، +1 / -1. مواضع الأسطر في @@؛ الفرق الأصلي:
 
 ## A08-N09f1 — shared mail, cookie and auth background
 2026-12-04 UTC | parent `40421fba19453faad1a78960783feb239d4f349f` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | PARTIAL/STATIC_ONLY. 5 VIEW PENDING→PARTIAL، 39 UI-ELEMENT، 2 TEST PENDING، U115–U116 وتوسعة M17/M18/U25؛ VIEW PENDING=25. [الدليل](05-pages/shared-mail-cookie-auth-background-map.md). تحقق JS جزئي 1226 سجلًا في عشرة أجزاء بعد التغيير: JSONL/required fields/IDs/aliases/CURRENT واعتماديات السجلات الجديدة/المحدثة؛ لا Python validator كامل أو كل shards/links لعدم checkout. docs فقط؛ التالي N09f2.
+
+## A08-N09f2 — shared feedback, preloader, navigation and notifications
+2026-12-04 UTC | parent `a4767bb409252412ba946e3a1542ab0c53625237` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | PARTIAL/STATIC_ONLY. 11 VIEW PENDING→PARTIAL، 104 UI-ELEMENT، 3 TEST PENDING، U117–U118 وتوسعة A02-UI02/S33/S34/S35؛ VIEW PENDING=14. [الدليل](05-pages/shared-feedback-navigation-notification-map.md). تحقق JS جزئي 1333 سجلًا في 11 جزءًا بعد التغيير: JSONL/required fields/IDs/aliases/CURRENT واعتماديات السجلات الجديدة/المحدثة؛ لا Python validator كامل أو كل shards/links لعدم checkout. docs فقط؛ التالي N09g1.
