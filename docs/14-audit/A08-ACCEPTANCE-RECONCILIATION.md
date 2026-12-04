@@ -120,3 +120,6 @@ A08-N10k: 13 source-backed PAGE (9 CMS +4 settings), PAGE 62→75/admin 7→20; 
 
 ## A08-N10l1 — Basic Control UI/SETTING partial
 2026-12-04 UTC | parent `6d4957f217fd156a486ccaa58a9511d54204b20e` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | PARTIAL / STATIC_ONLY / VISUAL_NOT_TESTED. 26 UI-ELEMENT و23 SETTING جديدة؛ 24 حقل إعداد متميز، حفظ الجدول وخياراه موثقان؛ U137/U138 مصدرية. [الدليل](../05-pages/admin-support-website-map.md). ما زالت بقية 13 PAGE CMS/Settings وadmin auth/profile/dashboard/staff وspecial assets وgraph/visual/runtime مفتوحة. Scoped JS checks فقط، full Python validator NOT_RUN؛ لا إغلاق.
+
+## A08-N10l2 — CMS Page UI partial
+2026-12-04 UTC | parent `e20ed30d130feb195cbc8d70e4a1cdd0a478d11a` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | PARTIAL / STATIC_ONLY / VISUAL_NOT_TESTED. 90 UI-ELEMENT في 5 PAGE قائمة؛ U139–U141 source-only، 60 planned visual combinations reused NOT_RUN. [الدليل](../05-pages/admin-support-website-map.md). Content/Menu/Exchange/App/index settings وadmin PAGE/asset consumers/graph/runtime مفتوحة. Scoped JS فقط؛ full Python NOT_RUN؛ لا إغلاق.
