@@ -722,3 +722,7 @@ A01-R01 بعد المصالحة: TEST:governance-registry-integrity **FAIL** ع�
 validate_docs exit=1: ERROR: empty next action؛ STATE دون تغيير.
 
 A03-R01 reconciliation after upstreamd6de8642: validate_docs **PASS**,5509records/0errors/89warnings. A00-D02 resolved upstream; previous FAIL snapshots retained. No application test or phase closure.
+
+## A04-R01 — إعادة تحقق محددة: عقود API المحلية للطلب والدفع
+2 PASS_STATIC/0FAIL_STATIC في2ملفات،تطابقblobs معobserved 2/2. [الدليل](../07-scenarios/business/order-creation-payment.md). لا اختباروظائف. معلّق: route:list/inheritance/HTTP/ملكية الطلب/حالات الفشل والإلغاء والاسترداد/التزامن/واجهة الدفع؛ كلها NOT_RUN هنا.
+validate_docs exit=0: 0errors؛ STATE دون تغيير.

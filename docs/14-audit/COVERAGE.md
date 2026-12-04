@@ -70,3 +70,6 @@ A00 قبل/بعد PARTIAL؛ لا إغلاق. لا اختبارات وظيفية 
 [الدليل](../04-modules/controllers/admin-card-service.md): 4ملفات/4تحققاتمصدريةناجحة/0فشل،لااختبارتطبيقي. هذه عينة محددة لإعادةتثبيتissuesالسابقة؛ المقام الشاملغيرمحسوم ولايغلقA03. اختباراتمنعالإغلاق: catalog-visibility/catalog-cache/catalog-campaign/catalog-ratings/catalog-admin-ui/catalog-ddl؛ الستة PENDING/NOT_TESTED في السجل، دون تشغيل. فحصالتوثيقexit=1/1errors.
 
 مصالحةA03-R01: أحدثparent `d6de864219041e943b31253683ffd90bd98c7df5` أصلحA00-D02 فيالتحليلالجاري. الفاحصالكامل بعدالمصالحة **PASS:5509records/0errors/89warnings**؛ فشلA01/A02 والقياسالأوليA03أعلاهتاريخي،لايمثلالرأسالأحدث. current_unit/next_action محفوظان حرفيًا منالأب. A00/A03تبقيانPARTIAL.
+
+## A04-R01 — إعادة تحقق محددة: عقود API المحلية للطلب والدفع
+[الدليل](../07-scenarios/business/order-creation-payment.md): 2ملفات/2تحققاتمصدريةناجحة/0فشل،لااختبارتطبيقي. هذه عينة محددة لإعادةتثبيتissuesالسابقة؛ المقام الشاملغيرمحسوم ولايغلقA04. اختباراتمنعالإغلاق: route:list/inheritance/HTTP/ملكية الطلب/حالات الفشل والإلغاء والاسترداد/التزامن/واجهة الدفع؛ كلها NOT_RUN هنا. فحصالتوثيقexit=0/0errors.

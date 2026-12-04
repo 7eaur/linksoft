@@ -1760,3 +1760,6 @@ A00-D02 مكتشفة بعد مصالحة parent2e4363b4: next_action.source_path
 2026-12-04 UTC | parent `897ad8ec165aa829a810d68fc0220a780ac9cb93` | source target/observed ثابتة. [الدليل](04-modules/controllers/admin-card-service.md)،machineJSON،TEST-MATRIX/COVERAGE ومعرفSCOPE:CARDS-CATALOGالقائم. 4PASS_STATIC/4ملفات؛ لاruntime أوإغلاق. فحصالتوثيقexit=1 و1errors،89warnings؛ لاSTATE/تطبيق/DB/نشر. التراجع بعكسdocscommit فقط.
 
 مصالحةA03-R01: parentالفعلي `d6de864219041e943b31253683ffd90bd98c7df5`؛ A00-D02صححهاالتحليلالجاري،validate_docsPASS/5509records/0errors/89warnings. أضيفتإحالةالإغلاقإلىKNOWN-ISSUES/GOV-01/COVERAGE/TEST-MATRIX دونتعديلSTATE.
+
+## A04-R01 — إعادة تحقق محددة: عقود API المحلية للطلب والدفع
+2026-12-04 UTC | parent `a016cf85ce9978655af824efda7115e08578b731` | source target/observed ثابتة. [الدليل](07-scenarios/business/order-creation-payment.md)،machineJSON،TEST-MATRIX/COVERAGE ومعرفSCOPE:CARDS-ORDERالقائم. 2PASS_STATIC/2ملفات؛ لاruntime أوإغلاق. فحصالتوثيقexit=0 و0errors،89warnings؛ لاSTATE/تطبيق/DB/نشر. التراجع بعكسdocscommit فقط.

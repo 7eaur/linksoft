@@ -33,3 +33,12 @@ WEB checkout يرشح حالة الدفع والتنفيذ والنوع؛ API ل
 ## أثر التغيير والقبول
 Cart → session → CardController::buy → MakeOrder → Order/OrderDetail → DB orders/order_details؛ TopUpController/ShopController يشتركان في trait؛ checkout → PaymentValidationCheck/gateway → Deposit أو wallet → transaction/notify/queue. تغيير الكمية والسعر يؤثر على checkout/API/طلبات العميل والإدارة والتسليم والحملة. info قد تتضمن معرف لاعب؛ لا تسجل قيم العملاء. حصر المستهلكين العالمي A12. سجل المشكلات [KNOWN-ISSUES](../../KNOWN-ISSUES.md)، الاختبارات [TEST-MATRIX](../../13-testing/TEST-MATRIX.md).
 9 ملفات مصدرية مقروءة: trait، 4 controllers، نموذجان، ملفا routes؛ نطاقات الشراء والدفع فقط لبعضها. PHP/DB/HTTP/queue/browser غير منفذة؛ cart وtopup checkout × light/dark × ar/en × 360/768/1440 = 24 توليفة أساسية VISUAL_NOT_TESTED. مرجع checkout البطاقة A02. A04 ليس مكتملًا؛ التالي callback وDeposit وBasicService وPaymentValidationCheck وطلبات العميل والإدارة والاسترداد.
+
+## A04-R01 — إعادة تحقق محددة: عقود API المحلية للطلب والدفع
+2026-12-04 UTC | parent `a016cf85ce9978655af824efda7115e08578b731` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa`. قبل/بعد PARTIAL. هذه مراجعة فجوة محددة لا ادعاء قراءة أو إغلاق كل نطاق المرحلة.
+
+ملفان: routes/api.php وApi/ShopController.php. راجعت تسجيل walletPayment دون method محلية، وعقد cardMakePayment الذي يتحقق من selectedCurrency ويقرأ supported_currency. A04-O09/A04-O04 موجودتان مسبقًا؛ لا مشكلة جديدة أو حسم dispatch الديناميكي/الميراث/runtime. الطبيعي: route→handler، حقول طلب الدفع→تحقق→محفظة أو Deposit ثم تأكيد مستقل كما في الدليل.
+
+[الناتج المقاس](../../17-indexes/machine/manual/A04-review-target.json) و[الفاحص offline](../../13-testing/checks/review_stage_evidence.py؛ مصدر 2 ملفات فريدة ضمن هذه الدفعة فقط، 2 PASS_STATIC و0 FAIL_STATIC. جميعblobs في هذا النطاق مطابقة للمرصود: 2/2؛ لا يعنيذلك تطابق بقية المشروع أوالإنتاج. locations تربط كلclaim بأسطر وblob؛ وجودالدليل لايعني اجتيازسلوكالتطبيق. لا إضافةمشكلة لهاID سابق ولا تخفيض خطورةدون اختبار.
+
+المتبقي: route:list/inheritance/HTTP/ملكية الطلب/حالات الفشل والإلغاء والاسترداد/التزامن/واجهة الدفع؛ كلها NOT_RUN هنا. المقام الشامل لكلميزة/زر/حقل/اعتمادية/عمود/علاقة/دالة لايزالغيرمحسوم لهذهالمرحلة؛ هذه الملفات ليست مقامهاالكامل. لاتحويلPARTIAL إلىVERIFIED أوادعاءتغطيةشاملة. فحصالتوثيق بهذهالدفعة: exit=0، records=5509،errors=0،warnings=89؛ لا أخطاء بنيوية. A00-D02 موروثة إذا استمرت؛ current_unit/next_action محفوظان. لا تطبيق/DB/HTTP/browser أو خدمةحية أوqueue/cron/migration/seeder.
