@@ -1779,3 +1779,6 @@ A00-D02 مكتشفة بعد مصالحة parent2e4363b4: next_action.source_path
 
 ## A08-N10b1 — root/admin view freshness reconciliation
 2026-12-04 UTC | parent `fe3d72a7d9d64abbf2e27b2d171d8d0ac1424411` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | PARTIAL/STATIC_ONLY. 13 VIEW UNRECONCILED→CURRENT (blob exact baseline/target/observed؛ مراجعة المصدر والدليل)، 407 CURRENT/24 UNRECONCILED/2 STALE؛ لا تغيير status أو PAGE/UI/TEST، ولا مشكلة جديدة. [الدليل](14-audit/A08-VIEW-FRESHNESS-RECONCILIATION.md). تحقق JS جزئي من 433 VIEW وcursor؛ full Python/links/runtime NOT_RUN هنا. الحفاظ على مراجعات A00–A07 الأحدث؛ التالي N10b2.
+
+## A08-N10b2 — customer layout/partials freshness reconciliation
+2026-12-04 UTC | parent `64a5fa138c028933141af032333c975f286eab93` | target/observed ثابتان. 12 VIEW reviewed؛ 11 UNRECONCILED→CURRENT، Dark app فرق stylesheet مؤكد ويبقى STALE. 418 CURRENT/13 UNRECONCILED/2 STALE، كلها PARTIAL. [الدليل](14-audit/A08-VIEW-FRESHNESS-RECONCILIATION.md). تحقق JS محصور في 433 VIEW وcursor، full Python validator/cross-registry/links/runtime NOT_RUN. لا تغيير تطبيق/DB/نشر أو PAGE/UI/TEST. التالي N10b3. التراجع بعكس docs commit فقط.
