@@ -649,3 +649,8 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 
 ## A08-N08h3
 - TEST:customer-product-collection-reachability-parity — PENDING / NOT_RUN: resolve route/model/producer/feature decision first, mock ownership/product slug/type/removal/empty/RTL/keyboard. 12 VISUAL_NOT_TESTED مشروطة بالإتاحة؛ [الواجهة](../05-pages/customer-product-collection-ui-map.md).
+
+## A08-N09a
+- TEST:storefront-verification-ui-channel-parity — PENDING / NOT_RUN: Mock auth flags, code required/wrong/expired, fake Notify, resend/cooldown and general error presentation; no real codes or messages; both themes/locale/viewport
+- TEST:storefront-legacy-auth-render-reachability — PENDING / NOT_RUN: Resolve route:list and view lookup in isolated checkout before rendering; inspect safe secret handling and locale; no live account
+36 VISUAL_NOT_TESTED / 24 BLOCKED_RENDER؛ [الدليل](../05-pages/storefront-verification-ui-map.md).

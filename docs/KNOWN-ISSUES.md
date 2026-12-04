@@ -732,3 +732,9 @@ A05-P01/P02: 24 متحكمًا إداريًا إضافيًا، CouponController 
 - A08-U90 [متوسطة/عالية؛ SOURCE_MISMATCH؛ A08]: روابط collection تعتمد id/name query بينما تفاصيل Card/TopUp تقرأ slug path؛ تحقق عقد الرابط وحالة المنتج عند اعتماد الميزة. [الدليل](05-pages/customer-product-collection-ui-map.md).
 - A08-U91 [متوسطة؛ SOURCE_ONLY؛ A08/A09]: collection type fallback واسع ونصوص غير مترجمة وmetadata relation/serial/overflow/modal تحتاج معالجة واختبارًا. لا فشل حي. [الدليل](05-pages/customer-product-collection-ui-map.md).
 - توسعة A05-M55: DB:collections migration وقالبان وimport غير مستهلك؛ لا producer أو model أو مسار حذف مثبت في النطاق، لا استبعاد دون قرار. [الدليل](05-pages/customer-product-collection-ui-map.md).
+
+## A08-N09a
+- A08-U92 [متوسطة؛ SOURCE_ONLY؛ A08/A07]: قوالب passwords.change وauth.verify غير مثبتة الإتاحة؛ تحقق named route/producer وview lookup قبل اعتمادها أو استبعادها. لا فشل حي.
+- A08-U93 [متوسطة؛ SOURCE_MISMATCH؛ A08/A09]: اختلاف عرض resend/الأخطاء بين dark/light؛ تحقق وصول أخطاء code/resend/error عبر layout، وتوحيد toast/accessibility/RTL وعدم إعادة تعبئة رمز التحقق دون سياسة.
+- A08-U94 [منخفضة/متوسطة؛ SOURCE_MISMATCH؛ A08/A09]: رسالة code.required في 2FA تشير إلى email؛ وحّد دلالة العامل والترجمة.
+- توسعة A07-S11/S07: دليل PAGE/UI للقناة وإعادة تعبئة حقول التحقق وكلمات المرور؛ لا مشكلة مكررة ولا ادعاء كشف أو فشل حي. [الدليل](05-pages/storefront-verification-ui-map.md).
