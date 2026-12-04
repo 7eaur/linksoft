@@ -1,0 +1,145 @@
+{
+  "stage": "A03",
+  "source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
+  "method": "selected literal source claims and local named method slices; not AST/runtime",
+  "files": [
+    {
+      "path": "project/project/app/Http/Requests/CardServiceRequest.php",
+      "blob_sha": "6d8b61c6385542de88d6c8fb87efaff4c01b73d8",
+      "sha256": "78c0d888d99c927459faec0baefc7bb471a95e395a46625a555e3d253e9cba89",
+      "lines": 32
+    },
+    {
+      "path": "project/project/app/Http/Requests/TopUpServiceRequest.php",
+      "blob_sha": "d6457e2c4415ee1769560cdab5c08fbe1ecf643e",
+      "sha256": "f06c918cf291df2f747c94834fb84bbf15c31bee1ed66df5c2dac72b001df7a1",
+      "lines": 34
+    },
+    {
+      "path": "project/project/app/Models/CardService.php",
+      "blob_sha": "f2992e6537cf459e514eb5e2598b3ce61ba12f37",
+      "sha256": "92f373f2ce7456be4550dcc12a8c3e3cbd46fd42271f1bfc465631f0491854d0",
+      "lines": 80
+    },
+    {
+      "path": "project/project/app/Models/TopUpService.php",
+      "blob_sha": "1666757075593e742921ec6765cc0fd8f0003d58",
+      "sha256": "3a52f2de40bfb86a547274723c1e859eb4e6e824863ff9eef2b576b41fd024fd",
+      "lines": 76
+    }
+  ],
+  "checks": [
+    {
+      "id": "discount-domain-CardServiceRequest",
+      "existing_issue": "A03-S02",
+      "result": "PASS_STATIC",
+      "evidence": [
+        {
+          "path": "project/project/app/Http/Requests/CardServiceRequest.php",
+          "blob_sha": "6d8b61c6385542de88d6c8fb87efaff4c01b73d8",
+          "matching_lines": [
+            27,
+            28,
+            29
+          ]
+        }
+      ]
+    },
+    {
+      "id": "discount-domain-TopUpServiceRequest",
+      "existing_issue": "A03-S02",
+      "result": "PASS_STATIC",
+      "evidence": [
+        {
+          "path": "project/project/app/Http/Requests/TopUpServiceRequest.php",
+          "blob_sha": "d6457e2c4415ee1769560cdab5c08fbe1ecf643e",
+          "matching_lines": [
+            28,
+            29,
+            30
+          ]
+        }
+      ]
+    },
+    {
+      "id": "discount-formula",
+      "existing_issue": "A03-S02",
+      "result": "PASS_STATIC",
+      "evidence": [
+        {
+          "path": "project/project/app/Models/CardService.php",
+          "blob_sha": "f2992e6537cf459e514eb5e2598b3ce61ba12f37",
+          "matching_lines": [
+            68,
+            70,
+            73,
+            75,
+            78
+          ]
+        },
+        {
+          "path": "project/project/app/Models/TopUpService.php",
+          "blob_sha": "1666757075593e742921ec6765cc0fd8f0003d58",
+          "matching_lines": [
+            59,
+            61,
+            64,
+            66,
+            69
+          ]
+        }
+      ]
+    },
+    {
+      "id": "discount-rounding-difference",
+      "existing_issue": "A03-T03",
+      "result": "PASS_STATIC",
+      "evidence": [
+        {
+          "path": "project/project/app/Models/CardService.php",
+          "blob_sha": "f2992e6537cf459e514eb5e2598b3ce61ba12f37",
+          "matching_lines": [
+            78
+          ]
+        },
+        {
+          "path": "project/project/app/Models/TopUpService.php",
+          "blob_sha": "1666757075593e742921ec6765cc0fd8f0003d58",
+          "matching_lines": [
+            69
+          ]
+        }
+      ]
+    }
+  ],
+  "pass_static": 4,
+  "fail_static": 0,
+  "limits": [
+    "Named-method slices are lexical; no dynamic dispatch, inheritance, PHP, database or browser tested.",
+    "Absence is confined to the inspected local source; no global absence or live exploit claim.",
+    "This source subset is not a phase denominator or closure assessment."
+  ],
+  "observed_sha": "55e286591ac09b60129153c364212d4d5f1067aa",
+  "observed_blob_comparison": [
+    {
+      "path": "project/project/app/Http/Requests/CardServiceRequest.php",
+      "same_blob": true,
+      "observed_blob_sha": "6d8b61c6385542de88d6c8fb87efaff4c01b73d8"
+    },
+    {
+      "path": "project/project/app/Http/Requests/TopUpServiceRequest.php",
+      "same_blob": true,
+      "observed_blob_sha": "d6457e2c4415ee1769560cdab5c08fbe1ecf643e"
+    },
+    {
+      "path": "project/project/app/Models/CardService.php",
+      "same_blob": true,
+      "observed_blob_sha": "f2992e6537cf459e514eb5e2598b3ce61ba12f37"
+    },
+    {
+      "path": "project/project/app/Models/TopUpService.php",
+      "same_blob": true,
+      "observed_blob_sha": "1666757075593e742921ec6765cc0fd8f0003d58"
+    }
+  ]
+}

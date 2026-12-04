@@ -716,3 +716,9 @@ A01-R01 بعد المصالحة: TEST:governance-registry-integrity **FAIL** ع�
 
 ## A02-R01 — إعادة تنفيذ اتساق المصدر
 7/7 assertions علىكل منbaseline d166a513 وtarget b405dd91 وobserved55e28659:21/21 تنفيذPASS_STATIC، مع305 app PHP/16matches/10files لكلنسخة. مخرجاتA02-review-* فيmachine/manual؛ لا تحديث ملفbaseline التاريخي. فحص الموديلSOURCE_ONLY صححA02-D01؛ فحصExcel يثبت transaction افتراضية منالمكتبة لا فعلية فيruntime. كل اختباراتCSV/التزامن/retry/الملكية/المخزون/الاسترجاع/browser **NOT_RUN/BLOCKED**؛ لاPHP/MySQL/Composer. validate_docs يظلFAIL/empty next action (A00-D02 الموروثة)؛ لا تعديلSTATE.
+
+## A03-R01 — إعادة تحقق محددة: التسعير والتحقق من خدمات البطاقة والشحن
+4 PASS_STATIC/0FAIL_STATIC في4ملفات،تطابقblobs معobserved 4/4. [الدليل](../04-modules/controllers/admin-card-service.md). لا اختباروظائف. معلّق: catalog-visibility/catalog-cache/catalog-campaign/catalog-ratings/catalog-admin-ui/catalog-ddl؛ الستة PENDING/NOT_TESTED في السجل، دون تشغيل.
+validate_docs exit=1: ERROR: empty next action؛ STATE دون تغيير.
+
+A03-R01 reconciliation after upstreamd6de8642: validate_docs **PASS**,5509records/0errors/89warnings. A00-D02 resolved upstream; previous FAIL snapshots retained. No application test or phase closure.

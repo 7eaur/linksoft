@@ -65,3 +65,8 @@ A00 قبل/بعد PARTIAL؛ لا إغلاق. لا اختبارات وظيفية 
 
 ## A08-N10 — مصالحة قبول الواجهات
 [الدليل](A08-ACCEPTANCE-RECONCILIATION.md). 433/433 VIEW paths تطابق target، كلها PARTIAL؛ 394 CURRENT/37 UNRECONCILED/2 STALE، 62 PAGE و2991 UI-ELEMENT مسجلة، 1900 assets/61 CSS/103 JS. المقام النهائي للصفحات وعناصرها والمستهلكين واختبارات runtime غير مكتمل. لا إغلاق A08. عولج فراغ source_paths في حالة الاستئناف بقائمة فجوات فعلية؛ إعادة Python validator لازمة، لم تُنفذ هنا. نتائج A02-R01 محفوظة.
+
+## A03-R01 — إعادة تحقق محددة: التسعير والتحقق من خدمات البطاقة والشحن
+[الدليل](../04-modules/controllers/admin-card-service.md): 4ملفات/4تحققاتمصدريةناجحة/0فشل،لااختبارتطبيقي. هذه عينة محددة لإعادةتثبيتissuesالسابقة؛ المقام الشاملغيرمحسوم ولايغلقA03. اختباراتمنعالإغلاق: catalog-visibility/catalog-cache/catalog-campaign/catalog-ratings/catalog-admin-ui/catalog-ddl؛ الستة PENDING/NOT_TESTED في السجل، دون تشغيل. فحصالتوثيقexit=1/1errors.
+
+مصالحةA03-R01: أحدثparent `d6de864219041e943b31253683ffd90bd98c7df5` أصلحA00-D02 فيالتحليلالجاري. الفاحصالكامل بعدالمصالحة **PASS:5509records/0errors/89warnings**؛ فشلA01/A02 والقياسالأوليA03أعلاهتاريخي،لايمثلالرأسالأحدث. current_unit/next_action محفوظان حرفيًا منالأب. A00/A03تبقيانPARTIAL.
