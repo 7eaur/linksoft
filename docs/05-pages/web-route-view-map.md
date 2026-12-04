@@ -198,3 +198,5 @@ VIEW notation: T=themes/dark وthemes/light، U=themes/dark/user/daybreak وnigh
 - A08-N08f3: GET kyc.settings → profile/kyc في dashboard variants (daybreak partial)، GET kycFrom.details → JSON، POST kyc.verification.submit → validation/upload/persist/redirect، GET kyc.history → profile/kyc_history؛ [PAGE/UI](customer-kyc-ui-map.md). لا dispatch/runtime.
 
 - A08-N08f4: GET twostep.security → twoFA/index في dashboard variants، POST enable/disable/regenerate → state transition/redirect/flash؛ POST twoFA-Verify challenge مستقل سبق تحليله. [PAGE/UI](customer-two-factor-ui-map.md). لا dispatch/runtime.
+
+- A08-N08g1: GET ticket.list → support_ticket/index، GET ticket.create → support_ticket/create في dashboard variants، POST ticket.store → validation/save ticket/message/attachments/notification ثم redirect list. [PAGE/UI](customer-support-ticket-list-create-ui-map.md). لا dispatch/runtime.

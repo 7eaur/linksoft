@@ -707,3 +707,8 @@ A05-P01/P02: 24 متحكمًا إداريًا إضافيًا، CouponController 
 - A08-U75 [عالية للتحقق؛ SOURCE_ONLY؛ A08/A07]: تأكيد regenerate عام ولا يشرح إعادة الربط أو أثر الانتقال واستعادة الوصول؛ اعتمد state machine/reauth/recovery آمنة ضمن S09، لا فقد وصول حي مثبت. [الدليل](05-pages/customer-two-factor-ui-map.md).
 - A08-U76 [متوسطة/عالية للتحقق؛ SOURCE_ONLY؛ A08/A07]: copy feedback يحتاج منع عرض بيانات الإعداد الحساسة ومعالجة الفشل، وmodal labels/IDs وحقول التحقق تحتاج accessibility/locale؛ توسعة S09/U67. لا كشف حي مثبت. [الدليل](05-pages/customer-two-factor-ui-map.md).
 - توسعة A07-S09/M11/S07: local QR وحصر setup payload والتخزين والـsession/challenge/rotation/recovery وحماية الإشعار؛ لا توليد أو اتصال أو اختبار حي. [الدليل](05-pages/customer-two-factor-ui-map.md).
+
+- A08-U77 [متوسطة/عالية للتحقق؛ SOURCE_MISMATCH؛ A08/A11]: validator للمرفقات يرفض فوق 2MB برسالة 10MB، لا إرشاد type/count/size ظاهر وPDF غير معاين؛ وحّد سياسة المرفقات وfeedback مع S31. [الدليل](05-pages/customer-support-ticket-list-create-ui-map.md).
+- A08-U78 [متوسطة؛ SOURCE_MISMATCH؛ A08]: nightfall لا يعيد old message بعد validation خلاف daybreak، label/height وpreview async تحتاج تحقق الاستعادة والوصول وسلامة إعادة الاختيار. [الدليل](05-pages/customer-support-ticket-list-create-ui-map.md).
+- A08-U79 [متوسطة؛ SOURCE_ONLY؛ A08/A09]: قائمة الدعم تستخدم Transaction ID كـmobile label للموضوع، fallback status/date غير ظاهر؛ تحقق responsive/locale/empty table. [الدليل](05-pages/customer-support-ticket-list-create-ui-map.md).
+- توسعة A07-S31/S30: إنشاء ticket/message/attachments متعدد الخطوات وعقد فشل helpers يحتاج atomicity/storage cleanup/retry وpost-commit notifications، MIME/size/ownership؛ لا حادث أو تذكرة حية. [الدليل](05-pages/customer-support-ticket-list-create-ui-map.md).
