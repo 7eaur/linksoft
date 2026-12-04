@@ -5,6 +5,8 @@ namespace Illuminate\Contracts\Queue { interface ShouldQueue {} }
 namespace Illuminate\Foundation\Bus { trait Dispatchable {} }
 namespace Illuminate\Queue { trait InteractsWithQueue {} trait SerializesModels {} }
 namespace Illuminate\Database\Eloquent\Factories { trait HasFactory {} }
+namespace Symfony\Component\HttpFoundation { class Response {public function __construct(public $payload=null,public $status=200){}} }
+namespace Illuminate\Support\Facades { class Auth {public static function user(){return $GLOBALS['apiUser']??null;}} }
 namespace Illuminate\Http { class Request {} }
 namespace Illuminate\Database\Eloquent {
     #[\AllowDynamicProperties] class Model {
@@ -27,7 +29,7 @@ namespace Illuminate\Support {
 }
 namespace Maatwebsite\Excel\Concerns { interface ToCollection {} interface FromCollection {} interface WithHeadings {} }
 namespace App\Traits { trait Upload {} trait Notify {} }
-namespace Carbon { class Carbon {public static function now(){return '2000-01-01T00:00:00Z';}} }
+namespace Carbon { class Carbon {public static function now(){return '2000-01-01T00:00:00Z';}public static function parse($value){return $value;}} }
 namespace App\Jobs { class UserTrackingJob {public static function dispatch(...$args){$GLOBALS['dispatches'][]=self::class;}} }
 namespace Facades\App\Services {
     class BasicCurl {public static $reply='{}',$fail=false;public static function curlGetRequestWithHeaders($url,$headers){if(self::$fail)throw new \RuntimeException('synthetic timeout');return self::$reply;}}
@@ -89,12 +91,16 @@ namespace {
     function route($name){return '/synthetic/'.$name;}
     function updateBalance($id,$amount,$type){if($GLOBALS['refundFail']??false)throw new RuntimeException('synthetic refund failure');$GLOBALS['refundBalance']+=$amount;}
     function strRandom(){static $i=0;return 'SYNTHETIC-'.++$i;}
-    function auth(){return new class{public function id(){return 101;}};}
+    function auth(){return new class{public function id(){return 101;}public function guard($name){return $this;}public function user(){return $GLOBALS['adminUser']??null;}};}
     function request(){return new class{public function ip(){return '192.0.2.1';}};}
     function dispatch($job){$GLOBALS['dispatches'][]=get_class($job);}
     function collect($data){return new \Illuminate\Support\Collection($data);}
     function basicControl(){return (object)($GLOBALS['basic']??['date_time_format'=>'Y-m-d','base_currency'=>'USD','top_up'=>1,'card'=>1]);}
-    function response(){return new class{public function json($data){return $data;}};}
+    function response(){return new class{public function json($data,$status=200){return ($GLOBALS['securityResponse']??false)?new \Symfony\Component\HttpFoundation\Response($data,$status):$data;}};}
+    function redirect(){return new class{public function route($name){return new \Symfony\Component\HttpFoundation\Response('DENIED',302);}};}
+    function title2snake($value){return strtolower(str_replace(' ','_',$value));}
+    function now(){return new class{public function diffInSeconds($value){return $GLOBALS['elapsed']??1;}};}
+    function code($length){return 'SYNTHETIC-NOT-A-REAL-CODE';}
     function dateTime($v,$format){return '2000-01-01';}
     function fixture($qty=1,$count=1,$paid=1){
         $rows=[];for($i=0;$i<$count;$i++)$rows[]=new StockCode(['id'=>$i+1,'passcode'=>'SYNTHETIC-'.$i,'status'=>1]);
@@ -263,6 +269,29 @@ namespace {
         $g->receivable_currencies=[$info];$info->conversion_rate=0;$outcome='no-result';try{$r=$q->validationCheck(20,1,'USD');$outcome=is_array($r)&&($r['status']??null)===false?'rejected':'accepted';}catch(Throwable $e){$outcome=get_class($e);}
         checkCase('quote-zero-rate-rejected-with-contract','A04-O05','rejected',$outcome);
         $blocked[]=['id'=>'all-adapter-callback-matrix','result'=>'NOT_RUN_FULL_GATEWAY_MATRIX','requirement'=>'PayPal subset only; remaining 44 Gateway and all 7 Payout adapters still require per-adapter mocks/signature/status/precision/timeout/reconcile tests.'];
+    }
+    if($input['stage']==='A07'){
+        $GLOBALS['securityResponse']=true;$request=new \Illuminate\Http\Request();$next=fn($r)=>new \Symfony\Component\HttpFoundation\Response('NEXT');
+        $guard=new \App\Http\Middleware\AdminAuthorizeMiddleware();
+        foreach([['allowed',['catalog'],1,true],['denied',['other'],1,false],['empty-employee',[],1,false],['disabled-role',['catalog'],0,false],['missing-role',null,1,false]] as [$case,$permissions,$status,$expected]){
+            $GLOBALS['adminUser']=(object)['role'=>$case==='missing-role'?null:(object)['permission'=>$permissions,'status'=>$status],'is_super_admin'=>false];
+            $r=$guard->handle($request,$next,'catalog');checkCase('admin-policy-'.$case,'A07-S01',$expected,$r->payload==='NEXT');
+        }
+        class StatusHarness extends \App\Http\Middleware\CheckStatusApi {public $mail=0,$sms=0;public function verifyToMail(...$args){$this->mail++;}public function verifyToSms(...$args){$this->sms++;}}
+        function statusUser($changes=[]){return new MemoryRecord($changes+['sms_verification'=>1,'email_verification'=>1,'status'=>1,'two_fa_verify'=>1,'sent_at'=>'synthetic-clock']);}
+        $status=new StatusHarness();$GLOBALS['apiUser']=null;$r=$status->handle($request,$next);checkCase('api-guest-rejected','A07-S10',401,$r->status);
+        foreach([['valid',[],1,true],['suspended',['status'=>0],1,false],['twofa-missing',['two_fa_verify'=>0],1,false],['email-cooldown',['email_verification'=>0],1,false],['sms-cooldown',['sms_verification'=>0],1,false],['email-expired-resend',['email_verification'=>0],61,false],['sms-expired-resend',['sms_verification'=>0],61,false]] as [$case,$changes,$elapsed,$expected]){
+            $GLOBALS['apiUser']=statusUser($changes);$GLOBALS['elapsed']=$elapsed;$r=$status->handle($request,$next);checkCase('api-status-'.$case,'A07-S10',$expected,$r->payload==='NEXT');
+        }
+        checkCase('verification-notification-doubles-only','A07-S10',[1,1],[$status->mail,$status->sms]);
+        $totp=new \App\Helpers\GoogleAuthenticator();$secret='GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ';
+        checkCase('totp-fixed-counter-vector','A07-S09','287082',$totp->getCode($secret,1));
+        $valid=$totp->getCode($secret,100);checkCase('totp-valid-current-window','A07-S09',true,$totp->verifyCode($secret,$valid,1,100));
+        checkCase('totp-expired-outside-window','A07-S09',false,$totp->verifyCode($secret,$totp->getCode($secret,97),1,100));
+        checkCase('totp-invalid-length','A07-S09',false,$totp->verifyCode($secret,'12345',1,100));
+        $url=$totp->getQRCodeGoogleUrl('synthetic-user',$secret,'synthetic-store');
+        checkCase('totp-secret-not-in-external-qr-url','A07-S09',false,str_contains(urldecode($url),$secret)&&parse_url($url,PHP_URL_HOST)==='chart.googleapis.com');
+        foreach(['session-regeneration-and-revocation','sanctum-token-issue-revoke-expiry','csrf-route-matrix','otp-reset-expiry-one-use','kyc-file-authorization','employee-impersonation-and-audit','all-resource-ownership','live-outbound-ownership-and-egress'] as $case)$blocked[]=['id'=>$case,'result'=>'NOT_RUN_INTEGRATION','requirement'=>'Needs complete synthetic app/schema/container/browser or network-denied lab; no real identities or services permitted.'];
     }
     $pass=count(array_filter($checks,fn($c)=>$c['result']==='PASS_UNIT_PHP'));
     echo json_encode(['stage'=>$input['stage'],'source_sha'=>$input['source_sha'],'php'=>PHP_VERSION,'checks'=>$checks,'blocked'=>$blocked,'pass'=>$pass,'fail'=>count($checks)-$pass,'limits'=>['Actual pinned class methods; DB/ORM/Excel/queue/HTTP/notification dependencies are memory doubles.','Simulated read interleaving is not a MySQL lock/race test. Fault injection is a unit contract, not real rollback.','No app bootstrap/autoload, .env, migration, seeder, queue worker, cron, live account, provider or payment.']],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES),"\n";

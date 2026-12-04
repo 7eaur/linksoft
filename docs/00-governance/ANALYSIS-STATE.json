@@ -47,7 +47,7 @@
     },
     {
       "id": "A07-RUNTIME",
-      "reason": "A07-N01..N05 STATIC_ONLY؛ قبول جزئي: 5 ROLE و25 JOURNEY PARTIAL، 28 security TEST PENDING، 38 A07-Sxx مفتوحة. لا route:list/DB/PHP/HTTP/queue/browser/validator Python؛ public JS/service worker ومزود Location الفعلي ومقامات UI/DDL/consumers متبقية. A08/A09/A11/A12/A13/A14 لاستكمال الفجوات؛ يبقى A07 PARTIAL."
+      "reason": "A07-N01..N05 STATIC_ONLY؛ قبول جزئي: 5 ROLE و25 JOURNEY PARTIAL، 28 security TEST PENDING، 38 A07-Sxx مفتوحة. لا route:list/DB/PHP/HTTP/queue/browser/validator Python؛ public JS/service worker ومزود Location الفعلي ومقامات UI/DDL/consumers متبقية. A08/A09/A11/A12/A13/A14 لاستكمال الفجوات؛ يبقى A07 PARTIAL. A07-R03:19وحدةPHP=13PASS/6FAIL؛S01/S09/S10جزئية،S39FAIL_SOURCE_CONTRACT،كلS01–S39OPEN. 51blobpackageمتطابقةلربطSECauditالقائم؛لاlicense/installer/delete/networkتنفيذ. session/Sanctum/CSRF/OTP/KYC/files/ownership/impersonation/egressINTEGRATION_NOT_RUN؛PARTIAL."
     },
     {
       "id": "A08-RUNTIME",

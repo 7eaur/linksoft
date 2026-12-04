@@ -853,3 +853,10 @@ TEST:catalog-visibility/cache/campaign/ratings/admin-ui/ddlلهاقبولمست�
 ## A06-R02 — TEST:finance-isolated-fund-refund-quote-paypal
 23حالة/15PASS_UNIT_PHP/8FAIL_UNIT_PHP/exit1. funding5PASS/3FAIL،ledger0/1،refund1/1،PayPal5/1،quote4/2. جميعهااصطناعيةوالتبعياتذاكرة؛حالتاsnapshotوالفشلالمحقونلاتثبتانraceأوrollbackDB. Transactionhookغيرمنفذ؛اختبارالمرجعيراقبالحقولالمُمررةفقط. fullmatrix44Gatewayو7PayoutNOT_RUN،لامساواةPayPalواحدبقبول45بوابة.
 TEST:finance-funding-units وTEST:finance-payout-state-reconciliationأصبحتاPARTIALللجزءالمختبر؛التكاملوHTTPوالتزامنوالتسويةوالتوقيعاتوالدفترالحقيقيباقية. JSONA06-R02-isolated-phpيوثقالexpected/actual/hashوالحدود.
+
+
+## A07-R03 — TEST:security-isolated-role-status-totp
+19حالة PHP أصلية:13PASS/6FAIL/exit1. 3FAIL لسياسة الموظف المقيد،2FAIL لقرار التحقق أثناء cooldown،1FAIL لخصوصية رابط QR؛ لا استغلال أو جلسات حقيقية. TOTP local positive/invalid/expired ناجحة في fixture فقط. 8مجموعات تكامل NOT_RUN منفصلة؛مصادقة Sanctum وCSRF/OTP reset/الجلسات/المستندات/تبديل الهوية/الملكية لا تُستنتج منها.
+TEST:security-role-policy وTEST:security-verification-factor-contract وTEST:security-middleware-contract:PARTIAL للجزء المنفذ؛بقية خطة التكامل مفتوحة. TEST:security-role-owner-fk-contract:إعادة المصدر FAIL_SOURCE_CONTRACT/exit1،لاDB. مخرجاتA07-R03-* توثق الأدلة.
+إعادة فحص الأداة المشتركة بعد تعديلها:88نتيجة مطابقة للمحفوظ،56PASS_UNIT_PHP/32FAIL_UNIT_PHP عبرA02–A07؛الفشل لم يتحول إلى نجاح. لا تجمع مع20اختبار parser أو305syntax أو236metadata أو22JSتاريخية كنسبة نجاح تطبيق.
+اختبارات الاستقلال الديناميكية لم تُنفذ؛قراءة51هوية package والمصدر المحدد تربط تقريرSEC السابق دون تشغيل المثبت/الحذف/التقرير/الترخيص.
