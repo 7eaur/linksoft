@@ -807,3 +807,6 @@ TEST:migration-boot-source-reconciliation جزئي؛10PASS/0FAIL لاختبار�
 
 ### A08-N10m2 — Profile/Dashboard inventory (NOT_RUN)
 24 تركيبة من 108 السابقة؛ ar/en/default/dark/360–768–1440. fixtures profile identity/photo fake/validation/password policy/notification status and scope S34، browser permission profile U70، Dashboard denied role/empty/recent users with synthetic data/visibility vs route gates، chart data year/month boundaries F15، mocked Firebase permission vs POST failed U151 وsessionStorage skip/reload U150، cron modal no execution. لا PHP/DB/HTTP/browser/firebase/queue/scheduler أو بيانات حية.
+
+### A08-N10m3 — Dashboard chart data contracts (NOT_RUN)
+إعادة استخدام TEST:admin-dashboard-chart-failure-units و60 من 72 تركيبة component سابقة؛ synthetic records same month in different years، Jan/Dec crossing، Feb leap 28/29/30/31 days، invalid dataset، zero baseline→positive، all/pending tickets، paid orders across months، transaction first day， updated_at vs created_at/12 rolling buckets, future bucket, sum vs count, 0/5/40/41 axes, malformed/timeout/empty/slow HTTP mock، منع غير المخول وواجهة retry/locale/keyboard. لا تنفيذ PHP/DB/HTTP/browser أو بيانات حية.

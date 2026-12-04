@@ -135,3 +135,6 @@ A08-N10k: 13 source-backed PAGE (9 CMS +4 settings), PAGE 62→75/admin 7→20; 
 
 ## A08-N10m2 — Profile and Dashboard parent UI
 2026-12-04 UTC | parent `b4df4a6258c22ac6af06a16cd5945cac49dda9ee` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | PARTIAL / STATIC_ONLY / VISUAL_NOT_TESTED. 2 PAGE/110 UI-ELEMENT؛ PAGE 78→80/admin23→25؛ 32 UI shards scan، 4 matched blobs، 16 route deps؛ U150/U151 وتوسعة U70؛ 24 planned reused NOT_RUN. [الدليل](../05-pages/admin-route-view-map.md). 5 chart partials/JS bindings ثم 4 staff/role pages وspecial assets/graph/runtime مفتوحة. Scoped JS only/full Python NOT_RUN.
+
+## A08-N10m3 — Dashboard chart partial contracts
+2026-12-04 UTC | parent `d7469075fcfe8f98ee9b08153e0bcabe8a3c8377` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | PARTIAL / STATIC_ONLY / VISUAL_NOT_TESTED. 5 VIEW، 107 UI identities enriched و4 new UI، 10 route consumers، 5 blobs matched، no PAGE new؛ F15/U112–U114 evidence expanded without duplicate issue IDs. 60 planned combinations reused NOT_RUN؛ [الدليل](../05-pages/admin-header-dashboard-partials-map.md). Scoped JS schema/IDs/deps/count، full Python NOT_RUN؛ staff/roles + asset/graph/runtime open.
