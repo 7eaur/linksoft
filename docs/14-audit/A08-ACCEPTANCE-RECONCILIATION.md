@@ -1,0 +1,81 @@
+# A08-N10 — مصالحة مقام الواجهات وقرار القبول
+2026-12-04 UTC | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | لقطة القياس `cb6d485ec6632f953433b362c74d5047cd77f3ee` | parent الحفظ `897ad8ec165aa829a810d68fc0220a780ac9cb93`. PARTIAL / NOT_ACCEPTED. فرع التطبيق مطابق للـobserved أثناء الفحص، لا إثبات حالة الإنتاج. لا تغيير تطبيق.
+## منهج القياس
+قرأ السجل النشط: VIEW 5 shards، PAGE 1، UI-ELEMENT 27، TEST 1، FILE 2، SCOPE 1، TREE 1، ENDPOINT 11. تحقق من JSONL وعدد صفوف UI وتفرد IDs داخل كل shard؛ لا ادعاء تدقيق دلالي أو تحقق عالمي للمعرفات في هذه الدفعة. جرد Git recursive غير مبتور لشجرتي resources وassets في target. مقارنة VIEW بالمسارات واحدًا بواحد. لم يُعد إحصاء routes النصية كاملة؛ العدد أدناه من سجل تعريفات المسارات، لا route:list. نتائج A02-R01 الموازية في parent أحدث، لم تُبدّل أي VIEW/PAGE/UI/ENDPOINT/TEST shard في الفرق المقروء، وحُفظت نتائجها.
+| النطاق | المقام المثبت / عدد السجل | الحكم |
+|---|---:|---|
+| VIEW target | 433/433، صفر مفقود/زائد/مكرر مسار | جميعها PARTIAL |
+| PAGE | 62 مسجلة، 62 CURRENT/PARTIAL | المقام الفعلي للصفحات القابلة للوصول غير محسوم |
+| UI-ELEMENT | 2991 في 27 shard | كلها CURRENT/PARTIAL؛ لا مقام كامل لكل عناصر DOM |
+| CSS assets | 61 blob؛ 6 لها FILE مطابق | 55 بلا FILE مطابق، قد تشمل مكتبات/حزم؛ ليست كلها كودنا |
+| JS assets | 103 blob؛ 5 لها FILE مطابق | 98 بلا FILE مطابق؛ لا يعني عدم ذكرها في الوثائق |
+| assets | 1900 blob؛ 13 FILE مطابق | 1887 بلا FILE مطابق؛ جرد metadata لا اكتمال دلالي |
+| ENDPOINT | 624 مسجلة CURRENT/PARTIAL | ليس مقام HTTP runtime |
+| TEST (كل المشروع) | 170: 168 PENDING/1 PARTIAL/1 BLOCKED | لا VERIFIED_TEST |
+| SCOPE/TREE | 4/4 سجلات لكل نوع، PARTIAL | ليست مقامًا للواجهات |
+ 
+## VIEW: مطابقة الهوية وحداثة الدليل
+[resources tree](https://github.com/7eaur/linksoft/tree/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources) SHA a870617b1b627222021cf63b85d27f5399c79186؛ 433 Blade paths؛ السجل 433 فريدًا؛ diff فارغ. Admin 181، dark 144، light 66، أخرى 42 (payment17/mobile-payment7/errors6/components2/layouts2 والبقية). ليس عدد صفحات مستقلة.
+- freshness: 394 CURRENT، 37 UNRECONCILED، 2 STALE. 38 من غير CURRENT على baseline SHA، وواحد على target لكنه STALE بسبب observed. لا ترقية جماعية دون قراءة الأدلة والمصدر؛ لا تغيير target.
+- dependency_state: 406 PARTIAL، 27 UNKNOWN؛ 83 بلا dependencies، 56 لديها unresolved_dependencies. لا يعني بلا dependencies أنها لا تعتمد على شيء.
+- visual_result: 111 VISUAL_NOT_TESTED، 6 BLOCKED_RENDER، 316 غير مصرح بها في حقل السجل؛ لا تحويل المفقود إلى PASS. runtime_result: 39 NOT_RUN، 394 لا حقل. جميع VIEW لها doc_path.
+- قائمة غير CURRENT التالية قائمة فجوات مشتقة من السجل نفسه، لا سجل تقدم منفصل. ابدأ بإعادة قراءة المصدر/الدليل ثم حفظ تحديث كل VIEW مع تاريخ الأدلة؛ STALE للـobserved يحتاج فصل المقارنة بين target وobserved.
+| المسار (نسبي لـproject/project/resources/views) | freshness | المرجع |
+|---|---|---|
+| admin/auth/passwords/change.blade.php | UNRECONCILED | [الدليل](../05-pages/admin-auth-batch-02.md) |
+| admin/auth/passwords/confirm.blade.php | UNRECONCILED | [الدليل](../05-pages/admin-auth-batch-02.md) |
+| admin/delete-modal.blade.php | UNRECONCILED | [الدليل](../06-components/frontend/card-code-dependencies.md) |
+| admin/layouts/app.blade.php | UNRECONCILED | [الدليل](../06-components/frontend/root-views-batch-01.md) |
+| admin/layouts/login.blade.php | UNRECONCILED | [الدليل](../05-pages/admin-auth-batch-02.md) |
+| banned.blade.php | UNRECONCILED | [الدليل](../06-components/frontend/root-views-batch-01.md) |
+| components/locale-switch.blade.php | UNRECONCILED | [الدليل](../06-components/frontend/root-views-batch-01.md) |
+| components/page-header.blade.php | UNRECONCILED | [الدليل](../06-components/frontend/root-views-batch-01.md) |
+| empty.blade.php | UNRECONCILED | [الدليل](../06-components/frontend/root-views-batch-01.md) |
+| instruction-page.blade.php | UNRECONCILED | [الدليل](../06-components/frontend/root-views-batch-01.md) |
+| layouts/locale-styles.blade.php | UNRECONCILED | [الدليل](../06-components/frontend/root-views-batch-01.md) |
+| plugins.blade.php | UNRECONCILED | [الدليل](../06-components/frontend/root-views-batch-01.md) |
+| seo.blade.php | UNRECONCILED | [الدليل](../06-components/frontend/root-views-batch-01.md) |
+| themes/dark/layouts/app.blade.php | STALE | [الدليل](../06-components/frontend/root-views-batch-01.md) |
+| themes/dark/partials/script.blade.php | UNRECONCILED | [الدليل](../06-components/IMPACT-MATRIX.md) |
+| themes/dark/partials/user/customSidebar.blade.php | UNRECONCILED | [الدليل](../06-components/IMPACT-MATRIX.md) |
+| themes/dark/partials/user/daybreak/nav.blade.php | UNRECONCILED | [الدليل](../06-components/IMPACT-MATRIX.md) |
+| themes/dark/partials/user/daybreak/script.blade.php | UNRECONCILED | [الدليل](../06-components/IMPACT-MATRIX.md) |
+| themes/dark/partials/user/daybreak/style.blade.php | UNRECONCILED | [الدليل](../06-components/IMPACT-MATRIX.md) |
+| themes/dark/partials/user/daybreak/topbar.blade.php | UNRECONCILED | [الدليل](../06-components/IMPACT-MATRIX.md) |
+| themes/dark/partials/user/mobile-theme-toggle.blade.php | UNRECONCILED | [الدليل](../06-components/IMPACT-MATRIX.md) |
+| themes/dark/partials/user/nightfall/bottomNav.blade.php | UNRECONCILED | [الدليل](../06-components/IMPACT-MATRIX.md) |
+| themes/dark/partials/user/nightfall/script.blade.php | UNRECONCILED | [الدليل](../06-components/IMPACT-MATRIX.md) |
+| themes/dark/partials/user/nightfall/style.blade.php | UNRECONCILED | [الدليل](../06-components/IMPACT-MATRIX.md) |
+| themes/dark/partials/user/nightfall/topbar.blade.php | UNRECONCILED | [الدليل](../06-components/IMPACT-MATRIX.md) |
+| themes/dark/user/daybreak/dashboard.blade.php | UNRECONCILED | [الدليل](../06-components/IMPACT-MATRIX.md) |
+| themes/dark/user/daybreak/payout/confirm.blade.php | UNRECONCILED | [الدليل](../07-scenarios/business/wallet-funding-ledger.md) |
+| themes/dark/user/daybreak/payout/gateway/flutterwave.blade.php | UNRECONCILED | [الدليل](../07-scenarios/business/wallet-funding-ledger.md) |
+| themes/dark/user/daybreak/payout/gateway/paystack.blade.php | UNRECONCILED | [الدليل](../07-scenarios/business/wallet-funding-ledger.md) |
+| themes/dark/user/daybreak/payout/index.blade.php | UNRECONCILED | [الدليل](../07-scenarios/business/wallet-funding-ledger.md) |
+| themes/dark/user/daybreak/payout/request.blade.php | UNRECONCILED | [الدليل](../07-scenarios/business/wallet-funding-ledger.md) |
+| themes/dark/user/nightfall/dashboard.blade.php | UNRECONCILED | [الدليل](../06-components/IMPACT-MATRIX.md) |
+| themes/dark/user/nightfall/payout/confirm.blade.php | UNRECONCILED | [الدليل](../07-scenarios/business/wallet-funding-ledger.md) |
+| themes/dark/user/nightfall/payout/gateway/flutterwave.blade.php | UNRECONCILED | [الدليل](../07-scenarios/business/wallet-funding-ledger.md) |
+| themes/dark/user/nightfall/payout/gateway/paystack.blade.php | UNRECONCILED | [الدليل](../07-scenarios/business/wallet-funding-ledger.md) |
+| themes/dark/user/nightfall/payout/index.blade.php | UNRECONCILED | [الدليل](../07-scenarios/business/wallet-funding-ledger.md) |
+| themes/dark/user/nightfall/payout/request.blade.php | UNRECONCILED | [الدليل](../07-scenarios/business/wallet-funding-ledger.md) |
+| themes/light/partials/script.blade.php | UNRECONCILED | [الدليل](../06-components/IMPACT-MATRIX.md) |
+| themes/light/partials/style.blade.php | STALE | [الدليل](../14-audit/SOURCE-DELTA.md) |
+## PAGE/UI/TEST
+PAGE: 60 VISUAL_NOT_TESTED و2 BLOCKED_RENDER؛ 62 NOT_RUN؛ 3 unresolved؛ لكل PAGE اعتماد مسجل. UI-ELEMENT: 2931 VISUAL_NOT_TESTED و60 BLOCKED_RENDER؛ جميعها dependency_state PARTIAL، لا unresolved أو empty dependencies في السجلات المقروءة؛ هذا لا يثبت graph كامل. عدد كل shard (01→27): 131, 55, 59, 48, 64, 520, 141, 100, 100, 17, 41, 148, 39, 104, 234, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 90. لا تضرب عدد الصفحات آليًا في كل الثيمات/الأدوار دون إثبات انطباق. مصفوفة أدوار/لغة/ثيم/360–768–1440 والحالات الحقيقية تحتاج استكمال واختبارات. TEST: 166 CURRENT/3 CHANGED/1 UNRECONCILED؛ 71 NOT_RUN و99 بلا runtime_result؛ 163 PARTIAL/7 UNKNOWN dependency_state؛ لا نتائج نجاح تشغيلية مستنتجة من عدد السجلات. [TEST-MATRIX](../13-testing/TEST-MATRIX.md).
+## المسارات والأصول
+ENDPOINT حسب ملف المصدر: api.php95، admin.php269، web.php88، admin-module123، frontend-module19، user-module29، RouteServiceProvider1؛ 624 IDs فريدة في shards المقروءة، 8 unresolved. ليست 624 صفحة ولا routes فعالة دون route:list.
+[assets tree](https://github.com/7eaur/linksoft/tree/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/assets) SHA 767d1b443783f9b8239703ce3e779b5f971026ff؛ 1900 blobs/61 CSS/103 JS، 1736 أخرى. 15 FILE assets في السجل، منها 13 path مطابق target واثنان observed-only (mobile-product-cards.css وupdate-card-logo.webp). من 13، 12 CURRENT و1 STALE light/js/main.js. 6 CSS و5 JS و2 CSV. لا نسبة تحليل الكود من النسبة الخام للملفات: vendor/minified/صور وأصل التأليف يحتاج تصنيف.
+[admin main.js](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/assets/admin/js/main.js#L2-L34) المسار الحقيقي عوض lookup السابق تحت public. ثلاث DOMContentLoaded handlers: filter_close_btn يغلق dropdown-menu.show، clear_filter يستدعي reset على filter_form دون حارس null ثانٍ، flatpickr_filter_date_range يفرغ filter_date_range إن وجد. [admin app L119–137](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/layouts/app.blade.php#L119-L137) يحمل main.js وhs-form-search.min.js؛ [header L43–85](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/layouts/header.blade.php#L43-L85) global-search/search-result. main.js لا يحوي منتج نتائج البحث في كامل الملف المقروء؛ لا حكم أنه غير موجود في theme/bundle/inline أو مسار آخر. الفحص الموجه التالي يحصر consumers لـfilter IDs وsearch؛ لا ادعاء عطل حي. [IMPACT-MATRIX](../06-components/IMPACT-MATRIX.md).
+## قرار القبول وخطة العودة
+| معيار | الحالة / الفجوة |
+|---|---|
+| مسارات VIEW | تطابق metadata مثبت، لا PAGE/DOM denominator كامل |
+| حداثة المصدر | 39 VIEW تحتاج مصالحة، وlight main.js يحتاج فصل target/observed |
+| المكونات/المستهلكون | graph PARTIAL، 83 VIEW بلا edges و56 unresolved؛ تحقق من dynamic include/route/assets |
+| CSS/JS والأصول | حصر 164 CSS/JS، 11 FILE مطابق، تصنيف source/vendor/compiled ومستهلكين قبل قبول |
+| اللغات والثيمات/الوصولية | لا browser visual، A09 للغة والمحتوى، A08 يعود للفجوات المانعة |
+| الاختبارات الوظيفية والبصرية | NOT_RUN/BLOCKED؛ mock/local فقط إذا توفر التفويض والبيئة، لا إنتاج |
+| المدقق | A00-D02: next_action السابق بلا source_paths؛ الحفظ الحالي يضع مسارات مصدر حقيقية غير فارغة. لا Python كامل في هذه البيئة؛ إعادة validator مطلوبة قبل إعلان PASS |
+ 
+لا إغلاق A08. التالي A08-N10b: 39 VIEW غير CURRENT، بدءًا من أغلفة وpartials الإدارة والمتجر والأدلة، ثم مراجعة أصول JS/CSS الموجهة. لا إعادة قراءة النطاق المكتمل دون فجوة. A09 بعد معالجة الفجوات المصدرية المانعة أو تحديد إحالتها بعقد واضح مع إبقاء A08 PARTIAL، وA14 للاختبارات والقبول الشامل. لا سجل مستقل.

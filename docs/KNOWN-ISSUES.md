@@ -794,3 +794,5 @@ A05-P01/P02: 24 متحكمًا إداريًا إضافيًا، CouponController 
 
 ## A02-R01 — تصحيح معلومات دون مشكلة تطبيق جديدة
 - A02-D01 [منخفضة، DOCUMENTATION_ONLY، مصححة]: وصف M02 نسب info→object إلىOrderDetail. المصدر في النسخ الثلاث يعرف code→array، بينما info→object يخصOrder. صُحح النص ونطاق الأسطر بعد مطابقة TABLES/ENTITIES-RELATIONS. اختبار لاحق: مطابقة casts والدوال والعلاقات مع blob المثبت، وفحص serialization الحقيقي مع بيانات وهمية حين تتوفرPHP/DB؛ لم ينفذ الأخير. Q03/M02-I01–04 تبقىSOURCE_ONLY، لا حادثة حيّة أو إصلاح مالي. [الدليل](07-scenarios/business/card-stock-delivery.md#a02-r01--إعادة-تحقق-الأدلة-وتصحيح-عقد-orderdetail).
+
+- متابعة A00-D02 — A08-N10: source_paths في next_action=A08-N10b أصبحت 39 مسار VIEW غير CURRENT من السجل؛ تحقق بنيوي من عدم الفراغ والتفرد والحالة. إصلاح سبب empty next action في التوثيق فقط، لم يُعد تشغيل validate_docs.py الكامل في هذه البيئة؛ لا إعلان إغلاق A00-D02 قبل نتيجة regression. [الدليل](14-audit/A08-ACCEPTANCE-RECONCILIATION.md).

@@ -62,3 +62,6 @@ A00 قبل/بعد PARTIAL؛ لا إغلاق. لا اختبارات وظيفية 
 
 ## A02-R01 — صلاحية أدلة التسليم وحدودها
 [الدليل](../07-scenarios/business/card-stock-delivery.md#a02-r01--إعادة-تحقق-الأدلة-وتصحيح-عقد-orderdetail):305 app PHP ممسوحة لكلSHA،16 موضعًا في10 ملفات،7قواعد×3نسخ=21PASS_STATIC. ليست915ملفات مميزة أو21وظيفة. صُحح عقدOrderDetail الخاطئA02-D01، وثبتتtransaction الافتراضية منExcel؛ لا إغلاقM02/Q03 أوA02 ولا قبولمالي. جردA01 محفوظ في[cb6d485e](https://github.com/7eaur/linksoft/commit/cb6d485ec6632f953433b362c74d5047cd77f3ee).
+
+## A08-N10 — مصالحة قبول الواجهات
+[الدليل](A08-ACCEPTANCE-RECONCILIATION.md). 433/433 VIEW paths تطابق target، كلها PARTIAL؛ 394 CURRENT/37 UNRECONCILED/2 STALE، 62 PAGE و2991 UI-ELEMENT مسجلة، 1900 assets/61 CSS/103 JS. المقام النهائي للصفحات وعناصرها والمستهلكين واختبارات runtime غير مكتمل. لا إغلاق A08. عولج فراغ source_paths في حالة الاستئناف بقائمة فجوات فعلية؛ إعادة Python validator لازمة، لم تُنفذ هنا. نتائج A02-R01 محفوظة.

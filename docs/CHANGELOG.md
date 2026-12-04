@@ -1752,3 +1752,6 @@ A00-D02 مكتشفة بعد مصالحة parent2e4363b4: next_action.source_path
 
 ## A02-R01 — إعادة تحقق المخزون وتصحيح وصف الموديل
 2026-12-04 UTC | parent `cb6d485ec6632f953433b362c74d5047cd77f3ee` | source baseline/target/observed ثابتة. card_stock_source.py يقبلSHA/output لحماية التاريخ؛ أضيفت3نتائجJSON منفصلة،21/21assertions مصدريةناجحة (7فريدة)،305appPHP/نسخة. صُحح وصفOrderDetail فيM02 إلىcode=array، لاinfo؛ دليلExcel transaction أعيد التحقق منه. حدثت3FILE أدلةإضافية وTEST-MATRIX/COVERAGE/KNOWN-ISSUES. A02 PARTIAL؛ no runtime؛validate_docsFAIL الموروثA00-D02. STATE مطابق للأب؛ لا تطبيق/DB/نشر.
+
+## A08-N10 — acceptance reconciliation
+2026-12-04 UTC | parent `897ad8ec165aa829a810d68fc0220a780ac9cb93` | measured `cb6d485ec6632f953433b362c74d5047cd77f3ee` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | PARTIAL/NOT_ACCEPTED. 433/433 VIEW exact path، 394 CURRENT/39 غير CURRENT، 62 PAGE، 2991 UI-ELEMENT، 624 ENDPOINT، 170 TEST، 1900 assets. حفظ قائمة next_action الفعلية 39 مسارًا (A00-D02 structural fix; full validator pending). تحقق جزئي من JSONL والمقامات والـtree/state، لا full Python validator ولا browser/API/DB. مصالحة أحدث A02-R01 دون استبدال نتائجه. [الدليل](14-audit/A08-ACCEPTANCE-RECONCILIATION.md). التالي A08-N10b.
