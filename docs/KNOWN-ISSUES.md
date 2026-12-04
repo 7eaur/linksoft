@@ -722,3 +722,8 @@ A05-P01/P02: 24 متحكمًا إداريًا إضافيًا، CouponController 
 - A08-U84 [متوسطة/عالية للتحقق؛ SOURCE_ONLY؛ A08/A06/A12]: amount LIKE وtruthiness/zero، البحث في remarks المخزن لا localizedRemarks، date regex شكل وunknown type بلا reject محلي؛ تحقق semantics/validation/locale/timezone ضمن F07. لا فشل حي. [الدليل](05-pages/customer-transaction-ledger-ui-map.md).
 - A08-U85 [متوسطة؛ SOURCE_ONLY؛ A08/A09]: mismatch aria-labelledby وlabels في offcanvas، fallback sign/type يحتاج عرضًا واضحًا؛ تحقق accessibility والتمييز بين سجل النشاط والرصيد مع F02/F03/F18. لا أثر مالي مثبت. [الدليل](05-pages/customer-transaction-ledger-ui-map.md).
 - توسعة A06-F02/F03/F07/F18: عرض العملة والدقة الحالية وتصفية سجل النشاط تتطلب مصالحة تاريخية وlocale وpolicy واضحة قبل اعتماد التقارير. [الدليل](05-pages/customer-transaction-ledger-ui-map.md).
+
+- A08-U86 [عالية للتحقق؛ SOURCE_ONLY؛ A08/A07]: feedback نسخ بيانات اعتماد API يحتاج منع عرض المادة الحساسة وتقليل DOM/cache/logs؛ توسعة S19/M11، لا كشف حي مثبت. [الدليل](05-pages/customer-api-key-ui-map.md).
+- A08-U87 [عالية للتحقق؛ SOURCE_ONLY؛ A08/A07/A12]: confirmation التجديد لا توضح حالة الإبطال/الرموز المشتقة أو إعادة التحقق، وGET قد يهيئ الاعتماد؛ وحّد lifecycle/reauth/revoke/explicit methods مع S19. لا تعطيل حي. [الدليل](05-pages/customer-api-key-ui-map.md).
+- A08-U88 [متوسطة؛ SOURCE_ONLY؛ A08/A09]: copy div onclick وaria references وsuccess literal English؛ تحقق keyboard/focus/locale/failure بلا echo للسر. [الدليل](05-pages/customer-api-key-ui-map.md).
+- توسعة A07-S19/S08/A05-M11/M21: مصالحة WEB/API credential/token state وإبطال وصلاحيات وحدود وتخزين آمن؛ لا توليد أو طلب حي. [الدليل](05-pages/customer-api-key-ui-map.md).

@@ -643,3 +643,6 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 
 ## A08-N08h1
 - TEST:customer-transaction-ledger-parity — PENDING / NOT_RUN: fake ledger owner/sign/type, decimal/zero/amount/date/locale filters, query restore/pagination, historical base currency, empty/RTL/offcanvas keyboard. 12 VISUAL_NOT_TESTED؛ [الواجهة](../05-pages/customer-transaction-ledger-ui-map.md).
+
+## A08-N08h2
+- TEST:customer-api-key-lifecycle-parity — PENDING / NOT_RUN: mock first setup/rotation/revocation/derived-token policy/reauth, safe feedback/clipboard/keyboard/RTL. 12 VISUAL_NOT_TESTED؛ [الواجهة](../05-pages/customer-api-key-ui-map.md).
