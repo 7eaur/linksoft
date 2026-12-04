@@ -767,3 +767,8 @@ validate_docs exit=0: 0errors؛ STATE دون تغيير.
 - TEST:ui-theme-navigation-contract: local menu search ar/en/digits/no results/zero/one/two search inputs وrole-filtered sidebar، keyboard/clear/CSP، safe HTML، بدون طلب حي. U131.
 - CMS acceptance U37/U97/U132: create/edit custom block markers، up/down وparagraph/order roundtrip، codeview/locale/empty/legacy font paths، sanitized fixture HTML فقط؛ لا نشر.
 - dashboard/date acceptance: Chart.js 3.8.2 vs 2.8.0 وMoment 2.24.0 vs 2.18.1، scopes/load order، date/RTL وplugin mock؛ no real data.
+
+### A08-N10h — توسعة الاختبارات (NOT_RUN)
+- Theme asset acceptance: mock load order/version (Isotope 3 then 2, repeated jQuery, Select2/Owl/Swiper/AOS/intlTelInput)، RTL/keyboard/carousel/filter/responsive/failure؛ U133/U36.
+- RTE gate: identify consumer then mock remote-denied script/CSP/iframe/permissions; no real network/export. U134. License evidence separate.
+- Blog U99: synthetic URL/query/canonical/encoded title/rel/accessibility and no request before user action.

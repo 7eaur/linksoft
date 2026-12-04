@@ -817,3 +817,7 @@ A08-U29 قائم؛ لم يُنشأ معرف جديد. المعالجات الم�
 ## A08-N10g — البحث الإداري ومحرر الصفحات
 - A08-U131 [متوسطة مشروطة؛ SOURCE_ONLY؛ A08/A09/A07]: js-switch-element.min.js L1–17 يهيئ HSSideNav/HSFormSearch ويبحث نصيًا في القائمة المعروضة؛ collection.length لا يضمن getItem(1)، literal No Result Found، حذف الأرقام من label، HTML بناءً على href/text/icon. تحقق DOM variants وkeyboard/RTL/localization وsafe rendering وrole permissions؛ لا طلب backend من handler ولا إثبات تجاوز أو فشل حي. [الدليل](06-components/IMPACT-MATRIX.md).
 - A08-U132 [متوسطة للتحقق؛ SOURCE_ONLY؛ A08/A09]: hs-file.min.js L1–4 customBlock up/down يدرج paragraph قبل/بعد بدل نقل block نفسه؛ تحقق UX المقصود وعقد order/serialization/preview/keyboard، rich HTML/marker allowlist ضمن U37/U97. legacy summernote CSS font path gap conditional on consumer، لا فشل حي. [الدليل](06-components/IMPACT-MATRIX.md).
+
+## A08-N10h — theme library load and remote editor dependencies
+- A08-U133 [متوسطة/عالية للتحقق؛ SOURCE_ONLY؛ A08/A13]: dark script L11–12 يحمل Isotope 3.0.6 ثم 2.1.1؛ احتمال overwrite، تحقق effective constructor/consumer API مع fixtures معزولة وتوحيد مقترح بعد الترخيص. لا عطل حي مثبت. [الدليل](06-components/IMPACT-MATRIX.md).
+- A08-U134 [عالية مشروطة بإثبات المستهلك؛ SOURCE_ONLY؛ A07/A08/A13]: all_plugins.js L11/L153–155 ينشئ iframe script من raw.githack.com master html2pdf، image editor L311–314 dynamic scripts. حصر initialization/permissions/iframe، pin trusted artifacts/integrity والترخيص، fake network فقط؛ لا طلب أو استغلال أو تسريب مثبت. [الدليل](06-components/IMPACT-MATRIX.md).

@@ -102,3 +102,6 @@ ENDPOINT حسب ملف المصدر: api.php95، admin.php269، web.php88، admi
 
 ## A08-N10g — المكتبات ومصالحة البحث وduplicate groups
 2026-12-04 UTC | 28 assets direct evidence، 6 inherited exact blob evidence، 24 direct refs. 164 paths /124 unique blobs /36 duplicate groups؛ 97 PARTIAL/67 PENDING. 44 CURRENT/119 UNRECONCILED/1 STALE. U131/U132 conditional؛ [الدليل](../06-components/IMPACT-MATRIX.md). لا إغلاق؛ remaining headers/source/consumers/PAGE/UI/RTL/runtime. JS scoped 1029 FILE/VIEW؛ full Python NOT_RUN. التالي N10h.
+
+## A08-N10h — تغطية الأدلة الأولية للأصول
+2026-12-04 UTC | 37 direct scans + 32 identical blob evidence؛ 55 theme-resolved references. 164 paths: 164 PARTIAL/0 PENDING؛ 49 CURRENT/114 UNRECONCILED/1 STALE. U133/U134 conditional. [الدليل](../06-components/IMPACT-MATRIX.md). لا قبول: header-only/source freshness/actual consumers/license/PAGE/UI/graph/runtime unresolved؛ JS scoped 1029 FILE/VIEW؛ full Python NOT_RUN. التالي N10i.

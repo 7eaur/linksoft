@@ -1811,3 +1811,6 @@ A00-D02 مكتشفة بعد مصالحة parent2e4363b4: next_action.source_path
 
 ## A08-N10g — library headers, admin search, CMS and exact asset duplicate groups
 2026-12-04 UTC | parent `0429507774cd78a84ce1237014ca9560163f060f` | 28 direct asset evidence، 6 inherited، 24 direct refs، 36 duplicate groups/124 unique blobs؛ 97 PARTIAL/67 PENDING من164؛ U131/U132 conditional. [الدليل](06-components/IMPACT-MATRIX.md). JS scoped 1029 FILE/VIEW؛ full Python/cross-registry/runtime NOT_RUN. لا تطبيق/DB/نشر. التالي N10h.
+
+## A08-N10h — storefront theme asset evidence
+2026-12-04 UTC | parent `eddb96a72c375ab7ff7eb2070a36c2f1acd51cba` | 37 direct scans، 32 inherited، 55 theme references؛ 164 PARTIAL/0 PENDING؛ U133/U134 conditional. JS scoped 1029 FILE/VIEW؛ full Python/cross-registry/runtime NOT_RUN. [الدليل](06-components/IMPACT-MATRIX.md). لا تطبيق/DB/نشر. التالي N10i.
