@@ -669,3 +669,6 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:admin-blog-pagination-translation-query — PENDING / NOT_RUN: Fixtures >10 records for both lists, pagination/navigation and number continuity; instrument per-row translation query count, active/unknown/empty, default language and type state, no live DB.
 - TEST:admin-blog-form-recovery-accessibility — PENDING / NOT_RUN: Mock invalid category/image, preserve old inputs and keyword values by locale; label/unique DOM IDs, theme file preview, keyboard, modal and GET-state-change policy; no upload/live request.
 ربط اختبارات المدونة الخمسة السابقة بسبع PAGE دون تكرار matrix العرض 84 VISUAL_NOT_TESTED. [الدليل](../05-pages/admin-blog-map.md).
+
+## A08-N09e1
+- TEST:admin-legacy-layout-render-contract — PENDING / NOT_RUN: resolve standalone producers/routes and role gates, multilingual payload/old/error, unique DOM IDs, modal PUT and accessible name, shared demo config/close/locale with mock. 2 VIEW BLOCKED_RENDER و1 VIEW VISUAL_NOT_TESTED؛ لا live setting/HTTP/DB/browser. [الدليل](../05-pages/admin-legacy-layout-map.md).
