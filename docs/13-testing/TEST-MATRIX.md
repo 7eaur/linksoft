@@ -777,3 +777,7 @@ validate_docs exit=0: 0errors؛ STATE دون تغيير.
 ### A08-N10j — حالات إضافية (NOT_RUN)
 - CMS U132/U135: mock Summernote init/absence/duplicate، create/edit page vs content، codeview blur/no blur، roundtrip sanitized fixture، ar/en/theme/keyboard؛ تحقق common hs-file قبل أي حكم.
 - Mobile payment U136/A04-UI05: local asset resolution for both template branches، check jQuery UI load order/stack with synthetic fixtures، missing/failed resource fallback، ar/en/360/768/1440؛ no gateway/payment/live requests.
+
+
+### A08-N10k — CMS/Settings PAGE source contracts (NOT_RUN)
+- 13 PAGE × admin default/dark × ar/en × 360/768/1440 = 156 planned combinations, not actual tests. Verify relevant permission/denied role per page, config keys/unknown 404, GET vs POST for app-control, duplicate exchange route resolution, table-view action permission, CMS menu JSON vs modal, legacy missing handler, content roundtrip. Synthetic fixtures only; no saving production data/API secrets/external network.

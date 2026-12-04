@@ -113,3 +113,7 @@ ENDPOINT حسب ملف المصدر: api.php95، admin.php269، web.php88، admi
 
 ## A08-N10j — مصالحة الاعتماديات
 2026-12-04 UTC | 12 VIEW source reads، 35 new edges/30 existing، 433 VIEW (empty 83→82, unresolved 51)، 62 PAGE/154 direct linked VIEW؛ U135/U136 conditional source findings؛ U132 two proven consumers. [الدليل](../06-components/IMPACT-MATRIX.md). Special assets global reachability unknown؛ UI denominator not closed؛ JS scoped 1089 records/full Python NOT_RUN؛ A08 PARTIAL؛ next N10k.
+
+
+## A08-N10k — PAGE reconciliation
+A08-N10k: 13 source-backed PAGE (9 CMS +4 settings), PAGE 62→75/admin 7→20; 24 initial UI-ELEMENT, 34 source ROUTE dependencies; all 27 prior UI shards scanned for matching source paths, no match for 13; legacy 35 preserved; full UI/role/route/visual/runtime acceptance open; full Python NOT_RUN. [الدليل](../05-pages/admin-support-website-map.md).
