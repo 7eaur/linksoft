@@ -637,3 +637,6 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 
 ## A08-N08g1
 - TEST:customer-support-ticket-list-create-parity — PENDING / NOT_RUN: mock list/status/ownership, create validation/restore/file size/type/count/atomic failure/retry, notifications/RTL/keyboard. 24 VISUAL_NOT_TESTED؛ [الواجهات](../05-pages/customer-support-ticket-list-create-ui-map.md).
+
+## A08-N08g2
+- TEST:customer-support-ticket-conversation-parity — PENDING / NOT_RUN: mock conversation ownership/state/reply/close/storage/file authorization/author attribution/empty/long thread/RTL/keyboard. 12 VISUAL_NOT_TESTED؛ [الواجهة](../05-pages/customer-support-ticket-conversation-ui-map.md).

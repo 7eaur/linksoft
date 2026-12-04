@@ -200,3 +200,5 @@ VIEW notation: T=themes/dark وthemes/light، U=themes/dark/user/daybreak وnigh
 - A08-N08f4: GET twostep.security → twoFA/index في dashboard variants، POST enable/disable/regenerate → state transition/redirect/flash؛ POST twoFA-Verify challenge مستقل سبق تحليله. [PAGE/UI](customer-two-factor-ui-map.md). لا dispatch/runtime.
 
 - A08-N08g1: GET ticket.list → support_ticket/index، GET ticket.create → support_ticket/create في dashboard variants، POST ticket.store → validation/save ticket/message/attachments/notification ثم redirect list. [PAGE/UI](customer-support-ticket-list-create-ui-map.md). لا dispatch/runtime.
+
+- A08-N08g2: GET ticket.view → support_ticket/view في dashboard variants، PUT ticket.reply → reply/close بحسب action؛ gallery/download يستخدم file URL لا route تنزيل مستقل مثبت في مجموعة ticket. [PAGE/UI](customer-support-ticket-conversation-ui-map.md). لا dispatch/runtime.
