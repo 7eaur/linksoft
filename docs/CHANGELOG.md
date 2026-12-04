@@ -1738,3 +1738,6 @@ modified، +1 / -1. مواضع الأسطر في @@؛ الفرق الأصلي:
 
 ## A08-N09g1 — API docs authentication, categories, campaign, sidebar
 2026-12-04 UTC | parent `019e553a352feaee76a8d50f7d5a960cd20a130d` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | PARTIAL/STATIC_ONLY. مصالحة A00-R01 مع الحفاظ على نتائجه. 8 VIEW PENDING→PARTIAL، 234 UI-ELEMENT، 2 TEST PENDING، U119–U121؛ 6 VIEW متبقية. تحديث dependencies لقسمي docx. [الدليل](05-pages/storefront-api-docs-auth-catalog-map.md). تحقق JS جزئي 535 سجلًا في ثلاثة أجزاء سابقة + الجديد: required fields/IDs/aliases/CURRENT/dependencies الجديدة؛ لا Python validator أو جميع الروابط/السجلات. docs فقط؛ التالي N09g2.
+
+## A08-N09g2 — API documentation cards, topups, orders
+2026-12-04 UTC | parent `f3925a990a5d9bd241ad6d543f7d590459c70882` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | PARTIAL/STATIC_ONLY. 6 VIEW PENDING→PARTIAL، 36 section instances، 1190 UI-ELEMENT، 2 TEST PENDING، U122–U124؛ آخر 6 VIEW من cursor. [الدليل](05-pages/storefront-api-docs-orders-map.md). تحقق JS جزئي 1934 سجلًا في أربعة أجزاء سابقة + الأجزاء الجديدة: required fields/IDs/aliases/CURRENT/dependencies الجديدة؛ لا Python validator أو كل الروابط والسجل. docs فقط؛ التالي A08-N10 لمصالحة قبول المرحلة.

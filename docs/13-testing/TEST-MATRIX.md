@@ -698,3 +698,8 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:api-docs-auth-category-campaign-contract — PENDING / NOT_RUN: offline mock auth/status/schema/examples.
 - TEST:api-docs-sidebar-copy-accessibility — PENDING / NOT_RUN: offline tabs/anchors/copy/RTL/viewport.
 [الدليل](../05-pages/storefront-api-docs-auth-catalog-map.md).
+
+## A08-N09g2
+- TEST:api-docs-order-create-payment-contract — PENDING / NOT_RUN: offline create vs payment, dynamic fields, validation/status fixtures; no live order/payment.
+- TEST:api-docs-order-history-review-contract — PENDING / NOT_RUN: offline route/auth/schema/ownership/pagination/review eligibility.
+[الدليل](../05-pages/storefront-api-docs-orders-map.md).
