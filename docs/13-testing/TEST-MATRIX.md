@@ -784,3 +784,6 @@ validate_docs exit=0: 0errors؛ STATE دون تغيير.
 
 ## A01-R02 — جرد DDL واختبارات الفاحص المعزولة
 `python3 docs/13-testing/checks/test_ddl_source_census.py`:10حالاتاصطناعية ناجحة لاختبارالفصلوالاقتباساتوALTERوالقيود ومنعتصديرالقيمغيرالمطلوبة. `ddl_source_census.py`:59CREATE/117ALTER/764عمودًا،58PRIMARY/7UNIQUE/33INDEX/1FOREIGN،57عمودAUTO_INCREMENT،صفرDDLغيرمدعومفيالمصدر. SQLblob واحد متطابق في3SHAs،لااختبارDB. [الدليل والحدود](../03-database/TABLES.md#a01-r02--المقام-الكامل-لتعريفات-installsql-ومصالحة-السجل). أضيف11DBو125COLUMN (الأعمدةPENDING) دون تغيير حالةcatalog-ddl أوادعاءتشغيلمهاجرات. التحققمنالمخططالحي والمعاملاتومساراتالترقيةمحجوب.
+
+## A07-R02 — ملكية الدور: عقد المصدر غير متسق
+`python3 docs/13-testing/checks/role_owner_source_contract.py` يعيدexit1:11PASS_SOURCE_EVIDENCE للمساراتوالحارسوالنموذجوالكاتبوcleanup،لكننتيجةعقدالمجال **FAIL_SOURCE_CONTRACT** (admins مقابلusersFK). [الناتج](../17-indexes/machine/manual/A07-role-owner-source-contract.json) و[الشروطوالحالات](../11-security/PERMISSIONS.md#a07-r02--مجال-هوية-مالك-الدور-وقيد-قاعدة-البيانات). لاDB/HTTP/queueأوحذفحسابأوتجربةتجاوز. TEST:security-role-owner-fk-contract جزئي:فشل مصدر،والقبولالتشغيليPENDING. حالاتهويةومرجعوFKوترقية/استعادةوcleanupموضحة،لاادعاءتشغيلها.

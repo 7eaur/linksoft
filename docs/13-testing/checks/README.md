@@ -9,3 +9,6 @@
 
 
 لجردDDL دونDB: `python3 docs/13-testing/checks/ddl_source_census.py`؛ للفاحص: `python3 docs/13-testing/checks/test_ddl_source_census.py`. لا SQL execution أوmigration/seed. الأداة تستبعدصفوفINSERTوالقيمالنصيةغيرالفارغةوالـenum/CHECK/comments/sequence؛النتيجةمقامDDLالمحددلاالمخططالحي. أيDDLغيرمدعوم فيالملف يمنعنجاحالقياس.
+
+
+لعقدمالكالدور: `python3 docs/13-testing/checks/role_owner_source_contract.py`؛يستخرجFKمنDDLالمثبتويطابقسلسلةguard/provider/writer/cleanupمنالمصدر. exit1 الحالييعنيFAIL_SOURCE_CONTRACT،لا نجاحناتجعنإعادةإنتاجتعارضمتوقع. لا حساباتأوDBأوqueueأوHTTP؛محدودبالمصدروافتراضعدموجودruntimeoverride،وشروطهفيPERMISSIONS.

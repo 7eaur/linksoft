@@ -1832,3 +1832,7 @@ A08-N10k: 13 source-backed PAGE (9 CMS +4 settings), PAGE 62→75/admin 7→20; 
 
 A00-D01 — استكمال تصحيح الإحالات أثناء A01-R02: أُصلحت3روابط محلية فيCHANGELOG بعد اكتشافها فيparent963ab53f (اثنان إلىIMPACT-MATRIX وواحد إلىadmin-support-website-map). كان../يصعدخارجdocs؛لا تغييرمحتوىالتطبيـقأونقطةA08. فحصMarkdown أعيد بعدالتصحيح.
 بوابة A01-R02:5863records/0errors/81warnings؛1398هدف ملفاتinline/0missing بعدتصحيح3إحالات. لاPHP/MySQL أوتنفيذDDL؛STATEمطابق للأب.
+
+## A07-R02 — مجال هوية مالك الدور وقيد FK
+2026-12-04 UTC | parent `4e5853927b3b02bc95f6350056681d5610275915` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed55e28659 ثابت. [PERMISSIONS](11-security/PERMISSIONS.md) يربطauth:admin/provider/Admin،كتابةrole.user_id،FKroles→users،ومسارcleanupالقائم. أضيفrole_owner_source_contract.py وJSONأدلة؛11مطابقةمصدرية،لكنالعقدFAIL_SOURCE_CONTRACT/exit1. أضيفA07-S39بشروطالمخططوالتكوين،ومقترحواختبارمعزولغيرمنفذ،دونتكرارQ04/S20. حدّثCOLUMNroles.user_id إلىPARTIAL،وأدلةوعلاقات3FILE/DBroles وTESTجديدفيالسجلنفسه. لاتعديلSTATE/تطبيق/DBأوحذفأوقياسفشلحي.
+بوابة A07-R02:5864records/0errors/82warnings؛1407هدف ملفاتinline دونمفقود. المصدرFAIL_SOURCE_CONTRACT محفوظ؛لااختبارDBأوحذف،ولا تغييرSTATE.
