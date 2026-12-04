@@ -195,3 +195,7 @@ A00-R02 مصالحة الحفظ: تغيرHEAD إلى49f628aa8 أثناء الر�
 
 ## A04-R02 — انتقالات مشتركة بوحدات معزولة
 [MakeOrder](../07-scenarios/business/order-creation-payment.md#a04-r02--تنفيذ-الإنشاء-والتفاصيل-والدفع-والإتمام-دون-التطبيق):11حالة/7PASS/4FAIL،إنشاءWEB/APIوتفاصيلودفعوretryوفشلnotify. التبعياتبدائل،لاDBatomicityأوHTTPownershipأوكلtransitions. route:listوMarketplaceوالإلغاء/الاستردادوالبصريغيرمنفذة؛A04PARTIAL.
+
+
+## A05-R02 — مزودات غير منفذة لا نجاح مخترع
+[العقود](../10-integrations/topup-provider-readiness.md#a05-r02--اختبار-الفصل-بين-دفع-الطلب-وتنفيذ-المزود):5PASSوحدةمحلية/1FAILلمتطلبsyncمقترح؛6حالاتproviderNOT_RUNلغيابadapterمثبتفيالمسارالمراجع. moduleflagوالدفعوتنفيذالشحنمفصولة؛لااتصالحقيقي. A05PARTIAL،قبولautomatic/multiproviderBLOCKEDبعقودوسجلattempts/mappingودليلتكامل.

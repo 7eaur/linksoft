@@ -44,3 +44,24 @@ STATIC_ONLY؛ PHP/DB/HTTP/queue/browser غير منفذة؛ لا اتصال بم
 [الناتج المقاس](../17-indexes/machine/manual/A05-review-target.json) و[الفاحص offline](../13-testing/checks/review_stage_evidence.py؛ مصدر 3 ملفات فريدة ضمن هذه الدفعة فقط، 3 PASS_STATIC و0 FAIL_STATIC. جميعblobs في هذا النطاق مطابقة للمرصود: 3/3؛ لا يعنيذلك تطابق بقية المشروع أوالإنتاج. locations تربط كلclaim بأسطر وblob؛ وجودالدليل لايعني اجتيازسلوكالتطبيق. لا إضافةمشكلة لهاID سابق ولا تخفيض خطورةدون اختبار.
 
 المتبقي: fake-provider success/failure/timeout-unknown/reconcile/dedup/كلadapter وصلاحياته وDDL والمستهلكون؛ NOT_RUN/غير محسوم المقام النهائي. المقام الشامل لكلميزة/زر/حقل/اعتمادية/عمود/علاقة/دالة لايزالغيرمحسوم لهذهالمرحلة؛ هذه الملفات ليست مقامهاالكامل. لاتحويلPARTIAL إلىVERIFIED أوادعاءتغطيةشاملة. فحصالتوثيق بهذهالدفعة: exit=0، records=5509،errors=0،warnings=89؛ لا أخطاء بنيوية. A00-D02 موروثة إذا استمرت؛ current_unit/next_action محفوظان. لا تطبيق/DB/HTTP/browser أو خدمةحية أوqueue/cron/migration/seeder.
+
+
+## A05-R02 — اختبار الفصل بين دفع الطلب وتنفيذ المزود
+2026-12-04 UTC؛target `b405dd9107583929ea280e091a945f0ced4ccba8`؛parent `ead2eb40aa4813a59268b41a7ac0308c66d781e5`. [نتائجالوحدات](../17-indexes/machine/manual/A05-R02-isolated-php.json)؛run_isolated_php_units.py A05/ PHP8.2.32بلاbootstrap.6ملفاتأصلية:ApiValidation/CheckModuleApi/MakeOrder/CodeSendBuyer/TopUpService/TopUpServiceImport. التبعياتالماليةوالإشعاراتوقاعدةالبياناتبدائلذاكرة،والdispatchالتقاطلاworker.
+
+المثبتالجديد5PASS_UNIT_PHP:moduleflag0يرجعغلافfailedبلاnext،flag1يسمحnext؛topupwalletيسجلpaid1ويبقيexecutionstatus0ويرسلtrackingفقطفيالحدالمختبر؛cardيدفعويطلبjobالمخزون؛CSVالمحلييرسلkey(top_up_id,name)ويحفظسعرالإنشاءعندبديلfirstOrCreate. هذهالوظائفطبيعيةللنظامالمحلي،ولايثبتنجاحالدفعشحنالمزود.
+
+حالة1FAIL_UNIT_PHPلـ**عقدمزامنةمقترح**:استيرادنفسالاسمبسعر20بعد10لايعدلالقيمة10. هذاالسلوكمطابقلـfirstOrCreateالموجود،وفشلهنسبيلمتطلبsyncمستقبليلاخطأفيتنفيذimportالمعلن؛A03-S04/A05-P01باقيان. لمأضفadapterأوupsert.
+
+| اختبارمزودمعزولمطلوب | الحالة | السببومتطلبالرفع |
+|---|---|---|
+| success | NOT_RUN_MISSING_ADAPTER | يحتاجطلبشحنحقيقيالتنفيذمعexternalSKU/fieldmappingوردمرجع/statusموثق |
+| failure | NOT_RUN_MISSING_ADAPTER | يحتاجتمييزرفضنهائي/مؤقتوسياسةالتسوية |
+| timeout | NOT_RUN_MISSING_ADAPTER | يحتاجattemptidentityومهلةوحالةUNKNOWNواستعلاملاحق |
+| unknownresponse | NOT_RUN_MISSING_ADAPTER | يحتاجschema/statusmappingوحفظالردالآمن |
+| retry/reconcile | NOT_RUN_MISSING_ADAPTER | يحتاجdedupkeyوسجلمحاولاتواستعلامقبلإعادةالإرسال |
+| multiproviderfallback | NOT_RUN_MISSING_ADAPTER | يحتاجproduct↔providerSKU/cost/currency/priorityوحدودبديللاتكررالشحن |
+
+هذه6حالاتغيرمنفذة،لامزودوهمياختبرناهبتنفيذمخترعولااتصالبحقيقي. فجوةadapterالمحددةفيMakeOrder::orderCompleteAction L87–109وعقدالـTopUpService/DDLالموثقأعلاه،دوننفيوجودكودخارجيأوruntimehookغيرمحسوم. Gateway/Payout/Google/SMS/LocationليستمزوديمنتجلمجردامتلاكHTTPAPI؛عقودهافيA06/A07والوثائقالرسمية. العدد5PASS/1FAIL/6NOT_RUNمنفصل،exit1.
+
+الحقلorder.infoيحتفظبمدخلاتالخدمةالمحلية،لاmappedproviderpayload؛localpriceلايمثلتكلفةالمزود،وinstant_deliveryلااختيارadapter. مقترحالتنفيذفي16-proposals/multi-provider-topup-architecture.mdباقٍدوناعتمادأوبناء. المتبقي:كلالعقودوالربطوالحالاتالمذكورةوالـDDL/consumersوالاختباراتالتكامليةوالبصرية؛A05PARTIAL،القدرةعلىautomaticmulti-providerغيرمقبولةبعد.

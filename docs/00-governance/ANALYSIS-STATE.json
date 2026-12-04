@@ -39,7 +39,7 @@
     },
     {
       "id": "A05-RUNTIME",
-      "reason": "A05-N01..N30 STATIC_ONLY؛ app 305/305، config 40/40، migrations 60/60 target؛ 12 ملفًا observed overlay موثقة، لا نقل target قبل مصالحة A01 الكاملة؛ المستهلكون والمخطط الحي وجرد dump/seeders جزئيون. لا checkout/validator Python أو DB/HTTP/queue/browser/SMTP أو مزود حي/عميل API؛ A05 PARTIAL؛ تابع A06."
+      "reason": "A05-N01..N30 STATIC_ONLY؛ app 305/305، config 40/40، migrations 60/60 target؛ 12 ملفًا observed overlay موثقة، لا نقل target قبل مصالحة A01 الكاملة؛ المستهلكون والمخطط الحي وجرد dump/seeders جزئيون. لا checkout/validator Python أو DB/HTTP/queue/browser/SMTP أو مزود حي/عميل API؛ A05 PARTIAL؛ تابع A06. A05-R02:5PASSPHPمحلي/1FAILلمتطلبsyncمقترح؛6حالاتproviderNOT_RUN_MISSING_ADAPTER. success/failure/timeout/unknown/retry/fallbackتحتاجmapping/attemptsوعقدمزودفعلي؛لااتصالات،PARTIAL."
     },
     {
       "id": "A06-RUNTIME",

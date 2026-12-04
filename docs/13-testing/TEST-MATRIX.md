@@ -844,3 +844,7 @@ TEST:catalog-visibility/cache/campaign/ratings/admin-ui/ddlلهاقبولمست�
 
 ## A04-R02 — TEST:order-isolated-create-payment-completion
 11حالةPHPببدائلذاكرة:7PASS/4FAIL/exit1.نجاحالإنشاءWEB/APIوsnapshotالتفاصيلورفضالنقصوحالةالفشل؛إخفاقlocalretry/idempotency/localatomicity. notify/ledger/campaignحدودبديلةوليساختبارخدماتهاأوDB. النتائجA04-R02-isolated-php.json؛فشلوحداتلايثبتفشلtransactionخارجية. route:list/HTTP/ownership/fullcard-topup-marketplace/refund/cancel/browser NOT_RUN؛لاترقيةللقبول.
+
+
+## A05-R02 — TEST:topup-local-dispatch-and-provider-readiness
+6حالاتPHP=5PASS/1FAILلعقدمزامنةمقترح؛6NOT_RUN_MISSING_ADAPTERمنفصلة(success/failure/timeout/unknown/retry-reconcile/multiproviderfallback). مدخلالوحداتاصطناعيومصدر6classes/traits،لاHTTPأومزودحي. السلوكالمحليmanualpendingمثبتفيالوحدة؛فشلsyncلايعنيلزومupsertلعقدimportالحالي. الدليلA05-R02-isolated-php.json. لااجتيازمتخيللعقدمزودغيرموجود.

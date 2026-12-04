@@ -5,7 +5,16 @@ namespace Illuminate\Contracts\Queue { interface ShouldQueue {} }
 namespace Illuminate\Foundation\Bus { trait Dispatchable {} }
 namespace Illuminate\Queue { trait InteractsWithQueue {} trait SerializesModels {} }
 namespace Illuminate\Database\Eloquent\Factories { trait HasFactory {} }
-namespace Illuminate\Database\Eloquent { #[\AllowDynamicProperties] class Model {} }
+namespace Illuminate\Http { class Request {} }
+namespace Illuminate\Database\Eloquent {
+    #[\AllowDynamicProperties] class Model {
+        public static $fakeRows=[];
+        public static function firstOrCreate($key,$extra){
+            foreach(self::$fakeRows as $r)if(array_intersect_assoc($r,$key)==$key)return $r;
+            self::$fakeRows[]=array_merge($key,$extra);
+        }
+    }
+}
 namespace Illuminate\Foundation\Http { class FormRequest {} }
 namespace Illuminate\Support {
     class Collection extends \ArrayObject {
@@ -73,7 +82,8 @@ namespace {
     function request(){return new class{public function ip(){return '192.0.2.1';}};}
     function dispatch($job){$GLOBALS['dispatches'][]=get_class($job);}
     function collect($data){return new \Illuminate\Support\Collection($data);}
-    function basicControl(){return (object)['date_time_format'=>'Y-m-d','base_currency'=>'USD'];}
+    function basicControl(){return (object)($GLOBALS['basic']??['date_time_format'=>'Y-m-d','base_currency'=>'USD','top_up'=>1,'card'=>1]);}
+    function response(){return new class{public function json($data){return $data;}};}
     function dateTime($v,$format){return '2000-01-01';}
     function fixture($qty=1,$count=1,$paid=1){
         $rows=[];for($i=0;$i<$count;$i++)$rows[]=new StockCode(['id'=>$i+1,'passcode'=>'SYNTHETIC-'.$i,'status'=>1]);
@@ -133,7 +143,7 @@ namespace {
             checkCase($class.'-discount-upper-bound-present','A03-S02',true,str_contains($rules['discount'],'max:')||str_contains($rules['discount'],'lte:'));
         }
     }
-    if($input['stage']==='A04'){
+    if(in_array($input['stage'],['A04','A05','A06'])){
         class OrderHarness {
             use \App\Traits\MakeOrder;
             public $ledger=0,$notifications=0,$campaignCalls=0,$failNotification=false;
@@ -147,6 +157,8 @@ namespace {
             $o=new MemoryRecord(['id'=>123,'user_id'=>101,'amount'=>$amount,'payment_status'=>0,'payment_method_id'=>null,'status'=>0,'order_for'=>$type,'coupon_id'=>0,'orderDetails'=>[]]);
             return [new OrderHarness(),$o,$u];
         }
+    }
+    if($input['stage']==='A04'){
         [$h,$o,$u]=paymentFixture();$r=$h->payByWallet($o,$u);
         checkCase('wallet-normal-payment','A02-P01',[true,7,1,1,1,2],[$r['status'],$u->balance,$o->payment_status,$h->ledger,$h->notifications,count($GLOBALS['dispatches'])]);
         [$h,$o,$u]=paymentFixture(2);$r=$h->payByWallet($o,$u);
@@ -169,7 +181,23 @@ namespace {
         $o->order_interface='API';$h->orderDetailsCreate($o,$service,'SyntheticService',[6]);
         checkCase('order-detail-api-positional-quantity','A04-O01',6,\App\Models\OrderDetail::$inserted[0]['qty']);
     }
+    $blocked=[];
+    if($input['stage']==='A05'){
+        $gate=new \App\Http\Middleware\CheckModuleApi();$request=new \Illuminate\Http\Request();$next=fn($r)=>'NEXT';
+        $GLOBALS['basic']=['top_up'=>0];checkCase('disabled-module-denies-next','A05-P02',['status'=>'failed','message'=>'Module currently unreachable'],$gate->handle($request,$next,'top_up'));
+        $GLOBALS['basic']=['top_up'=>1];checkCase('enabled-module-allows-next','A05-P02','NEXT',$gate->handle($request,$next,'top_up'));
+        unset($GLOBALS['basic']);
+        [$h,$o,$u]=paymentFixture(10,3,'topup');$r=$h->payByWallet($o,$u);
+        checkCase('topup-payment-manual-pending-execution','A05-P01',[true,1,0,['App\\Jobs\\UserTrackingJob']],[$r['status'],$o->payment_status,$o->status,$GLOBALS['dispatches']]);
+        [$h,$o,$u]=paymentFixture();$h->payByWallet($o,$u);
+        checkCase('card-payment-dispatches-stock-job','A05-P01',true,in_array('App\\Jobs\\CodeSendBuyer',$GLOBALS['dispatches']));
+        \Illuminate\Database\Eloquent\Model::$fakeRows=[];$import=new \App\Imports\TopUpServiceImport(555);
+        $import->collection(new \Illuminate\Support\Collection([['name','price','discount','type','status'],['SYNTHETIC-SKU',10,0,'flat',1],['SYNTHETIC-SKU',20,0,'flat',1]]));
+        checkCase('local-import-key-and-initial-price','A03-S04',[1,555,'SYNTHETIC-SKU',10],[count(\Illuminate\Database\Eloquent\Model::$fakeRows),...array_map(fn($k)=>\Illuminate\Database\Eloquent\Model::$fakeRows[0][$k],['top_up_id','name','price'])]);
+        checkCase('import-as-price-sync-contract','A03-S04',20,\Illuminate\Database\Eloquent\Model::$fakeRows[0]['price']);
+        foreach(['success','failure','timeout','unknown-response','retry-reconcile','multi-provider-fallback'] as $case)$blocked[]=['id'=>'provider-'.$case,'result'=>'NOT_RUN_MISSING_ADAPTER','issue'=>'A05-P01','requirement'=>'Actual provider adapter/request-response/status/mapping contract absent in reviewed fulfillment branch; do not invent a passing mock integration.'];
+    }
     $pass=count(array_filter($checks,fn($c)=>$c['result']==='PASS_UNIT_PHP'));
-    echo json_encode(['stage'=>$input['stage'],'source_sha'=>$input['source_sha'],'php'=>PHP_VERSION,'checks'=>$checks,'pass'=>$pass,'fail'=>count($checks)-$pass,'limits'=>['Actual pinned class methods; DB/ORM/Excel/queue/HTTP/notification dependencies are memory doubles.','Simulated read interleaving is not a MySQL lock/race test. Fault injection is a unit contract, not real rollback.','No app bootstrap/autoload, .env, migration, seeder, queue worker, cron, live account, provider or payment.']],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES),"\n";
+    echo json_encode(['stage'=>$input['stage'],'source_sha'=>$input['source_sha'],'php'=>PHP_VERSION,'checks'=>$checks,'blocked'=>$blocked,'pass'=>$pass,'fail'=>count($checks)-$pass,'limits'=>['Actual pinned class methods; DB/ORM/Excel/queue/HTTP/notification dependencies are memory doubles.','Simulated read interleaving is not a MySQL lock/race test. Fault injection is a unit contract, not real rollback.','No app bootstrap/autoload, .env, migration, seeder, queue worker, cron, live account, provider or payment.']],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES),"\n";
     exit($pass===count($checks)?0:1);
 }
