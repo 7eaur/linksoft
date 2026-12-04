@@ -1851,3 +1851,6 @@ A00-D01 — استكمال تصحيح الإحالات أثناء A01-R02: أُ�
 
 ## A08-N10l4 — Exchange/App/Settings directory UI
 2026-12-04 UTC | parent `7f683fc33b32acbe294b54e991c0ab55d1cc754c` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | PARTIAL / STATIC_ONLY / VISUAL_NOT_TESTED. 22 UI-ELEMENT و10 SETTING؛ 3 PAGE قائمة؛ U145–U147؛ API app/config consumer مثبت؛ 36 visual combinations reused NOT_RUN. [الواجهة](05-pages/admin-support-website-map.md) و[الإعدادات](09-settings/control-panel-writers.md). تحقق JS محصور JSONL/schema/IDs مقابل shard28/settings/known dependencies/STATE؛ لا Python كامل/PHP/DB/browser/scheduler أو إعادة مقارنة observed blobs. لا تطبيق أو نشر؛ next N10m1.
+
+## A08-N10m1 — Admin auth PAGE and UI contracts
+2026-12-04 UTC | parent `04af41ddea2695ae31764e4a19817a90f451bd70` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | PARTIAL / STATIC_ONLY / VISUAL_NOT_TESTED. 3 PAGE/46 UI-ELEMENT، PAGE 75→78/admin20→23؛ 31 UI shards scan and 6 source blobs matched؛ U148/U149؛ 36 visual combinations reused NOT_RUN. [الدليل](05-pages/admin-auth-batch-02.md). Scoped JS JSONL/schema/identity/deps/source ranges/STATE؛ full Python/PHP/DB/browser NOT_RUN. لا تطبيق/نشر، next N10m2.

@@ -801,3 +801,6 @@ TEST:migration-boot-source-reconciliation جزئي؛10PASS/0FAIL لاختبار�
 
 ### A08-N10l4 — Exchange/app/directory UI expansion (NOT_RUN)
 36 تركيبة سابقة: default/dark × ar/en × 360/768/1440؛ fixture schedule Fiat/Crypto مختلفان U145، قيم غير مدعومة وmissing/default flags U146، schedule build فقط دون run، app color/version/build/isMajor وقيم ناقصة U147 وAPI shape، directory 30 config entries وunknown key/empty/route permission، sidebar keyboard/collapse؛ mock storage/DB/HTTP فقط في بيئة منفصلة. لا مزود حي أو حسابات أو scheduler أو browser.
+
+### A08-N10m1 — Admin auth inventory (NOT_RUN)
+36 تركيبة من 108 القائمة: login/recovery/reset × admin default/dark × ar/en × 360/768/1440. fixtures username/email/validation/captcha flags/remember/guest/admin denied route/session regenerate، mail fake recovery outcome U148، reset confirmation/locale/keyboard/IDs U149؛ token lifecycle معزول دفاعيًا وفق S06 دون بيانات حقيقية؛ slow CSS/JS وHSTogglePassword وlocale switch. لا تنفيذ PHP/HTTP/DB/browser/mail أو session حية.

@@ -23,3 +23,68 @@ L1–14 locale وdir من session rtl مع fallback ar، admin-locale، title و
 
 ## روابط الاعتماد والاختبار
 login/email/reset → admin.layouts.login → layouts.locale-styles + components.locale-switch + HSTogglePassword؛ change → admin.layouts.master؛ confirm → layouts.app. السيناريوهات T3-S-AUTH-01/02/03 في سجل UI. إعدادات T3-SET-AUTH-* في سجل الإعدادات. تحقق لاحقًا من جميع reverse consumers، route provider وcaptcha endpoint، قواعد broker والـmiddleware، قالب profile الفعلي، JS/CSS. لا تغلق T5-G003 أو T5-G007.
+
+## A08-N10m1 — مصالحة الجرد النشط لواجهات المصادقة
+2026-12-04 UTC | parent `04af41ddea2695ae31764e4a19817a90f451bd70` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | PARTIAL / STATIC_ONLY / VISUAL_NOT_TESTED.
+3 PAGE و46 UI-ELEMENT جديدة بعد فحص جميع 31 شظية UI وPAGE و5 VIEW و4 FILE و11 endpoint؛ لا مطابقات UI أو PAGE للمسارات الثلاثة. 3 VIEW و3 FILE controllers موجودة؛ 6 route dependencies مثبتة في endpoint-05. مقارنة 6 blobs (القوالب والمعالجات الثلاثة) target/observed متطابقة. لا تعديل للmanifest التاريخي.
+
+### PAGE:admin-auth-login — 22 عناصر
+| العنصر | الدليل | العقد |
+|---|---|---|
+| flash-error | [L6](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/login.blade.php#L6) | رسالة خطأ session error |
+| flash-close | [L9](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/login.blade.php#L9) | إغلاق التنبيه |
+| login-form | [L12](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/login.blade.php#L12) | POST CSRF novalidate |
+| heading | [L17](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/login.blade.php#L17) | Sign in مترجم |
+| username-input | [L23](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/login.blade.php#L23) | email أو username مطلوب وold |
+| username-error | [L28](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/login.blade.php#L28) | خطأ username |
+| email-error | [L31](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/login.blade.php#L31) | خطأ email |
+| password-input | [L43](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/login.blade.php#L43) | password وold/demo؛ S07 |
+| password-toggle | [L55](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/login.blade.php#L55) | HSTogglePassword |
+| password-error | [L60](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/login.blade.php#L60) | خطأ password |
+| forgot-link | [L64](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/login.blade.php#L64) | استعادة كلمة المرور |
+| google-captcha-condition | [L69](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/login.blade.php#L69) | علمَا CAPTCHA؛ U11 |
+| google-captcha-widget | [L71](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/login.blade.php#L71) | site key env name فقط |
+| google-captcha-error | [L73](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/login.blade.php#L73) | خطأ التحقق |
+| manual-captcha-condition | [L79](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/login.blade.php#L79) | مقارنة strict |
+| manual-captcha-input | [L82](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/login.blade.php#L82) | captcha required |
+| manual-captcha-error | [L86](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/login.blade.php#L86) | خطأ captcha |
+| captcha-image | [L93](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/login.blade.php#L93) | صورة route captcha |
+| captcha-refresh | [L94](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/login.blade.php#L94) | إعادة تحميل الصورة |
+| remember-checkbox | [L103](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/login.blade.php#L103) | remember_me بينما old remember |
+| submit | [L111](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/login.blade.php#L111) | دخول |
+| refresh-handler | [L123](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/login.blade.php#L123) | تغيير src query للصورة |
+
+### PAGE:admin-auth-password-recovery — 10 عناصر
+| العنصر | الدليل | العقد |
+|---|---|---|
+| status-alert | [L6](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/passwords/email.blade.php#L6) | يتحقق status فقط |
+| status-close | [L9](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/passwords/email.blade.php#L9) | إغلاق التنبيه |
+| recovery-form | [L13](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/passwords/email.blade.php#L13) | POST CSRF |
+| heading | [L17](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/passwords/email.blade.php#L17) | عنوان مترجم |
+| instructions | [L18](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/passwords/email.blade.php#L18) | إرشادات مترجمة |
+| email-input | [L24](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/passwords/email.blade.php#L24) | email required دون old |
+| email-client-feedback | [L27](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/passwords/email.blade.php#L27) | رسالة تحقق مترجمة |
+| email-server-error | [L28](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/passwords/email.blade.php#L28) | خطأ الخادم |
+| submit | [L33](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/passwords/email.blade.php#L33) | طلب الاستعادة |
+| login-link | [L35](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/passwords/email.blade.php#L35) | رجوع للدخول |
+
+### PAGE:admin-auth-password-reset — 14 عناصر
+| العنصر | الدليل | العقد |
+|---|---|---|
+| reset-form | [L7](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/passwords/reset.blade.php#L7) | POST CSRF novalidate |
+| heading | [L11](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/passwords/reset.blade.php#L11) | عنوان مترجم |
+| instructions | [L12](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/passwords/reset.blade.php#L12) | نص إنجليزي ثابت |
+| token-hidden | [L18](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/passwords/reset.blade.php#L18) | token من الخادم دون تسجيل قيمة |
+| email-input | [L21](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/passwords/reset.blade.php#L21) | email required من email أو null |
+| email-client-feedback | [L24](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/passwords/reset.blade.php#L24) | نص إنجليزي ثابت |
+| email-error | [L25](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/passwords/reset.blade.php#L25) | خطأ الخادم |
+| password-input | [L31](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/passwords/reset.blade.php#L31) | كلمة مرور جديدة |
+| password-toggle | [L41](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/passwords/reset.blade.php#L41) | مبدل إظهار |
+| password-error | [L46](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/passwords/reset.blade.php#L46) | خطأ password |
+| confirmation-input | [L51](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/passwords/reset.blade.php#L51) | تأكيد كلمة المرور وid مكرر |
+| confirmation-toggle | [L61](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/passwords/reset.blade.php#L61) | مبدل مستقل |
+| submit | [L68](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/passwords/reset.blade.php#L68) | حفظ |
+| login-link | [L70](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/auth/passwords/reset.blade.php#L70) | رجوع ونص إنجليزي ثابت |
+
+### الرحلة والأمان والحدود
+الدخول email/username → captcha عند العلمين → validation/server session؛ نجاح regenerate/intended redirect أو JSON204، رفض الحساب/الدخول والجلسة تحت A07-S03/S07/U11. لا إعادة بيانات demo أو قيم أسرار. recovery GET form ثم POST broker admins؛ reset ANY token ثم POST تحقق وحفظ password؛ سياسة إصدار/انتهاء/استخدام واحد وإبطال الرمز تبقى A07-S06 ولا اختبار فعلي. U148 mismatch بين flash success/error وstatus/login؛ U149 نصوص إنجليزية ثابتة وid مكرر في reset. غلاف admin.layouts.login: locale/dir، locale-styles وlocale-switch L91/L114، theme scripts وHSTogglePassword L124/L136؛ runtime/keyboard/slow assets غير مثبتة. لا إضافة PAGE لـ change/confirm القديمين بلا render contract مثبت. 36 تركيبة عرض ضمن 108 السابقة (لا زيادة مقام)، لا متصفح أو بريد أو جلسة أو DB.
