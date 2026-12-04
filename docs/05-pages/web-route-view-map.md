@@ -206,3 +206,5 @@ VIEW notation: T=themes/dark وthemes/light، U=themes/dark/user/daybreak وnigh
 - A08-N08h1: GET user.transaction → transaction/index في dashboard variants، owner-scoped read/paginate/trxId/amount/remark/type/date filters. [PAGE/UI](customer-transaction-ledger-ui-map.md). لا dispatch/runtime.
 
 - A08-N08h2: ANY user.apiKey → GET api-key view/initialization if absent، POST rotation/redirect/flash؛ methods الأخرى غير محسومة. [PAGE/UI](customer-api-key-ui-map.md). لا dispatch/runtime.
+
+- A08-N08h3: order/collection templates موجودة؛ لا GET producer أو user.orderCollectionRemove مباشر مثبت في ملفات routes الثمانية؛ named card.details/topUp.details موجودان لكن query link لا يوافق slug path. [PAGE/UI](customer-product-collection-ui-map.md). لا route:list/runtime أو ROUTE مخترع.

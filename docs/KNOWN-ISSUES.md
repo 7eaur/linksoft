@@ -727,3 +727,8 @@ A05-P01/P02: 24 متحكمًا إداريًا إضافيًا، CouponController 
 - A08-U87 [عالية للتحقق؛ SOURCE_ONLY؛ A08/A07/A12]: confirmation التجديد لا توضح حالة الإبطال/الرموز المشتقة أو إعادة التحقق، وGET قد يهيئ الاعتماد؛ وحّد lifecycle/reauth/revoke/explicit methods مع S19. لا تعطيل حي. [الدليل](05-pages/customer-api-key-ui-map.md).
 - A08-U88 [متوسطة؛ SOURCE_ONLY؛ A08/A09]: copy div onclick وaria references وsuccess literal English؛ تحقق keyboard/focus/locale/failure بلا echo للسر. [الدليل](05-pages/customer-api-key-ui-map.md).
 - توسعة A07-S19/S08/A05-M11/M21: مصالحة WEB/API credential/token state وإبطال وصلاحيات وحدود وتخزين آمن؛ لا توليد أو طلب حي. [الدليل](05-pages/customer-api-key-ui-map.md).
+
+- A08-U89 [عالية للتحقق قبل اعتماد الميزة؛ SOURCE_ONLY؛ A08/A12]: قوالب collection موجودة لكن producer وnamed remove route وCollection model غير مثبتة في نطاق routes الثمانية وOrderController ومجلد Models؛ اربط M55 وحسم قرار الإحياء/الاستبعاد بعد route:list؛ لا ادعاء ميزة عاملة أو فشل حي. [الدليل](05-pages/customer-product-collection-ui-map.md).
+- A08-U90 [متوسطة/عالية؛ SOURCE_MISMATCH؛ A08]: روابط collection تعتمد id/name query بينما تفاصيل Card/TopUp تقرأ slug path؛ تحقق عقد الرابط وحالة المنتج عند اعتماد الميزة. [الدليل](05-pages/customer-product-collection-ui-map.md).
+- A08-U91 [متوسطة؛ SOURCE_ONLY؛ A08/A09]: collection type fallback واسع ونصوص غير مترجمة وmetadata relation/serial/overflow/modal تحتاج معالجة واختبارًا. لا فشل حي. [الدليل](05-pages/customer-product-collection-ui-map.md).
+- توسعة A05-M55: DB:collections migration وقالبان وimport غير مستهلك؛ لا producer أو model أو مسار حذف مثبت في النطاق، لا استبعاد دون قرار. [الدليل](05-pages/customer-product-collection-ui-map.md).

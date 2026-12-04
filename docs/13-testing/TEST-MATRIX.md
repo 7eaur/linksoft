@@ -646,3 +646,6 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 
 ## A08-N08h2
 - TEST:customer-api-key-lifecycle-parity — PENDING / NOT_RUN: mock first setup/rotation/revocation/derived-token policy/reauth, safe feedback/clipboard/keyboard/RTL. 12 VISUAL_NOT_TESTED؛ [الواجهة](../05-pages/customer-api-key-ui-map.md).
+
+## A08-N08h3
+- TEST:customer-product-collection-reachability-parity — PENDING / NOT_RUN: resolve route/model/producer/feature decision first, mock ownership/product slug/type/removal/empty/RTL/keyboard. 12 VISUAL_NOT_TESTED مشروطة بالإتاحة؛ [الواجهة](../05-pages/customer-product-collection-ui-map.md).
