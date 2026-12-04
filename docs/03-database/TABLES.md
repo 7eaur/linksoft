@@ -1149,3 +1149,46 @@ blob ملفSQL متطابق على baseline d166a513 وtarget b405dd91 وobserve
 
 ### A07-R02 — تفسير قيد roles يحتاج مصالحة مجال الهوية
 بعدجردA01-R02،أثبت[تتبّعالمصدر](../11-security/PERMISSIONS.md#a07-r02--مجال-هوية-مالك-الدور-وقيد-قاعدة-البيانات)أنقيدroles.user_id يشيرusers،بينماكاتبroleCreate يستعملguardadmin. هذهقراءةمنطقيةمشروطةبإنفاذالمخطط،لاقياسإنتاج. سُجلتA07-S39؛COLUMN:roles.user_id انتقلمنPENDING إلىPARTIAL بدليلطبيعتهالمتعارضة،وبقيةالأعمدةومساراتالحذفومراحلA07/A12/A13لمتغلق.
+
+## A01-R03 — مصالحة سجل الترحيلات ومسارات الإقلاع
+
+2026-12-04 UTC. المرجع التحليلي `b405dd9107583929ea280e091a945f0ced4ccba8`؛ المقارنة مع baseline `d166a513988abce8b705de057665f63a3fe04e70` وobserved `55e286591ac09b60129153c364212d4d5f1067aa`. هذه إضافة إلى جرد A01-R02 وعقود A05-N29 القائمة، وليست إعادة تحليل وظائف المهاجرات كلها.
+
+[الجرد القابل للإعادة](../17-indexes/machine/manual/A01-migration-boot-source.json) ناتج [فاحص المصدر](../13-testing/checks/migration_boot_source.py). استُخرجت أسماء الترحيلات فقط من INSERT الخاص بجدول migrations بعد مطابقة الأعمدة صراحة والتحقق من صيغة الاسم؛ لا row IDs أو batch values أو صفوف أخرى في الناتج. فُهرست ملفات PHP كلها تحت database/migrations في كل SHA مع blob وأسطر نداءات Schema/DB ضمن up/down. هذا مسح لغوي محدود، وليس PHP AST أو حساب المخطط النهائي.
+
+| المقام المقاس | baseline | target | observed |
+|---|---:|---:|---:|
+| ملفات migrations PHP | 59 | 60 | 61 |
+| أسماء فريدة في سجل migrations المرفق نفسه | 65 | 65 | 65 |
+| أسماء مشتركة بين الملفات والسجل | 57 | 57 | 57 |
+| أسماء بالسجل دون ملف مطابق في مجلد التطبيق | 8 | 8 | 8 |
+| ملفات غير مسجلة في سجل النسخة المرفقة | 2 | 3 | 4 |
+| ملفات مختارة صراحة بأمر migrate في start.sh | 2 | 3 | 4 |
+
+الأسماء الثمانية ليست ملفات متعقبة مطابقة الاسم في أي موضع من الشجرة أيضًا؛ يسجل JSON نتيجة البحث لكل اسم. تتعلق أسماؤها بـkycs/payouts/user_kycs/currencies/games/game_service_maps/banner_settings/payout_methods. **هذه دلالة أسماء تاريخية، لا دليل أن جداولها موجودة أو مستخدمة**. رقم «57 ملفًا» في D09 القديمة لا تصف جرد target: 57 هو التقاطع هنا، و60 مقام الملفات؛ لم يُحذف الدليل التاريخي.
+
+### مسار الإنشاء الطبيعي وحدود النجاح والفشل
+
+[start.sh target L20–75](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/railway/start.sh#L20-L75) يستورد ملف التثبيت إن كان عدد الجداول صفرًا، ثم يشترط عددًا لا يقل عن59. شرط العدد لا يطابق أسماء الجداول أو الأعمدة أو القيود. يفحص أسماء الترحيلات المختارة في migrations؛ إن لم يبلغ العدد3، يشترط مجلد النسخة الاحتياطية ونجاح dump غير فارغ قبل أمر migrate ذي ثلاثة --path. فشل المتطلبات/النسخ/الأمر مع set -e يوقف المسار؛ لم نختبره تشغيليًا أو نستدع أي dump.
+
+| ملف target المختار | الأثر المثبت من قراءة up/down | الاعتماد والأثر عند التعديل |
+|---|---|---|
+| [enable_arabic_locale](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/database/migrations/2026_11_28_000000_enable_arabic_locale.php#L8-L59) | كتابة languages في transaction؛ up يضيف/يضبط en/ar والافتراضية والاتجاه، down يعيد الافتراضية إلىen ويحفظ الصفوف؛ لا Schema create | جدول languages ومستهلكو اللغة والكاش؛ ليس ضمانًا لاستمرار الترجمة أو العرض المرئي |
+| [create_language_catalog_overrides](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/database/migrations/2026_11_29_000000_create_language_catalog_overrides.php#L9-L21) | إنشاء جدول ذي language_id كمفتاح أساسي وFK إلىlanguages.id مع cascadeOnDelete وentries JSON؛ down يحذفه | نوع مفتاح languages والـFK وخدمة LocalizationService؛ حذف اللغة يؤثر في override وفق إنفاذ القيد |
+| [add_arabic_store_content](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/database/migrations/2026_11_29_010000_add_arabic_store_content.php#L11-L24) | up يستدعي ثلاثة ArabicDemo seeders داخل transaction؛ down بلا استرجاع؛ لا إنشاء Schema مباشر | تعتمد النتيجة على عقود seeders القائمة في A05؛ لا تدّع محاكاة كل آثارها أو إعادة البيانات عند rollback |
+
+observed يضيف اختيار ترحيل الهوية `2026_12_02_020000_update_store_name_and_logo` ويغير guard إلى4؛ ترحيل الهوية يكتب أصلًا وبيانات وكاشًا، وليس منشئ جدول. تحليل الهوية والنسخ/الملكية السابق في [SOURCE-DELTA](../14-audit/SOURCE-DELTA.md) يبقى المرجع؛ لا تعميم لأثره على target.
+
+[BaseCommand::getMigrationPaths L14–29](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/BaseCommand.php#L14-L29) يرجع المسارات المعطاة عند وجود --path. [Migrator::pendingMigrations L144–149](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php#L144-L149) يستبعد الملفات بأسماء سجل getRan، وليس بمقارنة وجود الجداول. لذلك نجاح guard العددي أو اعتبار migration منفذًا لا يثبت تطابق المخطط. خدمة الترحيل لا تُستدعى في هذه الدفعة.
+
+### توسعة A05-M55 وD07/D09 دون مشكلة مكررة
+
+[ترحيل collections L12–27](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/database/migrations/2024_09_03_103145_create_collections_table.php#L12-L27) يعرّف id وuser_id المفهرس وmorphs collectable وtimestamps؛ down يحذف الجدول. أثبتت المصالحة: اسم إنشائه موجود في السجل المرفق، ملفه موجود، CREATE الخاص به غير موجود فيdump، وليس من اختياراتboot. **استنتاج مشروط:** مع استيراد هذه النسخة وبقاء سجلها كما هو، لن يعيد migrate الافتراضي إنشاءه من الملف المسجل، ولن ينشئه اختيارboot الحالي. لا يثبت هذا حالة بيئة حية أو اكتمال ميزة collections؛ [عقد واجهتها legacy غير المحسوم](../05-pages/customer-product-collection-ui-map.md) وU89–U91 ما زالا المرجع.
+
+التصحيح المقترح فقط: حسم بقاء الميزة ومستهلكيها أولًا، ثم اعتماد مرجع تثبيت/ترقية واختبار ترحيل مصالحة يحفظ البيانات عند الحاجة. لا حذف آلي للسجل، ولا إعادة تشغيل migrations تاريخية عمياء. الاسم المكرر لإنشاء notification_settings ظهر مجددًا في الفهرس اللغوي، ويظل تحت A05-M53؛ لا مشكلة جديدة.
+
+### التحقق ومعيار الإغلاق
+
+[اختبارات الأداة](../13-testing/checks/test_migration_boot_source.py):10حالات اصطناعية ناجحة تشمل ربط أعمدة السجل، تكرار الاسم، رفض الاسم/الشكل غير المدعوم مع حجب القيمة، تجاهل INSERT الآخر وتعليقات/نصوص PHP، فصل up/down، حجب raw SQL، وقراءة أمرboot الفعلي وحالة المتغير غير المحلول. الفاحص عادexit0 مع صفر عنصر لغوي غير مدعوم في الملفات المفهرسة؛ هذا نجاح استخراج فقط. لا PHP/MySQL متاحان، ولا migration/seed/boot/HTTP/queue/browser نُفذت.
+
+القبول المتبقي: نسخة معزولة مؤقتة وبيانات اصطناعية لاdump الصفوف، مقارنة مخطط معلوم مع journal معلوم لحالات غيابcollections ووجوده، اختبار اختيار المسارات/الأسماء، فشل النسخة الاحتياطية، إعادة المحاولة، ترقية وrollback وFK للكتالوج؛ تنفيذ ذلك يخضع لتفويض قواعد المستودع ولا يجرى في الإنتاج. يبقى TEST:catalog-ddl محجوبًا، وD07/D09/M55 مفتوحة. A01 قبل/بعد PARTIAL؛ لم يحسم هذا المقام النهائي للأعمدة أو المستهلكين أو قبول A00–A07.

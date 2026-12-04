@@ -787,3 +787,8 @@ validate_docs exit=0: 0errors؛ STATE دون تغيير.
 
 ## A07-R02 — ملكية الدور: عقد المصدر غير متسق
 `python3 docs/13-testing/checks/role_owner_source_contract.py` يعيدexit1:11PASS_SOURCE_EVIDENCE للمساراتوالحارسوالنموذجوالكاتبوcleanup،لكننتيجةعقدالمجال **FAIL_SOURCE_CONTRACT** (admins مقابلusersFK). [الناتج](../17-indexes/machine/manual/A07-role-owner-source-contract.json) و[الشروطوالحالات](../11-security/PERMISSIONS.md#a07-r02--مجال-هوية-مالك-الدور-وقيد-قاعدة-البيانات). لاDB/HTTP/queueأوحذفحسابأوتجربةتجاوز. TEST:security-role-owner-fk-contract جزئي:فشل مصدر،والقبولالتشغيليPENDING. حالاتهويةومرجعوFKوترقية/استعادةوcleanupموضحة،لاادعاءتشغيلها.
+
+## A01-R03 — اختبار استخراج تاريخ الترحيلات وحدودboot
+`python3 docs/13-testing/checks/test_migration_boot_source.py`:10حالات اصطناعية PASS_EXTRACTOR. `python3 docs/13-testing/checks/migration_boot_source.py`:exit0؛ جرد59/60/61ملفًا،65اسمًا في سجل المصدر،8أسماء بلا ملف و57مشتركة؛ صفر عناصر لغوية غير مدعومة. [الأثر المصنف وحدود القراءة](../03-database/TABLES.md#a01-r03--مصالحة-سجل-الترحيلات-ومسارات-الإقلاع) و[الناتج](../17-indexes/machine/manual/A01-migration-boot-source.json). النجاح خاص بالأداة والمصالحة، لا Laravel أوDB أوboot.
+
+TEST:migration-boot-source-reconciliation جزئي؛10PASS/0FAIL لاختبارات الأداة، والقبول الوظيفيNOT_RUN. اختبارcatalog-ddl المحجوب لم يغير. يلزم لاحقًا محركمعزول وبياناتوهمية وموافقة متوافقة مع منع تشغيل migrations/seeders: حالات journal/schema المتعارضة للـcollections،name filtering/path selection،FK/cascade للكتالوج،فشلbackupوإعادةالمحاولةوالترقيةوالتراجع. لا بياناتSQLمرفقة أوخدمةخارجية أوطلباتإنتاج؛غيابPHP/MySQL يمنع التحقق هنا،ولا حاجة لاختباربصري لعملالفاحصنفسه.
