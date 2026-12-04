@@ -713,3 +713,6 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - BLOCKED: PHP/Composer/MySQL غير متاحة؛ لا app/DB/HTTP/browser/queues/cron/migrations/seeders. A01 PARTIAL.
 
 A01-R01 بعد المصالحة: TEST:governance-registry-integrity **FAIL** علىparent2e4363b4: empty next action (source_paths=[]).5509records/1error/89warnings. الاختبار PASS في A00-R01 السابق يبقى دليلًا تاريخيًا، لا نتيجة HEAD الجديد. TEST:governance-local-link-targets PASS:1218 روابط ملفات inline/0missing. إصلاح نقطة الاستئناف مؤجل للمحرر المتتابع، A00-D02.
+
+## A02-R01 — إعادة تنفيذ اتساق المصدر
+7/7 assertions علىكل منbaseline d166a513 وtarget b405dd91 وobserved55e28659:21/21 تنفيذPASS_STATIC، مع305 app PHP/16matches/10files لكلنسخة. مخرجاتA02-review-* فيmachine/manual؛ لا تحديث ملفbaseline التاريخي. فحص الموديلSOURCE_ONLY صححA02-D01؛ فحصExcel يثبت transaction افتراضية منالمكتبة لا فعلية فيruntime. كل اختباراتCSV/التزامن/retry/الملكية/المخزون/الاسترجاع/browser **NOT_RUN/BLOCKED**؛ لاPHP/MySQL/Composer. validate_docs يظلFAIL/empty next action (A00-D02 الموروثة)؛ لا تعديلSTATE.

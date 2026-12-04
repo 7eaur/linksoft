@@ -1749,3 +1749,6 @@ modified، +1 / -1. مواضع الأسطر في @@؛ الفرق الأصلي:
 فحص A01-R01 النهائي: 5509 سجلًا،validate_docs FAIL بخطأ واحد موروث empty next action؛ 1218 رابط ملفات محليًا دون هدف مفقود؛ STATE مطابق للأب حرفيًا.
 
 A00-D02 مكتشفة بعد مصالحة parent2e4363b4: next_action.source_paths فارغة في A08-N10؛ validate_docs FAIL/1error و89warnings. لم تغيّر نقطة الاستئناف امتثالًا لتفويض المراجعة؛ لا إغلاق ولا الادعاء بأن HEAD الجديد اجتاز الفحص. نجاح A00-R01 عند parent772dc تاريخي صحيح. حفظ A01 يحتوي الدليل والفجوة؛ لا تمرير مصطنع للفاحص.
+
+## A02-R01 — إعادة تحقق المخزون وتصحيح وصف الموديل
+2026-12-04 UTC | parent `cb6d485ec6632f953433b362c74d5047cd77f3ee` | source baseline/target/observed ثابتة. card_stock_source.py يقبلSHA/output لحماية التاريخ؛ أضيفت3نتائجJSON منفصلة،21/21assertions مصدريةناجحة (7فريدة)،305appPHP/نسخة. صُحح وصفOrderDetail فيM02 إلىcode=array، لاinfo؛ دليلExcel transaction أعيد التحقق منه. حدثت3FILE أدلةإضافية وTEST-MATRIX/COVERAGE/KNOWN-ISSUES. A02 PARTIAL؛ no runtime؛validate_docsFAIL الموروثA00-D02. STATE مطابق للأب؛ لا تطبيق/DB/نشر.

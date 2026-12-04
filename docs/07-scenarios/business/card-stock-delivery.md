@@ -18,7 +18,7 @@ baseline_sha: `d166a513988abce8b705de057665f63a3fe04e70`
 | app/Traits/MakeOrder.php | 87–109 | orderCompleteAction يثبت الدفع ويحفظه، يزيد مبيعات الحملة واستعمال الكوبون، يسجل المعاملة والإشعارات، ثم dispatch للتسليم إذا order_for=card، وبعده تتبع المستخدم |
 | app/Models/Code.php | 1–23 | morphTo ونطاق serviceWise؛ لا SoftDeletes أو boot محلي في هذا الملف |
 | app/Models/CardService.php | 21–45 | hook حفظ الخدمة وعلاقة codes وactiveCodes |
-| app/Models/OrderDetail.php | 1–27 | guarded=id، تحويل info إلى object، detailable morphTo وorder belongsTo؛ لا cast صريح لـcard_codes |
+| app/Models/OrderDetail.php | 1–36 | guarded=id، cast code إلى array (ليس info أو card_codes)، detailable morphTo وorder/user belongsTo؛ صُحح وصف M02 في A02-R01 بعد مطابقة النسخ الثلاث |
 | app/Models/Order.php | 18–36 | own يقيد user_id=auth()->id، payment يقيد payment_status=1، type يقيد order_for، علاقة تفاصيل الطلب |
 | app/Http/Controllers/Frontend/CardController.php | 78–100 | تحميل activeServices.activeCodes لصفحة المنتج، لا يثبت وحده ما يعرضه القالب |
 | app/Http/Controllers/Api/MyOrderController.php | 100–165 | قائمة طلبات البطاقات المدفوعة الخاصة بالمستخدم، وفك card_codes إلى array ومخرج stock_short نصي |
@@ -88,3 +88,13 @@ source_sha: b405dd9107583929ea280e091a945f0ced4ccba8. فحص مصدر فقط، P
 
 ## A02-N03 — استكمال النطاق الساكن
 [قائمة الإدارة](../../05-pages/admin-card-orders-list.md) و[العقد](../../10-integrations/contracts/ADMIN-CARD-ORDER.md) و[DDL الأصلي](../../03-database/TABLES.md) توثق خيارات الإدارة وقراءات البيانات والحالات. تم حسم أن Nightfall يوفر الفلاتر عبر sidebar. نطاق A02 الساكن الأساسي غُطي جزئيًا (القائمة/المخزون/CSV/التسليم/الدفع/عرض العميل والإدارة)؛ لا قبول نهائي لأن التحقق الوظيفي والمرئي والقيود الفعلية وحصر الاعتماديات غير مكتملة. أحل الفجوات المشتركة إلى A04/A06/A07/A08/A12، ولا تعد تحليلها في A03 بلا سبب. الانتقال للكتالوج A03-N01 مع إبقاء A02 في remaining_units وA02-RUNTIME. لا إصلاح.
+
+## A02-R01 — إعادة تحقق الأدلة وتصحيح عقد OrderDetail
+2026-12-04 UTC | parent `cb6d485ec6632f953433b362c74d5047cd77f3ee`؛ baseline d166a513/target b405dd91/observed55e28659. [فاحص المصدر](../../13-testing/checks/card_stock_source.py) أصبح يقبل --source SHA و--output منفصلًا؛ يمنع استبدال ناتج baseline التاريخي عند اختيار SHA آخر دون output جديد. لا تعديل التطبيق.
+
+- أعيد فحص جميع305 app PHP في كل نسخة:16 موضعًا/10 ملفات و7/7 assertions مصدرية في كل منها (21/21 تنفيذًا،7 قواعد فريدة لا21 وظيفة). [baseline](../../17-indexes/machine/manual/A02-review-baseline.json)،[target](../../17-indexes/machine/manual/A02-review-target.json)،[observed](../../17-indexes/machine/manual/A02-review-observed.json). حقل baseline_sha التاريخي في صيغة الناتج يحمل SHA المطلوب بـ--source؛ لا يعني أن observed هو خط الأساس المعتمد. ملفات الدليل التاريخية لم تستبدل.
+- قراءة يدوية كاملة موجهة: CodeSendBuyer/CodeImport/CodeExport/Sample/Code/CardService/OrderDetail علىtarget، ومطابقة OrderDetail علىbaseline والمرصود. casts الفعلية `code => array`؛ لا info cast في OrderDetail. تصحيح الوصف الخاطئ في جدول M02 أعلاه؛ [TABLES](../../03-database/TABLES.md) و[ENTITIES-RELATIONS](../../03-database/ENTITIES-RELATIONS.md) كانا أدق بالفعل. لا اكتشاف عطل حي أو مشكلة مالية جديدة؛ A02-D01 خطأ توثيق مصحح.
+- إعادة قراءة Reader::read L100–140 وDbTransactionHandler::__invoke L28–31 وexcel config L269–280 علىtarget تؤكد تغليف المكتبة الاستيراد افتراضيًا بـDB transaction. لذلك غياب transaction محلية في CodeImport لا ينفي تغليف المكتبة؛ catch/continue يظل يمنع بعض الاستثناءات من الصعود. لا runtime override أو DB أو CSV parser اختبر.
+- Q03/M02-I01–04 بقيت ملاحظات مصدرية للتحقق: snapshot قبل الحذف، غياب lock/transaction محلية فيjob، الخدمة الغائبةcontinue، import firstOrCreate ضمن المخزون الحالي فقط. لا يثبت ذلك تخصيصًا مكررًا أو فقدًا حيًا، ولا يثبت نجاح الاستيراد أو الخصم أو التسليم. الاختبار المستقبلي والاقتراح الدفاعي في الجدول القائم؛ لا تكرار IDs.
+
+A02 قبل/بعد PARTIAL؛ المقام الدلالي الكامل لكلUI/DDL/consumer ما زال غير محسوم، والاختبارات الوظيفية والمالية/التزامن والمرئية محجوبة لغيابPHP/MySQL/Composer. لا تشغيلqueue/cron/migration/seeder أو إنتاج. A00-D02 مانع إضافي لفاحص التوثيق عند رأسcb6d؛ نقطةA08 محفوظة.

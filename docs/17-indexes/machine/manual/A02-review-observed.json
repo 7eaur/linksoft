@@ -1,0 +1,119 @@
+{
+  "baseline_sha": "55e286591ac09b60129153c364212d4d5f1067aa",
+  "method": "literal scan of all tracked app PHP files, no AST/runtime",
+  "scanned_php_files": 305,
+  "matches": 16,
+  "unique_matched_files": 10,
+  "checks": {
+    "scoped_active_stock_read": true,
+    "order_snapshot_before_stock_delete": true,
+    "no_explicit_lock_in_job": true,
+    "no_explicit_transaction_in_job": true,
+    "delivery_dispatched_for_card": true,
+    "import_catches_exception_and_continues": true,
+    "three_sample_call_sites": true
+  },
+  "limitations": [
+    "Literal references are not complete dynamic dependency resolution.",
+    "No PHP/Laravel/DB/browser execution.",
+    "Job-local absence of locks is not proof of absence in callers."
+  ],
+  "rows": [
+    {
+      "path": "project/project/app/Exports/CodeExport.php",
+      "line": 9,
+      "kind": "import_export_sample",
+      "blob_sha": "b0d413c91fddd96a508bc8bafd2c4846d4558274"
+    },
+    {
+      "path": "project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php",
+      "line": 5,
+      "kind": "import_export_sample",
+      "blob_sha": "acda46fdfe01edb0301641f9a20401da452f1165"
+    },
+    {
+      "path": "project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php",
+      "line": 7,
+      "kind": "import_export_sample",
+      "blob_sha": "acda46fdfe01edb0301641f9a20401da452f1165"
+    },
+    {
+      "path": "project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php",
+      "line": 168,
+      "kind": "import_export_sample",
+      "blob_sha": "acda46fdfe01edb0301641f9a20401da452f1165"
+    },
+    {
+      "path": "project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php",
+      "line": 177,
+      "kind": "import_export_sample",
+      "blob_sha": "acda46fdfe01edb0301641f9a20401da452f1165"
+    },
+    {
+      "path": "project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php",
+      "line": 196,
+      "kind": "import_export_sample",
+      "blob_sha": "acda46fdfe01edb0301641f9a20401da452f1165"
+    },
+    {
+      "path": "project/project/app/Http/Controllers/Admin/Module/CardServiceController.php",
+      "line": 282,
+      "kind": "import_export_sample",
+      "blob_sha": "98242709c05b0ee888565b63ad79d3791043bdf2"
+    },
+    {
+      "path": "project/project/app/Http/Controllers/Admin/Module/TopUpServiceController.php",
+      "line": 272,
+      "kind": "import_export_sample",
+      "blob_sha": "78d13a065874d66a1db86db4c285c102e256bcae"
+    },
+    {
+      "path": "project/project/app/Http/Controllers/Frontend/CardController.php",
+      "line": 80,
+      "kind": "stock_relation",
+      "blob_sha": "93964210fd867b273d10eacff6684fe3101eedad"
+    },
+    {
+      "path": "project/project/app/Imports/CodeImport.php",
+      "line": 9,
+      "kind": "import_export_sample",
+      "blob_sha": "14810cd356ef1f2bc8b71aadc350ab3e4a517dfb"
+    },
+    {
+      "path": "project/project/app/Jobs/CodeSendBuyer.php",
+      "line": 11,
+      "kind": "delivery_dispatch",
+      "blob_sha": "93440f07f66c0e2315eb9446b4ba30032d8eacd7"
+    },
+    {
+      "path": "project/project/app/Jobs/CodeSendBuyer.php",
+      "line": 38,
+      "kind": "stock_relation",
+      "blob_sha": "93440f07f66c0e2315eb9446b4ba30032d8eacd7"
+    },
+    {
+      "path": "project/project/app/Models/CardService.php",
+      "line": 42,
+      "kind": "stock_relation",
+      "blob_sha": "f2992e6537cf459e514eb5e2598b3ce61ba12f37"
+    },
+    {
+      "path": "project/project/app/Traits/MakeOrder.php",
+      "line": 6,
+      "kind": "delivery_dispatch",
+      "blob_sha": "1fe680060456b55ca71d50ce2f037f1de8492760"
+    },
+    {
+      "path": "project/project/app/Traits/MakeOrder.php",
+      "line": 105,
+      "kind": "delivery_dispatch",
+      "blob_sha": "1fe680060456b55ca71d50ce2f037f1de8492760"
+    },
+    {
+      "path": "project/project/app/Traits/Sample.php",
+      "line": 10,
+      "kind": "import_export_sample",
+      "blob_sha": "95cc6bad0ee0cdca502c45ca192e7b56b399d25b"
+    }
+  ]
+}

@@ -791,3 +791,6 @@ A05-P01/P02: 24 متحكمًا إداريًا إضافيًا، CouponController 
 
 ## A01-R01 — فجوة حوكمة موروثة بعد المصالحة
 - A00-D02 [متوسطة، DOCUMENTATION_ONLY، OPEN؛ A00]: عند parent `2e4363b49ae5abb6ddf84c09a931c0a5bf5a7bc9` أصبحت next_action=A08-N10 بلا source_paths؛ validate_docs.py يفحص عدم فراغ هذه القائمة ويعيد empty next action. المقام5509 سجلًا،1error/89warnings. سببها حالة الاستئناف الأخيرة لا جرد التطبيق. المقترح: في الحفظ المتتابع للتحليل الجاري، يحدد محرر A08 مسارات المصدر الفعلية اللازمة للمصالحة ثم يعيد الفحص الكامل. اختبار regression: validate_docs exit0 وقائمة غير فارغة مناسبة للعمل. لم تغيّر current_unit/next_action، ولا أصلحت التطبيق. تبقى A00 PARTIAL.
+
+## A02-R01 — تصحيح معلومات دون مشكلة تطبيق جديدة
+- A02-D01 [منخفضة، DOCUMENTATION_ONLY، مصححة]: وصف M02 نسب info→object إلىOrderDetail. المصدر في النسخ الثلاث يعرف code→array، بينما info→object يخصOrder. صُحح النص ونطاق الأسطر بعد مطابقة TABLES/ENTITIES-RELATIONS. اختبار لاحق: مطابقة casts والدوال والعلاقات مع blob المثبت، وفحص serialization الحقيقي مع بيانات وهمية حين تتوفرPHP/DB؛ لم ينفذ الأخير. Q03/M02-I01–04 تبقىSOURCE_ONLY، لا حادثة حيّة أو إصلاح مالي. [الدليل](07-scenarios/business/card-stock-delivery.md#a02-r01--إعادة-تحقق-الأدلة-وتصحيح-عقد-orderdetail).

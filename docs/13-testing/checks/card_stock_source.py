@@ -1,9 +1,15 @@
 """Pinned, literal source census; no application execution, DB, secrets or network.
 Run from repository root: python docs/13-testing/checks/card_stock_source.py
 """
-import subprocess,json,re,hashlib
+import subprocess,json,re,hashlib,argparse
 from pathlib import Path
-BASE='d166a513988abce8b705de057665f63a3fe04e70'
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--source',default='d166a513988abce8b705de057665f63a3fe04e70',help='Pinned 40-character Git commit SHA')
+parser.add_argument('--output',default='docs/17-indexes/machine/manual/card-stock-consumers.json')
+args=parser.parse_args()
+if not re.fullmatch(r'[0-9a-f]{40}',args.source):parser.error('--source must be a full SHA')
+if args.source!='d166a513988abce8b705de057665f63a3fe04e70' and args.output=='docs/17-indexes/machine/manual/card-stock-consumers.json':parser.error('Choose a separate --output to preserve the historical baseline evidence')
+BASE=args.source
 def git(*args):return subprocess.check_output(['git',*args])
 paths=git('ls-tree','-r','--name-only',BASE,'project/project/app').decode().splitlines()
 patterns={
@@ -32,5 +38,5 @@ checks={
 }
 assert all(checks.values()), checks
 out={'baseline_sha':BASE,'method':'literal scan of all tracked app PHP files, no AST/runtime','scanned_php_files':sum(p.endswith('.php') for p in paths),'matches':len(rows),'unique_matched_files':len({r['path'] for r in rows}),'checks':checks,'limitations':['Literal references are not complete dynamic dependency resolution.','No PHP/Laravel/DB/browser execution.','Job-local absence of locks is not proof of absence in callers.'],'rows':rows}
-Path('docs/17-indexes/machine/manual/card-stock-consumers.json').write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n')
+Path(args.output).write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n')
 print(json.dumps({k:v for k,v in out.items() if k!='rows'},ensure_ascii=False))
