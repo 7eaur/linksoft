@@ -244,3 +244,139 @@ Profile GET يقرأ admin الحالي وbasicControl وtemplates notify_for=1 
 
 ## A08-N10m3 — Dashboard chart consumer reconciliation
 2026-12-04 UTC | parent `d7469075fcfe8f98ee9b08153e0bcabe8a3c8377` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | PARTIAL / STATIC_ONLY / VISUAL_NOT_TESTED. 10 JSON chart endpoints موصولة بمستهلكيها الخمسة و107 UI قائمة +4 قيم جديدة. [العقود التفصيلية](admin-header-dashboard-partials-map.md). 5 blobs متطابقة؛ controller ثبت في N10m2. PAGE:admin-dashboard لا تكرر. U112–U114 وA06-F15 توسعة أدلة فقط؛ staff/roles تالية.
+
+## A08-N10m4 — Staff/role PAGE/UI reconciliation
+2026-12-04 UTC | parent `1b4db372724bb367785182b450d4ba04de920d8f` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | PARTIAL / STATIC_ONLY / VISUAL_NOT_TESTED.
+4 PAGE جديدة؛ PAGE 80→84/admin25→29؛ 113 UI-ELEMENT؛ مسح 33 شظية UI بلا مطابقات للمسارات. 14 route identities قائمة (بعضها dependency مشتركة). 4 VIEW وFILE controller قائمة، 5 blobs مطابقة target/observed. لا مقام نهائي.
+
+### PAGE:admin-role-list — 51 عناصر
+| العنصر | الدليل | العقد |
+|---|---|---|
+| heading | [L16](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L16) | عنوان مترجم |
+| search-input | [L30](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L30) | بحث الأدوار |
+| clear-search | [L35](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L35) | مسح البحث |
+| add-permission-gate | [L41](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L41) | شرط config permission |
+| add-trigger | [L42](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L42) | فتح نافذة الإنشاء |
+| role-table | [L49](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L49) | جدول DataTables |
+| number-column | [L69](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L69) | ترقيم |
+| name-column | [L70](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L70) | الاسم |
+| status-column | [L71](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L71) | الحالة |
+| actions-column | [L72](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L72) | الإجراءات |
+| page-size | [L88](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L88) | 10/15/20 |
+| total-count | [L100](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L100) | إجمالي |
+| pagination | [L107](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L107) | التنقل |
+| delete-modal | [L117](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L117) | تأكيد الحذف |
+| delete-close | [L125](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L125) | إغلاق |
+| delete-form | [L127](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L127) | POST spoof DELETE CSRF |
+| delete-cancel | [L134](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L134) | إلغاء |
+| delete-confirm | [L135](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L135) | تأكيد |
+| create-modal | [L141](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L141) | إضافة دور |
+| create-close | [L148](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L148) | إغلاق |
+| create-form | [L150](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L150) | POST CSRF |
+| create-name | [L155](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L155) | required name |
+| create-status | [L173](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L173) | hidden0 checkbox1 |
+| create-select-all | [L195](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L195) | تحديد كل الصلاحيات |
+| create-module-heading | [L205](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L205) | عنوان الموديول |
+| create-permission-heading | [L206](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L206) | عنوان الصلاحية |
+| create-permission-loop | [L210](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L210) | config role |
+| create-permission-checkbox | [L215](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L215) | access array |
+| create-cancel | [L229](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L229) | إلغاء |
+| create-save | [L230](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L230) | حفظ |
+| edit-modal | [L237](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L237) | تعديل الدور |
+| edit-title | [L243](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L243) | Add Roles literal translation key |
+| edit-close | [L244](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L244) | إغلاق |
+| edit-form | [L246](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L246) | POST CSRF |
+| edit-id | [L248](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L248) | hidden id |
+| edit-name | [L252](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L252) | required name |
+| edit-status | [L270](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L270) | hidden0 checkbox1 |
+| edit-select-all | [L292](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L292) | تحديد الكل id مكرر |
+| edit-module-heading | [L302](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L302) | عنوان الموديول |
+| edit-permission-heading | [L303](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L303) | عنوان الصلاحيات |
+| edit-permission-loop | [L307](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L307) | config role |
+| edit-permission-checkbox | [L312](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L312) | access array |
+| edit-cancel | [L324](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L324) | إلغاء |
+| edit-save | [L325](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L325) | حفظ |
+| validation-alert | [L337](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L337) | Notiflix للأخطاء |
+| select-all-handler | [L350](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L350) | اختيار ضمن parent |
+| datatable-fetch | [L363](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L363) | GET getRoleList |
+| delete-route-handler | [L384](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L384) | تعيين action |
+| add-reset-handler | [L388](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L388) | إلغاء كل checkbox في المستند |
+| role-fetch | [L392](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L392) | GET role by id |
+| render-edit | [L405](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/role_permission/index.blade.php#L405) | تعبئة name/id/status/permissions |
+
+### PAGE:admin-staff-list — 24 عناصر
+| العنصر | الدليل | العقد |
+|---|---|---|
+| heading | [L15](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/index.blade.php#L15) | Staff List |
+| search-input | [L29](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/index.blade.php#L29) | بحث الموظف |
+| clear-search | [L34](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/index.blade.php#L34) | مسح البحث |
+| create-permission-gate | [L40](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/index.blade.php#L40) | شرط config |
+| create-link | [L41](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/index.blade.php#L41) | رابط إضافة |
+| staff-table | [L47](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/index.blade.php#L47) | DataTables |
+| number-column | [L67](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/index.blade.php#L67) | ترقيم |
+| user-column | [L68](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/index.blade.php#L68) | user HTML |
+| role-column | [L69](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/index.blade.php#L69) | الدور |
+| status-column | [L70](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/index.blade.php#L70) | الحالة |
+| actions-column | [L71](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/index.blade.php#L71) | إجراءات |
+| page-size | [L87](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/index.blade.php#L87) | 10/15/20 |
+| total-count | [L99](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/index.blade.php#L99) | إجمالي |
+| pagination | [L106](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/index.blade.php#L106) | التنقل |
+| status-modal | [L122](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/index.blade.php#L122) | نافذة تأكيد |
+| status-close | [L130](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/index.blade.php#L130) | إغلاق |
+| status-form | [L132](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/index.blade.php#L132) | POST CSRF |
+| status-message | [L136](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/index.blade.php#L136) | staffStatus نص |
+| status-cancel | [L139](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/index.blade.php#L139) | إلغاء |
+| status-confirm | [L140](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/index.blade.php#L140) | تأكيد |
+| identity-form | [L146](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/index.blade.php#L146) | POST مخفي |
+| datatable-fetch | [L162](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/index.blade.php#L162) | GET getStaffList serverSide |
+| status-route-handler | [L185](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/index.blade.php#L185) | تعيين action |
+| identity-route-handler | [L189](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/index.blade.php#L189) | تعيين action للدخول بالنيابة |
+
+### PAGE:admin-staff-create — 19 عناصر
+| العنصر | الدليل | العقد |
+|---|---|---|
+| heading | [L16](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/create.blade.php#L16) | عنوان إضافة |
+| staff-information | [L28](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/create.blade.php#L28) | بطاقة المعلومات |
+| create-form | [L34](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/create.blade.php#L34) | POST CSRF |
+| name-input | [L40](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/create.blade.php#L40) | old name |
+| name-error | [L43](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/create.blade.php#L43) | خطأ name |
+| role-select | [L53](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/create.blade.php#L53) | TomSelect |
+| role-placeholder | [L58](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/create.blade.php#L58) | خيار فارغ |
+| role-options | [L59](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/create.blade.php#L59) | الأدوار النشطة من controller |
+| role-error | [L63](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/create.blade.php#L63) | خطأ role |
+| email-input | [L74](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/create.blade.php#L74) | old email |
+| email-error | [L77](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/create.blade.php#L77) | خطأ email |
+| username-input | [L86](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/create.blade.php#L86) | old username |
+| username-error | [L89](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/create.blade.php#L89) | خطأ username |
+| password-input | [L98](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/create.blade.php#L98) | old password S07 |
+| password-error | [L101](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/create.blade.php#L101) | خطأ password |
+| status-description | [L110](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/create.blade.php#L110) | وصف الحالة |
+| status-checkbox | [L116](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/create.blade.php#L116) | old on |
+| status-error | [L119](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/create.blade.php#L119) | خطأ status |
+| save | [L125](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/create.blade.php#L125) | حفظ |
+
+### PAGE:admin-staff-edit — 19 عناصر
+| العنصر | الدليل | العقد |
+|---|---|---|
+| heading | [L16](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/edit.blade.php#L16) | عنوان تعديل |
+| staff-information | [L28](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/edit.blade.php#L28) | بطاقة المعلومات |
+| edit-form | [L34](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/edit.blade.php#L34) | POST CSRF |
+| staff-id | [L36](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/edit.blade.php#L36) | hidden id |
+| name-input | [L41](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/edit.blade.php#L41) | old/current name |
+| name-error | [L44](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/edit.blade.php#L44) | خطأ name |
+| role-select | [L54](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/edit.blade.php#L54) | TomSelect |
+| role-placeholder | [L59](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/edit.blade.php#L59) | خيار فارغ |
+| role-options | [L60](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/edit.blade.php#L60) | الأدوار النشطة فقط |
+| email-input | [L70](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/edit.blade.php#L70) | old/current email |
+| email-error | [L73](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/edit.blade.php#L73) | خطأ email |
+| username-input | [L82](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/edit.blade.php#L82) | old/current username |
+| username-error | [L85](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/edit.blade.php#L85) | خطأ username |
+| password-input | [L94](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/edit.blade.php#L94) | اختياري فارغ |
+| password-error | [L97](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/edit.blade.php#L97) | خطأ password |
+| status-description | [L106](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/edit.blade.php#L106) | وصف الحالة |
+| status-checkbox | [L112](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/edit.blade.php#L112) | old on أو current status |
+| status-error | [L115](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/edit.blade.php#L115) | خطأ status |
+| save | [L121](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/manage_staff/edit.blade.php#L121) | حفظ |
+
+### عقود الرحلة والأمان
+role index DataTables بحث وترقيم وحالة وإجراءات؛ modal create/update name/status/access[] من config role المسطح. POST create/update يتحقق name required/status boolean/access array min1، لا allowlist للعناصر مثبتة محليًا؛ update يتحقق JSON422 لا redirect validation، delete يفحص roleUsers. staff index serverSide/DataTables يقرأ admin مع role؛ يستبعد الهوية الحالية وrole_id null في شروط أولية ثم OR search على name/username/role؛ تحقق grouping SQL ضمن A07-S01/S02 قبل الاستنتاج. U07 باقٍ لقص أول بايت UTF8 في fallback؛ لا عطل حي. staff create/edit يقرآن roles status1 فقط، writer role required دون تحقق وجود/حالة محلي؛ email uniqueness على users بينما يكتب Admin؛ staffStore password min6، staffUpdate لا قاعدة password محلية ويغيره عند قيمة truthy. A07-S02/S04/S07 موجودة، لا تكرار. status toggle وidentity switch منفصلان؛ 14 route تحت Manage Staff لا إثبات صلاحية أدق لكل إجراء؛ يجب فصل الإدخال والتفويض والتدقيق حسب سياسة الإدارة. لا تنفيذ على أي حساب. U152 form JSON422، U153 modal edit checkbox scope، U154 old/status fallback. 48 تركيبة عرض من 108 القديمة؛ لا مقام جديد ولا إغلاق. [التفويض](../11-security/PERMISSIONS.md).

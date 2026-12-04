@@ -810,3 +810,6 @@ TEST:migration-boot-source-reconciliation جزئي؛10PASS/0FAIL لاختبار�
 
 ### A08-N10m3 — Dashboard chart data contracts (NOT_RUN)
 إعادة استخدام TEST:admin-dashboard-chart-failure-units و60 من 72 تركيبة component سابقة؛ synthetic records same month in different years، Jan/Dec crossing، Feb leap 28/29/30/31 days، invalid dataset، zero baseline→positive، all/pending tickets، paid orders across months، transaction first day， updated_at vs created_at/12 rolling buckets, future bucket, sum vs count, 0/5/40/41 axes, malformed/timeout/empty/slow HTTP mock، منع غير المخول وواجهة retry/locale/keyboard. لا تنفيذ PHP/DB/HTTP/browser أو بيانات حية.
+
+### A08-N10m4 — Staff/role inventory (NOT_RUN)
+48 تركيبة من 108 السابقة؛ staff/role CRUD synthetic fixtures، Manage Staff allow/deny/action scope، active/inactive role and current admin exclusions/search grouping، email namespace/password rules، permission list invalid/empty/duplicate، role deletion linked/unlinked، UTF8 fallback U07، DataTables error/empty/slow، HTML validation retry U152، modal scope/select-all U153، unchecked status U154، ar/en/default/dark/360–768–1440/keyboard. لا PHP/DB/HTTP/browser أو حساب حي.

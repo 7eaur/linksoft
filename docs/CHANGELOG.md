@@ -1860,3 +1860,6 @@ A00-D01 — استكمال تصحيح الإحالات أثناء A01-R02: أُ�
 
 ## A08-N10m3 — dashboard chart response/consumer contracts
 2026-12-04 UTC | parent `d7469075fcfe8f98ee9b08153e0bcabe8a3c8377` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | PARTIAL / STATIC_ONLY / VISUAL_NOT_TESTED. 107 existing UI enriched +4 new/5 VIEW/10 routes; 5 source blobs match; F15/U112–U114 evidence extension, no duplicate issues; 60 visual planned reused NOT_RUN. [الدليل](05-pages/admin-header-dashboard-partials-map.md). Scoped JS JSONL/schema/IDs/deps/count، Python/PHP/DB/browser NOT_RUN؛ no application edits؛ next N10m4.
+
+## A08-N10m4 — Staff/role PAGE and UI
+2026-12-04 UTC | parent `1b4db372724bb367785182b450d4ba04de920d8f` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | PARTIAL / STATIC_ONLY / VISUAL_NOT_TESTED. 4 PAGE/113 UI-ELEMENT؛ PAGE 80→84/admin25→29؛ 33 UI shards scan/5 blobs match/14 distinct routes؛ U152–U154، A07/U07 extensions؛ 48 planned visual reused NOT_RUN. [الدليل](05-pages/admin-route-view-map.md). Scoped JS JSONL/schema/IDs/deps/ranges/STATE؛ Python/PHP/DB/browser NOT_RUN. لا تعديل التطبيق/نشر؛ next N10n1.

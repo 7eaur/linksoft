@@ -138,3 +138,6 @@ A08-N10k: 13 source-backed PAGE (9 CMS +4 settings), PAGE 62→75/admin 7→20; 
 
 ## A08-N10m3 — Dashboard chart partial contracts
 2026-12-04 UTC | parent `d7469075fcfe8f98ee9b08153e0bcabe8a3c8377` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | PARTIAL / STATIC_ONLY / VISUAL_NOT_TESTED. 5 VIEW، 107 UI identities enriched و4 new UI، 10 route consumers، 5 blobs matched، no PAGE new؛ F15/U112–U114 evidence expanded without duplicate issue IDs. 60 planned combinations reused NOT_RUN؛ [الدليل](../05-pages/admin-header-dashboard-partials-map.md). Scoped JS schema/IDs/deps/count، full Python NOT_RUN؛ staff/roles + asset/graph/runtime open.
+
+## A08-N10m4 — staff/role UI
+2026-12-04 UTC | parent `1b4db372724bb367785182b450d4ba04de920d8f` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | PARTIAL / STATIC_ONLY / VISUAL_NOT_TESTED. 4 PAGE/113 UI-ELEMENT؛ PAGE 80→84/admin25→29؛ 33 UI shards scan/5 matched blobs/14 distinct route dependencies؛ U152–U154 source-only؛ 48 planned reused NOT_RUN. [الدليل](../05-pages/admin-route-view-map.md). تسع صفحات admin-route-view-map لها PAGE identity؛ القبول/asset consumers/graph/runtime مفتوحة. Scoped JS only/full Python NOT_RUN.
