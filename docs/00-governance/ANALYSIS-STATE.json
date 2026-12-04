@@ -57,7 +57,7 @@
     },
     {
       "id": "A00-ACCEPTANCE",
-      "reason": "A00-R02: 82warning rows/110refs في اللقطة3059df24 راجعت وصنفت دون إخفاء؛ anchors/independent reader NOT_RUN، PARTIAL. أحدثA08 محفوظ بعد مصالحة49f628aa. تسليمجولةA00–A07:88وحدةPHP=56PASS/32FAIL؛فاحص6446صفًا0errors/79warnings،1501رابطملفمحلي0missing. التقريروالالتزاماتفيCOVERAGE؛كلالمراحلPARTIAL،والعملالمتبقيغيرمغلق. current_unit/next_action/last_batch/remaining_unitsمحفوظة."
+      "reason": "A00-R02: 82warning rows/110refs في اللقطة3059df24 راجعت وصنفت دون إخفاء؛ anchors/independent reader NOT_RUN، PARTIAL. أحدثA08 محفوظ بعد مصالحة49f628aa. تسليمجولةA00–A07:88وحدةPHP=56PASS/32FAIL؛فاحص6446صفًا0errors/79warnings،1501رابطملفمحلي0missing. التقريروالالتزاماتفيCOVERAGE؛كلالمراحلPARTIAL،والعملالمتبقيغيرمغلق. current_unit/next_action/last_batch/remaining_unitsمحفوظة. A00-R03:6روابط صححت و1حقل حرفي نسق؛نموذجMarkdown/fragment/reference و23fixture ناجحة. GitHubrender/روابطخارجية/قارئمستقل/معنىاعتمادياتباقية؛PARTIAL. الدليلCOVERAGE وA00-R03-markdown-before/after؛A08محفوظة."
     },
     {
       "id": "A01-ACCEPTANCE",

@@ -232,7 +232,7 @@ A08 يبدأ بجرد الشجرة المثبتة للواجهات والأصو�
 
 ملفان: AdminAuthorizeMiddleware وVerifyCsrfToken. الحارس يسمح بالمرور إذاقائمةالصلاحياتfalsy؛ استثناءاتCSRF تتضمن patterns واسعة. A07-S01 وA02 قائمتان، لاID أمني مكرر. الطبيعي: guard يقرأrole.permission ويطابقmodule أو يوجّه403؛ معنىدورالإدارةالممتازة والموظف المقيد يحتاج عقدًا صريحًا واختبارًا دفاعيًا. لا اختبار تجاوز أوحساب حي أوتفاصيل استغلال.
 
-[الناتج المقاس](../17-indexes/machine/manual/A07-review-target.json) و[الفاحص offline](../13-testing/checks/review_stage_evidence.py؛ مصدر 2 ملفات فريدة ضمن هذه الدفعة فقط، 2 PASS_STATIC و0 FAIL_STATIC. جميعblobs في هذا النطاق مطابقة للمرصود: 2/2؛ لا يعنيذلك تطابق بقية المشروع أوالإنتاج. locations تربط كلclaim بأسطر وblob؛ وجودالدليل لايعني اجتيازسلوكالتطبيق. لا إضافةمشكلة لهاID سابق ولا تخفيض خطورةدون اختبار.
+[الناتج المقاس](../17-indexes/machine/manual/A07-review-target.json) و[الفاحص offline](../13-testing/checks/review_stage_evidence.py)؛ مصدر 2 ملفات فريدة ضمن هذه الدفعة فقط، 2 PASS_STATIC و0 FAIL_STATIC. جميعblobs في هذا النطاق مطابقة للمرصود: 2/2؛ لا يعنيذلك تطابق بقية المشروع أوالإنتاج. locations تربط كلclaim بأسطر وblob؛ وجودالدليل لايعني اجتيازسلوكالتطبيق. لا إضافةمشكلة لهاID سابق ولا تخفيض خطورةدون اختبار.
 
 المتبقي: 28 security TEST PENDING ضمن نطاقA07 السابق، role/ownership/session/OTP/KYC/privacy ورفضالمدخلات؛ NOT_RUN؛ لاPHP/DB/HTTP/browser. المقام الشامل لكلميزة/زر/حقل/اعتمادية/عمود/علاقة/دالة لايزالغيرمحسوم لهذهالمرحلة؛ هذه الملفات ليست مقامهاالكامل. لاتحويلPARTIAL إلىVERIFIED أوادعاءتغطيةشاملة. فحصالتوثيق بهذهالدفعة: exit=0، records=5509،errors=0،warnings=89؛ لا أخطاء بنيوية. A00-D02 موروثة إذا استمرت؛ current_unit/next_action محفوظان. لا تطبيق/DB/HTTP/browser أو خدمةحية أوqueue/cron/migration/seeder.
 

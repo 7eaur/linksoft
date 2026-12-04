@@ -39,7 +39,7 @@ Cart → session → CardController::buy → MakeOrder → Order/OrderDetail →
 
 ملفان: routes/api.php وApi/ShopController.php. راجعت تسجيل walletPayment دون method محلية، وعقد cardMakePayment الذي يتحقق من selectedCurrency ويقرأ supported_currency. A04-O09/A04-O04 موجودتان مسبقًا؛ لا مشكلة جديدة أو حسم dispatch الديناميكي/الميراث/runtime. الطبيعي: route→handler، حقول طلب الدفع→تحقق→محفظة أو Deposit ثم تأكيد مستقل كما في الدليل.
 
-[الناتج المقاس](../../17-indexes/machine/manual/A04-review-target.json) و[الفاحص offline](../../13-testing/checks/review_stage_evidence.py؛ مصدر 2 ملفات فريدة ضمن هذه الدفعة فقط، 2 PASS_STATIC و0 FAIL_STATIC. جميعblobs في هذا النطاق مطابقة للمرصود: 2/2؛ لا يعنيذلك تطابق بقية المشروع أوالإنتاج. locations تربط كلclaim بأسطر وblob؛ وجودالدليل لايعني اجتيازسلوكالتطبيق. لا إضافةمشكلة لهاID سابق ولا تخفيض خطورةدون اختبار.
+[الناتج المقاس](../../17-indexes/machine/manual/A04-review-target.json) و[الفاحص offline](../../13-testing/checks/review_stage_evidence.py)؛ مصدر 2 ملفات فريدة ضمن هذه الدفعة فقط، 2 PASS_STATIC و0 FAIL_STATIC. جميعblobs في هذا النطاق مطابقة للمرصود: 2/2؛ لا يعنيذلك تطابق بقية المشروع أوالإنتاج. locations تربط كلclaim بأسطر وblob؛ وجودالدليل لايعني اجتيازسلوكالتطبيق. لا إضافةمشكلة لهاID سابق ولا تخفيض خطورةدون اختبار.
 
 المتبقي: route:list/inheritance/HTTP/ملكية الطلب/حالات الفشل والإلغاء والاسترداد/التزامن/واجهة الدفع؛ كلها NOT_RUN هنا. المقام الشامل لكلميزة/زر/حقل/اعتمادية/عمود/علاقة/دالة لايزالغيرمحسوم لهذهالمرحلة؛ هذه الملفات ليست مقامهاالكامل. لاتحويلPARTIAL إلىVERIFIED أوادعاءتغطيةشاملة. فحصالتوثيق بهذهالدفعة: exit=0، records=5509،errors=0،warnings=89؛ لا أخطاء بنيوية. A00-D02 موروثة إذا استمرت؛ current_unit/next_action محفوظان. لا تطبيق/DB/HTTP/browser أو خدمةحية أوqueue/cron/migration/seeder.
 

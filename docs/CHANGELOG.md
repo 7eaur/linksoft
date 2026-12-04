@@ -1928,3 +1928,9 @@ A00-D01 — استكمال تصحيح الإحالات أثناء A01-R02: أُ�
 
 ## A08-N10n8 — shared/root and dashboard dependency reconciliation
 2026-12-04 UTC | parent `84866eed4df221f9ee592134c19f549ea656ebbc` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | PARTIAL / STATIC_ONLY. 14 VIEW records enriched, 12 previously zero-edge; 44 new registered edges; 433 VIEW, no-edge 40→28, unresolved VIEW 51 and refs 54 unchanged. One payout ref narrowed; empty table component stays zero-edge. All affected records remain PARTIAL. [الدليل](06-components/IMPACT-MATRIX.md). Conditional external integrations and payout reference recorded without live calls; zero-edge local markup retained. Scoped JS integrity: 433 VIEW JSONL parsed, required fields/unique IDs/aliases/source paths/reference lists/CURRENT SHA/no self-edge/unchanged unrelated rows; FILE/ROUTE targets checked in 596 FILE and 11 endpoint shards at parent, VIEW targets checked in full VIEW set. Full Python validator NOT_RUN (connector-only operation without complete local checkout); whole registry/doc path validity not certified. PHP/DB/HTTP/browser/SEO/clipboard/2FA/currency/external SDK tests NOT_RUN. No new PAGE/UI/issue IDs. Atomic docs-only update; next A08-N10n9.
+
+## 2026-12-04 UTC — A00-R03:روابط الأقسام والصياغة
+
+استكملت أول فجوة توثيقية من الجولة السابقة بفحص AST وslugger مثبتين:تصحيح6روابط وتنسيق اسم حقل حرفي،مع حفظ قبل/بعد و23اختبار أداة اصطناعي ناجح. توسعةA00-D01 والسجل نفسه دون تغيير التطبيق أو نتائج اختبارات الأعمال أو نقطةA08. النتيجة محدودة بنموذج Markdown؛A00PARTIAL.
+
+بوابة الحفظ:6447سجلًا،0أخطاء،82تحذيرًا موروثًا؛المسح الساكن226وثيقة/9893رابطًا،صفر مرشحات أخطاء بعد التصحيح. حافظت الدفعة على A08-N10n8/next A08-N10n9 كما في parent المراجع.

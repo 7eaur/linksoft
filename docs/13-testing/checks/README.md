@@ -21,3 +21,11 @@
 - `PYTHONDONTWRITEBYTECODE=1 python3 docs/13-testing/checks/review_warning_inventory.py` يسرد تحذيرات السجل كلها. `PYTHONDONTWRITEBYTECODE=1 python3 docs/13-testing/checks/security_evidence_bridge.py` يربط أدلة تدقيق SEC القائم ببلوبات Git ومواضع محددة؛ لا يشغل الترخيص/المثبت/الحذف أو ملفات الحالة.
 
 هذه الأوامر لا تفوض migrations أو seeders أو queue أو cron، ولا تحل محل مختبر Laravel/DB/المتصفح أو قبول المنصة.
+
+## فحص روابط Markdown والأقسام — A00-R03
+
+شغّل `node docs/13-testing/checks/review_markdown_links.cjs` من جذر المستودع. يعتمد على marked **17.0.5** المتاح في بيئة Node، ويرفض إصدارًا آخر إلى حين مراجعة فرق المحلل. يستخدم نسخة github-slugger **2.0.0** مثبتة ومضمنة في مجلد checks/vendor، مع رخصتها وملف UPSTREAM.json وبصمات المصدر المطابقة؛لا تتغير تبعيات التطبيق. يتحقق من Markdown تحت docs وAGENTS، ويحل الروابط المرجعية والعناوين المكررة والعربية ويستثني الروابط داخل الكود،دون طلب أي URL أو تشغيل HTML/JS للتطبيق.
+
+يعني `PASS_HEADING_FRAGMENT_MODEL` مطابقة العنوان في نموذج ساكن، وليس معاينة GitHub. أي `MISSING_FRAGMENT_CANDIDATE` أو رابط ناقص أو إحالة مرجعية غير محلولة يعيد exit1 ويحتاج مراجعة بشرية قبل التعديل. القيم الحرفية ذات الأقواس تُكتب ككود، ولا يُنشأ لها رابط مفترض. الروابط الخارجية ودلالات fragment في الملفات غير Markdown وخصائص HTML المعقدة واختبار القارئ المستقل ليست مقبولة تلقائيًا.
+
+اختبارات الأداة الاصطناعية: `node --test docs/13-testing/checks/test_review_markdown_links.cjs`؛لا تختبر سلوك المتجر أو APIs أو الأموال. المصدر المثبت لخوارزمية العناوين: [github-slugger](https://github.com/Flet/github-slugger/tree/3461c4350868329c8530904d170358bca1d31448).

@@ -1,0 +1,56 @@
+{
+  "batch": "A00-R03",
+  "documentation_parent": "e2bfff16d9cae7e8c0491ecd167a3073b34429e1",
+  "changes": [
+    {
+      "path": "docs/04-modules/controllers/admin-card-service.md",
+      "line_before": 23,
+      "kind": "CLOSE_INLINE_LINK_DESTINATION",
+      "old": "checks/review_stage_evidence.py؛",
+      "new": "checks/review_stage_evidence.py)؛"
+    },
+    {
+      "path": "docs/07-scenarios/business/order-creation-payment.md",
+      "line_before": 42,
+      "kind": "CLOSE_INLINE_LINK_DESTINATION",
+      "old": "checks/review_stage_evidence.py؛",
+      "new": "checks/review_stage_evidence.py)؛"
+    },
+    {
+      "path": "docs/07-scenarios/business/wallet-funding-ledger.md",
+      "line_before": 642,
+      "kind": "CLOSE_INLINE_LINK_DESTINATION",
+      "old": "checks/review_stage_evidence.py؛",
+      "new": "checks/review_stage_evidence.py)؛"
+    },
+    {
+      "path": "docs/10-integrations/topup-provider-readiness.md",
+      "line_before": 44,
+      "kind": "CLOSE_INLINE_LINK_DESTINATION",
+      "old": "checks/review_stage_evidence.py؛",
+      "new": "checks/review_stage_evidence.py)؛"
+    },
+    {
+      "path": "docs/11-security/PERMISSIONS.md",
+      "line_before": 235,
+      "kind": "CLOSE_INLINE_LINK_DESTINATION",
+      "old": "checks/review_stage_evidence.py؛",
+      "new": "checks/review_stage_evidence.py)؛"
+    },
+    {
+      "path": "docs/03-database/migration-inventory-a05.md",
+      "line_before": 72,
+      "kind": "MATCH_EXACT_EXISTING_HEADING_SLUG",
+      "old": "TABLES.md#A05-N25",
+      "new": "TABLES.md#a05-n25--الهوية-والإعدادات-واللغة-والدعم-والمهام"
+    },
+    {
+      "path": "docs/05-pages/admin-route-view-map.md",
+      "line_before": 27,
+      "kind": "FORMAT_LITERAL_FIELD_AS_CODE",
+      "old": "| templates[id][mail/sms/in_app/push] |",
+      "new": "| `templates[id][mail/sms/in_app/push]` |"
+    }
+  ],
+  "issue": "A00-D01; documentation-only link reachability; no application issue added"
+}
