@@ -1845,3 +1845,6 @@ A00-D01 — استكمال تصحيح الإحالات أثناء A01-R02: أُ�
 
 ## A08-N10l2 — CMS page UI contracts
 2026-12-04 UTC | parent `e20ed30d130feb195cbc8d70e4a1cdd0a478d11a` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | PARTIAL / STATIC_ONLY / VISUAL_NOT_TESTED. 90 UI-ELEMENT في 5 PAGE قائمة؛ U139–U141؛ 60 planned visual combinations reused NOT_RUN. [الدليل](05-pages/admin-support-website-map.md). تحقق JS محصور JSONL/schema/IDs مقابل shard28/known dependencies/STATE؛ لا Python كامل أو PHP/DB/browser؛ لا نقل target أو تعديل تطبيق أو نشر. next N10l3.
+
+## A08-N10l3 — Content and menu UI contracts
+2026-12-04 UTC | parent `a46cdd8e515fdb9e9be4c1efc1dedb0a1ef38e29` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | PARTIAL / STATIC_ONLY / VISUAL_NOT_TESTED. 119 UI-ELEMENT في 4 PAGE قائمة؛ 7 menu identities محفوظة؛ U142–U144؛ 48 visual combinations reused NOT_RUN. [الدليل](05-pages/admin-support-website-map.md). تحقق JS محصور JSONL/schema/IDs مقابل shards28/29/known dependencies/STATE؛ لا Python كامل ولا PHP/DB/browser ولا إعادة مقارنة observed blobs. لا تعديل تطبيق أو نشر؛ next N10l4.

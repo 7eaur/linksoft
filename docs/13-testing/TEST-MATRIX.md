@@ -795,3 +795,6 @@ TEST:migration-boot-source-reconciliation جزئي؛10PASS/0FAIL لاختبار�
 
 ### A08-N10l2 — CMS Page UI expansion (NOT_RUN)
 نفس اختبارات N05c1/N10k، 5 PAGE/60 تركيبة سابقة: fixtures index empty/status/type/default language/missing detail؛ create reserved slug/hidden breadcrumb وfake upload؛ edit AJAX success/errors/network fail U139 وحفظ مرفوض واستعادة old U140، تبديل لغة ومسودة غير محفوظة، تعطيل دون تغيير قائمة عند رفض الطلب U14؛ static theme U15؛ SEO robot contradictions U141 وarrays/keywords AR/EN وfake image. admin/staff مع Website Management ورفض غير مخول؛ default/dark × ar/en × 360/768/1440؛ keyboard. لا PHP/DB/HTTP/browser/storage أو نشر.
+
+### A08-N10l3 — Content and menu UI expansion (NOT_RUN)
+إعادة استخدام 48 تركيبة سابقة؛ fixture single/multiple/locale/default-only media وغياب details/حالة فارغة، DataTables 0/5/10/11 rows، validation ملف وقيم URL، حفظ/تعديل/حذف fake storage، header nested 0/1/3/4+ descendants وreorder/remove/roundtrip U144، footer useful/support، إضافة رابط قبل السحب، modal validation retry U142، تبديل tab أثناء AJAX وmissing detail U143، رفض staff بلا Website Management. ar/en/default/dark/360–768–1440 وkeyboard. لا PHP/DB/HTTP/browser أو تخزين حي.

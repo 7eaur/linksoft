@@ -285,3 +285,145 @@ URI محلية و scope في السجل. DOWNLOAD_IMPERATIVE و EMPTY_RETURN ل�
 | save-button | [L176](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/page/seo.blade.php#L176) | حفظ SEO |
 
 index يقرأ basicControl.theme لا URI، ويجلب Page مع detail اللغة الافتراضية؛ create يكتب Page ثم details (name/language/content/sections) وstatus، ويعيد index؛ edit يقرأ بحسب theme/language ويكتب Page/details مع أثر U14 على القوائم؛ static يغير الاسم والحالة والترويسة لا content؛ SEO metadata مشتركة في Page لا لكل لغة. لا transaction شاملة مثبتة. Summernote/TomSelect/HSFileAttach أدلة A08-N10j/U132/U135؛ runtime غير مختبر. U15/U16/U37/M34/M48/W10 قائمة لا تكرار. حقول breadcrumb create/edit داخل d-none؛ SETTING:cms.page-breadcrumb-status قائم. U139 نمط U21 في CMS، U140 old غير مستعاد للمحتوى، U141 تعارض robots. لا مقام جديد أو ادعاء سلامة بصرية؛ 60 تركيبة سابقة NOT_RUN.
+
+## A08-N10l3 — UI إدارة المحتوى والقوائم
+2026-12-04 UTC | parent `a46cdd8e515fdb9e9be4c1efc1dedb0a1ef38e29` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | PARTIAL / STATIC_ONLY / VISUAL_NOT_TESTED.
+قراءة 4 VIEW وpartial header_menu و2 controller على target؛ لم تعد مقارنة blobs مع observed. 119 عناصر جديدة على 4 PAGE قائمة؛ 7 menu elements من N10k محفوظة بلا تكرار. N10k مسح 01–27 لمسارات CMS، وفحص 28/29 لهذه الدفعة. الجرد dynamic type-level وليس كل حقل config أو كل instance. [العقود](../04-modules/controllers/admin-support-website-contracts.md).
+
+### PAGE:admin-cms-content-index (36 جديدة)
+| العنصر | المصدر | العقد |
+|---|---|---|
+| single-section | [L24](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/index.blade.php#L24) | عرض single عند وجود schema |
+| locale-tabs | [L27](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/index.blade.php#L27) | تبويبات اللغة وerrActive |
+| locale-panel | [L43](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/index.blade.php#L43) | لوحة كل لغة |
+| single-form | [L49](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/index.blade.php#L49) | POST multipart CSRF حسب القسم واللغة |
+| dynamic-field-loop | [L56](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/index.blade.php#L56) | توليد من single.field_name |
+| text-input | [L63](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/index.blade.php#L63) | text[language] من description/old |
+| date-input | [L79](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/index.blade.php#L79) | Flatpickr للغة الافتراضية |
+| textarea-editor | [L99](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/index.blade.php#L99) | Summernote لكل لغة |
+| number-input | [L110](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/index.blade.php#L110) | للغة الافتراضية |
+| url-input | [L125](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/index.blade.php#L125) | للغة الافتراضية |
+| media-preview-light | [L142](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/index.blade.php#L142) | صورة المظهر الافتراضي |
+| media-preview-dark | [L148](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/index.blade.php#L148) | صورة المظهر الداكن |
+| file-input | [L155](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/index.blade.php#L155) | اسم الحقل بلا language index للغة الافتراضية |
+| file-error | [L164](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/index.blade.php#L164) | عرض error باسم الحقل مع language index |
+| single-save | [L172](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/index.blade.php#L172) | حفظ single |
+| multiple-section | [L185](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/index.blade.php#L185) | عرض عند توفر schema multiple |
+| search-input | [L189](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/index.blade.php#L189) | بحث DataTables |
+| create-link | [L193](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/index.blade.php#L193) | إنشاء عنصر متعدد |
+| items-table | [L201](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/index.blade.php#L201) | جدول العميل |
+| serial-heading | [L222](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/index.blade.php#L222) | الرقم التسلسلي |
+| dynamic-heading | [L223](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/index.blade.php#L223) | أول مفتاح field_name |
+| item-description | [L232](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/index.blade.php#L232) | أول قيمة description |
+| edit-item | [L235](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/index.blade.php#L235) | تحرير |
+| item-actions | [L240](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/index.blade.php#L240) | قائمة إجراءات |
+| delete-item | [L246](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/index.blade.php#L246) | فتح حذف |
+| pagination-condition | [L263](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/index.blade.php#L263) | controls فقط عندما العدد أكبر من 10 |
+| page-size | [L270](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/index.blade.php#L270) | اختيار عدد الصفوف |
+| total-count | [L283](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/index.blade.php#L283) | إجمالي DataTables |
+| pagination | [L288](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/index.blade.php#L288) | تنقل الصفحات |
+| delete-close | [L305](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/index.blade.php#L305) | إغلاق |
+| delete-form | [L307](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/index.blade.php#L307) | POST spoof DELETE وCSRF |
+| delete-cancel | [L314](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/index.blade.php#L314) | إلغاء |
+| delete-confirm | [L315](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/index.blade.php#L315) | تأكيد |
+| file-preview-handler | [L344](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/index.blade.php#L344) | تحديث preview عند اختيار الملف |
+| datatable-init | [L357](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/index.blade.php#L357) | تهيئة وحالة فارغة |
+| delete-route-binding | [L368](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/index.blade.php#L368) | ربط مسار العنصر |
+
+### PAGE:admin-cms-content-create (15 جديدة)
+| العنصر | المصدر | العقد |
+|---|---|---|
+| multiple-section | [L23](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/create.blade.php#L23) | شرط schema multiple |
+| locale-tabs | [L26](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/create.blade.php#L26) | اللغة وerrActive |
+| locale-panel | [L42](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/create.blade.php#L42) | لوحة اللغة |
+| create-form | [L48](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/create.blade.php#L48) | POST القسم واللغة |
+| dynamic-field-loop | [L55](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/create.blade.php#L55) | field_name |
+| text-input | [L62](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/create.blade.php#L62) | old للغة |
+| date-input | [L77](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/create.blade.php#L77) | الافتراضية فقط |
+| textarea-editor | [L97](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/create.blade.php#L97) | Summernote لكل لغة |
+| number-input | [L108](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/create.blade.php#L108) | الافتراضية فقط |
+| url-input | [L123](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/create.blade.php#L123) | الافتراضية فقط |
+| media-preview-light | [L139](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/create.blade.php#L139) | صورة المظهر الافتراضي |
+| media-preview-dark | [L143](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/create.blade.php#L143) | صورة المظهر الداكن بنفس id |
+| file-input | [L148](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/create.blade.php#L148) | اسم بلا language index |
+| file-error | [L156](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/create.blade.php#L156) | اسم الحقل مع language index |
+| save-button | [L164](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/create.blade.php#L164) | حفظ عنصر multiple |
+
+### PAGE:admin-cms-content-edit (16 جديدة)
+| العنصر | المصدر | العقد |
+|---|---|---|
+| multiple-section | [L24](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/edit.blade.php#L24) | شرط schema |
+| locale-tabs | [L27](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/edit.blade.php#L27) | اللغة وerrActive |
+| locale-panel | [L43](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/edit.blade.php#L43) | لوحة اللغة |
+| edit-form | [L49](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/edit.blade.php#L49) | POST القسم والمعرف واللغة |
+| dynamic-field-loop | [L58](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/edit.blade.php#L58) | field_name |
+| text-input | [L65](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/edit.blade.php#L65) | old أو description |
+| date-input | [L80](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/edit.blade.php#L80) | old أو media للغة الافتراضية |
+| textarea-editor | [L100](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/edit.blade.php#L100) | old أو description |
+| number-input | [L113](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/edit.blade.php#L113) | افتراضية فقط |
+| url-input | [L128](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/edit.blade.php#L128) | افتراضية فقط |
+| media-preview-light | [L145](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/edit.blade.php#L145) | صورة المظهر الافتراضي |
+| media-preview-dark | [L150](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/edit.blade.php#L150) | نفس id |
+| file-input | [L157](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/edit.blade.php#L157) | اسم بلا language index |
+| save-button | [L171](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/edit.blade.php#L171) | حفظ التعديل |
+| date-init | [L207](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/edit.blade.php#L207) | Flatpickr |
+| editor-init | [L209](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/edit.blade.php#L209) | Summernote |
+
+### PAGE:admin-cms-menu (52 جديدة)
+| العنصر | المصدر | العقد |
+|---|---|---|
+| add-link-trigger | [L25](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L25) | فتح نموذج إضافة رابط |
+| header-page-pool | [L38](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L38) | صفحات متاحة للسحب |
+| header-custom-actions | [L55](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L55) | قائمة إجراءات type3 |
+| header-custom-edit | [L64](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L64) | فتح تعديل |
+| header-custom-delete | [L72](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L72) | فتح حذف |
+| header-source-value | [L82](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L82) | اسم Page للعنصر |
+| header-drop-zone | [L104](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L104) | ترتيب MenuSorting |
+| header-remove | [L115](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L115) | إزالة من القائمة |
+| header-item-value | [L117](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L117) | قيمة مخفية |
+| header-nested-zone | [L119](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L119) | منطقة عناصر فرعية |
+| header-save | [L131](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L131) | زر الحفظ ومعالجة الأسماء |
+| footer-page-pool | [L146](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L146) | صفحات متاحة للتذييل |
+| footer-custom-actions | [L159](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L159) | إجراءات type3 |
+| footer-custom-edit | [L168](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L168) | فتح تعديل |
+| footer-custom-delete | [L176](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L176) | فتح حذف |
+| footer-source-value | [L184](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L184) | اسم الصفحة lowercase |
+| useful-drop-zone | [L205](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L205) | Useful Links |
+| useful-remove | [L217](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L217) | إزالة من المجموعة |
+| useful-value | [L218](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L218) | menu_item useful_link |
+| support-drop-zone | [L237](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L237) | Support Links |
+| support-remove | [L249](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L249) | إزالة من المجموعة |
+| support-value | [L250](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L250) | menu_item support_link |
+| footer-save | [L262](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L262) | حفظ التذييل |
+| create-modal-close | [L277](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L277) | إغلاق |
+| create-link-text | [L283](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L283) | اسم الرابط |
+| create-link-url | [L291](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L291) | عنوان URL |
+| create-modal-cancel | [L300](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L300) | إلغاء |
+| create-submit | [L301](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L301) | إضافة |
+| edit-modal-close | [L319](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L319) | إغلاق |
+| edit-language-tabs | [L326](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L326) | اللغات وerrActive |
+| edit-language-hidden | [L351](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L351) | language_id |
+| edit-link-text | [L354](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L354) | link_text حسب اللغة |
+| edit-link-url | [L364](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L364) | link حسب اللغة |
+| edit-cancel | [L374](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L374) | إلغاء |
+| edit-submit | [L377](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L377) | حفظ |
+| delete-close | [L401](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L401) | إغلاق |
+| delete-cancel | [L410](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L410) | إلغاء |
+| delete-confirm | [L411](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L411) | تأكيد |
+| create-error-reopen | [L427](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L427) | إعادة فتح عند validation |
+| edit-error-reopen | [L434](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L434) | إعادة فتح مع pageid من sessionStorage |
+| edit-action-binding | [L443](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L443) | تعيين action من data-route |
+| edit-field-populate | [L448](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L448) | تعبئة الحقول وsessionStorage |
+| language-fetch-trigger | [L456](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L456) | طلب بيانات لغة |
+| delete-action-binding | [L477](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L477) | تعيين action |
+| header-drop-change | [L482](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L482) | إظهار الإزالة والتداخل |
+| header-submit-handler | [L488](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L488) | توليد أسماء الحقول ثم submit |
+| nested-serialization | [L494](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L494) | تسلسل أسماء menu_item وفق الآباء |
+| parent-name-helper | [L515](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L515) | اشتقاق أسماء الآباء |
+| footer-serialization | [L524](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L524) | تعيين useful/support keys |
+| remove-handler | [L544](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L544) | إزالة عنصر DOM |
+| footer-remove-handler | [L548](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L548) | إزالة عنصر DOM |
+| sortable-init | [L553](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/manage-menu.blade.php#L553) | تهيئة HSSortable |
+
+### العقود المترابطة
+Content index يعرض single حسب config contents والقائمة multiple بتفصيل اللغة الافتراضية، create/edit يكرران tabs؛ text/textarea لكل لغة، date/number/url/file للغة الافتراضية فقط. single store L63 وmultiple store L132/update L211 تحفظ Content ثم media وContentDetails.description لكل language؛ قواعد config لا مقام field مستقل بعد. edit GET يقيد content/name/type بينما update POST يقرأ id فقط؛ هذه فجوة سبق توثيقها في عقد controller، تحتاج اختبار توافق لا حكم تشغيل. فشل الرفع قد يترك كتابة سابقة؛ C02/M23/M35/M48 قائمة. Admin Website Management وحراسة الخادم لا تقاس بظهور الزر. [header_menu partial](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/components/header_menu.blade.php#L1) يستدعي نفسه L13، يكرر input/إزالة/drop zone دون PAGE جديدة؛ 7 عناصر menu السابقة تشمل form/partial/fetch. حفظ header/footer يكتب ManageMenu.menu_items حسب الثيم الحالي ويقبل nullable array دون تفصيل schema؛ addCustomLink ينشئ Page type3 وdetail لغة افتراضية، لا إدراج تلقائي في القائمة؛ updateCustomLink يكتب URL مشتركًا واسمًا مترجمًا. لا اختبار ترتيب/حذف/حفظ حي. U142 modal action بعد validation، U143 تضارب قيم تبويبات AJAX، U144 serializer descendants >3 مع تحقق محلي غير شامل؛ مخاطر مصدرية مشروطة. الحقول file validation per schema/preview duplicate IDs واختبار keyboard/RTL/empty/missing locale لازالت مفتوحة، لا إثبات render. 48 تركيبة عرض سابقة لهذه الصفحات لا مقام جديد.
