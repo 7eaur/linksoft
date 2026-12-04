@@ -1,0 +1,155 @@
+{
+  "source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
+  "source_path": "project/project/app/Models/Coupon.php",
+  "source_sha256": "14c57afb99c9b7a6e237fab9334ede8ca053b016719b1245e6cf02b301eaa798",
+  "php": "8.2.32",
+  "clock_fixture": "2000-01-10 12:00:00",
+  "cases": [
+    {
+      "id": "card-all-parents-permitted",
+      "expected": true,
+      "actual": true,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "card-one-parent-not-permitted",
+      "expected": false,
+      "actual": false,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "empty-order-not-permitted",
+      "expected": false,
+      "actual": false,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "topup-permitted",
+      "expected": true,
+      "actual": true,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "unknown-order-type-not-permitted",
+      "expected": false,
+      "actual": false,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "duplicate-parent-does-not-require-duplicate-permission",
+      "expected": true,
+      "actual": true,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "numeric-parent-string-compares-equal",
+      "expected": true,
+      "actual": true,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "empty-allowlist-rejects",
+      "expected": false,
+      "actual": false,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "percent-restores-pre-coupon-subtotal",
+      "expected": 10,
+      "actual": 10,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "flat-discount",
+      "expected": 5,
+      "actual": 5,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "flat-clamped-to-subtotal",
+      "expected": 100,
+      "actual": 100,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "percent-clamped-to-subtotal",
+      "expected": 100,
+      "actual": 100,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "negative-discount-clamped-to-zero",
+      "expected": 0,
+      "actual": 0,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "negative-subtotal-clamped-to-zero",
+      "expected": 0,
+      "actual": 0,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "discount-rounded-to-two-decimals",
+      "expected": 0.33,
+      "actual": 0.33,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "zero-subtotal",
+      "expected": 0,
+      "actual": 0,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "disabled-label",
+      "expected": "In-Active",
+      "actual": "In-Active",
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "future-label",
+      "expected": "Awaiting-Running",
+      "actual": "Awaiting-Running",
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "running-label",
+      "expected": "Running",
+      "actual": "Running",
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "running-without-expiry-label",
+      "expected": "Running",
+      "actual": "Running",
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "past-label",
+      "expected": "Expired",
+      "actual": "Expired",
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "exact-start-current-source-label",
+      "expected": "Expired",
+      "actual": "Expired",
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "exact-end-current-source-label",
+      "expected": "Expired",
+      "actual": "Expired",
+      "result": "PASS_UNIT_PHP"
+    }
+  ],
+  "pass": 23,
+  "fail": 0,
+  "exit_code": 0,
+  "limits": [
+    "Original Coupon methods; Model, Order details, casts and Carbon clock are doubles.",
+    "Current-source status labels at equality boundaries are characterized, not approved as a policy.",
+    "No controller/HTTP authorization, real Carbon/timezone, ORM casting/serialization, DB uniqueness/locking or seeder executed."
+  ]
+}

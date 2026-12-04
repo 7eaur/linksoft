@@ -866,3 +866,9 @@ TEST:security-role-policy وTEST:security-verification-factor-contract وTEST:se
 فحص جديد للروابط والأقسام بالـMarkdown AST وslugger مثبت؛لا اختبار تطبيق. لقطة البداية:1fragment غير مطابق و5روابط ناقصة الإغلاق و1مرشح reference اتضح أنه اسم حقل حرفي. صححت6روابط ونسقت الحقل دون تغيير النتائج السابقة. اختبارات الأداة:23PASS/0FAIL؛المسح النهائي يجب أن يعطي exit0 وصفر مرشحات مفقودة/ناقصة/غير محلولة. الأدلة قبل/بعد في machine/manual/A00-R03-markdown-*.json وسجل link-corrections؛لا إعادة تسمية المشكلة A00-D01.
 
 النتيجة `PASS_OFFLINE_MARKDOWN_MODEL` لا تعني GitHub render أو صلاحية URLs الخارجية. TEST:review-governance-local-links تستبقي حدود R01/R02،وتضاف لها أدلة R03 دون استبدال التاريخ. اختبار قارئ مستقل ومعنى الـgraph وHTML/الواجهات والتكامل تبقى NOT_RUN/PARTIAL.
+
+## A01-R05 — TEST:coupon-model-isolated-column-semantics
+
+23حالةلوظائفCouponالأصلية:8أهليةقائمةالأب/السلةالفارغة/المختلطة،8خصمواستبدالوتقييدوتقريب،7labelsللحالةوالوقت.23PASS_UNIT_PHP/0FAIL/exit0. التعريفاتإلىPHPمنSHAالمثبتفقط؛لاautoloadأوDBأوseed. حالاتمساواةالوقتتصفالسلوكالموجودولاتقرسياسةقبول؛اختلافWEB/APIموثقفيTABLES. الحراسوالصرفوالقفل/uniqueوالـORM/Carbonالحقيقيغيرمنفذة.
+
+TEST:admin-coupon-validation-and-scopeيبقىقبولهالتكامليمفتوحًا؛هذهوحدةنموذججزئيةوليستتشغيلًاvalidationالإدارةأوHTTP. 15عمودًاPENDING→PARTIALبأدلةمصدر/معنى،لا15اختبارDBناجحًا. النتائجA01-R05-coupon-model-unit.jsonوcoupon-column-source.json؛لمتُعداختباراتالوحداتالـ88لأنأداتهاومصدرهالمتتغيرفيهذهالدفعة.

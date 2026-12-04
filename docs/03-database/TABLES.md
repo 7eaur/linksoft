@@ -1192,3 +1192,52 @@ observed يضيف اختيار ترحيل الهوية `2026_12_02_020000_update
 [اختبارات الأداة](../13-testing/checks/test_migration_boot_source.py):10حالات اصطناعية ناجحة تشمل ربط أعمدة السجل، تكرار الاسم، رفض الاسم/الشكل غير المدعوم مع حجب القيمة، تجاهل INSERT الآخر وتعليقات/نصوص PHP، فصل up/down، حجب raw SQL، وقراءة أمرboot الفعلي وحالة المتغير غير المحلول. الفاحص عادexit0 مع صفر عنصر لغوي غير مدعوم في الملفات المفهرسة؛ هذا نجاح استخراج فقط. لا PHP/MySQL متاحان، ولا migration/seed/boot/HTTP/queue/browser نُفذت.
 
 القبول المتبقي: نسخة معزولة مؤقتة وبيانات اصطناعية لاdump الصفوف، مقارنة مخطط معلوم مع journal معلوم لحالات غيابcollections ووجوده، اختبار اختيار المسارات/الأسماء، فشل النسخة الاحتياطية، إعادة المحاولة، ترقية وrollback وFK للكتالوج؛ تنفيذ ذلك يخضع لتفويض قواعد المستودع ولا يجرى في الإنتاج. يبقى TEST:catalog-ddl محجوبًا، وD07/D09/M55 مفتوحة. A01 قبل/بعد PARTIAL؛ لم يحسم هذا المقام النهائي للأعمدة أو المستهلكين أو قبول A00–A07.
+
+## A01-R05 — المعنى والقراء والكتّاب لأعمدة coupons
+
+المتابعة المحلية:2026-12-05؛تاريخ الأدلة UTC:2026-12-04. مصدر التطبيق `b405dd9107583929ea280e091a945f0ced4ccba8`،والمرصود `55e286591ac09b60129153c364212d4d5f1067aa`. هذه أول مجموعة أعمدة PENDING بحسب ترتيب السجل،بعد حفظ A00-R03؛لا إعادة جرد الجداول المكتمل ولا تحليل عشوائي لمرحلة جديدة. [دليل المصدر](../17-indexes/machine/manual/A01-R05-coupon-column-source.json) يربط15عمودًا و11ملفًا مقروءًا ببلوبات مطابقة target/observed،مع22ملفًا مرشحًا لفظيًا ضمن836مسارPHP؛المرشح ليس تغطية دلالية كاملة.
+
+### التعريف الفيزيائي والوظيفة
+
+DDLالمراجع فقط:install.sql L563–579،المفتاحان L1876–1877،وخاصيةAUTO_INCREMENT فيL2265؛لم تُقرأ قيم INSERT أو تُنفذ قاعدة بيانات. الجدولInnoDB/utf8mb4_general_ci،وهو ذو PRIMARY(id) وUNIQUE(code) في التعريف المرفق؛لاFKفعلي منه/إليه في هذا النطاق. علاقة orders.coupon_id من Order::coupon L48–52 منطقية عبر belongsTo،وقوائم المنتجات تخزينJSONفيlongtext وليستpivotأوFK.
+
+| العمود | النوع/الافتراض في DDL | المعنى والكاتب/القارئ المثبتان |
+|---|---|---|
+| id | bigint unsigned NOT NULL،PK،AUTO_INCREMENT | هوية القسيمة؛تقرأها الإدارة وapply وتُحفظ في orders.coupon_id؛تُنشئها DB/ORM عند الإنشاء،لا يعيد نموذج Coupon ضبطها |
+| title | varchar255،DEFAULT NULL | عنوان العرض والإدارة؛couponStore/Edit وتهيئة demo يكتبونه؛list/edit يقرآنه |
+| code | varchar255،DEFAULT NULL،UNIQUE | معرف الاستعمال؛الإدارة تتحقق required/min6/unique،وWEB/API يبحثان به؛الطلب يحفظ snapshot في coupon_code |
+| discount | float،DEFAULT0 | قيمة خام؛المتحكم الإداري/تهيئة demo يكتبانها؛discountFor يحسب الخصم ويقيده بين0وsubtotal ثم يقرب2 |
+| discount_type | enum(percent,flat)،DEFAULTpercent | اختيار الحساب؛ليس spelling percentage المستعمل لخدمات المنتجات؛تقرأه دالة الخصم وقالب الإدارة |
+| used_limit | int،NOT NULL،DEFAULT0 | سقف الاستعمال إذا is_unlimited=0؛يُكتب إداريًا،وتقارنه عملية apply مع total_use؛لا حجز لاستعمال عند apply |
+| is_unlimited | tinyint1،NOT NULL،DEFAULT1 | تجاوز سقف العدد؛الإدارة تحولyes→1وسواه→0،والقارئ المالي يختار فرع الحد؛defaultDDLلا يعني إعداد كل قسيمة منشأة |
+| top_up_list | longtext،DEFAULT NULL،cast array | معرفات منتجات TopUpالأب؛الإدارة تدمج/تحذفIDs،والتهيئة تكتبها؛appliesTo يشترط انتماء كل parent_id للقائمة |
+| card_list | longtext،DEFAULT NULL،cast array | معرفات منتجات Cardالأب؛نفس دورة القائمة السابقة،ولا يُعامل service_id كمعرف الأب |
+| start_date | datetime،DEFAULT NULL | بداية الفترة؛الإدارة تحولd M Y H:iإلىY-m-d H:i:s؛applyيقارن<=now،بينماcheck_statusيستخدم<و> |
+| end_date | datetime،DEFAULT NULL | nullيعني بلا نهاية؛الإدارة تقرره بعلم النموذج؛WEBيرفض عندالمساواة بالنهاية،APIيرفضماقبلnowفقط،وlabelيتطلب>now |
+| total_use | int،NOT NULL،DEFAULT0 | عدد آثار الإتمام المرتبطة بقسيمة؛MakeOrder::orderCompleteAction L95–99يزيده1لكل استدعاء بعد حفظحالة الدفع؛لاعدادكميةالبنودأومفتاحidempotency |
+| status | tinyint1،DEFAULT1 | تفعيل القسيمة؛الإدارة تقلبه،وapplyيشترط1،والنموذج يعرضIn-Activeعندتعطيله |
+| created_at | timestamp NULL،DEFAULT NULL | توقيتإنشاءORM؛latest()يرتببه؛HasTimestampsالمصدرL14/L62–79وModel::performInsertيثبتانالكاتبالمشروط |
+| updated_at | timestamp NULL،DEFAULT NULL | توقيتتحديثORMالمشروط؛لا قارئ أعمال صريح خاصبالقسيمة عُثر عليه في هذا النطاق؛لا يُصنف غير مستخدم لأنserializationوالأدوات العامة لم تُحصر |
+
+DEFAULT NULL أعلاه قراءة لتعريفات المصدر؛لا إثبات لمخطط حي أو SQLmodeأوcollationمفعلة. قوائم المعرفات المالية ليست أسرار اعتماد،لكن صلاحية إدارتها وظهورها تحتاج الحراس والحد الأدنى من البيانات؛لم تُستخدم قسيمة أو بيانات عميل حقيقية.
+
+### المسار الوظيفي والاعتماد والأثر
+
+Admin/Module/CouponController L14–190 ينشئ ويعدل ويحذف ويفعل القسيمة ويعدل القائمتين،ضمن permission:All Marketing المسجلة فيadmin-module L161–185؛قرار صلاحية الخادم الكامل A07. النموذج Coupon L10–60 يوفر casts وappliesTo/discountFor/check_status. API/CouponController L18–97 وFrontend/TopUpController L264–319 يقرآن القسيمة لطلب own غير مدفوع،ويحفظان coupon_id/code/discount والمبلغ على orders؛لا كتابة total_use فيهما. MakeOrder L87–109 يزيد العداد عندالإتمام. UpdateCardMarketingSeeder::seedCoupons L118–145 يهيئ حقولًا عبرfirstOrCreateولا يحدث القسيمة القائمة؛قُرئ المصدر ولم يُشغل Seeder. قارئا الإدارة list/editوالـAPIserializationلا يحلان محل اختبار قنوات العرض.
+
+القسيمة **صفة على الطلب،وليست خصمًا مستقلًا على كلخدمة**:تستلزم أهلية كل parent_id،وتعيد subtotal=amount+discount عند الاستبدال،ثم تعيد صافي مبلغ الطلب. توقيت التفعيل والعدد وحالة الطلب حراس متحكمات خارج دوال النموذج الثلاث. حذف القسيمة فعلي،ولاSoftDeletes أوON DELETEمصرح في النطاق؛حفظ snapshotكود/خصم الطلب لا يضمن سلامة إتمام قديم ما زال يقرأ علاقةcoupon. آثار أي تغيير تشملالتاريخوالأهليةوالتسويةوالعداد والعرض؛المستهلكونالديناميكيونوالحذفالمتزامنوسلامةالاحتفاظباقيةPARTIAL.
+
+GET coupons فيAPIيرشح end_dateغيرالمحدد أواللاحق فقطفيجسمcoupons،ولا يطبقفيهذاالجسمstatusأوstart_date؛قائمةالعرضلا تساويقرارcouponApply. العنوانcheck_statusمشتق منوقت/تفعيلولا يفحصحصةused_limit؛قديوصفالعنصرRunningمععدمأهليتهللاستخدام. هذهحدودوظائفمختلفة تحتاجمصفوفةقبولالعرض/الأهلية،لاادعاءخللمرئيأووصولحي.
+
+### فروق تعاقدية تحتاج تحققًا دون ادعاء عطل حي
+
+- D07/D09 وA08-U30:لا literal coupons في60migrationبالهدف خلالالبحث،بينماالجدولمعرففيملفالتثبيت؛هذا لا ينفيDDLديناميكيًا. couponEdit L66يكتب apply_module رغم غيابه عن15عمودًا وعنcastsالنموذج؛يبقىفرقكاتب/DDLمشروطًابالمخططالحي،ولا تنشأهويةCOLUMNمفترضةلعمودغيرمثبت.
+- A08-U30:code يسمح حتىvarchar255 فيcoupons،بينماorders.coupon_code فيdump L1081هوvarchar20،ولاmaxمحليفيvalidationالإدارة. الحاجةلعقدطولمتسققبلالقبول؛لا تجربةحفظأوترحيلأوادعاءtruncateحي.
+- A08-U30/A06-F02:labelوالـWEB/APIيختلفونفيالمساواةالدقيقةللبداية/النهاية. اختباراتالوحدةتصفlabelالحاليولاتعتمدسياسةمقبولة؛ينبغيتوحيدحدودالوقتوالمنطقةوالدقةواختبارHTTPبساعةمضبوطة.
+- A02-P01/A03-CA09:تطبيقالقسيمةلايحجزremaininguses،والإتماميزيدtotal_useبقراءة/كتابةوحفظعلاقةحالية. الحراسوالقفل/الذريةوالإعادةوالحذفالمتزامنتحتاجDBوتكاملبدونأموال؛لا حادثة تجاوز حد أو مضاعفة مثبتة.
+
+### التحقق وحالة القبول
+
+[وحدة النموذج المعزولة](../17-indexes/machine/manual/A01-R05-coupon-model-unit.json):23PASS_UNIT_PHP/0FAIL،باستخدامPHP8.2.32وclassCouponالأصلية دونbootstrap.8حالاتأهلية،8حدودخصمواستبدال،7حالاتlabelبساعةاصطناعية. Model/Order/detailsوالـcastsوالساعةبدائل؛لاSQLأوORMcasting/uniquenessأوCarbon/timezoneحقيقيأوصلاحياتHTTP. لايجمعنجاحها مع23fixtureأداةMarkdownكأنهما46اختبارتطبيق.
+
+انتقلت15هويةCOLUMN:coupons.*منPENDINGإلىPARTIAL،معمعنىوقراء/كتابوأدلةواحتفاظبالـDDLوبنفسIDs؛بقي109من124عمودًاPENDINGفيهذاالمقامالموروث. الزيادة فيمعلوماتالمستهلكينلاتعنيCOMPLETE؛لمترتقأيهويةإلىVERIFIED. حالةDB:couponsوA01PARTIAL؛التاليأولمجموعةPENDINGفيالسجل(kycs)بعدحفظالدفعة،معحفظمؤشرA08.

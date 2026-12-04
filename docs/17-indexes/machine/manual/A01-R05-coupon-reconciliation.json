@@ -1,0 +1,32 @@
+{
+  "batch": "A01-R05",
+  "source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
+  "documentation_parent": "360065cd07653e8a1ae2a3ad30de4ee78f217565",
+  "columns_reviewed": [
+    "COLUMN:coupons.id",
+    "COLUMN:coupons.title",
+    "COLUMN:coupons.code",
+    "COLUMN:coupons.discount",
+    "COLUMN:coupons.discount_type",
+    "COLUMN:coupons.used_limit",
+    "COLUMN:coupons.is_unlimited",
+    "COLUMN:coupons.top_up_list",
+    "COLUMN:coupons.card_list",
+    "COLUMN:coupons.start_date",
+    "COLUMN:coupons.end_date",
+    "COLUMN:coupons.total_use",
+    "COLUMN:coupons.status",
+    "COLUMN:coupons.created_at",
+    "COLUMN:coupons.updated_at"
+  ],
+  "before_pending_columns": 124,
+  "after_pending_columns": 109,
+  "all_registered_columns": 772,
+  "phase_acceptance": "PARTIAL",
+  "database_tests": "NOT_RUN",
+  "source_artifact": "docs/17-indexes/machine/manual/A01-R05-coupon-column-source.json",
+  "unit_artifact": "docs/17-indexes/machine/manual/A01-R05-coupon-model-unit.json",
+  "new_registered_edges": 50,
+  "new_direct_source_field_edges": 48,
+  "new_test_dependency_edges": 2
+}

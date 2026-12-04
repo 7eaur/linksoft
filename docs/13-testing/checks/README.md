@@ -29,3 +29,9 @@
 يعني `PASS_HEADING_FRAGMENT_MODEL` مطابقة العنوان في نموذج ساكن، وليس معاينة GitHub. أي `MISSING_FRAGMENT_CANDIDATE` أو رابط ناقص أو إحالة مرجعية غير محلولة يعيد exit1 ويحتاج مراجعة بشرية قبل التعديل. القيم الحرفية ذات الأقواس تُكتب ككود، ولا يُنشأ لها رابط مفترض. الروابط الخارجية ودلالات fragment في الملفات غير Markdown وخصائص HTML المعقدة واختبار القارئ المستقل ليست مقبولة تلقائيًا.
 
 اختبارات الأداة الاصطناعية: `node --test docs/13-testing/checks/test_review_markdown_links.cjs`؛لا تختبر سلوك المتجر أو APIs أو الأموال. المصدر المثبت لخوارزمية العناوين: [github-slugger](https://github.com/Flet/github-slugger/tree/3461c4350868329c8530904d170358bca1d31448).
+
+## مصالحة أعمدة القسائم — A01-R05
+
+`PYTHONDONTWRITEBYTECODE=1 python3 docs/13-testing/checks/coupon_column_source.py` يستخرج أدلة المصدر ومرشحي المستهلكين لمجموعة coupons من الجرد المنقح السابق،ولا يقرأ صفوفSQLأو يشغل التطبيق. معاني الحقول في الناتج مواصفات مراجعة،والبحث اللفظي ليس graphكاملًا.
+
+`python3 docs/13-testing/checks/run_coupon_model_unit.py --php /path/to/php` يشغلclassCouponالأصلية وحدها مع بدائلModel/Order/clock؛يحتاجPHPCLI8.2المتوافق ومكتباته. اختبار23حالةيثبتعقودًا محددة ولا يختبرDB أوLaravel أوseederأوHTTP. لا يغير أداة الوحدات السابقة ولا يحولPARTIALإلىقبولمرحلة.
