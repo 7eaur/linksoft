@@ -1872,3 +1872,7 @@ A00-D01 — استكمال تصحيح الإحالات أثناء A01-R02: أُ�
 
 ## A08-N10n2 — VIEW graph reconciliation
 2026-12-04 UTC | parent `3059df2455193e4a338e085adb7ce278f001da05` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | PARTIAL / STATIC_ONLY. 5 VIEW source rechecks; 12 new direct registered edges/1 already present; 1 recursive self-alias reconciled without self-edge. 433 VIEW; no-edge VIEW 82→81; unresolved VIEW 51→50; unresolved refs 53→52. [الدليل](06-components/IMPACT-MATRIX.md). Scoped JS integrity: 433 VIEW rows parsed, required fields/reference-list uniqueness, unique IDs/aliases/source paths, CURRENT SHA, no new self-edge and unchanged unrelated rows; new FILE/ROUTE IDs confirmed in earlier reads of 596 FILE and all 11 ROUTE shards at same parent. Full cross-registry validator NOT_RUN (no complete local checkout in this connector operation); existing global reference validity and all doc paths not asserted. PHP/DB/HTTP/browser NOT_RUN; no new visual combinations/PAGE/UI/issue IDs. Atomic documentation-only change; no application/DB/Railway/deployment changes; next A08-N10n3.
+
+
+## 2026-12-04 — A00-R02
+جرد جميع82تحذيرًا/110إحالات وتصنيفها مع حفظها؛ فحص1459رابط ملف دون أهداف مفقودة، والمدقق6437صفًا/0errors. توضيح wrapper Chromium المتعذر وPHP محلي متاح للاختبارات التالية؛ لا تعديل التطبيق أو نقطةA08، A00 PARTIAL.

@@ -816,3 +816,10 @@ TEST:migration-boot-source-reconciliation جزئي؛10PASS/0FAIL لاختبار�
 
 ### A08-N10n1 — special asset and consumer checks (NOT_RUN)
 Mock render known Summernote/FilePond consumers, stack/order/init, ar/en/RTL/dark/default and file validation with synthetic input, CSP/allowlist and dependency reachability review if special RTE consumers established; no external calls, no browser/PHP/DB. 19 source scans do not create new page denominator or prove asset unused.
+
+
+## A00-R02 — تحذيرات الرأس الحديث
+- TEST:review-governance-registry-integrity: PASS_OFFLINE؛6437صفًا،0errors،82warnings،exit0؛ كل تحذير معروض ومصنف في A00-R02-warning-review.json، بلا حذف موانع.
+- TEST:review-governance-local-links: PASS_OFFLINE؛1459روابط ملفات inline،0missing. anchors/external/reference links NOT_RUN.
+- independent reader NOT_RUN؛ Chromium wrapper FAIL_ENVIRONMENT/exit127 (executable الداخلي مفقود). لا اختبار تطبيق أو إخفاق UI مستنتج.
+- last_batch/current_unit/next_action ستقارن حرفيًا بالأب قبل الحفظ؛ لا تبديل مؤشر A08.
