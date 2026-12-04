@@ -1687,3 +1687,6 @@ modified، +1 / -1. مواضع الأسطر في @@؛ الفرق الأصلي:
 
 ## A08-N08f3 — customer KYC submission/history
 2026-12-03 UTC | parent `2821d6d828484bd214dcda83e7fa80646ff966da` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` ثابت. PARTIAL / STATIC_ONLY. 2 PAGE/51 UI-ELEMENT/5 VIEW، 1 TEST PENDING، U71–U73 وتوسعة S13–S16. [الدليل](05-pages/customer-kyc-ui-map.md). تحقق JS جزئي 659 سجلًا في 5 أجزاء معدلة: required fields/IDs/aliases/CURRENT/JSONL وUI/TEST dependencies وPAGE route/views؛ لا Python validator الكامل أو كل shards/links لعدم checkout. 24 VISUAL_NOT_TESTED؛ no PHP/DB/HTTP/browser/live KYC documents. docs فقط؛ التالي N08f4.
+
+## A08-N08f4 — customer two-factor settings
+2026-12-03 UTC | parent `ed89f7f332bc7fbf0a632ee053137802ff5ceca9` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` ثابت. PARTIAL / STATIC_ONLY. 1 PAGE/39 UI-ELEMENT/2 VIEW، 1 TEST PENDING، U74–U76 وتوسعة S09/M11/S07. [الدليل](05-pages/customer-two-factor-ui-map.md). تحقق JS جزئي 700 سجلًا في 5 أجزاء معدلة: required fields/IDs/aliases/CURRENT/JSONL وUI/TEST dependencies وPAGE route/views؛ لا Python validator الكامل أو كل shards/links لعدم checkout. 12 VISUAL_NOT_TESTED؛ no PHP/DB/HTTP/browser/live account/QR/secret. docs فقط؛ التالي N08g1.

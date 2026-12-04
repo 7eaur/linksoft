@@ -702,3 +702,8 @@ A05-P01/P02: 24 متحكمًا إداريًا إضافيًا، CouponController 
 - A08-U72 [متوسطة/عالية للتحقق؛ SOURCE_MISMATCH؛ A08/A12]: validation errors للحقول الديناميكية تعتمد مفتاح JS literal في Blade، ولا استعادة نوع الطلب أو date rule صريح، وaccept image/* أوسع من server mime. وحّد schema/validation/error feedback مع S16. [الدليل](05-pages/customer-kyc-ui-map.md).
 - A08-U73 [متوسطة/عالية للتحقق؛ SOURCE_ONLY؛ A08/A09/A07]: رسائل حالة KYC الإنجليزية داخل JS وإدراج reason/schema في HTML يحتاج ترجمة وإخراج آمن، وhistory بلا سبب/إجراء محلي. اختبر رحلة الرفض وRTL وخصوصية الوثائق مع S15/S16، لا حادث مثبت. [الدليل](05-pages/customer-kyc-ui-map.md).
 - توسعة A07-S13/S14/S15/S16: اتساق أحدث سجل/الكاتب/الحارس وإتاحة الحالات، schema والملفات والاحتفاظ والاستبدال الآمن؛ لا اختبار حي. [الدليل](05-pages/customer-kyc-ui-map.md).
+
+- A08-U74 [متوسطة؛ SOURCE_MISMATCH؛ A08/A07]: عنوان إلغاء 2FA يطلب OTP بينما الحقل والمعالج يطلبان password؛ وحّد الإرشاد مع عقد إعادة التحقق والترجمة. [الدليل](05-pages/customer-two-factor-ui-map.md).
+- A08-U75 [عالية للتحقق؛ SOURCE_ONLY؛ A08/A07]: تأكيد regenerate عام ولا يشرح إعادة الربط أو أثر الانتقال واستعادة الوصول؛ اعتمد state machine/reauth/recovery آمنة ضمن S09، لا فقد وصول حي مثبت. [الدليل](05-pages/customer-two-factor-ui-map.md).
+- A08-U76 [متوسطة/عالية للتحقق؛ SOURCE_ONLY؛ A08/A07]: copy feedback يحتاج منع عرض بيانات الإعداد الحساسة ومعالجة الفشل، وmodal labels/IDs وحقول التحقق تحتاج accessibility/locale؛ توسعة S09/U67. لا كشف حي مثبت. [الدليل](05-pages/customer-two-factor-ui-map.md).
+- توسعة A07-S09/M11/S07: local QR وحصر setup payload والتخزين والـsession/challenge/rotation/recovery وحماية الإشعار؛ لا توليد أو اتصال أو اختبار حي. [الدليل](05-pages/customer-two-factor-ui-map.md).

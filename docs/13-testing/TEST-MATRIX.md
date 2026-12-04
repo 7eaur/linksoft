@@ -631,3 +631,6 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 
 ## A08-N08f3
 - TEST:customer-kyc-submission-history-parity — PENDING / NOT_RUN: mock dynamic schema/validation/file storage/status/latest/multi-type guard/history/error/RTL/keyboard. 24 VISUAL_NOT_TESTED؛ [الواجهات](../05-pages/customer-kyc-ui-map.md).
+
+## A08-N08f4
+- TEST:customer-two-factor-settings-parity — PENDING / NOT_RUN: mock setup/rotation/reauth/recovery/secret minimization/session/clipboard/error/keyboard/RTL. 12 VISUAL_NOT_TESTED؛ [الواجهة](../05-pages/customer-two-factor-ui-map.md).
