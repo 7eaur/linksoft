@@ -1814,3 +1814,7 @@ A00-D02 مكتشفة بعد مصالحة parent2e4363b4: next_action.source_path
 
 ## A08-N10h — storefront theme asset evidence
 2026-12-04 UTC | parent `eddb96a72c375ab7ff7eb2070a36c2f1acd51cba` | 37 direct scans، 32 inherited، 55 theme references؛ 164 PARTIAL/0 PENDING؛ U133/U134 conditional. JS scoped 1029 FILE/VIEW؛ full Python/cross-registry/runtime NOT_RUN. [الدليل](06-components/IMPACT-MATRIX.md). لا تطبيق/DB/نشر. التالي N10i.
+
+
+### A08-N10i — asset freshness reconciliation
+2026-12-04 UTC | 164/164 target CSS/JS PARTIAL؛ CURRENT=163، STALE=1؛ 114 freshness updates؛ classification candidates only؛ helper resolver source confirmed؛ conditional callers/VIEW/PAGE/UI/graph/runtime unresolved. [الدليل](../06-components/IMPACT-MATRIX.md). JS scoped 596 FILE؛ full Python NOT_RUN؛ لا إغلاق A08؛ N10j.
