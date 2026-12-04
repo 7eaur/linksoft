@@ -1723,3 +1723,6 @@ modified، +1 / -1. مواضع الأسطر في @@؛ الفرق الأصلي:
 
 ## A08-N09e2 — admin header and dashboard partials
 2026-12-04 UTC | parent `af4d78649c7e2c076dcdb3f79ff2c76e9e9faa3f` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` ثابت. PARTIAL/STATIC_ONLY. 6 VIEW PENDING→PARTIAL، 148 UI-ELEMENT، 2 TEST PENDING، U111–U114 وتوسعة F15/S01/S34؛ 72 VISUAL_NOT_TESTED لمكونات لا صفحات. [الدليل](05-pages/admin-header-dashboard-partials-map.md). تحقق JS جزئي 1226 سجلًا في عشرة أجزاء بعد التغيير: JSONL/required fields/IDs/aliases/CURRENT واعتماديات السجلات الجديدة/المحدثة؛ لا Python validator كامل أو كل shards/links لعدم checkout. docs فقط؛ التالي N09f1.
+
+## A08-N09f1 — shared mail, cookie and auth background
+2026-12-04 UTC | parent `40421fba19453faad1a78960783feb239d4f349f` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | PARTIAL/STATIC_ONLY. 5 VIEW PENDING→PARTIAL، 39 UI-ELEMENT، 2 TEST PENDING، U115–U116 وتوسعة M17/M18/U25؛ VIEW PENDING=25. [الدليل](05-pages/shared-mail-cookie-auth-background-map.md). تحقق JS جزئي 1226 سجلًا في عشرة أجزاء بعد التغيير: JSONL/required fields/IDs/aliases/CURRENT واعتماديات السجلات الجديدة/المحدثة؛ لا Python validator كامل أو كل shards/links لعدم checkout. docs فقط؛ التالي N09f2.

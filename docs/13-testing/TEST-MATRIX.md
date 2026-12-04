@@ -677,3 +677,8 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:admin-dashboard-chart-failure-units — PENDING / NOT_RUN: mock slow/rejected/malformed/empty, block cleanup, chart range 0/>40, count vs amount, month/year and repeated IDs, RTL/viewport.
 - TEST:admin-header-notification-render-contract — PENDING / NOT_RUN: mock admin/staff/disabled, notification row/read lifecycle and errors, account/logo/locale/search/keyboard; no Pusher/live account.
 72 تركيبة مكونات VISUAL_NOT_TESTED؛ لا مقام PAGE جديد. [الدليل](../05-pages/admin-header-dashboard-partials-map.md).
+
+## A08-N09f1
+- TEST:shared-cookie-render-storage — PENDING / NOT_RUN: mock enabled/disabled/denied storage/accept/close/reload/config URL/image/ar/en/keyboard؛ no live tracking.
+- TEST:shared-mail-auth-render — PENDING / NOT_RUN: fake mail escaped/raw/missing msg/locale، auth image empty/desktop/consumer؛ no live SMTP.
+[الدليل](../05-pages/shared-mail-cookie-auth-background-map.md).
