@@ -126,3 +126,6 @@ A08-N10k: 13 source-backed PAGE (9 CMS +4 settings), PAGE 62→75/admin 7→20; 
 
 ## A08-N10l3 — Content/Menu UI partial
 2026-12-04 UTC | parent `a46cdd8e515fdb9e9be4c1efc1dedb0a1ef38e29` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | PARTIAL / STATIC_ONLY / VISUAL_NOT_TESTED. 119 UI-ELEMENT في 4 PAGE موجودة؛ 7 menu identities preserved؛ U142–U144 source-only؛ 48 planned visual combinations reused NOT_RUN. [الدليل](../05-pages/admin-support-website-map.md). Config field instances/SETTING/graph، exchange/app/index settings وبقية admin PAGE/asset consumers/runtime مفتوحة. Scoped JS فقط؛ full Python NOT_RUN؛ لا إغلاق.
+
+## A08-N10l4 — remaining CMS/Settings initial UI
+2026-12-04 UTC | parent `7f683fc33b32acbe294b54e991c0ab55d1cc754c` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | PARTIAL / STATIC_ONLY / VISUAL_NOT_TESTED. 22 UI-ELEMENT و10 SETTING جديدة، 3 PAGE موجودة؛ U145–U147؛ 36 planned combinations NOT_RUN؛ [الدليل](../05-pages/admin-support-website-map.md). 13 PAGE السابقة لها الآن UI inventory أولي، لا قبول DOM/fields/graph/runtime أو مقامات كاملة؛ A09 config instances. Scoped JS فقط، Python NOT_RUN. التالي admin auth/profile/dashboard/staff.

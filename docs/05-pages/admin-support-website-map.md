@@ -427,3 +427,43 @@ index يقرأ basicControl.theme لا URI، ويجلب Page مع detail الل�
 
 ### العقود المترابطة
 Content index يعرض single حسب config contents والقائمة multiple بتفصيل اللغة الافتراضية، create/edit يكرران tabs؛ text/textarea لكل لغة، date/number/url/file للغة الافتراضية فقط. single store L63 وmultiple store L132/update L211 تحفظ Content ثم media وContentDetails.description لكل language؛ قواعد config لا مقام field مستقل بعد. edit GET يقيد content/name/type بينما update POST يقرأ id فقط؛ هذه فجوة سبق توثيقها في عقد controller، تحتاج اختبار توافق لا حكم تشغيل. فشل الرفع قد يترك كتابة سابقة؛ C02/M23/M35/M48 قائمة. Admin Website Management وحراسة الخادم لا تقاس بظهور الزر. [header_menu partial](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/components/header_menu.blade.php#L1) يستدعي نفسه L13، يكرر input/إزالة/drop zone دون PAGE جديدة؛ 7 عناصر menu السابقة تشمل form/partial/fetch. حفظ header/footer يكتب ManageMenu.menu_items حسب الثيم الحالي ويقبل nullable array دون تفصيل schema؛ addCustomLink ينشئ Page type3 وdetail لغة افتراضية، لا إدراج تلقائي في القائمة؛ updateCustomLink يكتب URL مشتركًا واسمًا مترجمًا. لا اختبار ترتيب/حذف/حفظ حي. U142 modal action بعد validation، U143 تضارب قيم تبويبات AJAX، U144 serializer descendants >3 مع تحقق محلي غير شامل؛ مخاطر مصدرية مشروطة. الحقول file validation per schema/preview duplicate IDs واختبار keyboard/RTL/empty/missing locale لازالت مفتوحة، لا إثبات render. 48 تركيبة عرض سابقة لهذه الصفحات لا مقام جديد.
+
+## A08-N10l4 — Exchange/App/Settings directory UI
+2026-12-04 UTC | parent `7f683fc33b32acbe294b54e991c0ab55d1cc754c` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | PARTIAL / STATIC_ONLY / VISUAL_NOT_TESTED.
+22 عناصر جديدة في 3 PAGE موجودة، 10 UI سابقًا لهذه الصفحات محفوظة من N10k (وصف cursor ذكر8؛ السجل يثبت10). 10 SETTING جديدة. قراءة 3 VIEW وsidebar وconfig generalsettings/schedulelist وBasicControlController وHomeController وKernel/قراء Fiat على target؛ observed SHA ثابت لكن لم تعد مقارنة blobs. لا مقام DOM نهائي.
+
+### PAGE:admin-settings-exchange-api
+| العنصر | دليل | العقد |
+|---|---|---|
+| fiat-key-input | [L48](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/control_panel/exchange_api_setting.blade.php#L48) | text/old/current، قيمة اعتماد لا تسجل |
+| fiat-schedule-select | [L65](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/control_panel/exchange_api_setting.blade.php#L65) | TomSelect 15 خيارًا |
+| crypto-key-input | [L110](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/control_panel/exchange_api_setting.blade.php#L110) | text/old/current |
+| crypto-schedule-select | [L127](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/control_panel/exchange_api_setting.blade.php#L127) | TomSelect؛ fallback Fiat L134 |
+| save-button | [L167](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/control_panel/exchange_api_setting.blade.php#L167) | حفظ الستة |
+| fiat-provider-link | [L183](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/control_panel/exchange_api_setting.blade.php#L183) | رابط خارجي تعليمي لا اتصال |
+| crypto-provider-link | [L194](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/control_panel/exchange_api_setting.blade.php#L194) | رابط خارجي تعليمي لا اتصال |
+| schedule-init | [L215](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/control_panel/exchange_api_setting.blade.php#L215) | تهيئة TomSelect |
+| settings-sidebar | [L25](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/control_panel/exchange_api_setting.blade.php#L25) | include sidebar |
+
+### PAGE:admin-settings-app
+| العنصر | دليل | العقد |
+|---|---|---|
+| version-input | [L59](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/control_panel/app_control.blade.php#L59) | text/old/current |
+| build-input | [L75](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/control_panel/app_control.blade.php#L75) | text/old/current |
+| major-description | [L94](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/control_panel/app_control.blade.php#L94) | تعليمات الإصدار الرئيسي |
+| save-button | [L122](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/control_panel/app_control.blade.php#L122) | حفظ الأربعة |
+| settings-sidebar | [L24](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/control_panel/app_control.blade.php#L24) | include sidebar |
+| select-init | [L146](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/control_panel/app_control.blade.php#L146) | TomSelect init دون حقل select مثبت هنا |
+| file-init | [L149](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/control_panel/app_control.blade.php#L149) | HSFileAttach init دون حقل file مثبت هنا |
+
+### PAGE:admin-settings-index
+| العنصر | دليل | العقد |
+|---|---|---|
+| breadcrumb-title | [L12](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/control_panel/settings.blade.php#L12) | عنوان ديناميكي |
+| card-loop | [L21](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/control_panel/settings.blade.php#L21) | config settingsDetails |
+| card-icon | [L27](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/control_panel/settings.blade.php#L27) | icon من config |
+| card-description | [L31](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/control_panel/settings.blade.php#L31) | وصف مترجم |
+| card-change-action | [L33](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/control_panel/settings.blade.php#L33) | getRoute مع route_segment |
+| empty-branch | [L42](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/control_panel/settings.blade.php#L42) | @empty بلا محتوى مرئي |
+
+[generalsettings](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/config/generalsettings.php#L3) 16 بطاقة top-level، و5 plugin +2 in-app +2 push +3 email +2 sms =14 فرعية، 30 مدخل config لا 30 PAGE مثبتة. sidebar L4–41 toggle/collapse/sticky/active/getRoute، مكون مشترك لا صفحة مستقلة؛ لا تكرار عناصر سابقة. index لا يظهر رسالة empty، allowlist controller L15–20؛ ليس كل رابط مفعّلًا لكل دور. Exchange POST تحت Control Panel، overlap GET L154/L303 U13؛ App ANY L488 تحت auth:admin/demo خارج group المحلي؛ A07-S01/D06 لا تجاوز حي. [الإعدادات](../09-settings/control-panel-writers.md). U145 fallback schedule Crypto من Fiat، U146 عقد الجدولة بلا تحقق، U147 حقول إصدار app بلا validate وتعرض عبر API. 36 تركيبة عرض سابقة NOT_RUN؛ لا مقام جديد.

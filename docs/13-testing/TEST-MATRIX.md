@@ -798,3 +798,6 @@ TEST:migration-boot-source-reconciliation جزئي؛10PASS/0FAIL لاختبار�
 
 ### A08-N10l3 — Content and menu UI expansion (NOT_RUN)
 إعادة استخدام 48 تركيبة سابقة؛ fixture single/multiple/locale/default-only media وغياب details/حالة فارغة، DataTables 0/5/10/11 rows، validation ملف وقيم URL، حفظ/تعديل/حذف fake storage، header nested 0/1/3/4+ descendants وreorder/remove/roundtrip U144، footer useful/support، إضافة رابط قبل السحب، modal validation retry U142، تبديل tab أثناء AJAX وmissing detail U143، رفض staff بلا Website Management. ar/en/default/dark/360–768–1440 وkeyboard. لا PHP/DB/HTTP/browser أو تخزين حي.
+
+### A08-N10l4 — Exchange/app/directory UI expansion (NOT_RUN)
+36 تركيبة سابقة: default/dark × ar/en × 360/768/1440؛ fixture schedule Fiat/Crypto مختلفان U145، قيم غير مدعومة وmissing/default flags U146، schedule build فقط دون run، app color/version/build/isMajor وقيم ناقصة U147 وAPI shape، directory 30 config entries وunknown key/empty/route permission، sidebar keyboard/collapse؛ mock storage/DB/HTTP فقط في بيئة منفصلة. لا مزود حي أو حسابات أو scheduler أو browser.
