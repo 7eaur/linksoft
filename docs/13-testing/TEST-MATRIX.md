@@ -730,3 +730,7 @@ validate_docs exit=0: 0errors؛ STATE دون تغيير.
 ## A05-R01 — إعادة تحقق محددة: فصل الدفع وتفعيل الوحدة عن تنفيذ المزود
 3 PASS_STATIC/0FAIL_STATIC في3ملفات،تطابقblobs معobserved 3/3. [الدليل](../10-integrations/topup-provider-readiness.md). لا اختباروظائف. معلّق: fake-provider success/failure/timeout-unknown/reconcile/dedup/كلadapter وصلاحياته وDDL والمستهلكون؛ NOT_RUN/غير محسوم المقام النهائي.
 validate_docs exit=0: 0errors؛ STATE دون تغيير.
+
+## A06-R01 — إعادة تحقق محددة: ترتيب آثار الرصيد والإيداع ودفتر الحركات
+3 PASS_STATIC/0FAIL_STATIC في2ملفات،تطابقblobs معobserved 2/2. [الدليل](../07-scenarios/business/wallet-funding-ledger.md). لا اختباروظائف. معلّق: DB transaction/locking/retry/ledger reconciliation/دقة العملات/45Gateway و7Payout بعقودfake/تسوية وفشل؛ NOT_RUN.
+validate_docs exit=0: 0errors؛ STATE دون تغيير.

@@ -1766,3 +1766,6 @@ A00-D02 مكتشفة بعد مصالحة parent2e4363b4: next_action.source_path
 
 ## A05-R01 — إعادة تحقق محددة: فصل الدفع وتفعيل الوحدة عن تنفيذ المزود
 2026-12-04 UTC | parent `f50457df7242e1b84550f11f36e9cbeb9f56a8ee` | source target/observed ثابتة. [الدليل](10-integrations/topup-provider-readiness.md)،machineJSON،TEST-MATRIX/COVERAGE ومعرفT5-AUDIT-GAPSالقائم. 3PASS_STATIC/3ملفات؛ لاruntime أوإغلاق. فحصالتوثيقexit=0 و0errors،89warnings؛ لاSTATE/تطبيق/DB/نشر. التراجع بعكسdocscommit فقط.
+
+## A06-R01 — إعادة تحقق محددة: ترتيب آثار الرصيد والإيداع ودفتر الحركات
+2026-12-04 UTC | parent `c4b979153116ecd4441123fbad5048ef9e0fb5c6` | source target/observed ثابتة. [الدليل](07-scenarios/business/wallet-funding-ledger.md)،machineJSON،TEST-MATRIX/COVERAGE ومعرفT5-AUDIT-GAPSالقائم. 3PASS_STATIC/2ملفات؛ لاruntime أوإغلاق. فحصالتوثيقexit=0 و0errors،89warnings؛ لاSTATE/تطبيق/DB/نشر. التراجع بعكسdocscommit فقط.

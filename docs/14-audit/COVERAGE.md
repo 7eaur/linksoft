@@ -76,3 +76,6 @@ A00 قبل/بعد PARTIAL؛ لا إغلاق. لا اختبارات وظيفية 
 
 ## A05-R01 — إعادة تحقق محددة: فصل الدفع وتفعيل الوحدة عن تنفيذ المزود
 [الدليل](../10-integrations/topup-provider-readiness.md): 3ملفات/3تحققاتمصدريةناجحة/0فشل،لااختبارتطبيقي. هذه عينة محددة لإعادةتثبيتissuesالسابقة؛ المقام الشاملغيرمحسوم ولايغلقA05. اختباراتمنعالإغلاق: fake-provider success/failure/timeout-unknown/reconcile/dedup/كلadapter وصلاحياته وDDL والمستهلكون؛ NOT_RUN/غير محسوم المقام النهائي. فحصالتوثيقexit=0/0errors.
+
+## A06-R01 — إعادة تحقق محددة: ترتيب آثار الرصيد والإيداع ودفتر الحركات
+[الدليل](../07-scenarios/business/wallet-funding-ledger.md): 2ملفات/3تحققاتمصدريةناجحة/0فشل،لااختبارتطبيقي. هذه عينة محددة لإعادةتثبيتissuesالسابقة؛ المقام الشاملغيرمحسوم ولايغلقA06. اختباراتمنعالإغلاق: DB transaction/locking/retry/ledger reconciliation/دقة العملات/45Gateway و7Payout بعقودfake/تسوية وفشل؛ NOT_RUN. فحصالتوثيقexit=0/0errors.
