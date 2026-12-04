@@ -754,3 +754,10 @@ A05-P01/P02: 24 متحكمًا إداريًا إضافيًا، CouponController 
 - A08-U103 [عالية مشروطة؛ SOURCE_ONLY؛ A06/A13]: middleware الصيانة يحيط web callbacks للدفع والسحب؛ تحقق سياسة تسوية الطلبات والإشعارات أثناء الصيانة واستقلال API/worker؛ لا إثبات فقد مالي أو callback فعلي.
 - A08-U104 [متوسطة؛ SOURCE_ONLY؛ A08/A09]: قالب maintenance متطابق بالثيمين، خلفية relative ونصوص سوداء ثابتة ومحتوى ديناميكي؛ تحقق contrast/overflow/RTL والأصول ووضوح الرجوع.
 - توسعة A05-M01: public first() دون null guard محلي؛ تحقق سجل الصيانة الافتراضي وfallback وdriver بلا تكرار مشكلة. [الدليل](05-pages/storefront-error-maintenance-ui-map.md).
+
+## A08-N09d
+- A08-U105 [متوسطة؛ SOURCE_MISMATCH؛ A08]: قائمتا blog_category وblogs تستخدمان paginate(10) من المعالج، لكن لا تنقل pagination محلي في القالبين، وloop index يعيد الترقيم؛ اختبار أكثر من 10 صفوف وملاحة/ترقيم. لا فشل حي مثبت.
+- A08-U106 [متوسطة؛ SOURCE_ONLY؛ A08/A12]: blogs/list L69 يستعلم language_id لكل صف داخل loop، N+1 محتمل؛ قياس query count مع fixtures وeager/group projection مقترح، لا قياس أداء حي.
+- A08-U107 [متوسطة؛ SOURCE_MISMATCH؛ A08/A09]: create/edit category لا يستعيد old ولا error محلي، label غير مطابق؛ SEO keywords تستخدم القيمة المترجمة وتعيد المحفوظ بدل old؛ تحقق roundtrip دون تعديل البيانات.
+- A08-U108 [متوسطة؛ SOURCE_ONLY؛ A08/A09]: قوائم المدونة تستخدم id dropdown مكرر وcolspan8 غير مطابق، labels literal؛ اختبار keyboard/RTL/empty/multi-row. تكرار preview IDs ضمن U22، لا ID جديد مستقل لها.
+- توسعة U21/U22/U24/D06/U97: permalink prefix وdescription_image error مربوط بـbreadcrumb_image، اختلاف SVG UI/server، GET status modal يبدل الحالة وrich HTML. لا إثبات استغلال أو كتابة حية. [الدليل](05-pages/admin-blog-map.md).

@@ -664,3 +664,8 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:storefront-error-render-fallback — PENDING / NOT_RUN: Mock HTML/JSON status and headers, 403/404/405/419/500; no DB/settings/cache/session and missing assets, debug off, no real failure; ar/en/theme/viewport/keyboard
 - TEST:storefront-maintenance-policy-render — PENDING / NOT_RUN: Mock flag off/on, direct route, missing content/image/driver, SEO status and Retry-After, safe callback policy via fake gateway; no live payment or setting change; ar/en/theme/viewport
 72 VISUAL_NOT_TESTED؛ [الدليل](../05-pages/storefront-error-maintenance-ui-map.md).
+
+## A08-N09d
+- TEST:admin-blog-pagination-translation-query — PENDING / NOT_RUN: Fixtures >10 records for both lists, pagination/navigation and number continuity; instrument per-row translation query count, active/unknown/empty, default language and type state, no live DB.
+- TEST:admin-blog-form-recovery-accessibility — PENDING / NOT_RUN: Mock invalid category/image, preserve old inputs and keyword values by locale; label/unique DOM IDs, theme file preview, keyboard, modal and GET-state-change policy; no upload/live request.
+ربط اختبارات المدونة الخمسة السابقة بسبع PAGE دون تكرار matrix العرض 84 VISUAL_NOT_TESTED. [الدليل](../05-pages/admin-blog-map.md).
