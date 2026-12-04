@@ -90,3 +90,6 @@ ENDPOINT حسب ملف المصدر: api.php95، admin.php269، web.php88، admi
 | [themes/light/sections/light_top_up.blade.php](https://github.com/7eaur/linksoft/blob/55e286591ac09b60129153c364212d4d5f1067aa/project/project/resources/views/themes/light/sections/light_top_up.blade.php#L13-L15) | `51ffac3a3f56210668129b2dd8c08aa954dfc554` | `443d8f21357d22d2ed4c94b460708359e96c5af3` | col-6 |
 
 النتيجة 428 CURRENT /5 STALE /0 UNRECONCILED، جميع 433 PARTIAL. لا تعتبر أرقام N10b3 خطأ في حصر سجلاتها وقت القياس؛ كانت snapshot قبل فحص اختلاف جميع blobs. [تحليل الأصول والمستهلكين](../06-components/IMPACT-MATRIX.md)، [SOURCE-DELTA](SOURCE-DELTA.md). اختبار DataTables/RTL/mobile لم ينفذ. لا إغلاق.
+
+## A08-N10d — بوابة جرد الأصول وموانع إغلاق A08
+2026-12-04 UTC | 164/164 CSS/JS FILE IDs على target؛ 48 PARTIAL/116 PENDING؛ 433 VIEW PARTIAL (428 CURRENT/5 STALE). [الأصول](../06-components/IMPACT-MATRIX.md). مسارات مثبتة وليست قراءة كاملة. معيار الشمول يبقى مفتوحًا: source/header/license والـdynamic graph، PAGE/DOM denominator (62 PAGE و2991 UI تاريخيًا دون إثبات اكتمال)، RTL/LTR والثيمات والأجهزة والوصولية، browser/PHP/DB/HTTP/queue NOT_RUN. لا إسقاط A08 من remaining_units ولا نقل target تلقائيًا. تحقق JS جزئي؛ full Python validator NOT_RUN بسبب DNS/حد الاستدعاءات؛ لا ادعاء PASS كامل. التالي N10e.

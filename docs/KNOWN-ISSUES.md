@@ -798,3 +798,7 @@ A05-P01/P02: 24 متحكمًا إداريًا إضافيًا، CouponController 
 - متابعة A00-D02 — A08-N10: source_paths في next_action=A08-N10b أصبحت 39 مسار VIEW غير CURRENT من السجل؛ تحقق بنيوي من عدم الفراغ والتفرد والحالة. إصلاح سبب empty next action في التوثيق فقط، لم يُعد تشغيل validate_docs.py الكامل في هذه البيئة؛ لا إعلان إغلاق A00-D02 قبل نتيجة regression. [الدليل](14-audit/A08-ACCEPTANCE-RECONCILIATION.md).
 
 A00-D02 — تحديث حالة بعد المصالحة: [التزام التحليل الجاريd6de8642](https://github.com/7eaur/linksoft/commit/d6de864219041e943b31253683ffd90bd98c7df5) ملأsource_paths اللازمة لـA08-N10b. أعيدvalidate_docs محليًا:5509records/0errors/89warnings. فجوةالقائمةالفارغة **RESOLVED_BY_UPSTREAM_DOCUMENTATION**؛ لااختبارتطبيق أوإغلاقA00،والمراجعغيرالمحلولةباقية. لمتعدّل هذهالمراجعةنقطةA08.
+
+## A08-N10d — الأصول الإدارية المشتركة
+- A08-U125 [متوسطة مشروطة؛ SOURCE_ONLY؛ A08]: main.js L14–21 reset بلا حارس filter_form عند وجود clear_filter؛ L3–9 يغلق أول dropdown-menu.show دون scope. forms مثبتة في transaction/payment/card؛ لا فشل حي. اقترح حارس DOM وscope واختبار reset/flatpickr/query/multiple dropdown. [الدليل](06-components/IMPACT-MATRIX.md).
+- A08-U126 [متوسطة مشروطة؛ SOURCE_ONLY؛ A08/A11]: custom-filepond.js L6–29 يقرأ خصائص أول instance ويطبقها على الكل، L32–46 يربط كل target بجميع instances ويحذف بيانات FilePond عالميًا؛ احتمال تداخل المرفقات عند تعدد instances، ticket المقروء instance واحدة. اقترح scoped binding وserver validation مستقل وترجمة الرسائل واختبار ملفات وهمية وحذف/إعادة ترتيب. لا تسريب أو فشل حي مثبت. [الدليل](06-components/IMPACT-MATRIX.md).

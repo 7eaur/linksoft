@@ -1788,3 +1788,6 @@ A00-D02 مكتشفة بعد مصالحة parent2e4363b4: next_action.source_path
 
 ## A08-N10c — asset delta and view freshness consistency
 2026-12-04 UTC | parent `1d43689000c3a6bab1c33761d89fbe3a3a94ba85` | target/observed ثابتان. light main.js L71 only dotsEach، mobile CSS/locale selectors ومستهلكو 6 أقسام؛ 3 FILE updated. 433 VIEW tree comparison كشف 3 CURRENT ذات observed delta، صححت إلى STALE: 428 CURRENT/5 STALE؛ لا تغيير status. 164 CSS/JS directory inventory (115 min suffix؛ 11 FILE matched). [الأثر](06-components/IMPACT-MATRIX.md)، [المصالحة](14-audit/A08-ACCEPTANCE-RECONCILIATION.md). JS scoped validation فقط؛ Python/full links/registry/runtime NOT_RUN. لا تطبيق/DB/نشر. التالي N10d؛ rollback docs commit only.
+
+## A08-N10d — CSS/JS path inventory and admin custom assets
+2026-12-04 UTC | parent `8505a809246664dd6488436e62cccb70ec19b1fb` | 153 FILE جديدة، 164/164 CSS/JS path inventory، 48 PARTIAL/116 PENDING؛ 4 custom assets و15 headers وdirect asset refs في 3 VIEW، U125/U126؛ tests NOT_RUN. [الدليل](06-components/IMPACT-MATRIX.md)، [القبول](14-audit/A08-ACCEPTANCE-RECONCILIATION.md). JS scoped 1029 FILE/VIEW؛ full Python/cross-registry/runtime NOT_RUN (DNS/connector call limit). لا تطبيق/DB/نشر. التالي N10e؛ rollback docs commit only.

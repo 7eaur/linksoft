@@ -741,3 +741,7 @@ validate_docs exit=0: 0errors؛ STATE دون تغيير.
 
 ## تجميعنتائج A00–A07 R01
 أضيف26سجلtest-plan إلىالجزءtest-plan-02 فيالسجلالموحد:21قاعدةمصدرية و5فحوصتوثيق/جرد. التنفيذالمصدري35PASS_STATIC/0FAIL_STATIC،لااختبارتطبيقوظيفي. انظر [الجدولوالحدود](../14-audit/COVERAGE.md) و[القياسات](../17-indexes/machine/manual/A00-A07-review-measurements.json). حالاتالاختبارالسابقة170محفوظةدونتغيير:168PENDING/1BLOCKED/1PARTIAL. لا تحولالفحوصالمصدريةإلىقبولأمنيأومالي.
+
+### A08-N10d — توسعة اختبارات قائمة (NOT_RUN)
+- TEST:catalog-admin-ui / TEST:admin-customer-datatable-query-utf8 / TEST:finance-ledger-reader-consistency: multiple dropdowns، absent form، clear/flatpickr/reset/query، ar/en/default/dark/360/768/1440. U125.
+- TEST:admin-ticket-reply-failure-consistency / TEST:security-support-ticket-ownership: FilePond instance واحدة واثنتان، 0/1/2/3 ملفات وهمية، size/type/remove/reorder/oldFiles/DataTransfer isolation، locale وserver validation مستقل، no upload حي. U126.
