@@ -781,3 +781,6 @@ validate_docs exit=0: 0errors؛ STATE دون تغيير.
 
 ### A08-N10k — CMS/Settings PAGE source contracts (NOT_RUN)
 - 13 PAGE × admin default/dark × ar/en × 360/768/1440 = 156 planned combinations, not actual tests. Verify relevant permission/denied role per page, config keys/unknown 404, GET vs POST for app-control, duplicate exchange route resolution, table-view action permission, CMS menu JSON vs modal, legacy missing handler, content roundtrip. Synthetic fixtures only; no saving production data/API secrets/external network.
+
+## A01-R02 — جرد DDL واختبارات الفاحص المعزولة
+`python3 docs/13-testing/checks/test_ddl_source_census.py`:10حالاتاصطناعية ناجحة لاختبارالفصلوالاقتباساتوALTERوالقيود ومنعتصديرالقيمغيرالمطلوبة. `ddl_source_census.py`:59CREATE/117ALTER/764عمودًا،58PRIMARY/7UNIQUE/33INDEX/1FOREIGN،57عمودAUTO_INCREMENT،صفرDDLغيرمدعومفيالمصدر. SQLblob واحد متطابق في3SHAs،لااختبارDB. [الدليل والحدود](../03-database/TABLES.md#a01-r02--المقام-الكامل-لتعريفات-installsql-ومصالحة-السجل). أضيف11DBو125COLUMN (الأعمدةPENDING) دون تغيير حالةcatalog-ddl أوادعاءتشغيلمهاجرات. التحققمنالمخططالحي والمعاملاتومساراتالترقيةمحجوب.

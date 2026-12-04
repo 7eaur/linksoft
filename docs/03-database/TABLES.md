@@ -1097,3 +1097,52 @@ source_sha b405dd9107583929ea280e091a945f0ced4ccba8؛ 6 جداول و102 أعم�
 
 ### إغلاق مقام مسح الترحيلات وحدوده
 60/60 في migration inventory للـtarget المثبت، app 305/305 وconfig 40/40 وفق السجل؛ لا يعني اكتمال A05/A12 أو تغطية كل dump/seeders/jobs/واجهات. 2 FILE جديدة و3 FILE سابقة وسعت أدلتها، 1 DB و2 COLUMN جديدة، توسيع 7 DB سابقة بلا تكرار. رصد فرق target...observed 12 ملفًا؛ لا نقل target قبل قراءة الفرق ومصالحة freshness في N30. [SOURCE-DELTA](../14-audit/SOURCE-DELTA.md). لا تنفيذ validator Python الكامل أو PHP/DB/HTTP/browser.
+
+## A01-R02 — المقام الكامل لتعريفات install.sql ومصالحة السجل
+2026-12-04 UTC | documentation parent `963ab53f7a1ce63790c85b0639e763df3b1e020f` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | PARTIAL / SOURCE_DDL_ONLY. هذه دفعة لاستكمال مقام البيانات اللازم لمراجعة A01–A07، لا استبدال عمل A08 أو قبول A12. لم يتغير STATE ولم تنفذ قاعدة بيانات.
+
+[الجرد البنيوي المنقح](../17-indexes/machine/manual/A01-install-ddl-census.json) و[مصالحة السجل قبل/بعد](../17-indexes/machine/manual/A01-install-ddl-reconciliation.json) من تعريفات DDL فقط. الفاحص [ddl_source_census.py](../13-testing/checks/ddl_source_census.py) يفصل SQL إلى statements مع احترام الاقتباس والتعليقات، ويتجاهل INSERT/REPLACE/SET ولا يصدّر صفوفها. لا يصدّر القيم النصية الافتراضية غير الفارغة أو أعضاء enum أو تعليقات/CHECK أو أرقام تسلسل auto-increment؛ يلزم الرجوع للمصدر المعتمد لمراجعة هذه التفاصيل عند الحاجة. هذا نطاق جرد آلي محدد، لا ادعاء توثيق كل قاعدة أعمال.
+
+### المقامات المثبتة
+
+| النطاق | العدد | حد التحقق |
+|---|---:|---|
+| CREATE TABLE | 59 | كل تعريف صريح في ملف التثبيت |
+| ALTER TABLE | 117 | دُمجت عمليات المفتاح/الفهرس/تعديل الأعمدة، دون تنفيذ SQL |
+| أعمدة DDL بعد الدمج | 764 | MODIFY لا ينشئ عمودًا مكررًا؛ مواضع الإنشاء والتعديل محفوظة |
+| مفاتيح PRIMARY | 58 | قيود صريحة؛ لا افتراض PK للجدول المتبقي |
+| UNIQUE | 7 | تعريفات فهارس فريدة، لا إثبات تفرد بيانات حية |
+| فهارس INDEX غير فريدة | 33 | مع الأعمدة وأطوال prefix حيث وجدت |
+| FOREIGN KEY | 1 | roles.user_id → users.id في L2533؛ يختلف عن علاقة Eloquent منطقية |
+| أعمدة AUTO_INCREMENT | 57 | خاصية تعريفية، دون قيمة العداد |
+| DDL غير مدعوم في الملف | 0 | لا statement DDL غير معالج في الملف المثبت؛ ليست أداة MySQL عامة |
+
+blob ملفSQL متطابق على baseline d166a513 وtarget b405dd91 وobserved55e28659: فُحص محتوى واحد فريد، لا ثلاثة اختبارات تشغيلية. قبل المصالحة كان السجل50جدولًا/647عمودًا؛48جدولًا و639عمودًا منها تطابق dump. غابت11هويةجدول و125هويةعمود، فأضيفت دون تكرار المعرفات السابقة. الأسماء كانت قد ذُكرت في عقود وظائف أخرى؛ غيابها من السجل لا يعني غياب الميزة أو أنها غير مدروسة نهائيًا.
+
+### الجداول المستكملة في السجل
+
+| الجدول | أعمدة dump | الوظيفة ومصدر السلوك القائم |
+|---|---:|---|
+| `coupons` | 15 | أهلية القسيمة وقوائم المنتجات واحتساب الخصم وحالة الفترة؛ [عقد النموذج](../04-modules/models/content-finance-settings-notifications.md) |
+| `kycs` | 7 | تعريف نماذج التحقق من الهوية وحقولها وحالتها؛ [عقد النموذج](../04-modules/models/content-finance-settings-notifications.md) |
+| `migrations` | 3 | سجل Laravel لأسماء الترحيلات ودفعاتها؛ لا يثبت تطابق المخطط أو سلامة التنفيذ؛ `DatabaseMigrationRepository::getRan/log/delete/createRepository` من framework؛ لم تُستدع |
+| `payout_methods` | 23 | إعدادات طرق السحب والعملات والحقول والمدخلات الديناميكية؛ [عقد النموذج](../04-modules/models/order-page-notification-payout-role.md) |
+| `payouts` | 19 | طلبات السحب ومبالغها ورسومها ومراجعها وحالاتها؛ [عقد النموذج](../04-modules/models/order-page-notification-payout-role.md) |
+| `razorpay_contacts` | 7 | مرجع جهة الاتصال لدى موصل Razorpay، لا إثبات صلاحية الموصل؛ [عقد النموذج](../04-modules/models/order-page-notification-payout-role.md) |
+| `roles` | 7 | تعريف الصلاحيات وارتباط موظفي الإدارة عبر role_id؛ [عقد النموذج](../04-modules/models/order-page-notification-payout-role.md) |
+| `sell_post_payments` | 14 | مدفوعات سوق الحسابات والشراء والقفل والتسوية؛ [عقد النموذج](../04-modules/models/marketplace-support-transactions.md) |
+| `subscribers` | 4 | حفظ اشتراك البريد؛ لا إثبات إرسال تسويقي أو موافقة فعلية؛ [عقد النموذج](../04-modules/models/marketplace-support-transactions.md) |
+| `user_kycs` | 10 | طلبات التحقق الخاصة بالمستخدم وبياناتها وقرار المراجعة؛ [عقد النموذج](../04-modules/models/user-identity-broadcast.md) |
+| `user_trackings` | 16 | نشاط المستخدم وبيانات التتبع؛ الغرض والاحتفاظ والخصوصية جزئية؛ [عقد النموذج](../04-modules/models/user-identity-broadcast.md) |
+
+هذه الجداول11حالتهاPARTIAL؛ الأعمدة125الجديدة PENDING معddl_definition من المصدر، لأن قواعد الأعمال والكتاب والقراء وسياسة الخصوصية والقيود بعد migrations لم تُستكمل لكل عمود. أُلحقت أدلة الجرد بالجداول48القائمة دون استبدال توثيق الأعمدة647أو ادعاءاكتمالها.
+
+### العناصر التي لا يعرّفها ملف التثبيت
+`collections` و`language_catalog_overrides` مسجلان من migrations خارج هذاdump، ومعهما8أعمدةمسجلة لا توجد في تعريفاته:6فيcollections و2فيlanguage_catalog_overrides. لم تحذف أو تصنف غير مستخدمة؛ اختلاف مصدر التعريف يحتاج مصالحة ترتيب migrations ومسار الإقلاع. بعد المصالحة يصبح السجل61جدولًا و772عمودًا، وهي مجموعة ما سجل حتى الآن منdump ومراجع سابقة، **وليست مقام مخطط التطبيق النهائي أو الإنتاج**. بقية حقول migrations غير المحصورة قد تزيدها.
+
+### الاعتماد والأثر ومعيار القبول
+- أي تعديل PK/FK/unique أو النوع والدقة يؤثر في كتابة النماذج والاستيراد والطلبات والمال والصلاحيات؛ لا تستنتج من عدم قيد مادي فيdump عدم وجود validation أو حارس أو علاقة منطقية.
+- قيد roles هو الوحيد الصريح في هذا الملف، لا كل علاقات المنتج. يلزم فحص جهة إنشاء الدور وguard قبل تفسير مدى صحة هذاالربط؛ لا إصلاح أو اختبار حساب فعلي هنا.
+- DEFAULT وnullable_clause كما صرحتDDL؛ لا محاكاة ضمنية لقواعد SQL mode أو إصدارالمحرك أو إعداداته. قيمenum والنصوص المحجوبة ليست مفحوصة وظيفيًا.
+- اختباراتالفاحص10حالاتاصطناعية:أنواع/null/default،ALTERومنعالتكرار،فهارسprefix وFKمركب،اقتباس/تعليقات،عدمخلطINSERTمعDDL،منعexportالقيمالنصية،والفشللـDDLغيرمدعومأومبتور. كلهاPASS_PARSER؛لاPHP/MySQL أوmigration/seed/queue/HTTP/browser.
+- المتبقي:تسلسلmigrations الفعلي،fresh/upgrade/rollback علىقاعدةمعزولة عندتوفرها،كلعمودوقاعدةوقارئوكاتب،مقارنةنماذجالدقةوالخصوصيةوالحذف،اختباراتالتزامنوالمعاملات. D07/D09تبقيانمفتوحتين وA01–A07PARTIAL.

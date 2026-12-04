@@ -825,3 +825,8 @@ A08-U29 قائم؛ لم يُنشأ معرف جديد. المعالجات الم�
 
 - A08-U135 [متوسطة مشروطة؛ SOURCE_ONLY؛ A08/A09]: CMS page create/edit يحملان Summernote ويعرضان #summernote لكن inline init لا يستدعيه، خلاف content create/edit/index؛ common hs-file/stack قد يهيئه. تحقق من init مرة واحدة، codeview/textarea roundtrip، locale/validation/keyboard؛ لا فشل حي مثبت. [الدليل](06-components/IMPACT-MATRIX.md).
 - A08-U136 [متوسطة مشروطة؛ SOURCE_MISMATCH؛ A04/A08/A13]: mobile-payment/layout L8/L67 يطلب jquery-ui.css وjs/jquery/jquery-ui.js غير موجودين في target asset tree لأي من الثيمين؛ stack script L64 قبل jQuery L66. تحقق من runtime asset mapping/load order والمستهلك الفعلي؛ اقترح مطابقة المسارات والتحميل مع عقد القالب بعد التحقق. لا إثبات 404/فشل دفع حي. [الدليل](06-components/IMPACT-MATRIX.md).
+
+## A01-R02 — تحديث D07/D09 بمقام مصدري
+D07/D09 تبقيان مفتوحتين: ملفinstall.sql يعرّف59جدولًا و764عمودًا بعد117ALTER،ولايثبتذلكمخططالإنتاج أوالمخططالناتجعنتشغيلكلmigrations. حُلتفجوة هوية11جدولًا و125عمودًا فيالسجلالموحد معبقاءدلالاتالأعمدةوقواعدهاواختباراتهاجزئية. أبقيتcollections وlanguage_catalog_overrides ومراجعها خارجdump؛ليستجداولزائدةأومفقودةحيويةمثبتة. [الدليل](03-database/TABLES.md#a01-r02--المقام-الكامل-لتعريفات-installsql-ومصالحة-السجل). لمتنفذإصلاحاتأوقاعدةبيانات.
+
+A00-D01 — تحديث A01-R02: ثلاث إحالات فيCHANGELOG عندparent963ab53f كانتتستخدم../قبل06-components أو05-pages رغم أن الملففيجذرdocs. صُححتالإحالات فقطبعدفشلفحصأهدافالملفات؛إعادةالفحصنجحت. نفسفئةخطأالمسارالتوثيقي،لا مشكلةتطبيقجديدةأوتحويلنتيجةغيرمنفذةإلىPASS.

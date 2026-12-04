@@ -6,3 +6,6 @@
 
 
 لمطابقة هويات دفعات المخزون واعتمادات محددة: `python3 docs/13-testing/checks/stock_dependency_source.py`. يقرأ Git والسجل فقط؛17توقعًا للمصدر/الهوية،لا اختبارتشغيل. المطلوب edge مستهلك→اعتماد،ولا تتحولإحالةنطاقتاريخي إلىاعتمادمنتج. تفسيرالنتائج فيcard-code-csv-dependencies.md؛نجاحالفاحص لايغلقالمستهلكينالديناميكيين أوCSV/DB.
+
+
+لجردDDL دونDB: `python3 docs/13-testing/checks/ddl_source_census.py`؛ للفاحص: `python3 docs/13-testing/checks/test_ddl_source_census.py`. لا SQL execution أوmigration/seed. الأداة تستبعدصفوفINSERTوالقيمالنصيةغيرالفارغةوالـenum/CHECK/comments/sequence؛النتيجةمقامDDLالمحددلاالمخططالحي. أيDDLغيرمدعوم فيالملف يمنعنجاحالقياس.

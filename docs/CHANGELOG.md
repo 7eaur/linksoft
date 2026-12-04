@@ -1817,12 +1817,18 @@ A00-D02 مكتشفة بعد مصالحة parent2e4363b4: next_action.source_path
 
 
 ### A08-N10i — asset freshness reconciliation
-2026-12-04 UTC | 164/164 target CSS/JS PARTIAL؛ CURRENT=163، STALE=1؛ 114 freshness updates؛ classification candidates only؛ helper resolver source confirmed؛ conditional callers/VIEW/PAGE/UI/graph/runtime unresolved. [الدليل](../06-components/IMPACT-MATRIX.md). JS scoped 596 FILE؛ full Python NOT_RUN؛ لا إغلاق A08؛ N10j.
+2026-12-04 UTC | 164/164 target CSS/JS PARTIAL؛ CURRENT=163، STALE=1؛ 114 freshness updates؛ classification candidates only؛ helper resolver source confirmed؛ conditional callers/VIEW/PAGE/UI/graph/runtime unresolved. [الدليل](06-components/IMPACT-MATRIX.md). JS scoped 596 FILE؛ full Python NOT_RUN؛ لا إغلاق A08؛ N10j.
 
 
 ### A08-N10j — CMS and shared layout dependencies
-2026-12-04 UTC | 12 VIEW source reads، 35 new edges/30 existing، 433 VIEW (empty 83→82, unresolved 51)، 62 PAGE/154 direct linked VIEW؛ U135/U136 conditional source findings؛ U132 two proven consumers. [الدليل](../06-components/IMPACT-MATRIX.md). Special assets global reachability unknown؛ UI denominator not closed؛ JS scoped 1089 records/full Python NOT_RUN؛ A08 PARTIAL؛ next N10k.
+2026-12-04 UTC | 12 VIEW source reads، 35 new edges/30 existing، 433 VIEW (empty 83→82, unresolved 51)، 62 PAGE/154 direct linked VIEW؛ U135/U136 conditional source findings؛ U132 two proven consumers. [الدليل](06-components/IMPACT-MATRIX.md). Special assets global reachability unknown؛ UI denominator not closed؛ JS scoped 1089 records/full Python NOT_RUN؛ A08 PARTIAL؛ next N10k.
 
 
 ### A08-N10k — CMS and settings page identities
-A08-N10k: 13 source-backed PAGE (9 CMS +4 settings), PAGE 62→75/admin 7→20; 24 initial UI-ELEMENT, 34 source ROUTE dependencies; all 27 prior UI shards scanned for matching source paths, no match for 13; legacy 35 preserved; full UI/role/route/visual/runtime acceptance open; full Python NOT_RUN. [الدليل](../05-pages/admin-support-website-map.md).
+A08-N10k: 13 source-backed PAGE (9 CMS +4 settings), PAGE 62→75/admin 7→20; 24 initial UI-ELEMENT, 34 source ROUTE dependencies; all 27 prior UI shards scanned for matching source paths, no match for 13; legacy 35 preserved; full UI/role/route/visual/runtime acceptance open; full Python NOT_RUN. [الدليل](05-pages/admin-support-website-map.md).
+
+## A01-R02 — جرد مصدر التثبيت واستكمال هويات البيانات
+2026-12-04 UTC | parent `963ab53f7a1ce63790c85b0639e763df3b1e020f` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed55e28659 ثابت. أضيفddl_source_census.py و10اختباراتاصطناعيةناجحة وJSONبنيويمنقحدونصفوفSQL.59CREATE/117ALTER/764عمودًا و99قيدًا صريحًا (58PRIMARY/7UNIQUE/33INDEX/1FOREIGN)،57عمودAUTO_INCREMENT؛لاDDLغيرمدعوم. [TABLES](03-database/TABLES.md) يربط11جدولًا ناقصًابعقودالنماذج؛أضيف11DBو125COLUMN/PENDINGفيالسجلنفسه،وألحقتأدلةالجردبالجداولالقائمة؛لاازدواجIDsأوحذفcollections/language_catalog_overrides. D07/D09مازالتجزئية،لاSTATE/تطبيق/DB/نشرأوقراءةبياناتصفوف.
+
+A00-D01 — استكمال تصحيح الإحالات أثناء A01-R02: أُصلحت3روابط محلية فيCHANGELOG بعد اكتشافها فيparent963ab53f (اثنان إلىIMPACT-MATRIX وواحد إلىadmin-support-website-map). كان../يصعدخارجdocs؛لا تغييرمحتوىالتطبيـقأونقطةA08. فحصMarkdown أعيد بعدالتصحيح.
+بوابة A01-R02:5863records/0errors/81warnings؛1398هدف ملفاتinline/0missing بعدتصحيح3إحالات. لاPHP/MySQL أوتنفيذDDL؛STATEمطابق للأب.
