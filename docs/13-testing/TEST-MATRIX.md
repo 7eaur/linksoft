@@ -745,3 +745,8 @@ validate_docs exit=0: 0errors؛ STATE دون تغيير.
 ### A08-N10d — توسعة اختبارات قائمة (NOT_RUN)
 - TEST:catalog-admin-ui / TEST:admin-customer-datatable-query-utf8 / TEST:finance-ledger-reader-consistency: multiple dropdowns، absent form، clear/flatpickr/reset/query، ar/en/default/dark/360/768/1440. U125.
 - TEST:admin-ticket-reply-failure-consistency / TEST:security-support-ticket-ownership: FilePond instance واحدة واثنتان، 0/1/2/3 ملفات وهمية، size/type/remove/reorder/oldFiles/DataTransfer isolation، locale وserver validation مستقل، no upload حي. U126.
+
+## A02-R02 — TEST:admin-card-stock-selection-contract (قبول جزئي فاشل)
+نُفذت11حالة وحدة JavaScript على كل منtarget b405dd91 وobserved55e28659:7PASS_UNIT_JS/4FAIL_UNIT_JS لكل نسخة، exit1؛ الإجمالي14نجاحًا/8إخفاقات من22تنفيذًا. شغّلت المعالجات المحلية الأصلية وwrapper HSCore الأصلي؛ jQuery/DOM/DataTable وAJAX بدائل محدودة لا مكتبات أو خادم حقيقيين. أثبت نموذج HSCore مسارًا يعوّض mismatch المحلي، فلا تعميم على الصفحة المتكاملة. [التقرير](../05-pages/admin-card-code-list.md#a02-r02--تنفيذ-معالجات-التحديد-بوحدة-javascript-معزولة) و[الفاحص](checks/card_stock_selection_unit.cjs) ونتيجتا machine/manual/A02-selection-unit-target.json وA02-selection-unit-observed.json. حالة السجل PARTIAL، test_result=FAIL_UNIT_JS؛ بقية عناصر اختبار القبول لم تنفذ.
+
+محاولتا browser الافتراضي و/usr/bin/chromium: BLOCKED_ENVIRONMENT بسبب غياب executable الفعلي. لا نتائج بصرية. لا PHP/DB/HTTP/queue/cron/migration/seeder أو اتصالات إنتاج. لا تضاف14نجاحًا إلى35PASS_STATIC كأن النوعين متماثلان.

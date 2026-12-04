@@ -1791,3 +1791,10 @@ A00-D02 مكتشفة بعد مصالحة parent2e4363b4: next_action.source_path
 
 ## A08-N10d — CSS/JS path inventory and admin custom assets
 2026-12-04 UTC | parent `8505a809246664dd6488436e62cccb70ec19b1fb` | 153 FILE جديدة، 164/164 CSS/JS path inventory، 48 PARTIAL/116 PENDING؛ 4 custom assets و15 headers وdirect asset refs في 3 VIEW، U125/U126؛ tests NOT_RUN. [الدليل](06-components/IMPACT-MATRIX.md)، [القبول](14-audit/A08-ACCEPTANCE-RECONCILIATION.md). JS scoped 1029 FILE/VIEW؛ full Python/cross-registry/runtime NOT_RUN (DNS/connector call limit). لا تطبيق/DB/نشر. التالي N10e؛ rollback docs commit only.
+
+## A02-R02 — تنفيذ معالجات تحديد المخزون وتدقيق اعتماد HSCore
+2026-12-04 UTC | parent `1d43689000c3a6bab1c33761d89fbe3a3a94ba85` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa`. أضيف card_stock_selection_unit.cjs ونتيجتاJSON؛ معالجاتL455–510 وHSCore.select الأصلية داخلNode،بدائلعقودمحليةدونشبكة. لكلSHA7PASS_UNIT_JS/4FAIL_UNIT_JS (exit1)،22تنفيذًا من11حالة. [الدليل](05-pages/admin-card-code-list.md) يوضح مسار تعويضHSCore وحدودالاختبارومحاولةChromiumالمحجوبة؛حدّثA08-U29بدونمعرفمكرر،TEST-MATRIXوالسجل:اختبارقائمPARTIAL وFILEجزئي للـtheme وVIEW evidence. STATEمحفوظ؛لاتطبيق/DB/نشرأومعاملةحقيقية.
+
+مصالحة A02-R02 قبل الحفظ: parent الفعلي `8505a809246664dd6488436e62cccb70ec19b1fb`؛ احتُفظت إضافات A08-N10c وSTATE حرفيًا. فحص التوثيق:5536سجلًا/0errors/90warnings؛1335هدف رابط محلي دون مفقود. إخفاقات الوحدة تبقى FAIL ولا تمنع حفظ الأدلة، لكنها تمنع اعتماد الاختبار أو إغلاق المرحلة.
+
+مصالحة A02-R02 النهائية مع parent `f2cd0b20abb82d886f459d4369c3aaaf27f28333`: رفض حفظ الفرع على الأب8505 بعد وصولA08-N10d؛ أعيدت القراءة والمصالحة. FILE theme كان قد أضيف في جردA08، فدُمج دليلHSCore في السجل نفسه دون تكرار؛ بقيت جميع153إضافة للجرد. validator:5688records/0errors/90warnings؛ STATE الجديدA08-N10e محفوظ. أرقام5536 أعلاه لقطة قبل هذه المصالحة.
