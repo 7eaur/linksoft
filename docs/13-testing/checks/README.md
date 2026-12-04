@@ -3,3 +3,6 @@
 
 
 لاختبار معالجات التحديد فقط: `node docs/13-testing/checks/card_stock_selection_unit.cjs SHA OUTPUT_JSON`. يعمل دون شبكة أو PHP، ويستخدم jQuery/DOM/DataTable contract doubles مع أجسام معالجات المصدر الأصلية. يعيد exit1 عند إخفاق توقعات الوحدة؛ لا يحوّل الإخفاق المتوقع إلىPASS. المصدر الحالي يعطي7نجاحًا و4إخفاقات لكلSHA. هذا ليس اختبار DOM أوDataTables حقيقيًا أو قبولًا للصفحة، ولا فحصًا بصريًا. النتائج وحدود التغطية في TEST-MATRIX وadmin-card-code-list.md.
+
+
+لمطابقة هويات دفعات المخزون واعتمادات محددة: `python3 docs/13-testing/checks/stock_dependency_source.py`. يقرأ Git والسجل فقط؛17توقعًا للمصدر/الهوية،لا اختبارتشغيل. المطلوب edge مستهلك→اعتماد،ولا تتحولإحالةنطاقتاريخي إلىاعتمادمنتج. تفسيرالنتائج فيcard-code-csv-dependencies.md؛نجاحالفاحص لايغلقالمستهلكينالديناميكيين أوCSV/DB.

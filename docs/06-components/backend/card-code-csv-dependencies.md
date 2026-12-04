@@ -36,3 +36,36 @@ baseline d166a513988abce8b705de057665f63a3fe04e70. Reader.php blob d955b53b304e7
 
 ## استكمال مباشر M02 — 2026-12-01
 أُنجز حصر حرفي للـ305 ملفات PHP تحت app على baseline:16 مطابقة في10 ملفات ضمن الأنماط الموثقة. ثلاثة call sites لـcsvSampleDownload مثبتة داخل app في هذا النطاق، مع ربط CodeSendBuyer كمستهلك codes() وFrontend/CardController كمستهلك activeCodes. [التفاصيل والحدود](../../07-scenarios/business/card-stock-delivery.md). هذا يحل نقص الحصر الحرفي المحدد، ولا يغلق تحليل المستهلكين الديناميكيين أو اختبارات المعاملات. نتائج Reader/Sheet/TransactionManager المحفوظة سابقًا باقية، ولا يعاد تحليلها من الصفر.
+
+## A02-R03 — مصالحة هويات النطاق واعتمادات المصدر
+2026-12-04 UTC | parent `266a70b83503147adac4d296cd1c2076a43617ad` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | baseline d166a513/observed55e28659. PARTIAL. الفجوة: السجل احتفظ بأسماء دفعتين قديمتين كمراجع غير محلولة، بينما معرفا SCOPE موجودان؛ كما غابت اعتمادات مباشرة مثبتة من بعض FILE records. لا تعديل التطبيق أو نقطة A08.
+
+### الهوية التاريخية مقابل اعتماد التشغيل
+طابقت الوثيقتين الأصليتين في `15-history/study-evidence/team/CARDS-STOCK-01.md` و`CARDS-STOCK-02.md` مع سجلّي النطاق: أضيف alias لكل من `CARDS-STOCK-01` و`CARDS-STOCK-02` إلى SCOPE المناظر فقط. لا إعادة كتابة للوثائق التاريخية أو معرف جديد أو إحياء تعليمات الملاك القديمة.
+
+حُلت **21 إحالة في20 سجلًا**، تشمل FILE/VIEW/ENDPOINT/SCOPE. حُفظت القيم السابقة في additional_evidence، ونُقلت هوية المرجع المحلولة إلى resolved_historical_references مع توضيح أنها نطاق دراسة لا اعتماد تشغيل. لم تتحول هذه الأسماء آليًا إلى dependencies ولم تُحذف فجوة وظيفية أو اختبار؛ الحالات PARTIAL/UNKNOWN وما بقي من أسئلة المصدر والتشغيل محفوظة. [تفاصيل كل إحالة](../../17-indexes/machine/manual/A02-stock-reference-reconciliation.json).
+
+### اتجاه الاعتماد المثبت من الكود
+الفاحص [stock_dependency_source.py](../../13-testing/checks/stock_dependency_source.py) يطابق14علاقة مطلوبة، كانت4مسجلة وأضيفت10علاقات ناقصة؛ لا يستنتج علاقة من import غير مستخدم. هذه عينة اعتمادات مباشرة، لا graph كامل للمشروع.
+
+| المستهلك | الاعتماد | دليل الاستخدام الطبيعي |
+|---|---|---|
+| CardServiceCodeController | Code وCardService | استعلام الخدمة والقائمة والبحث والإضافة والحذف وتغيير الحالة |
+| CardServiceCodeController | CodeImport وCodeExport | Excel::import وExcel::download بكائنات محددة |
+| CardServiceCodeController | Sample | trait مستخدم ونداء csvSampleDownload في sample |
+| CardServiceCodeController | Controller الأساسي | extends Controller؛ الأب يستخدم ValidatesRequests وAuthorizesRequests؛ لا يثبت وحده سياسة الصلاحيات |
+| CardServiceCodeController | VIEW قائمة الأكواد | view('admin.card.code.index', data) هو منتج بيانات الصفحة |
+| CardServiceCodeController وCodeExport | helpers.php | dateTime وbasicControl؛ تعاريفهما مطابقة للمصدر |
+| CodeImport وCodeExport | Code | firstOrCreate/where؛ ليست عقود مزود خارجي |
+| Code | DB:codes | Code extends Eloquent Model دون override للجدول؛ getTable فيframework L1859–1862 يطبق قاعدة التسمية. هذا استدلال convention من المصدر لا فحص schema حي |
+| CardServiceController وTopUpServiceController | Sample | import/use trait ونداء تنزيل عينة الخدمة؛ لا استنتاج باقي المستهلكين الديناميكيين |
+
+خمسة ملفات أساسية (CodeController/CodeImport/CodeExport/Code/Sample) قورنت بالـblob على baseline وtarget وobserved وكانت متطابقة؛ حُفظ دليل النسخة القديمة قبل تحديث freshness للهدف. إكمال هذه المصالحة لا يساوي اكتمال دوال الملف أو كل المستهلكين. خصوصًا Carbon وExcel وDataTables والـfacades والقيد polymorphic والـCWD/headers وصلاحيات الملفات واختباراتCSV وDB ما زالت جزئية.
+
+### الأثر الذي يحتاجه المطور
+تغيير Code أو قيد serviceWise يؤثر على قراء وكتاب المخزون، ثم تنسيق القائمة والاستيراد والتصدير؛ وجود القيد لا يجعله authorization. تغيير Sample له ثلاثة مستهلكين مثبتين، لا تنزيل الأكواد وحده. تغيير helpers قد يمتد إلى تنسيق التاريخ وإعداد العملة/cache/session: basicControl يكتب themeMode عند غيابه وقد يستدعيfirstOrCreate عند فراغ إعداداته؛ [عقد الكاش القائم](../../09-settings/infrastructure-config-contracts.md) مصدر التفاصيل، لا مشكلة جديدة مكررة. snapshot التسليم والعامل خارج هذه العلاقات المباشرة موثقان في رحلة المخزون؛ التأثير العكسي من السجل مرشح مراجعة، وليس تحليلًا كاملًا لكل dynamic dispatch.
+
+### نتائج التحقق وحدود القبول
+قبل المصالحة:4PASS/13FAIL من17توقعًا عن الهوية والعلاقات المسجلة؛ هذا نقص فيmetadata، لا13عطلًا فيالتطبيق. بعد المصالحة: **17PASS_SOURCE_GRAPH/0FAIL** (14علاقة،هويتان،عدمبقاءالاسمين كمراجعغيرمحلولة). [النتيجة قبل](../../17-indexes/machine/manual/A02-stock-dependency-before.json) و[بعد](../../17-indexes/machine/manual/A02-stock-dependency-source.json). لم يغيّر ذلك إخفاقات وحدةJS فيA02-R02، ولمينفذ PHP/DB/CSV/browser/authorization/concurrency. لا ترقية إلىVERIFIED أوإغلاقA00/A02،ولا نسبةتغطيةمنعددالإحالاتالمحلولة.
+
+[ملخص مرشحي الأثر](../../17-indexes/machine/manual/A02-code-impact-summary.json):2713مرشحًا متعديًا منالسجلالقائم،وليس2713مستهلكًا فعليًا مثبتًا. توسع المكونات المشتركة والدوائر المرجعية القائمة يجعلها قائمة مراجعة؛ الأمرالموثق يعيدالقائمةالكاملة،ولا تُعدتغطيةاختبارأوسببًالتغييركلالعناصر.

@@ -1,0 +1,284 @@
+{
+  "batch": "A02-R03",
+  "source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
+  "checks": [
+    {
+      "id": "CARDS-STOCK-01-identity",
+      "registry_id": "SCOPE:CARDS-STOCK-01",
+      "passed": false,
+      "kind": "HISTORICAL_SCOPE_IDENTITY_NOT_RUNTIME_EDGE",
+      "document": "docs/15-history/study-evidence/team/CARDS-STOCK-01.md"
+    },
+    {
+      "id": "CARDS-STOCK-02-identity",
+      "registry_id": "SCOPE:CARDS-STOCK-02",
+      "passed": false,
+      "kind": "HISTORICAL_SCOPE_IDENTITY_NOT_RUNTIME_EDGE",
+      "document": "docs/15-history/study-evidence/team/CARDS-STOCK-02.md"
+    },
+    {
+      "id": "FILE:project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php -> FILE:project/project/app/Exports/CodeExport.php",
+      "passed": false,
+      "kind": "SOURCE_EDGE_OR_ORM_CONVENTION_NOT_RUNTIME_TEST",
+      "source_path": "project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php",
+      "matching_lines": [
+        5,
+        168
+      ]
+    },
+    {
+      "id": "FILE:project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php -> FILE:project/project/app/Imports/CodeImport.php",
+      "passed": false,
+      "kind": "SOURCE_EDGE_OR_ORM_CONVENTION_NOT_RUNTIME_TEST",
+      "source_path": "project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php",
+      "matching_lines": [
+        7,
+        196
+      ]
+    },
+    {
+      "id": "FILE:project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php -> FILE:project/project/app/Models/CardService.php",
+      "passed": false,
+      "kind": "SOURCE_EDGE_OR_ORM_CONVENTION_NOT_RUNTIME_TEST",
+      "source_path": "project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php",
+      "matching_lines": [
+        8,
+        22,
+        23,
+        25,
+        50,
+        109,
+        114,
+        166,
+        189,
+        194
+      ]
+    },
+    {
+      "id": "FILE:project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php -> FILE:project/project/app/Models/Code.php",
+      "passed": false,
+      "kind": "SOURCE_EDGE_OR_ORM_CONVENTION_NOT_RUNTIME_TEST",
+      "source_path": "project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php",
+      "matching_lines": [
+        9,
+        25,
+        50,
+        113,
+        132,
+        147
+      ]
+    },
+    {
+      "id": "FILE:project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php -> FILE:project/project/app/Traits/Sample.php",
+      "passed": false,
+      "kind": "SOURCE_EDGE_OR_ORM_CONVENTION_NOT_RUNTIME_TEST",
+      "source_path": "project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php",
+      "matching_lines": [
+        10,
+        18,
+        177
+      ]
+    },
+    {
+      "id": "FILE:project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php -> FILE:project/project/app/Http/Controllers/Controller.php",
+      "passed": false,
+      "kind": "SOURCE_EDGE_OR_ORM_CONVENTION_NOT_RUNTIME_TEST",
+      "source_path": "project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php",
+      "matching_lines": [
+        6,
+        16
+      ]
+    },
+    {
+      "id": "FILE:project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php -> VIEW:project/project/resources/views/admin/card/code/index.blade.php",
+      "passed": false,
+      "kind": "SOURCE_EDGE_OR_ORM_CONVENTION_NOT_RUNTIME_TEST",
+      "source_path": "project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php",
+      "matching_lines": [
+        38
+      ]
+    },
+    {
+      "id": "FILE:project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php -> FILE:project/project/app/Helpers/helpers.php",
+      "passed": false,
+      "kind": "SOURCE_EDGE_OR_ORM_CONVENTION_NOT_RUNTIME_TEST",
+      "source_path": "project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php",
+      "matching_lines": [
+        101
+      ]
+    },
+    {
+      "id": "FILE:project/project/app/Imports/CodeImport.php -> FILE:project/project/app/Models/Code.php",
+      "passed": true,
+      "kind": "SOURCE_EDGE_OR_ORM_CONVENTION_NOT_RUNTIME_TEST",
+      "source_path": "project/project/app/Imports/CodeImport.php",
+      "matching_lines": [
+        5,
+        26
+      ]
+    },
+    {
+      "id": "FILE:project/project/app/Exports/CodeExport.php -> FILE:project/project/app/Models/Code.php",
+      "passed": true,
+      "kind": "SOURCE_EDGE_OR_ORM_CONVENTION_NOT_RUNTIME_TEST",
+      "source_path": "project/project/app/Exports/CodeExport.php",
+      "matching_lines": [
+        5,
+        25
+      ]
+    },
+    {
+      "id": "FILE:project/project/app/Exports/CodeExport.php -> FILE:project/project/app/Helpers/helpers.php",
+      "passed": false,
+      "kind": "SOURCE_EDGE_OR_ORM_CONVENTION_NOT_RUNTIME_TEST",
+      "source_path": "project/project/app/Exports/CodeExport.php",
+      "matching_lines": [
+        23,
+        32
+      ]
+    },
+    {
+      "id": "FILE:project/project/app/Models/Code.php -> DB:codes",
+      "passed": false,
+      "kind": "SOURCE_EDGE_OR_ORM_CONVENTION_NOT_RUNTIME_TEST",
+      "source_path": "project/project/app/Models/Code.php",
+      "matching_lines": [
+        8,
+        21
+      ]
+    },
+    {
+      "id": "FILE:project/project/app/Http/Controllers/Admin/Module/CardServiceController.php -> FILE:project/project/app/Traits/Sample.php",
+      "passed": true,
+      "kind": "SOURCE_EDGE_OR_ORM_CONVENTION_NOT_RUNTIME_TEST",
+      "source_path": "project/project/app/Http/Controllers/Admin/Module/CardServiceController.php",
+      "matching_lines": [
+        11,
+        20,
+        282
+      ]
+    },
+    {
+      "id": "FILE:project/project/app/Http/Controllers/Admin/Module/TopUpServiceController.php -> FILE:project/project/app/Traits/Sample.php",
+      "passed": true,
+      "kind": "SOURCE_EDGE_OR_ORM_CONVENTION_NOT_RUNTIME_TEST",
+      "source_path": "project/project/app/Http/Controllers/Admin/Module/TopUpServiceController.php",
+      "matching_lines": [
+        11,
+        20,
+        272
+      ]
+    },
+    {
+      "id": "no-unresolved-legacy-scope-identities",
+      "passed": false,
+      "kind": "IDENTITY_RESOLUTION_ONLY",
+      "remaining": [
+        {
+          "id": "SCOPE:CARDS-CATALOG",
+          "reference": "CARDS-STOCK-01"
+        },
+        {
+          "id": "SCOPE:CARDS-STOCK-02",
+          "reference": "CARDS-STOCK-01"
+        },
+        {
+          "id": "VIEW:project/project/resources/views/admin/card/code/create-modal.blade.php",
+          "reference": "CARDS-STOCK-02"
+        },
+        {
+          "id": "VIEW:project/project/resources/views/admin/card/code/export-import-modal.blade.php",
+          "reference": "CARDS-STOCK-02"
+        },
+        {
+          "id": "VIEW:project/project/resources/views/admin/card/code/index.blade.php",
+          "reference": "CARDS-STOCK-01"
+        },
+        {
+          "id": "VIEW:project/project/resources/views/admin/card/code/index.blade.php",
+          "reference": "CARDS-STOCK-02"
+        },
+        {
+          "id": "VIEW:project/project/resources/views/admin/control_panel/basic_control.blade.php",
+          "reference": "CARDS-STOCK-02"
+        },
+        {
+          "id": "VIEW:project/project/resources/views/admin/delete-modal.blade.php",
+          "reference": "CARDS-STOCK-02"
+        },
+        {
+          "id": "FILE:project/project/app/Exports/CodeExport.php",
+          "reference": "CARDS-STOCK-02"
+        },
+        {
+          "id": "FILE:project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php",
+          "reference": "CARDS-STOCK-02"
+        },
+        {
+          "id": "FILE:project/project/app/Imports/CodeImport.php",
+          "reference": "CARDS-STOCK-02"
+        },
+        {
+          "id": "FILE:project/project/app/Models/Code.php",
+          "reference": "CARDS-STOCK-01"
+        },
+        {
+          "id": "FILE:project/project/app/Traits/Sample.php",
+          "reference": "CARDS-STOCK-02"
+        },
+        {
+          "id": "ROUTE:project/project/routes/module/admin-module.php:ANY:card/service/code/store:CardServiceCodeController::store",
+          "reference": "CARDS-STOCK-02"
+        },
+        {
+          "id": "ROUTE:project/project/routes/module/admin-module.php:GET:card/service/code/export:CardServiceCodeController::export",
+          "reference": "CARDS-STOCK-02"
+        },
+        {
+          "id": "ROUTE:project/project/routes/module/admin-module.php:GET:card/service/code/list:CardServiceCodeController::list",
+          "reference": "CARDS-STOCK-01"
+        },
+        {
+          "id": "ROUTE:project/project/routes/module/admin-module.php:GET:card/service/code/sample:CardServiceCodeController::sample",
+          "reference": "CARDS-STOCK-02"
+        },
+        {
+          "id": "ROUTE:project/project/routes/module/admin-module.php:GET:card/service/code/search:CardServiceCodeController::search",
+          "reference": "CARDS-STOCK-01"
+        },
+        {
+          "id": "ROUTE:project/project/routes/module/admin-module.php:POST:card/service/code/import:CardServiceCodeController::import",
+          "reference": "CARDS-STOCK-02"
+        },
+        {
+          "id": "ROUTE:project/project/routes/module/admin-module.php:POST:card/service/code/multiple-delete:CardServiceCodeController::multipleDelete",
+          "reference": "CARDS-STOCK-02"
+        },
+        {
+          "id": "ROUTE:project/project/routes/module/admin-module.php:POST:card/service/code/multiple/status-change:CardServiceCodeController::multipleStatusChange",
+          "reference": "CARDS-STOCK-02"
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "pass": 4,
+    "fail": 13
+  },
+  "direct_edge_requirements": 14,
+  "inspected_source_paths": [
+    "project/project/app/Exports/CodeExport.php",
+    "project/project/app/Helpers/helpers.php",
+    "project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php",
+    "project/project/app/Http/Controllers/Admin/Module/CardServiceController.php",
+    "project/project/app/Http/Controllers/Admin/Module/TopUpServiceController.php",
+    "project/project/app/Imports/CodeImport.php",
+    "project/project/app/Models/Code.php",
+    "project/project/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php"
+  ],
+  "limits": [
+    "These are selected required edges, not a complete dynamic dependency graph.",
+    "Historical scope references are not converted into runtime dependencies.",
+    "No PHP/DB/CSV/download/browser/authorization or transaction test."
+  ]
+}
