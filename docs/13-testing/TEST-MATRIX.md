@@ -659,3 +659,8 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:storefront-blog-catalog-locale-filter — PENDING / NOT_RUN: Mock Page missing/theme, slug path/query, search, empty and pagination, missing relations/translations, disabled/draft article and category; both themes/locale/viewport
 - TEST:storefront-blog-details-seo-sharing — PENDING / NOT_RUN: Mock missing slug/404, category relation, rich HTML allowlist, recent/count/status/locale, SEO driver and safe share URLs; no external clicks
 24 VISUAL_NOT_TESTED؛ [الدليل](../05-pages/storefront-blog-ui-map.md).
+
+## A08-N09c
+- TEST:storefront-error-render-fallback — PENDING / NOT_RUN: Mock HTML/JSON status and headers, 403/404/405/419/500; no DB/settings/cache/session and missing assets, debug off, no real failure; ar/en/theme/viewport/keyboard
+- TEST:storefront-maintenance-policy-render — PENDING / NOT_RUN: Mock flag off/on, direct route, missing content/image/driver, SEO status and Retry-After, safe callback policy via fake gateway; no live payment or setting change; ar/en/theme/viewport
+72 VISUAL_NOT_TESTED؛ [الدليل](../05-pages/storefront-error-maintenance-ui-map.md).

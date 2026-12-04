@@ -746,3 +746,11 @@ A05-P01/P02: 24 متحكمًا إداريًا إضافيًا، CouponController 
 - A08-U98 [متوسطة؛ SOURCE_ONLY؛ A08/A09]: غياب Page للثيم/ترجمة/تصنيف وempty message، اختلاف permalink dark/light وfallback وRTL/تواريخ؛ اختبر عرض آمن للبيانات الناقصة والروابط، لا فشل حي.
 - A08-U99 [منخفضة/متوسطة؛ SOURCE_ONLY؛ A08/A09]: مشاركة الروابط تمرر URL الحالي وعنوان الصفحة؛ تحقق canonical/خصوصية query وعنوان زر مترجم وtarget blank وkeyboard وتوافق المنصات دون نقر حي.
 - توسعة A08-U22/U23: عقد SEO driver ومستهلكو حالة النشر في القائمة والتفاصيل/recent/count موثقون دون تكرار المشكلة. [الدليل](05-pages/storefront-blog-ui-map.md).
+
+## A08-N09c
+- A08-U100 [عالية مشروطة؛ SOURCE_ONLY؛ A08/A13]: error view يعتمد template/basicControl/DB/cache وshared favicon؛ قد يفشل العرض المخصص عند عطل التهيئة، framework fallback موجود. اقترح minimal fallback مستقل واختبار debug off دون إثبات فشل حي.
+- A08-U101 [منخفضة/متوسطة؛ SOURCE_MISMATCH؛ A08/A09]: alt غير وصفي، 403 title literal و/ ثابت، dark error layout L26 > زائد؛ راجع RTL/accessibility/419 recovery ووزن الأصول.
+- A08-U102 [متوسطة؛ SOURCE_ONLY؛ A08/A13]: maintenance GET مباشر بلا flag check وredirect middleware لا 503/Retry-After صريح؛ حدد سياسة إتاحة وSEO/status دون استنتاج نتيجة حية.
+- A08-U103 [عالية مشروطة؛ SOURCE_ONLY؛ A06/A13]: middleware الصيانة يحيط web callbacks للدفع والسحب؛ تحقق سياسة تسوية الطلبات والإشعارات أثناء الصيانة واستقلال API/worker؛ لا إثبات فقد مالي أو callback فعلي.
+- A08-U104 [متوسطة؛ SOURCE_ONLY؛ A08/A09]: قالب maintenance متطابق بالثيمين، خلفية relative ونصوص سوداء ثابتة ومحتوى ديناميكي؛ تحقق contrast/overflow/RTL والأصول ووضوح الرجوع.
+- توسعة A05-M01: public first() دون null guard محلي؛ تحقق سجل الصيانة الافتراضي وfallback وdriver بلا تكرار مشكلة. [الدليل](05-pages/storefront-error-maintenance-ui-map.md).
