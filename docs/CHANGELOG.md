@@ -1776,3 +1776,6 @@ A00-D02 مكتشفة بعد مصالحة parent2e4363b4: next_action.source_path
 ## A00–A07-R01-SUMMARY — جدولالقبولوالأدلة
 2026-12-04 UTC | parent `cbc3c7c2dca18fd463cde9022db522bf127546e3` | target/observed ثابتان. أضيفالجدولالمطلوبفيCOVERAGE معالمقاماتالمثبتة/المجهولة،عددالعينةالمراجعة،المشكلاتوالاختباراتوالموانعوالحالاتوروابط8التزامات. أضيف26سجلtest-plan للنتائجoffline فيالسجلالنفسه (statusPARTIAL/test_resultمستقل)،والقياساتالمشتقةوMASTER-INDEX/TEST-MATRIX.35PASS_STATIC/0FAIL_STATIC،صفرapp runtime؛جميعA00–A07PARTIAL. لاتعديلSTATE/تطبيق/DB/إعدادات/نشر.
 فحصالجدولالنهائي:5535سجلًا،0errors/89warnings؛1302رابطملفمحليinline دونهدفمفقود،STATEمطابقللأب؛anchorsوالروابطالخارجيةومراجعةالمعنىليستنتائجPASS.
+
+## A08-N10b1 — root/admin view freshness reconciliation
+2026-12-04 UTC | parent `fe3d72a7d9d64abbf2e27b2d171d8d0ac1424411` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | PARTIAL/STATIC_ONLY. 13 VIEW UNRECONCILED→CURRENT (blob exact baseline/target/observed؛ مراجعة المصدر والدليل)، 407 CURRENT/24 UNRECONCILED/2 STALE؛ لا تغيير status أو PAGE/UI/TEST، ولا مشكلة جديدة. [الدليل](14-audit/A08-VIEW-FRESHNESS-RECONCILIATION.md). تحقق JS جزئي من 433 VIEW وcursor؛ full Python/links/runtime NOT_RUN هنا. الحفاظ على مراجعات A00–A07 الأحدث؛ التالي N10b2.
