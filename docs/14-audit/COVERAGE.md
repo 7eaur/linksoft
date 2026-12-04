@@ -79,3 +79,6 @@ A00 قبل/بعد PARTIAL؛ لا إغلاق. لا اختبارات وظيفية 
 
 ## A06-R01 — إعادة تحقق محددة: ترتيب آثار الرصيد والإيداع ودفتر الحركات
 [الدليل](../07-scenarios/business/wallet-funding-ledger.md): 2ملفات/3تحققاتمصدريةناجحة/0فشل،لااختبارتطبيقي. هذه عينة محددة لإعادةتثبيتissuesالسابقة؛ المقام الشاملغيرمحسوم ولايغلقA06. اختباراتمنعالإغلاق: DB transaction/locking/retry/ledger reconciliation/دقة العملات/45Gateway و7Payout بعقودfake/تسوية وفشل؛ NOT_RUN. فحصالتوثيقexit=0/0errors.
+
+## A07-R01 — إعادة تحقق محددة: سياسة الصلاحيات وحدود CSRF من المصدر
+[الدليل](../11-security/PERMISSIONS.md): 2ملفات/2تحققاتمصدريةناجحة/0فشل،لااختبارتطبيقي. هذه عينة محددة لإعادةتثبيتissuesالسابقة؛ المقام الشاملغيرمحسوم ولايغلقA07. اختباراتمنعالإغلاق: 28 security TEST PENDING ضمن نطاقA07 السابق، role/ownership/session/OTP/KYC/privacy ورفضالمدخلات؛ NOT_RUN؛ لاPHP/DB/HTTP/browser. فحصالتوثيقexit=0/0errors.

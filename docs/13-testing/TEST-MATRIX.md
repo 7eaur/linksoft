@@ -734,3 +734,7 @@ validate_docs exit=0: 0errors؛ STATE دون تغيير.
 ## A06-R01 — إعادة تحقق محددة: ترتيب آثار الرصيد والإيداع ودفتر الحركات
 3 PASS_STATIC/0FAIL_STATIC في2ملفات،تطابقblobs معobserved 2/2. [الدليل](../07-scenarios/business/wallet-funding-ledger.md). لا اختباروظائف. معلّق: DB transaction/locking/retry/ledger reconciliation/دقة العملات/45Gateway و7Payout بعقودfake/تسوية وفشل؛ NOT_RUN.
 validate_docs exit=0: 0errors؛ STATE دون تغيير.
+
+## A07-R01 — إعادة تحقق محددة: سياسة الصلاحيات وحدود CSRF من المصدر
+2 PASS_STATIC/0FAIL_STATIC في2ملفات،تطابقblobs معobserved 2/2. [الدليل](../11-security/PERMISSIONS.md). لا اختباروظائف. معلّق: 28 security TEST PENDING ضمن نطاقA07 السابق، role/ownership/session/OTP/KYC/privacy ورفضالمدخلات؛ NOT_RUN؛ لاPHP/DB/HTTP/browser.
+validate_docs exit=0: 0errors؛ STATE دون تغيير.

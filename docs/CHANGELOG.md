@@ -1769,3 +1769,6 @@ A00-D02 مكتشفة بعد مصالحة parent2e4363b4: next_action.source_path
 
 ## A06-R01 — إعادة تحقق محددة: ترتيب آثار الرصيد والإيداع ودفتر الحركات
 2026-12-04 UTC | parent `c4b979153116ecd4441123fbad5048ef9e0fb5c6` | source target/observed ثابتة. [الدليل](07-scenarios/business/wallet-funding-ledger.md)،machineJSON،TEST-MATRIX/COVERAGE ومعرفT5-AUDIT-GAPSالقائم. 3PASS_STATIC/2ملفات؛ لاruntime أوإغلاق. فحصالتوثيقexit=0 و0errors،89warnings؛ لاSTATE/تطبيق/DB/نشر. التراجع بعكسdocscommit فقط.
+
+## A07-R01 — إعادة تحقق محددة: سياسة الصلاحيات وحدود CSRF من المصدر
+2026-12-04 UTC | parent `7a9a85b3968f88fbfa59d6dec6fb656ee577800a` | source target/observed ثابتة. [الدليل](11-security/PERMISSIONS.md)،machineJSON،TEST-MATRIX/COVERAGE ومعرفT5-AUDIT-GAPSالقائم. 2PASS_STATIC/2ملفات؛ لاruntime أوإغلاق. فحصالتوثيقexit=0 و0errors،89warnings؛ لاSTATE/تطبيق/DB/نشر. التراجع بعكسdocscommit فقط.

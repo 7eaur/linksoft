@@ -1,0 +1,75 @@
+{
+  "stage": "A07",
+  "source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
+  "method": "selected literal source claims and local named method slices; not AST/runtime",
+  "files": [
+    {
+      "path": "project/project/app/Http/Middleware/AdminAuthorizeMiddleware.php",
+      "blob_sha": "9fa0db840840a89f9673ab4763e26a6cdfdd2847",
+      "sha256": "94b344beffd4ea13e396650eeee35ca43e09311c5926a9141a9ea002687eec44",
+      "lines": 28
+    },
+    {
+      "path": "project/project/app/Http/Middleware/VerifyCsrfToken.php",
+      "blob_sha": "cf095e495e5d45ef221c6264f2c3035c0948ff7b",
+      "sha256": "6da852ae84660514acf0f62804224fa841f9612ed957f8bf1596ac59f81516b6",
+      "lines": 24
+    }
+  ],
+  "checks": [
+    {
+      "id": "empty-permission-policy",
+      "existing_issue": "A07-S01",
+      "result": "PASS_STATIC",
+      "evidence": [
+        {
+          "path": "project/project/app/Http/Middleware/AdminAuthorizeMiddleware.php",
+          "blob_sha": "9fa0db840840a89f9673ab4763e26a6cdfdd2847",
+          "matching_lines": [
+            18,
+            19,
+            20,
+            22,
+            23
+          ]
+        }
+      ]
+    },
+    {
+      "id": "csrf-exception-breadth",
+      "existing_issue": "A02",
+      "result": "PASS_STATIC",
+      "evidence": [
+        {
+          "path": "project/project/app/Http/Middleware/VerifyCsrfToken.php",
+          "blob_sha": "cf095e495e5d45ef221c6264f2c3035c0948ff7b",
+          "matching_lines": [
+            14,
+            18,
+            22
+          ]
+        }
+      ]
+    }
+  ],
+  "pass_static": 2,
+  "fail_static": 0,
+  "limits": [
+    "Named-method slices are lexical; no dynamic dispatch, inheritance, PHP, database or browser tested.",
+    "Absence is confined to the inspected local source; no global absence or live exploit claim.",
+    "This source subset is not a phase denominator or closure assessment."
+  ],
+  "observed_sha": "55e286591ac09b60129153c364212d4d5f1067aa",
+  "observed_blob_comparison": [
+    {
+      "path": "project/project/app/Http/Middleware/AdminAuthorizeMiddleware.php",
+      "same_blob": true,
+      "observed_blob_sha": "9fa0db840840a89f9673ab4763e26a6cdfdd2847"
+    },
+    {
+      "path": "project/project/app/Http/Middleware/VerifyCsrfToken.php",
+      "same_blob": true,
+      "observed_blob_sha": "cf095e495e5d45ef221c6264f2c3035c0948ff7b"
+    }
+  ]
+}
