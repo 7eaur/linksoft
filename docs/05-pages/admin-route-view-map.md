@@ -116,3 +116,128 @@
 ## A08-N10m1 — Admin auth PAGE identity reconciliation
 2026-12-04 UTC | parent `04af41ddea2695ae31764e4a19817a90f451bd70` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | PARTIAL / STATIC_ONLY / VISUAL_NOT_TESTED.
 PAGE 75→78؛ admin PAGE 20→23، جرد مؤقت لا مقام نهائي. 46 UI-ELEMENT، جميعها PARTIAL. [العناصر](admin-auth-batch-02.md). 6 route dependencies مثبتة، logout action لا PAGE. القوالب الثلاثة والمعالجات 3 مطابقة observed blobs. U148/U149؛ U11/A07-S03/S06/S07 قائمة. Profile/dashboard/staff 6 PAGE contracts المتبقية من خريطة 9، لا هوية قبل مطابقة السجل.
+
+## A08-N10m2 — Profile and Dashboard PAGE/UI reconciliation
+2026-12-04 UTC | parent `b4df4a6258c22ac6af06a16cd5945cac49dda9ee` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | PARTIAL / STATIC_ONLY / VISUAL_NOT_TESTED.
+2 PAGE جديدة؛ PAGE 78→80/admin23→25؛ 110 UI-ELEMENT بعد فحص 32 شظية UI بلا مطابقات للمسارين. 16 route dependencies موجودة في endpoint-05؛ VIEW/FILE controllers موجودة؛ 4 blobs (2 VIEW/2 controller) مطابقة target/observed. لا مقام نهائي.
+
+### PAGE:admin-profile — 43 عناصر
+| العنصر | الدليل | العقد |
+|---|---|---|
+| profile-form | [L28](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L28) | POST spoof PUT multipart وCSRF |
+| profile-cover | [L34](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L34) | صورة الغلاف |
+| avatar-preview | [L42](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L42) | صورة الإدارة |
+| avatar-upload | [L45](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L45) | رفع الصورة ومعاينة HSFileAttach |
+| name-input | [L68](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L68) | old أو name |
+| username-input | [L81](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L81) | old أو username |
+| email-input | [L93](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L93) | email وold |
+| phone-input | [L105](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L105) | old أو phone |
+| address-input | [L117](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L117) | addressLine إلى address |
+| profile-save | [L127](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L127) | حفظ الهوية |
+| password-section | [L132](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L132) | بطاقة كلمة المرور |
+| password-form | [L137](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L137) | PUT وCSRF |
+| current-password | [L145](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L145) | كلمة المرور الحالية |
+| current-toggle | [L148](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L148) | إظهار وإخفاء |
+| new-password | [L162](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L162) | كلمة مرور جديدة |
+| new-toggle | [L165](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L165) | إظهار وإخفاء |
+| confirm-password | [L179](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L179) | التأكيد |
+| confirm-toggle | [L183](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L183) | إظهار وإخفاء |
+| password-policy | [L187](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L187) | strong_password شرط عرض فقط |
+| password-minimum | [L191](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L191) | إرشاد 8 أحرف |
+| password-lowercase | [L192](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L192) | إرشاد حرف صغير |
+| password-uppercase | [L193](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L193) | إرشاد حرف كبير |
+| password-character | [L194](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L194) | إرشاد رقم أو رمز أو مسافة |
+| password-save | [L201](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L201) | حفظ كلمة المرور |
+| notifications-section | [L209](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L209) | بطاقة الإشعارات |
+| notifications-form | [L215](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L215) | POST CSRF |
+| permission-alert | [L218](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L218) | تنبيه إذن المتصفح |
+| permission-link | [L220](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L220) | javascript void بلا handler محلي |
+| notification-table | [L223](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L223) | جدول responsive |
+| mail-heading-icon | [L230](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L230) | أيقونة القناة حسب المظهر |
+| sms-heading-icon | [L242](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L242) | أيقونة القناة |
+| in-app-heading-icon | [L254](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L254) | أيقونة القناة |
+| push-heading-icon | [L266](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L266) | أيقونة القناة |
+| template-loop | [L278](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L278) | قوالب الإدارة المقروءة |
+| template-name | [L280](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L280) | اسم مترجم |
+| mail-switch | [L283](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L283) | hidden0/checkbox1 |
+| sms-switch | [L296](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L296) | hidden0/checkbox1 |
+| in-app-switch | [L307](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L307) | hidden0/checkbox1 |
+| push-switch | [L319](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L319) | hidden0/checkbox1 |
+| empty-state | [L330](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L330) | حالة فارغة حسب المظهر |
+| notification-save | [L344](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L344) | حفظ status للقوالب |
+| file-init | [L371](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L371) | HSFileAttach |
+| password-toggle-handler | [L374](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/profile.blade.php#L374) | toggle مع data-target |
+
+### PAGE:admin-dashboard — 67 عناصر
+| العنصر | الدليل | العقد |
+|---|---|---|
+| firebase-root | [L5](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L5) | غلاف Vue |
+| permission-default | [L7](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L7) | تنبيه عند default وعدم skip |
+| allow-notification | [L23](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L23) | زر طلب إذن |
+| permission-default-close | [L27](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L27) | إخفاء التنبيه |
+| permission-denied | [L34](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L34) | تنبيه denied |
+| permission-denied-close | [L52](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L52) | إخفاء التنبيه |
+| no-access-state | [L58](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L58) | تحية عند غياب الصلاحيتين |
+| welcome-name | [L64](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L64) | الاسم من auth |
+| dashboard-gate | [L70](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L70) | adminAccessRoute Dashboard |
+| recent-transactions | [L72](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L72) | include recentTran |
+| record-overview | [L73](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L73) | include record |
+| module-performance | [L76](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L76) | include |
+| order-figure | [L77](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L77) | include |
+| user-management-gate | [L80](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L80) | شرط User Management |
+| latest-users-heading | [L83](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L83) | آخر المستخدمين |
+| all-users-link | [L85](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L85) | عرض الكل |
+| latest-users-table | [L88](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L88) | ثمانية أعمدة |
+| latest-users-loop | [L102](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L102) | آخر خمسة من controller |
+| user-profile-link | [L105](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L105) | رابط الملف |
+| avatar-render | [L108](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L108) | profilePicture HTML |
+| user-name | [L111](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L111) | firstname lastname |
+| user-username | [L112](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L112) | username |
+| user-email | [L117](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L117) | البريد |
+| user-phone | [L118](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L118) | الهاتف |
+| user-balance | [L122](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L122) | currencyPosition |
+| user-country | [L126](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L126) | country أو N/A |
+| email-status | [L129](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L129) | حالة تحقق البريد |
+| sms-status | [L140](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L140) | حالة تحقق الهاتف |
+| user-status | [L151](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L151) | نشط أو غير نشط |
+| user-edit | [L163](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L163) | تعديل |
+| user-actions | [L168](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L168) | dropdown |
+| user-view | [L174](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L174) | عرض الملف |
+| email-user | [L178](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L178) | رابط إرسال بريد |
+| login-as-user | [L183](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L183) | نافذة تأكيد الدخول بالنيابة |
+| add-balance | [L189](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L189) | نافذة تعديل الرصيد |
+| user-empty-state | [L204](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L204) | صورتا empty |
+| browser-history | [L220](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L220) | include browserHistory |
+| cron-condition | [L225](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L225) | flag وصلاحية Dashboard |
+| cron-modal | [L227](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L227) | نافذة static |
+| cron-modal-close | [L234](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L234) | إغلاق |
+| queue-instruction | [L246](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L246) | حقل تعليمي معطل؛ لا تشغيل |
+| queue-copy | [L248](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L248) | نسخ التعليمة |
+| schedule-instruction | [L257](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L257) | حقل تعليمي؛ لا تشغيل |
+| schedule-copy | [L260](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L260) | نسخ التعليمة |
+| basic-settings-link | [L268](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L268) | إعدادات النظام |
+| cron-help-link | [L277](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L277) | شرح خارجي |
+| login-modal | [L289](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L289) | include موجود |
+| balance-modal | [L290](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L290) | include موجود |
+| login-action-binding | [L303](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L303) | ربط action من data-route |
+| balance-action-binding | [L307](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L307) | ربط action وقيمة العرض |
+| chart-init | [L311](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L311) | HSChartJS |
+| cron-auto-show | [L315](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L315) | flag وإظهار modal |
+| copy-handler | [L318](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L318) | نسخ وتعطيل input |
+| firebase-condition | [L335](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L335) | تهيئة عند وجود config |
+| firebase-import | [L339](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L339) | SDK خارجي |
+| firebase-init | [L356](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L356) | initializeApp |
+| worker-register | [L358](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L358) | service worker |
+| foreground-message | [L367](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L367) | عرض إشعار |
+| permission-handler | [L378](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L378) | click handler |
+| request-permission | [L381](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L381) | Notification.requestPermission |
+| generate-token | [L383](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L383) | getToken |
+| save-token-ajax | [L388](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L388) | POST token بلا تسجيل قيمة |
+| permission-state-update | [L397](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L397) | granted بعد dispatch |
+| vue-init | [L408](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L408) | Vue state |
+| skip-state | [L414](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L414) | sessionStorage read |
+| storage-clear | [L417](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L417) | مسح sessionStorage كامل |
+| skip-handler | [L422](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/dashboard-alternative.blade.php#L422) | تسجيل skip |
+
+### العقود والحدود
+Profile GET يقرأ admin الحالي وbasicControl وtemplates notify_for=1 distinct template_key؛ PUT profile يكتب الهوية والصورة، password يتحقق current_password ثم hash، notification POST يكتب NotificationTemplate.status وليس preference لكل جهاز مثبتًا؛ A07-S17/S34/S07/A07-S02 قائمة. لا تعميم أثر الأذونات؛ U70 نمط رابط الإذن في العميل، نوسع دليله للإدارة (L220 بلا handler محلي، global handler غير محسوم). Dashboard GET latest 5 users وfirebaseNotify/dayList؛ عرض المؤشرات تحت Dashboard وعرض المستخدمين تحت User Management، لا مساواة بين الإخفاء والتفويض؛ A07-S01/D06. 10 JSON chart endpoints: monthlyDepositWithdraw (Transaction/day/month filter)، chartUserRecords (users)، chartTicketRecords (tickets/status)، chartOrderRecords (paid orders)، chartTransactionRecords (transactions/month)، chartLoginHistory (30-day browser/OS/device)، chartTopUpOrderRecords وchartCardOrderRecords (paid order_for/time buckets)، chartAddFundRecords (successful non-manual deposits حسب predicate)، chartOrderMovement (paid orders/year/month). A06-F15 لتعريف المقام والفترات، لا تكرار. جرد partials recentTran/record/module-performance/order-figure/browserHistory وJS chart consumers سيأتي في N10m3؛ لا ادعاء وصل كل endpoint برسم قبل قراءته. login-as-user/update-balance مشتركان، يراجع S01/F04 ولا ينفذ. cron تعليمات ظاهرة فقط، لا نسخ/تشغيل. Firebase SDK/SW/Vue permission/token يحتاج اختبار مع mock؛ S34 قائم؛ U150 مسح sessionStorage وU151 حالة granted قبل إثبات نجاح POST. لا رموز أو مفاتيح أو بيانات مستخدمين. 24 تركيبة عرض من 108 السابقة NOT_RUN، والقبول الشامل مفتوح.

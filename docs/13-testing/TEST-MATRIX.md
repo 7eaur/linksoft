@@ -804,3 +804,6 @@ TEST:migration-boot-source-reconciliation جزئي؛10PASS/0FAIL لاختبار�
 
 ### A08-N10m1 — Admin auth inventory (NOT_RUN)
 36 تركيبة من 108 القائمة: login/recovery/reset × admin default/dark × ar/en × 360/768/1440. fixtures username/email/validation/captcha flags/remember/guest/admin denied route/session regenerate، mail fake recovery outcome U148، reset confirmation/locale/keyboard/IDs U149؛ token lifecycle معزول دفاعيًا وفق S06 دون بيانات حقيقية؛ slow CSS/JS وHSTogglePassword وlocale switch. لا تنفيذ PHP/HTTP/DB/browser/mail أو session حية.
+
+### A08-N10m2 — Profile/Dashboard inventory (NOT_RUN)
+24 تركيبة من 108 السابقة؛ ar/en/default/dark/360–768–1440. fixtures profile identity/photo fake/validation/password policy/notification status and scope S34، browser permission profile U70، Dashboard denied role/empty/recent users with synthetic data/visibility vs route gates، chart data year/month boundaries F15، mocked Firebase permission vs POST failed U151 وsessionStorage skip/reload U150، cron modal no execution. لا PHP/DB/HTTP/browser/firebase/queue/scheduler أو بيانات حية.

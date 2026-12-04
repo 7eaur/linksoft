@@ -1854,3 +1854,6 @@ A00-D01 — استكمال تصحيح الإحالات أثناء A01-R02: أُ�
 
 ## A08-N10m1 — Admin auth PAGE and UI contracts
 2026-12-04 UTC | parent `04af41ddea2695ae31764e4a19817a90f451bd70` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | PARTIAL / STATIC_ONLY / VISUAL_NOT_TESTED. 3 PAGE/46 UI-ELEMENT، PAGE 75→78/admin20→23؛ 31 UI shards scan and 6 source blobs matched؛ U148/U149؛ 36 visual combinations reused NOT_RUN. [الدليل](05-pages/admin-auth-batch-02.md). Scoped JS JSONL/schema/identity/deps/source ranges/STATE؛ full Python/PHP/DB/browser NOT_RUN. لا تطبيق/نشر، next N10m2.
+
+## A08-N10m2 — Profile/Dashboard parent PAGE and UI
+2026-12-04 UTC | parent `b4df4a6258c22ac6af06a16cd5945cac49dda9ee` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | PARTIAL / STATIC_ONLY / VISUAL_NOT_TESTED. 2 PAGE/110 UI-ELEMENT؛ PAGE 78→80/admin23→25؛ 32 UI shards scan/4 source blobs match/16 routes؛ U150/U151 + U70 extension؛ 24 planned visual reused NOT_RUN. [الدليل](05-pages/admin-route-view-map.md). Scoped JS JSONL/schema/IDs/deps/source range/STATE؛ Python/PHP/DB/browser NOT_RUN. لا تعديل التطبيق/نشر؛ next N10m3.
