@@ -672,3 +672,8 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 
 ## A08-N09e1
 - TEST:admin-legacy-layout-render-contract — PENDING / NOT_RUN: resolve standalone producers/routes and role gates, multilingual payload/old/error, unique DOM IDs, modal PUT and accessible name, shared demo config/close/locale with mock. 2 VIEW BLOCKED_RENDER و1 VIEW VISUAL_NOT_TESTED؛ لا live setting/HTTP/DB/browser. [الدليل](../05-pages/admin-legacy-layout-map.md).
+
+## A08-N09e2
+- TEST:admin-dashboard-chart-failure-units — PENDING / NOT_RUN: mock slow/rejected/malformed/empty, block cleanup, chart range 0/>40, count vs amount, month/year and repeated IDs, RTL/viewport.
+- TEST:admin-header-notification-render-contract — PENDING / NOT_RUN: mock admin/staff/disabled, notification row/read lifecycle and errors, account/logo/locale/search/keyboard; no Pusher/live account.
+72 تركيبة مكونات VISUAL_NOT_TESTED؛ لا مقام PAGE جديد. [الدليل](../05-pages/admin-header-dashboard-partials-map.md).
