@@ -1802,3 +1802,6 @@ A00-D02 مكتشفة بعد مصالحة parent2e4363b4: next_action.source_path
 ## A02-R03 — حل مراجع النطاق واستكمال اعتمادات المخزون
 2026-12-04 UTC | parent `266a70b83503147adac4d296cd1c2076a43617ad` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | baseline/observed ثابتان. [الدليل](06-components/backend/card-code-csv-dependencies.md) وstock_dependency_source.py و3JSON للهوية/القبل/البعد. aliasان لـSCOPEقائم حلا21إحالةفي20سجلًا معحفظالأصل؛10edgesناقص أضيفتمنالكود،14علاقةمطلوبةو17PASS_SOURCE_GRAPH بعدالمصالحة. خمسةملفات أساسيةمطابقةللنسخالثلاث وحدّثتأدلتهاوفصلتالمراجعالتاريخيةعنruntime؛لا إغلاقأوترقيةVERIFIED. أضيف سجل TEST إلى السجل الموحد؛A02-R02 يبقىقبولهجزئيًافاشلًا. لاSTATE/تطبيق/DB/نشر.
 فحص A02-R03:5689records/0errors/81warnings؛1354رابطملفاتمحليًا دونمفقود. عددالتحذيراتلايعادلنسبةاكتمال؛لمتُحذففجواتالاختباراتأوالاعتمادياتالديناميكية. اختبارgraph17PASSوحدةJSR02تبقىفاشلةفيحدودها.
+
+## A08-N10e — admin runtime libraries and shared headers
+2026-12-04 UTC | parent `29138182b0ff78c49c31a282bc9e08a915664134` | 23 asset evidence updates، 59 PARTIAL/105 PENDING من 164؛ 10 source/targeted scan +13 headers، 11 direct consumer refs؛ U127/U128 conditional، test NOT_RUN. [الدليل](06-components/IMPACT-MATRIX.md). JS scoped 1029 FILE/VIEW؛ full Python/cross-registry/browser/runtime NOT_RUN. لا تطبيق/DB/نشر. التالي N10f؛ rollback docs commit only.

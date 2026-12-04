@@ -93,3 +93,6 @@ ENDPOINT حسب ملف المصدر: api.php95، admin.php269، web.php88، admi
 
 ## A08-N10d — بوابة جرد الأصول وموانع إغلاق A08
 2026-12-04 UTC | 164/164 CSS/JS FILE IDs على target؛ 48 PARTIAL/116 PENDING؛ 433 VIEW PARTIAL (428 CURRENT/5 STALE). [الأصول](../06-components/IMPACT-MATRIX.md). مسارات مثبتة وليست قراءة كاملة. معيار الشمول يبقى مفتوحًا: source/header/license والـdynamic graph، PAGE/DOM denominator (62 PAGE و2991 UI تاريخيًا دون إثبات اكتمال)، RTL/LTR والثيمات والأجهزة والوصولية، browser/PHP/DB/HTTP/queue NOT_RUN. لا إسقاط A08 من remaining_units ولا نقل target تلقائيًا. تحقق JS جزئي؛ full Python validator NOT_RUN بسبب DNS/حد الاستدعاءات؛ لا ادعاء PASS كامل. التالي N10e.
+
+## A08-N10e — تقدم أصول الإدارة وshared
+2026-12-04 UTC | 23 FILE updated evidence (10 source/targeted scans +13 headers), 59 PARTIAL/105 PENDING من 164؛ 24 CURRENT/139 UNRECONCILED/1 STALE. U127/U128 مشروطان؛ 433 VIEW remains PARTIAL. [الدليل](../06-components/IMPACT-MATRIX.md). لا إغلاق: source/vendor/license وdynamic consumer graph وPAGE/DOM/RTL/accessibility/runtime غير مكتملة، Python validator غير منفذ؛ JS scoped 1029 FILE/VIEW. التالي N10f بقية admin CSS/JS source headers، ثم theme assets.

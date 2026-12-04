@@ -753,3 +753,8 @@ validate_docs exit=0: 0errors؛ STATE دون تغيير.
 
 ## A02-R03 — هوية النطاق واعتمادات المخزون
 `python3 docs/13-testing/checks/stock_dependency_source.py`:17توقعًا؛قبلتعديلmetadata4PASS/13FAIL،بعده17PASS_SOURCE_GRAPH/0FAIL. يختبرهويتين تاريخيتين و14علاقةمصدرية وغيابالاسمينالقديمينمنunresolved؛لايختبرالتطبيق. [تفاصيل التغييرات والحدود](../06-components/backend/card-code-csv-dependencies.md#a02-r03--مصالحة-هويات-النطاق-واعتمادات-المصدر).21إحالةفي20سجلًا حُلت معحفظالتاريخ؛10edgesجديدةمنالكود لا منأسماءالنطاقات. إخفاقاتA02-R02 واختباراتPHP/DB/CSV/browser والملكيةوالتزامن لمتُغلق.
+
+### A08-N10e — حالات قبول إضافية للواجهات (NOT_RUN)
+- TEST:ui-theme-navigation-contract / TEST:ui-admin-control-panel-preview-locale: mock CSS load/error/timeout، invalid/null/blocked localStorage، auto OS change وrapid switches، body visibility، sidebar mini string false/null، search clear/menu/keyboard/error وCSP، ar/en/default/dark/360/768/1440. U127.
+- TEST:catalog-admin-ui: تحقق من consumer upload-csv أولًا؛ CSV اصطناعي فارغ/صف فارغ/quoted comma/newline/BOM/multiple rows/invalid extension، FileReader failure، safe text rendering، no import حي. U128.
+- توسعة TEST:admin-ticket-reply-failure-consistency: FilePond unsupported stub/missing plugin fallback، no live upload. U126.
