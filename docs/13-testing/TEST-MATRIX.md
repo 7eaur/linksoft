@@ -772,3 +772,8 @@ validate_docs exit=0: 0errors؛ STATE دون تغيير.
 - Theme asset acceptance: mock load order/version (Isotope 3 then 2, repeated jQuery, Select2/Owl/Swiper/AOS/intlTelInput)، RTL/keyboard/carousel/filter/responsive/failure؛ U133/U36.
 - RTE gate: identify consumer then mock remote-denied script/CSP/iframe/permissions; no real network/export. U134. License evidence separate.
 - Blog U99: synthetic URL/query/canonical/encoded title/rel/accessibility and no request before user action.
+
+
+### A08-N10j — حالات إضافية (NOT_RUN)
+- CMS U132/U135: mock Summernote init/absence/duplicate، create/edit page vs content، codeview blur/no blur، roundtrip sanitized fixture، ar/en/theme/keyboard؛ تحقق common hs-file قبل أي حكم.
+- Mobile payment U136/A04-UI05: local asset resolution for both template branches، check jQuery UI load order/stack with synthetic fixtures، missing/failed resource fallback، ar/en/360/768/1440؛ no gateway/payment/live requests.

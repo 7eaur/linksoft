@@ -397,3 +397,55 @@ JS scoped 1029 FILE/VIEW: IDs/freshness/asset dependencies/denominator/cursor. F
 - `admin/js/output.min.js`: 0 consumer_id refs في أدلة FILE المسجل؛ يلزم مسح VIEW/callers خارج الأغلفة.
 - `admin/css/docs.min.css`: 0 consumer_id refs في أدلة FILE المسجل؛ يلزم مسح VIEW/callers خارج الأغلفة.
 - التحقق scoped JS: 596 FILE rows، تفرد IDs، 164 paths، source_sha/freshness/status/cursor، عدم تكرار dependencies؛ full Python validator NOT_RUN (git ls-remote DNS failure، لا checkout). VIEW edges/PAGE/DOM denominator/UI وruntime/visual NOT_RUN خارج هذه الدفعة. لا قبول A08. التالي N10j.
+
+
+## A08-N10j — CMS/legacy consumers وVIEW graph
+2026-12-04 UTC | parent `ce3e6af3c03c040dcb3411ade383db9dffe41eb3` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | owner: analysis_only | PARTIAL/STATIC_ONLY.
+### مصدر التحقق
+قرئت 12 VIEW كاملة على target (8 CMS و4 shared/legacy)، مع مقاطع init؛ إضافة إلى ستة أغلفة N10i. [شجرة assets](https://github.com/7eaur/linksoft/tree/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/assets) `767d1b443783f9b8239703ce3e779b5f971026ff` غير مبتورة. هذا مسح موجه لا كل 433 template/JS/DB.
+- CMS content create/edit/index: [admin/frontend_management/content/create L180–210](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/create.blade.php#L180-L210)، [admin/frontend_management/content/edit L189–219](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/edit.blade.php#L189-L219)، [admin/frontend_management/content/index L324–383](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/index.blade.php#L324-L383): summernote-bs5 CSS/JS عبر css-lib/js-lib، ثم script init .summernote height200 وonBlurCodeview يزامن textarea من .note-codable؛ flatpickr وfile attach؛ index DataTables. لا اختبار serialization أو sanitization.
+- CMS page create/edit: [admin/frontend_management/page/create L202–230](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/page/create.blade.php#L202-L230) و[admin/frontend_management/page/edit L278–355](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/page/edit.blade.php#L278-L355): تحميل summernote-bs5 وTomSelect/file attach وhs-file.min.js، لكن init المحلي الظاهر يهيئ TomSelect/attachment/slug/dropdown ولا يستدعي summernote. الـtextarea #summernote موجود (create L88/edit L120). يحتاج تتبع hs-file/common/stack؛ A08-U135 مشروطة لا ادعاء محرر معطل. edit_static يحمل المكتبات دون إثبات التفعيل؛ page seo TomSelect/attach؛ index extends فقط ضمن نطاق refs. hs-file.min.js له مستهلكان مثبتان (U132)، وليس output.min.js.
+- [admin/layouts/login L19–130](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/layouts/login.blade.php#L19-L130): appearance preload شرطي، locale-styles/locale-switch، jQuery/migrate/bootstrap/password/theme، script stack. [layouts/locale-styles L1](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/layouts/locale-styles.blade.php#L1): localization.css. [instruction-page L1](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/instruction-page.blade.php#L1): template() dynamic extends، light/dark احتمالات مشروطة بالـresolver N10i، لا إثبات route فعلي.
+- [mobile-payment/layout L7–68](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/mobile-payment/layout.blade.php#L7-L68): bootstrap dark ثابت؛ template(true) لبقية المسارات. `css/jquery-ui.css` L8 و`js/jquery/jquery-ui.js` L67 غير موجودين في شجرة assets target للثيمين؛ الموجود jquery-ui.min.css وjquery-ui.min.js. لا إثبات 404 حي، قد توجد إعادة كتابة/أصول runtime؛ A08-U136. stack script L64 قبل jQuery L66؛ consumer-dependent timing يحتاج اختبار ضمن نفس المشكلة. لا تغيير مسار.
+### السجل والاعتماديات
+35 edges جديدة من 12 VIEW، 30 موجودة؛ 0 target IDs مفقودة من edges المثبتة (المساران غير الموجودين أعلاه لا ينشأ لهما FILE وهمي). جميع edges consumer→dependency، المشروط موسوم في additional_evidence. القائمة:
+- `admin/frontend_management/content/create` L181 → `FILE:project/project/assets/admin/css/summernote-bs5.min.css` (literal source reference)
+- `admin/frontend_management/content/create` L182 → `FILE:project/project/assets/admin/css/flatpickr.min.css` (literal source reference)
+- `admin/frontend_management/content/create` L186 → `FILE:project/project/assets/admin/js/summernote-bs5.min.js` (literal source reference)
+- `admin/frontend_management/content/create` L187 → `FILE:project/project/assets/admin/js/flatpickr.min.js` (literal source reference)
+- `admin/frontend_management/content/create` L188 → `FILE:project/project/assets/admin/js/hs-file-attach.min.js` (literal source reference)
+- `admin/frontend_management/content/edit` L190 → `FILE:project/project/assets/admin/css/summernote-bs5.min.css` (literal source reference)
+- `admin/frontend_management/content/edit` L191 → `FILE:project/project/assets/admin/css/flatpickr.min.css` (literal source reference)
+- `admin/frontend_management/content/edit` L195 → `FILE:project/project/assets/admin/js/summernote-bs5.min.js` (literal source reference)
+- `admin/frontend_management/content/edit` L196 → `FILE:project/project/assets/admin/js/flatpickr.min.js` (literal source reference)
+- `admin/frontend_management/content/edit` L197 → `FILE:project/project/assets/admin/js/hs-file-attach.min.js` (literal source reference)
+- `admin/frontend_management/content/index` L325 → `FILE:project/project/assets/admin/css/summernote-bs5.min.css` (literal source reference)
+- `admin/frontend_management/content/index` L326 → `FILE:project/project/assets/admin/css/flatpickr.min.css` (literal source reference)
+- `admin/frontend_management/content/index` L327 → `FILE:project/project/assets/admin/css/tom-select.bootstrap5.css` (literal source reference)
+- `admin/frontend_management/content/index` L332 → `FILE:project/project/assets/admin/js/summernote-bs5.min.js` (literal source reference)
+- `admin/frontend_management/content/index` L333 → `FILE:project/project/assets/admin/js/flatpickr.min.js` (literal source reference)
+- `admin/frontend_management/content/index` L334 → `FILE:project/project/assets/admin/js/hs-file-attach.min.js` (literal source reference)
+- `admin/frontend_management/content/index` L335 → `FILE:project/project/assets/admin/js/jquery.dataTables.min.js` (literal source reference)
+- `admin/frontend_management/page/create` L204 → `FILE:project/project/assets/admin/css/tom-select.bootstrap5.css` (literal source reference)
+- `admin/frontend_management/page/create` L209 → `FILE:project/project/assets/admin/js/tom-select.complete.min.js` (literal source reference)
+- `admin/frontend_management/page/create` L210 → `FILE:project/project/assets/admin/js/hs-file-attach.min.js` (literal source reference)
+- `admin/frontend_management/page/edit` L280 → `FILE:project/project/assets/admin/css/tom-select.bootstrap5.css` (literal source reference)
+- `admin/frontend_management/page/edit` L285 → `FILE:project/project/assets/admin/js/tom-select.complete.min.js` (literal source reference)
+- `admin/frontend_management/page/edit` L286 → `FILE:project/project/assets/admin/js/hs-file-attach.min.js` (literal source reference)
+- `admin/frontend_management/page/edit_static` L177 → `FILE:project/project/assets/admin/css/tom-select.bootstrap5.css` (literal source reference)
+- `admin/frontend_management/page/edit_static` L182 → `FILE:project/project/assets/admin/js/tom-select.complete.min.js` (literal source reference)
+- `admin/frontend_management/page/edit_static` L183 → `FILE:project/project/assets/admin/js/hs-file-attach.min.js` (literal source reference)
+- `admin/frontend_management/page/seo` L188 → `FILE:project/project/assets/admin/css/tom-select.bootstrap5.css` (literal source reference)
+- `admin/frontend_management/page/seo` L192 → `FILE:project/project/assets/admin/js/hs-file-attach.min.js` (literal source reference)
+- `admin/frontend_management/page/seo` L193 → `FILE:project/project/assets/admin/js/tom-select.complete.min.js` (literal source reference)
+- `mobile-payment/layout` L7 → `FILE:project/project/assets/themes/dark/css/bootstrap.min.css` (literal source reference)
+- `mobile-payment/layout` L66 → `FILE:project/project/assets/themes/dark/js/jquery-3.7.1.min.js` (conditional dark)
+- `mobile-payment/layout` L66 → `FILE:project/project/assets/themes/light/js/jquery-3.7.1.min.js` (conditional light)
+- `mobile-payment/layout` L68 → `FILE:project/project/assets/global/js/notiflix-aio-3.2.6.min.js` (literal source reference)
+- `instruction-page` L1 → `VIEW:project/project/resources/views/themes/light/layouts/app.blade.php` (conditional light)
+- `instruction-page` L1 → `VIEW:project/project/resources/views/themes/dark/layouts/app.blade.php` (conditional dark)
+### مستهلكو الأصول الأربعة
+لا direct basename أو RTE initialization مطابق في 12 VIEW المقروءة لهذه الأصول؛ Summernote مثبت بدلًا منها. `themes/light/js/all_plugins.js`: 0 incoming registered dependency ضمن FILE/VIEW/PAGE scope؛ `themes/dark/js/all_plugins.js`: 0 incoming registered dependency ضمن FILE/VIEW/PAGE scope؛ `admin/js/output.min.js`: 0 incoming registered dependency ضمن FILE/VIEW/PAGE scope؛ `admin/css/docs.min.css`: 0 incoming registered dependency ضمن FILE/VIEW/PAGE scope. هذا لا يثبت أنها غير مستخدمة؛ legacy/JS dynamic/DB/other templates خارج المسح. U134 وoutput/docs conditional تبقى مفتوحة. لا اتصالات خارجية.
+### PAGE/VIEW denominator
+433 VIEW / 62 PAGE؛ 154 VIEW مسجلة كمصدر PAGE أو direct VIEW dependencies، 279 لا ترتبط مباشرة بهذه الطريقة (قد تكون partial/mail/modal/shared/legacy أو صفحات ناقصة). لا اعتبارها جميعًا PAGE. PAGE availability metadata: {"SOURCE_ONLY":4,"UNMATCHED_VIEW":1,"UNSPECIFIED":57}. VIEW بلا dependencies 83→82؛ مع unresolved 51→51. UI denominator لم يعد حصره (snapshot N10a 2991)؛ admin PAGE registry حاليًا 7 blog identities فقط، يتطلب مصالحة render contracts من admin routes/controllers قبل إضافة PAGE. لا إغلاق.
+- scoped JS validation: 1089 FILE/VIEW/PAGE rows، IDs unique، new edges all resolve، duplicate deps absent، CURRENT SHA target، statuses preserved، cursor valid. Full Python validator NOT_RUN، لا checkout؛ PHP/DB/HTTP/browser/visual NOT_RUN. التالي N10k admin PAGE mapping and remaining conditional consumers.

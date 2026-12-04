@@ -1818,3 +1818,7 @@ A00-D02 مكتشفة بعد مصالحة parent2e4363b4: next_action.source_path
 
 ### A08-N10i — asset freshness reconciliation
 2026-12-04 UTC | 164/164 target CSS/JS PARTIAL؛ CURRENT=163، STALE=1؛ 114 freshness updates؛ classification candidates only؛ helper resolver source confirmed؛ conditional callers/VIEW/PAGE/UI/graph/runtime unresolved. [الدليل](../06-components/IMPACT-MATRIX.md). JS scoped 596 FILE؛ full Python NOT_RUN؛ لا إغلاق A08؛ N10j.
+
+
+### A08-N10j — CMS and shared layout dependencies
+2026-12-04 UTC | 12 VIEW source reads، 35 new edges/30 existing، 433 VIEW (empty 83→82, unresolved 51)، 62 PAGE/154 direct linked VIEW؛ U135/U136 conditional source findings؛ U132 two proven consumers. [الدليل](../06-components/IMPACT-MATRIX.md). Special assets global reachability unknown؛ UI denominator not closed؛ JS scoped 1089 records/full Python NOT_RUN؛ A08 PARTIAL؛ next N10k.

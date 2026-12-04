@@ -821,3 +821,7 @@ A08-U29 قائم؛ لم يُنشأ معرف جديد. المعالجات الم�
 ## A08-N10h — theme library load and remote editor dependencies
 - A08-U133 [متوسطة/عالية للتحقق؛ SOURCE_ONLY؛ A08/A13]: dark script L11–12 يحمل Isotope 3.0.6 ثم 2.1.1؛ احتمال overwrite، تحقق effective constructor/consumer API مع fixtures معزولة وتوحيد مقترح بعد الترخيص. لا عطل حي مثبت. [الدليل](06-components/IMPACT-MATRIX.md).
 - A08-U134 [عالية مشروطة بإثبات المستهلك؛ SOURCE_ONLY؛ A07/A08/A13]: all_plugins.js L11/L153–155 ينشئ iframe script من raw.githack.com master html2pdf، image editor L311–314 dynamic scripts. حصر initialization/permissions/iframe، pin trusted artifacts/integrity والترخيص، fake network فقط؛ لا طلب أو استغلال أو تسريب مثبت. [الدليل](06-components/IMPACT-MATRIX.md).
+
+
+- A08-U135 [متوسطة مشروطة؛ SOURCE_ONLY؛ A08/A09]: CMS page create/edit يحملان Summernote ويعرضان #summernote لكن inline init لا يستدعيه، خلاف content create/edit/index؛ common hs-file/stack قد يهيئه. تحقق من init مرة واحدة، codeview/textarea roundtrip، locale/validation/keyboard؛ لا فشل حي مثبت. [الدليل](06-components/IMPACT-MATRIX.md).
+- A08-U136 [متوسطة مشروطة؛ SOURCE_MISMATCH؛ A04/A08/A13]: mobile-payment/layout L8/L67 يطلب jquery-ui.css وjs/jquery/jquery-ui.js غير موجودين في target asset tree لأي من الثيمين؛ stack script L64 قبل jQuery L66. تحقق من runtime asset mapping/load order والمستهلك الفعلي؛ اقترح مطابقة المسارات والتحميل مع عقد القالب بعد التحقق. لا إثبات 404/فشل دفع حي. [الدليل](06-components/IMPACT-MATRIX.md).
