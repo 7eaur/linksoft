@@ -780,3 +780,7 @@ A05-P01/P02: 24 متحكمًا إداريًا إضافيًا، CouponController 
 
 ## A00-R01 — سلامة إحالات التوثيق
 - A00-D01 [منخفضة، DOCUMENTATION_ONLY، مصححة]: رابط SOURCE-DELTA في RUNTIME.md كان يصعد مستوى واحدًا بدل مستويين. أثبته فاحص الروابط المحلي عند رأس a4767bb؛ صحح الرابط فقط، وأعيد الفحص. الأثر تعطل انتقال المطور للدليل، دون أثر تطبيق. [دليل المراجعة](14-audit/COVERAGE.md#a00-r01--مراجعة-الحوكمة-وجودة-الاستئناف-2026-12-04-utc). بقيت الروابط الخارجية وanchors غير مفحوصة؛ لا ادعاء اجتيازها.
+
+- A08-U119 [عالية للتحقق؛ SOURCE_MISMATCH؛ A08/A12]: bearer docs 400/status/errors مقابل AuthController L255–256 401/message؛ intro يعمم المفاتيح رغم اختلاف الحراس؛ sample token-like literal غير منسوخ أو مختبر، تحقق fixture واستبداله المقترح بقيمة وهمية. لا تسريب مثبت. [الدليل](05-pages/storefront-api-docs-auth-catalog-map.md).
+- A08-U120 [متوسطة/عالية؛ SOURCE_MISMATCH؛ A08/A12]: category L125/159/205–207 أمثلة لغة ومصادقة لا تطابق الحارس، L300 ellipsis، category/campaign Authorization placeholder غير واضح؛ وحّد أمثلة mock مع العقد. A03-CA12/W03 قائمة.
+- A08-U121 [متوسطة؛ SOURCE_ONLY؛ A08]: sidebar L168–185 jQuery خارجي ونجاح نسخ غير مشروط، inline copyTextFunc غير محسوم؛ تحقق clipboard/IDs/RTL/keyboard. لا عطل حي مثبت. [الدليل](05-pages/storefront-api-docs-auth-catalog-map.md).

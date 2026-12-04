@@ -693,3 +693,8 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:governance-registry-integrity: PASS؛ python3 docs/13-testing/checks/validate_docs.py، كل3973 سجلًا، صفر errors،59 warnings. لقطة قبل إضافة سجل هذه المراجعة؛ إعادة الفحص النهائي موثقة في CHANGELOG. لا اختبار تطبيق.
 - TEST:governance-local-link-targets: FAIL ثم PASS؛ 1182 رابط inline محلي خارج code fences؛ رابط واحد في RUNTIME صُحح ثم صفر أهداف مفقودة. لا anchors أو روابط خارجية أو reference-style.
 - نقطة A08 الحالية لا تتغير؛ المقارنة الدقيقة لحقول last_batch/current_unit/next_action مع الأب إلزامية قبل الحفظ. اختبار قارئ جديد شامل PENDING؛ لا بيئة PHP/DB/Composer، ولا تنفيذ إنتاج.
+
+## A08-N09g1
+- TEST:api-docs-auth-category-campaign-contract — PENDING / NOT_RUN: offline mock auth/status/schema/examples.
+- TEST:api-docs-sidebar-copy-accessibility — PENDING / NOT_RUN: offline tabs/anchors/copy/RTL/viewport.
+[الدليل](../05-pages/storefront-api-docs-auth-catalog-map.md).

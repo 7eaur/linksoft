@@ -1735,3 +1735,6 @@ modified، +1 / -1. مواضع الأسطر في @@؛ الفرق الأصلي:
 
 مصالحة A00-R01 قبل الحفظ: أحدث parent `772dc69f9131a0e16166b28cf1650bbc8df71367` أضاف A08-N09f2؛ حُفظت جميع إضافاته ونقطة الاستئناف الأحدث دون تغيير. نتائج الفحص النهائي بعد المصالحة أدناه في commit؛ أرقام3973/3974 لقطات ما قبل/بعد إضافتنا على الأب السابق وليست عداد HEAD المتحرك.
 التحقق النهائي A00-R01 بعد المصالحة: registry=4081؛ local inline links=1191 و0missing؛ validate_docs صفر أخطاء.
+
+## A08-N09g1 — API docs authentication, categories, campaign, sidebar
+2026-12-04 UTC | parent `019e553a352feaee76a8d50f7d5a960cd20a130d` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | PARTIAL/STATIC_ONLY. مصالحة A00-R01 مع الحفاظ على نتائجه. 8 VIEW PENDING→PARTIAL، 234 UI-ELEMENT، 2 TEST PENDING، U119–U121؛ 6 VIEW متبقية. تحديث dependencies لقسمي docx. [الدليل](05-pages/storefront-api-docs-auth-catalog-map.md). تحقق JS جزئي 535 سجلًا في ثلاثة أجزاء سابقة + الجديد: required fields/IDs/aliases/CURRENT/dependencies الجديدة؛ لا Python validator أو جميع الروابط/السجلات. docs فقط؛ التالي N09g2.
