@@ -79,3 +79,14 @@ ENDPOINT حسب ملف المصدر: api.php95، admin.php269، web.php88، admi
 | المدقق | A00-D02: next_action السابق بلا source_paths؛ الحفظ الحالي يضع مسارات مصدر حقيقية غير فارغة. لا Python كامل في هذه البيئة؛ إعادة validator مطلوبة قبل إعلان PASS |
  
 لا إغلاق A08. التالي A08-N10b: 39 VIEW غير CURRENT، بدءًا من أغلفة وpartials الإدارة والمتجر والأدلة، ثم مراجعة أصول JS/CSS الموجهة. لا إعادة قراءة النطاق المكتمل دون فجوة. A09 بعد معالجة الفجوات المصدرية المانعة أو تحديد إحالتها بعقد واضح مع إبقاء A08 PARTIAL، وA14 للاختبارات والقبول الشامل. لا سجل مستقل.
+
+## A08-N10c — تصحيح freshness للقوالب ذات observed delta
+2026-12-04 UTC | parent `1d43689000c3a6bab1c33761d89fbe3a3a94ba85` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa`. مقارنة جميع 433 مسار VIEW مع شجرتي views recursive غير المبتورتين المذكورتين في N10b1 (baseline/target tree واحد). النتيجة 428 blob متطابقة و5 مختلفة. ثلاثة سجلت CURRENT بعد قراءة target في دفعات سابقة رغم حفظ دليل observed؛ تصحيح إلى STALE وفق سياسة عدم نقل target، لا حذف أدلة ولا تغيير status. القالبان Dark app وLight style كانا STALE بالفعل.
+
+| القالب | blob target | blob observed | فرق مثبت |
+|---|---|---|---|
+| [admin/user_management/list.blade.php](https://github.com/7eaur/linksoft/blob/55e286591ac09b60129153c364212d4d5f1067aa/project/project/resources/views/admin/user_management/list.blade.php#L220-L342) | `354403840b6fc976f702ad1c15ecdc1731a8946e` | `4a6710721557192b8ce4bb6bc0a6a4cb5bee860f` | alert ar/en، error.dt/xhr.dt، errMode none؛ لا إثبات معالجة سبب تحميل المستخدمين |
+| [themes/light/sections/light_exclusive_card.blade.php](https://github.com/7eaur/linksoft/blob/55e286591ac09b60129153c364212d4d5f1067aa/project/project/resources/views/themes/light/sections/light_exclusive_card.blade.php#L12-L14) | `cf4064bcf4443dfea0cca6184fab19da9152eed2` | `5baca529646a05fdabde9b8bef416e6dfc19f950` | row rail + col-6 |
+| [themes/light/sections/light_top_up.blade.php](https://github.com/7eaur/linksoft/blob/55e286591ac09b60129153c364212d4d5f1067aa/project/project/resources/views/themes/light/sections/light_top_up.blade.php#L13-L15) | `51ffac3a3f56210668129b2dd8c08aa954dfc554` | `443d8f21357d22d2ed4c94b460708359e96c5af3` | col-6 |
+
+النتيجة 428 CURRENT /5 STALE /0 UNRECONCILED، جميع 433 PARTIAL. لا تعتبر أرقام N10b3 خطأ في حصر سجلاتها وقت القياس؛ كانت snapshot قبل فحص اختلاف جميع blobs. [تحليل الأصول والمستهلكين](../06-components/IMPACT-MATRIX.md)، [SOURCE-DELTA](SOURCE-DELTA.md). اختبار DataTables/RTL/mobile لم ينفذ. لا إغلاق.

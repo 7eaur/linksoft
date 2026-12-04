@@ -1785,3 +1785,6 @@ A00-D02 مكتشفة بعد مصالحة parent2e4363b4: next_action.source_path
 
 ## A08-N10b3 — dashboards/payout/light view freshness reconciliation
 2026-12-04 UTC | parent `37466f93ef262f211ecf01c79d911faef753d21d` | target/observed ثابتان. 14 VIEW reviewed؛ 13 UNRECONCILED→CURRENT، Light style delta confirmed ويبقى STALE مع Dark app. 431 CURRENT/0 UNRECONCILED/2 STALE، كلها PARTIAL؛ لا إغلاق A08. [الدليل](14-audit/A08-VIEW-FRESHNESS-RECONCILIATION.md). قراءة observed mobile CSS، cross-registry/links/full Python/runtime NOT_RUN؛ تحقق JS محصور في 433 VIEW وcursor. لا تعديل تطبيق/DB/نشر أو PAGE/UI/TEST. التالي N10c؛ التراجع بعكس docs commit فقط.
+
+## A08-N10c — asset delta and view freshness consistency
+2026-12-04 UTC | parent `1d43689000c3a6bab1c33761d89fbe3a3a94ba85` | target/observed ثابتان. light main.js L71 only dotsEach، mobile CSS/locale selectors ومستهلكو 6 أقسام؛ 3 FILE updated. 433 VIEW tree comparison كشف 3 CURRENT ذات observed delta، صححت إلى STALE: 428 CURRENT/5 STALE؛ لا تغيير status. 164 CSS/JS directory inventory (115 min suffix؛ 11 FILE matched). [الأثر](06-components/IMPACT-MATRIX.md)، [المصالحة](14-audit/A08-ACCEPTANCE-RECONCILIATION.md). JS scoped validation فقط؛ Python/full links/registry/runtime NOT_RUN. لا تطبيق/DB/نشر. التالي N10d؛ rollback docs commit only.
