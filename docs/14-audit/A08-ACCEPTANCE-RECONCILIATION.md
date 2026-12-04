@@ -141,3 +141,6 @@ A08-N10k: 13 source-backed PAGE (9 CMS +4 settings), PAGE 62→75/admin 7→20; 
 
 ## A08-N10m4 — staff/role UI
 2026-12-04 UTC | parent `1b4db372724bb367785182b450d4ba04de920d8f` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | PARTIAL / STATIC_ONLY / VISUAL_NOT_TESTED. 4 PAGE/113 UI-ELEMENT؛ PAGE 80→84/admin25→29؛ 33 UI shards scan/5 matched blobs/14 distinct route dependencies؛ U152–U154 source-only؛ 48 planned reused NOT_RUN. [الدليل](../05-pages/admin-route-view-map.md). تسع صفحات admin-route-view-map لها PAGE identity؛ القبول/asset consumers/graph/runtime مفتوحة. Scoped JS only/full Python NOT_RUN.
+
+## A08-N10n1 — Special asset consumers
+2026-12-04 UTC | parent `351ca0dde04fe6dc8078a73cc27db83c7c2f2355` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | PARTIAL / STATIC_ONLY / VISUAL_NOT_TESTED. 19 VIEW direct scans، default-branch search zero non-exhaustive، 1113 FILE/VIEW/PAGE identities unique، four special files zero registered incoming only؛ 21 new edges/43 existing/0 unmatched؛ 5 notification blobs matched. [الدليل](../06-components/IMPACT-MATRIX.md). 82 empty VIEW/51 unresolved (53 refs) before batch; N10n2 reconcile targeted graph. No new PAGE/UI/issue; scoped JS only/full Python NOT_RUN، no closure.

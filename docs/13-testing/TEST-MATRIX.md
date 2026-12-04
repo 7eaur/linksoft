@@ -813,3 +813,6 @@ TEST:migration-boot-source-reconciliation جزئي؛10PASS/0FAIL لاختبار�
 
 ### A08-N10m4 — Staff/role inventory (NOT_RUN)
 48 تركيبة من 108 السابقة؛ staff/role CRUD synthetic fixtures، Manage Staff allow/deny/action scope، active/inactive role and current admin exclusions/search grouping، email namespace/password rules، permission list invalid/empty/duplicate، role deletion linked/unlinked، UTF8 fallback U07، DataTables error/empty/slow، HTML validation retry U152، modal scope/select-all U153، unchecked status U154، ar/en/default/dark/360–768–1440/keyboard. لا PHP/DB/HTTP/browser أو حساب حي.
+
+### A08-N10n1 — special asset and consumer checks (NOT_RUN)
+Mock render known Summernote/FilePond consumers, stack/order/init, ar/en/RTL/dark/default and file validation with synthetic input, CSP/allowlist and dependency reachability review if special RTE consumers established; no external calls, no browser/PHP/DB. 19 source scans do not create new page denominator or prove asset unused.
