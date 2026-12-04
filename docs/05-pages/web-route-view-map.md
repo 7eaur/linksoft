@@ -209,3 +209,4 @@ VIEW notation: T=themes/dark وthemes/light، U=themes/dark/user/daybreak وnigh
 
 - A08-N08h3: order/collection templates موجودة؛ لا GET producer أو user.orderCollectionRemove مباشر مثبت في ملفات routes الثمانية؛ named card.details/topUp.details موجودان لكن query link لا يوافق slug path. [PAGE/UI](customer-product-collection-ui-map.md). لا route:list/runtime أو ROUTE مخترع.
 - A08-N09a: user.check → 3 challenge PAGE (6 VIEW)؛ email/SMS/2FA POST وresend GET؛ 4 legacy VIEW (passwords.change/auth.verify) لا مسار عرض مثبت. [PAGE/UI](storefront-verification-ui-map.md). لا route:list أو dispatch.
+- A08-N09b: GET blog/{slug?} → blog list (query search، path category slug)، GET blog-details/{slug?} → details/recent/categories/SEO؛ 4 VIEW مرتبطة؛ [PAGE/UI](storefront-blog-ui-map.md). لا dispatch.

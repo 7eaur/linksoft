@@ -738,3 +738,11 @@ A05-P01/P02: 24 متحكمًا إداريًا إضافيًا، CouponController 
 - A08-U93 [متوسطة؛ SOURCE_MISMATCH؛ A08/A09]: اختلاف عرض resend/الأخطاء بين dark/light؛ تحقق وصول أخطاء code/resend/error عبر layout، وتوحيد toast/accessibility/RTL وعدم إعادة تعبئة رمز التحقق دون سياسة.
 - A08-U94 [منخفضة/متوسطة؛ SOURCE_MISMATCH؛ A08/A09]: رسالة code.required في 2FA تشير إلى email؛ وحّد دلالة العامل والترجمة.
 - توسعة A07-S11/S07: دليل PAGE/UI للقناة وإعادة تعبئة حقول التحقق وكلمات المرور؛ لا مشكلة مكررة ولا ادعاء كشف أو فشل حي. [الدليل](05-pages/storefront-verification-ui-map.md).
+
+## A08-N09b
+- A08-U95 [متوسطة؛ SOURCE_MISMATCH؛ A08/A09]: رابط تصنيف بطاقة المقال يرسل category query بينما blog يقرأ slug path؛ search يعيد تعبئة title لا search. وحّد العقد واختبر الاستمرار مع pagination. [الدليل](05-pages/storefront-blog-ui-map.md).
+- A08-U96 [متوسطة؛ SOURCE_ONLY؛ A08/A12]: تفاصيل المقال تعرض category من BlogDetails دون علاقة محلية مثبتة؛ تحقق إظهار التصنيف من علاقة blog.category، لا فشل حي.
+- A08-U97 [عالية مشروطة؛ SOURCE_ONLY؛ A07/A08/A09]: وصف المقال raw HTML من محتوى إداري؛ تحقق سياسة rich HTML والتنقية الخادمية والصلاحيات وعدم تمرير محتوى ضار؛ لا استغلال أو حادث مثبت.
+- A08-U98 [متوسطة؛ SOURCE_ONLY؛ A08/A09]: غياب Page للثيم/ترجمة/تصنيف وempty message، اختلاف permalink dark/light وfallback وRTL/تواريخ؛ اختبر عرض آمن للبيانات الناقصة والروابط، لا فشل حي.
+- A08-U99 [منخفضة/متوسطة؛ SOURCE_ONLY؛ A08/A09]: مشاركة الروابط تمرر URL الحالي وعنوان الصفحة؛ تحقق canonical/خصوصية query وعنوان زر مترجم وtarget blank وkeyboard وتوافق المنصات دون نقر حي.
+- توسعة A08-U22/U23: عقد SEO driver ومستهلكو حالة النشر في القائمة والتفاصيل/recent/count موثقون دون تكرار المشكلة. [الدليل](05-pages/storefront-blog-ui-map.md).

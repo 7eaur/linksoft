@@ -82,3 +82,8 @@ Web lists/details وAJAX وnav search، Home sections، API reading (Shop وCard
 |---|---|---|
 | FEATURE:admin-blog-category-management | CRUD وتصنيف وحالة؛ Website Management؛ U06/M51 مفتوحة | [العقد](../04-modules/controllers/admin-blog-contracts.md) |
 | FEATURE:admin-blog-content-management | مقالات وترجمات وصور وslug وSEO؛ التنفيذ partial مع U20–U23، live UNKNOWN وNOT_TESTED | [العقد](../04-modules/controllers/admin-blog-contracts.md) |
+
+## A08-N09b — storefront blog (PARTIAL)
+| FEATURE | السلوك | الدليل |
+|---|---|---|
+| FEATURE:storefront-blog-reading | عرض عام، تصنيف/بحث/قراءة/مشاركة؛ implemented source، الإتاحة الحية UNKNOWN، NOT_RUN؛ U22/U23/U95–U99 | [PAGE/UI](../05-pages/storefront-blog-ui-map.md) |

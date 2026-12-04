@@ -654,3 +654,8 @@ source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات الت
 - TEST:storefront-verification-ui-channel-parity — PENDING / NOT_RUN: Mock auth flags, code required/wrong/expired, fake Notify, resend/cooldown and general error presentation; no real codes or messages; both themes/locale/viewport
 - TEST:storefront-legacy-auth-render-reachability — PENDING / NOT_RUN: Resolve route:list and view lookup in isolated checkout before rendering; inspect safe secret handling and locale; no live account
 36 VISUAL_NOT_TESTED / 24 BLOCKED_RENDER؛ [الدليل](../05-pages/storefront-verification-ui-map.md).
+
+## A08-N09b
+- TEST:storefront-blog-catalog-locale-filter — PENDING / NOT_RUN: Mock Page missing/theme, slug path/query, search, empty and pagination, missing relations/translations, disabled/draft article and category; both themes/locale/viewport
+- TEST:storefront-blog-details-seo-sharing — PENDING / NOT_RUN: Mock missing slug/404, category relation, rich HTML allowlist, recent/count/status/locale, SEO driver and safe share URLs; no external clicks
+24 VISUAL_NOT_TESTED؛ [الدليل](../05-pages/storefront-blog-ui-map.md).
