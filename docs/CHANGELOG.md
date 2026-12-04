@@ -1763,3 +1763,6 @@ A00-D02 مكتشفة بعد مصالحة parent2e4363b4: next_action.source_path
 
 ## A04-R01 — إعادة تحقق محددة: عقود API المحلية للطلب والدفع
 2026-12-04 UTC | parent `a016cf85ce9978655af824efda7115e08578b731` | source target/observed ثابتة. [الدليل](07-scenarios/business/order-creation-payment.md)،machineJSON،TEST-MATRIX/COVERAGE ومعرفSCOPE:CARDS-ORDERالقائم. 2PASS_STATIC/2ملفات؛ لاruntime أوإغلاق. فحصالتوثيقexit=0 و0errors،89warnings؛ لاSTATE/تطبيق/DB/نشر. التراجع بعكسdocscommit فقط.
+
+## A05-R01 — إعادة تحقق محددة: فصل الدفع وتفعيل الوحدة عن تنفيذ المزود
+2026-12-04 UTC | parent `f50457df7242e1b84550f11f36e9cbeb9f56a8ee` | source target/observed ثابتة. [الدليل](10-integrations/topup-provider-readiness.md)،machineJSON،TEST-MATRIX/COVERAGE ومعرفT5-AUDIT-GAPSالقائم. 3PASS_STATIC/3ملفات؛ لاruntime أوإغلاق. فحصالتوثيقexit=0 و0errors،89warnings؛ لاSTATE/تطبيق/DB/نشر. التراجع بعكسdocscommit فقط.

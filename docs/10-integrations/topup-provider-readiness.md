@@ -35,3 +35,12 @@ STATIC_ONLY؛ PHP/DB/HTTP/queue/browser غير منفذة؛ لا اتصال بم
 
 ## دليل مكمل A05-N02
 [مسح 66 ملفًا](topup-provider-source-scan.md) و[تصور متعدد المزودين](../16-proposals/multi-provider-topup-architecture.md)؛ غياب المزود في المسار المثبت مؤكد مصدريًا، لا نفي عالمي قبل استكمال 259 PHP app غير الممسوحة في N02 وبقية config/migrations/DDL. لا تغيير تطبيق.
+
+## A05-R01 — إعادة تحقق محددة: فصل الدفع وتفعيل الوحدة عن تنفيذ المزود
+2026-12-04 UTC | parent `f50457df7242e1b84550f11f36e9cbeb9f56a8ee` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa`. قبل/بعد PARTIAL. هذه مراجعة فجوة محددة لا ادعاء قراءة أو إغلاق كل نطاق المرحلة.
+
+3 ملفات: MakeOrder/TopUpServiceImport/CheckModuleApi. إتمام الدفع يسجل الأثر ويطلق CodeSendBuyer داخل فرعcard؛ استيراد TopUp يستخدم firstOrCreate محليًا؛ module gate يقرأflag ولا ينفذ مزودًا في جسمه. وظائف طبيعية وليست عقدsync أو إثبات fulfillment. A05-P01/P02 وA03-S04 أدلة قائمة أُعيدت مطابقتها؛ لا نفي عالمي لتكامل غير مرئي منهذه الملفات ولا حاجة لمزود حي.
+
+[الناتج المقاس](../17-indexes/machine/manual/A05-review-target.json) و[الفاحص offline](../13-testing/checks/review_stage_evidence.py؛ مصدر 3 ملفات فريدة ضمن هذه الدفعة فقط، 3 PASS_STATIC و0 FAIL_STATIC. جميعblobs في هذا النطاق مطابقة للمرصود: 3/3؛ لا يعنيذلك تطابق بقية المشروع أوالإنتاج. locations تربط كلclaim بأسطر وblob؛ وجودالدليل لايعني اجتيازسلوكالتطبيق. لا إضافةمشكلة لهاID سابق ولا تخفيض خطورةدون اختبار.
+
+المتبقي: fake-provider success/failure/timeout-unknown/reconcile/dedup/كلadapter وصلاحياته وDDL والمستهلكون؛ NOT_RUN/غير محسوم المقام النهائي. المقام الشامل لكلميزة/زر/حقل/اعتمادية/عمود/علاقة/دالة لايزالغيرمحسوم لهذهالمرحلة؛ هذه الملفات ليست مقامهاالكامل. لاتحويلPARTIAL إلىVERIFIED أوادعاءتغطيةشاملة. فحصالتوثيق بهذهالدفعة: exit=0، records=5509،errors=0،warnings=89؛ لا أخطاء بنيوية. A00-D02 موروثة إذا استمرت؛ current_unit/next_action محفوظان. لا تطبيق/DB/HTTP/browser أو خدمةحية أوqueue/cron/migration/seeder.

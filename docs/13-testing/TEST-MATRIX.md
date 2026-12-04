@@ -726,3 +726,7 @@ A03-R01 reconciliation after upstreamd6de8642: validate_docs **PASS**,5509record
 ## A04-R01 — إعادة تحقق محددة: عقود API المحلية للطلب والدفع
 2 PASS_STATIC/0FAIL_STATIC في2ملفات،تطابقblobs معobserved 2/2. [الدليل](../07-scenarios/business/order-creation-payment.md). لا اختباروظائف. معلّق: route:list/inheritance/HTTP/ملكية الطلب/حالات الفشل والإلغاء والاسترداد/التزامن/واجهة الدفع؛ كلها NOT_RUN هنا.
 validate_docs exit=0: 0errors؛ STATE دون تغيير.
+
+## A05-R01 — إعادة تحقق محددة: فصل الدفع وتفعيل الوحدة عن تنفيذ المزود
+3 PASS_STATIC/0FAIL_STATIC في3ملفات،تطابقblobs معobserved 3/3. [الدليل](../10-integrations/topup-provider-readiness.md). لا اختباروظائف. معلّق: fake-provider success/failure/timeout-unknown/reconcile/dedup/كلadapter وصلاحياته وDDL والمستهلكون؛ NOT_RUN/غير محسوم المقام النهائي.
+validate_docs exit=0: 0errors؛ STATE دون تغيير.
