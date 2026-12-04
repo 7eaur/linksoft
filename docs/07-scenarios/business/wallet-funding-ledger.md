@@ -642,3 +642,24 @@ F31–F33 وD06/W01/W02/W03/A05-G03/G04 توسعة أدلة. TEST:finance-final-
 [الناتج المقاس](../../17-indexes/machine/manual/A06-review-target.json) و[الفاحص offline](../../13-testing/checks/review_stage_evidence.py؛ مصدر 2 ملفات فريدة ضمن هذه الدفعة فقط، 3 PASS_STATIC و0 FAIL_STATIC. جميعblobs في هذا النطاق مطابقة للمرصود: 2/2؛ لا يعنيذلك تطابق بقية المشروع أوالإنتاج. locations تربط كلclaim بأسطر وblob؛ وجودالدليل لايعني اجتيازسلوكالتطبيق. لا إضافةمشكلة لهاID سابق ولا تخفيض خطورةدون اختبار.
 
 المتبقي: DB transaction/locking/retry/ledger reconciliation/دقة العملات/45Gateway و7Payout بعقودfake/تسوية وفشل؛ NOT_RUN. المقام الشامل لكلميزة/زر/حقل/اعتمادية/عمود/علاقة/دالة لايزالغيرمحسوم لهذهالمرحلة؛ هذه الملفات ليست مقامهاالكامل. لاتحويلPARTIAL إلىVERIFIED أوادعاءتغطيةشاملة. فحصالتوثيق بهذهالدفعة: exit=0، records=5509،errors=0،warnings=89؛ لا أخطاء بنيوية. A00-D02 موروثة إذا استمرت؛ current_unit/next_action محفوظان. لا تطبيق/DB/HTTP/browser أو خدمةحية أوqueue/cron/migration/seeder.
+
+
+## A06-R02 — الإيداع والدفتر والاسترداد وموصل دفع وهمي
+2026-12-04 UTC؛target `b405dd9107583929ea280e091a945f0ced4ccba8`؛parent `d213b12afb0aa700354a7b0b14ded43c50f1a36c`. [نتائج23حالة](../../17-indexes/machine/manual/A06-R02-isolated-php.json)؛run_isolated_php_units.py A06 /PHP8.2.32. المصدرالأصليBasicService/PaymentValidationCheck/PayPalPayment/MakeOrder/CodeSendBuyer،ومقطعgetAmountمنhelpers L447–458. لمأشغلhelpersكلهأوautoloadأو.env؛مصدرالمقطعموضحبحقلextractionوhashالملفالكامل.
+
+البيئة:Deposit/User/Transaction/Gateway/query/Collection/updateBalance/notifyبدائلذاكرة؛BasicCurlبديليرجعfixturesأويرمياستثناءمهلة،لاsocketأوHTTP. PayPal::ipnنفسالجسمالأصليL29–69معمبالغومراجعاعتماداصطناعية،واجهتهBasicServicefacadeبديلعداداستدعاء،ليستتسويةحية. FinanceHarnessيورثBasicServiceالأصليةويبدلnotifyفقط؛makeTransactionوالترقيةوالاستردادمستخدمةفعليًامعبدائلالتخزين. لاSQL/قفل/transaction/worker.
+
+| المجال | PASS_UNIT_PHP | FAIL_UNIT_PHP ومغزاه |
+|---|---:|---|
+| ترقيةfund status0/2،منع1/3،إعادةمتسلسلة |5| snapshotقديمانمصطنعان→doublecredit؛فشلledgerيفصلbalanceعنالحركات؛retryبعدذلكلاينشئالحركةالناقصة(3FAIL) |
+| makeTransaction |0| trxId/chargeالمُمررانغيرمكتوبينفيجسمالدالة(1FAIL,A04-O07) |
+| payoutfailure/refund |1| حفظstatus3قبلفشلupdateBalanceيتركحالةمحليةغيرمتسقة(1FAIL,A05-W03) |
+| PayPalبديلرد |5| timeoutيرمياستثناءللمستدعيبدلعقدحالةمحليمهيكل(1FAIL,A05-G05؛معالجةالمستدعيغيرمختبرة) |
+| quote/fees/currency |4| missingconfig→null،rate0→DivisionByZeroErrorبدلرفضهيكلي(2FAIL,A04-O05) |
+| المحصلة |15|8FAIL،exit1 |
+
+تفاصيلالنجاح:fund100+10→110وledger10مرةواحدةللتسلسلالعادي؛تكرارالاستدعاءبنفسobjectحالة1لايعيدالزيادة(لايجوزتعميمقولإنكلcallbackمتكررسيضاعفالرصيد). payoutnet5يعيدالرصيد100→105مرةواحدةبتكرارمتسلسل. PayPalCOMPLETEDبمبلغ/عملةمطابقينيسمحترقيةواحدة؛PENDING/JSONمشوه/مبلغأوعملةغيرمطابقينلايطلبترقية. لااختبارتوقيعأومصدراستدعاءعبرHTTPأومرجعmerchantأوrefundخارجي. quote20بسعرصرف2ورسوم5%+1→charge2/payable22/base10/basecharge1؛max21يرفض22شاملًارسومه،ونوعprecision8يحفظ1.12345679؛unsupportedcurrencyيرفض. هذهاختباراتحسابالمصدر،لاسياسةماليةمعتمدةولامقارنةتسويةإنتاج.
+
+حدمهمA04-O07:بديلTransactionيلتقطالحقولالمعينةقبلORMevents؛النموذجالحقيقيTransaction::boot L43–50يولّدtrx_idعندغيابه،ولميُشغل. النتيجةلايعنيغيابكلtrx_idفيDB،بلعدمتمريرالمرجعالمُدخل/chargeمحليًا؛يحتاجربطمرجعالتسويةوتحليلمستهلكيه. كذلكsnapshotالمصطنعليساختبارrace/lockingMySQL،والفشللايثبتسلوكمعاملةخارجية.
+
+فجوةالمصفوفةباقية:موصلPayPalواحدفقطمن45Gateway؛44Gatewayأخرىو7Payoutadaptersلمتُنفذاmockruntime،وسجلتعليمةNOT_RUN_FULL_GATEWAY_MATRIXولميُدّعحصرهاباختبارواحد. محتواهاالمصدريالسابقN03a–gمحفوظ. تتطلبschemas/auth/signature/status/error/timeout/precision/unknown/reconcile/callbackduplicatesبكلadapter،وكذلكمصالحةLedgerالحقيقيومصاريف/عملات/عمولاتوتسويةMarketplaceوالاسترجاعCard/TopUp. جداول/قيودمعزولةغيرمعدة،ولاميجرشنأوseedتفويض؛A06PARTIAL،لاقبولماليأوجاهزيةتجارية.

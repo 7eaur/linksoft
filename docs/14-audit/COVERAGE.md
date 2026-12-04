@@ -199,3 +199,7 @@ A00-R02 مصالحة الحفظ: تغيرHEAD إلى49f628aa8 أثناء الر�
 
 ## A05-R02 — مزودات غير منفذة لا نجاح مخترع
 [العقود](../10-integrations/topup-provider-readiness.md#a05-r02--اختبار-الفصل-بين-دفع-الطلب-وتنفيذ-المزود):5PASSوحدةمحلية/1FAILلمتطلبsyncمقترح؛6حالاتproviderNOT_RUNلغيابadapterمثبتفيالمسارالمراجع. moduleflagوالدفعوتنفيذالشحنمفصولة؛لااتصالحقيقي. A05PARTIAL،قبولautomatic/multiproviderBLOCKEDبعقودوسجلattempts/mappingودليلتكامل.
+
+
+## A06-R02 — أول subset مالي منفذ بموصل وهمي
+[الدفتر/الإيداع/الاسترداد/quote/PayPal](../07-scenarios/business/wallet-funding-ledger.md#a06-r02--الإيداع-والدفتر-والاسترداد-وموصل-دفع-وهمي):23حالةPHP=15PASS/8FAIL،لاتحويلاتحية. fundingunits/payoutstateأصبحتاPARTIALلاVERIFIED. DB/locking/atomicityوالدفترالفعليو44Gatewayأخرىو7Payoutsباقية؛A06PARTIAL.

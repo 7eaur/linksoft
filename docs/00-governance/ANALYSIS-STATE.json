@@ -43,7 +43,7 @@
     },
     {
       "id": "A06-RUNTIME",
-      "reason": "A06-N01/N02a–h/N03a–g STATIC_ONLY؛ 305/305 app PHP، 45/45 Gateway و7/7 Payout في المسح المالي الموجه؛ لا UI/runtime/DDL/route:list أو إنتاج. A06 PARTIAL؛ A07/A08/A09/A12/A13/A14 للتغطية المتبقية."
+      "reason": "A06-N01/N02a–h/N03a–g STATIC_ONLY؛ 305/305 app PHP، 45/45 Gateway و7/7 Payout في المسح المالي الموجه؛ لا UI/runtime/DDL/route:list أو إنتاج. A06 PARTIAL؛ A07/A08/A09/A12/A13/A14 للتغطية المتبقية. A06-R02:23حالةPHPاصطناعية=15PASS/8FAIL؛PayPalmockواحد،44Gatewayو7PayoutNOT_RUN. noORMevents/DBlocking/transactions/livecallbacks؛مصالحةالدفترومراجعالتسويةوالتزامنباقية؛PARTIAL."
     },
     {
       "id": "A07-RUNTIME",

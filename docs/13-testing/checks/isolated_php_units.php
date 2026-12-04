@@ -20,6 +20,8 @@ namespace Illuminate\Support {
     class Collection extends \ArrayObject {
         public function pluck($field) {return new self(array_map(fn($x)=>$x->$field,$this->getArrayCopy()));}
         public function each($cb) {foreach($this as $x)$cb($x);return $this;}
+        public function where($key,$value){return new self(array_values(array_filter($this->getArrayCopy(),fn($x)=>(is_array($x)?$x[$key]:$x->$key)==$value)));}
+        public function first(){return $this->getArrayCopy()[0]??null;}
         public function map($cb) {return new self(array_map($cb,$this->getArrayCopy()));}
     }
 }
@@ -27,7 +29,14 @@ namespace Maatwebsite\Excel\Concerns { interface ToCollection {} interface FromC
 namespace App\Traits { trait Upload {} trait Notify {} }
 namespace Carbon { class Carbon {public static function now(){return '2000-01-01T00:00:00Z';}} }
 namespace App\Jobs { class UserTrackingJob {public static function dispatch(...$args){$GLOBALS['dispatches'][]=self::class;}} }
+namespace Facades\App\Services {
+    class BasicCurl {public static $reply='{}',$fail=false;public static function curlGetRequestWithHeaders($url,$headers){if(self::$fail)throw new \RuntimeException('synthetic timeout');return self::$reply;}}
+    class BasicService {public static $calls=0;public static function preparePaymentUpgradation($deposit){self::$calls++;}}
+}
 namespace App\Models {
+    class Gateway {public static $fake;public static function where($k,$v){return new class{public function where($k,$v){return $this;}public function first(){return Gateway::$fake;}};}}
+    #[\AllowDynamicProperties] class Transaction {public static $rows=[],$fail=false;public function save(){if(self::$fail)throw new \RuntimeException('synthetic ledger write failure');self::$rows[]=get_object_vars($this);}}
+
     #[\AllowDynamicProperties] class Deposit {public $saves=0;public function save(){$this->saves++;}}
     class Order {public static function create($data){return new \MemoryRecord($data+['id'=>123]);}}
     class OrderDetail {public static $inserted=[];public static function insert($rows){self::$inserted=$rows;}}
@@ -77,6 +86,8 @@ namespace {
         public function orderBy($k,$v){return $this;}
         public function get(){return new \Illuminate\Support\Collection(array_map(fn($r)=>(object)$r,array_values(array_filter(\App\Models\Code::$rows,fn($r)=>array_intersect_assoc($r,$this->filters)==$this->filters))));}
     }
+    function route($name){return '/synthetic/'.$name;}
+    function updateBalance($id,$amount,$type){if($GLOBALS['refundFail']??false)throw new RuntimeException('synthetic refund failure');$GLOBALS['refundBalance']+=$amount;}
     function strRandom(){static $i=0;return 'SYNTHETIC-'.++$i;}
     function auth(){return new class{public function id(){return 101;}};}
     function request(){return new class{public function ip(){return '192.0.2.1';}};}
@@ -196,6 +207,62 @@ namespace {
         checkCase('local-import-key-and-initial-price','A03-S04',[1,555,'SYNTHETIC-SKU',10],[count(\Illuminate\Database\Eloquent\Model::$fakeRows),...array_map(fn($k)=>\Illuminate\Database\Eloquent\Model::$fakeRows[0][$k],['top_up_id','name','price'])]);
         checkCase('import-as-price-sync-contract','A03-S04',20,\Illuminate\Database\Eloquent\Model::$fakeRows[0]['price']);
         foreach(['success','failure','timeout','unknown-response','retry-reconcile','multi-provider-fallback'] as $case)$blocked[]=['id'=>'provider-'.$case,'result'=>'NOT_RUN_MISSING_ADAPTER','issue'=>'A05-P01','requirement'=>'Actual provider adapter/request-response/status/mapping contract absent in reviewed fulfillment branch; do not invent a passing mock integration.'];
+    }
+    if($input['stage']==='A06'){
+        class FinanceHarness extends \App\Services\BasicService {
+            public $notifications=0;
+            public function notifyToAll($deposit):void{$this->notifications++;}
+            public function userPayoutNotify($payout):void{$this->notifications++;}
+            public function sendMailSms(...$args){}public function userPushNotification(...$args){}public function userFirebasePushNotification(...$args){}
+        }
+        function fundFixture($status=0){
+            \App\Models\Transaction::$rows=[];\App\Models\Transaction::$fail=false;
+            $user=new MemoryRecord(['id'=>101,'balance'=>100]);
+            $d=new MemoryRecord(['id'=>22,'status'=>$status,'depositable_type'=>null,'user'=>$user,'amount_in_base'=>10,'trx_id'=>'SYNTHETIC-REF','gateway'=>(object)['name'=>'synthetic']]);
+            return [new FinanceHarness(),$d,$user];
+        }
+        foreach([0,2] as $status){[$h,$d,$u]=fundFixture($status);$h->preparePaymentUpgradation($d);checkCase('fund-eligible-status-'.$status,'A03-CA10',[1,110,1,1],[$d->status,$u->balance,count(\App\Models\Transaction::$rows),$h->notifications]);}
+        foreach([1,3] as $status){[$h,$d,$u]=fundFixture($status);$h->preparePaymentUpgradation($d);checkCase('fund-ineligible-status-'.$status,'A03-CA10',100,$u->balance);}
+        [$h,$d,$u]=fundFixture();$h->preparePaymentUpgradation($d);$h->preparePaymentUpgradation($d);
+        checkCase('fund-sequential-repeat-once','A02-P01',[110,1],[$u->balance,count(\App\Models\Transaction::$rows)]);
+        [$h,$d,$u]=fundFixture();$second=clone $d;$h->preparePaymentUpgradation($d);$h->preparePaymentUpgradation($second);
+        checkCase('fund-simulated-stale-snapshots-once','A02-P01',110,$u->balance);
+        [$h,$d,$u]=fundFixture();\App\Models\Transaction::$fail=true;$h->preparePaymentUpgradation($d);
+        checkCase('fund-local-ledger-reconciliation-after-failure','A06-F03',true,$u->balance-100===array_sum(array_column(\App\Models\Transaction::$rows,'amount_in_base')));
+        \App\Models\Transaction::$fail=false;$h->preparePaymentUpgradation($d);
+        checkCase('fund-retry-repairs-missing-ledger','A03-CA10',1,count(\App\Models\Transaction::$rows));
+        [$h,$d,$u]=fundFixture();$h->makeTransaction(101,10,'+','SYNTHETIC-REF','synthetic',22,'SyntheticDeposit',2);
+        checkCase('ledger-preserves-reference-and-charge','A04-O07',['SYNTHETIC-REF',2],[\App\Models\Transaction::$rows[0]['trx_id']??null,\App\Models\Transaction::$rows[0]['charge']??null]);
+        $GLOBALS['refundBalance']=100;$GLOBALS['refundFail']=false;
+        $p=new MemoryRecord(['status'=>1,'user_id'=>101,'net_amount_in_base_currency'=>5,'id'=>33,'trx_id'=>'SYNTHETIC-PAYOUT','user'=>(object)[],'amount'=>5,'payout_currency_code'=>'USD']);
+        $h->preparePayoutFail($p);$h->preparePayoutFail($p);
+        checkCase('payout-failure-sequential-refund-once','A05-W03',[3,105],[$p->status,$GLOBALS['refundBalance']]);
+        $p->status=1;$GLOBALS['refundBalance']=100;$GLOBALS['refundFail']=true;
+        try{$h->preparePayoutFail($p);}catch(RuntimeException $e){}
+        checkCase('payout-refund-failure-local-state','A05-W03',[1,100],[$p->status,$GLOBALS['refundBalance']]);$GLOBALS['refundFail']=false;
+        foreach(['COMPLETED','PENDING','MALFORMED','WRONG_AMOUNT','WRONG_CURRENCY'] as $case){
+            \Facades\App\Services\BasicService::$calls=0;
+            $payload=['status'=>$case==='PENDING'?'PENDING':'COMPLETED','purchase_units'=>[['amount'=>['currency_code'=>$case==='WRONG_CURRENCY'?'EUR':'USD','value'=>$case==='WRONG_AMOUNT'?11:10]]]];
+            \Facades\App\Services\BasicCurl::$reply=$case==='MALFORMED'?'not-json':json_encode($payload);
+            $d=(object)['payable_amount'=>10,'payment_method_currency'=>'USD'];$g=(object)['environment'=>'sandbox','parameters'=>(object)['cleint_id'=>'SYNTHETIC','secret'=>'SYNTHETIC']];
+            $r=\App\Services\Gateway\paypal\Payment::ipn(null,$g,$d,null,'SYNTHETIC-ORDER');
+            checkCase('paypal-mock-'.$case,'D06',[$case==='COMPLETED'?'success':'error',$case==='COMPLETED'?1:0],[$r['status'],\Facades\App\Services\BasicService::$calls]);
+        }
+        \Facades\App\Services\BasicCurl::$fail=true;$outcome='no-result';
+        try{$r=\App\Services\Gateway\paypal\Payment::ipn(null,$g,$d,null,'SYNTHETIC-ORDER');$outcome=$r['status'];}catch(Throwable $e){$outcome=get_class($e);}
+        checkCase('paypal-timeout-structured-outcome','A05-G05',true,in_array($outcome,['error','unknown','pending']));$checks[count($checks)-1]['observed_outcome']=$outcome;
+        class QuoteHarness {use \App\Traits\PaymentValidationCheck;}
+        $info=(object)['name'=>'USD','conversion_rate'=>2,'percentage_charge'=>5,'fixed_charge'=>1,'min_limit'=>0,'max_limit'=>1000,'currency_symbol'=>'$'];
+        $g=(object)['id'=>1,'status'=>1,'name'=>'synthetic','supported_currency'=>['USD'],'receivable_currencies'=>[$info],'currency_type'=>1];\App\Models\Gateway::$fake=$g;
+        $q=new QuoteHarness();$r=$q->validationCheck(20,1,'USD');
+        checkCase('quote-fees-currency-arithmetic','A04-O05',[true,2.0,22.0,10.0,1.0],[$r['status'],(float)$r['charge'],(float)$r['payable_amount'],(float)$r['payable_amount_baseCurrency'],(float)$r['charge_baseCurrency']]);
+        $r=$q->validationCheck(20,1,'EUR');checkCase('quote-unsupported-currency','A04-O05',false,$r['status']);
+        $info->max_limit=21;$r=$q->validationCheck(20,1,'USD');checkCase('quote-limit-includes-fees','A04-O05',false,$r['status']);$info->max_limit=1000;
+        $g->currency_type=0;$info->conversion_rate=1;$info->percentage_charge=0;$info->fixed_charge=0;$r=$q->validationCheck(1.123456789,1,'USD');checkCase('quote-eight-decimal-amount','A06-F02',[8,1.12345679],[$r['currency_limit'],(float)$r['amount']]);$g->currency_type=1;$info->percentage_charge=5;$info->fixed_charge=1;
+        $g->receivable_currencies=null;$r=$q->validationCheck(20,1,'USD');checkCase('quote-missing-config-structured-rejection','A04-O05',true,is_array($r)&&($r['status']??null)===false);
+        $g->receivable_currencies=[$info];$info->conversion_rate=0;$outcome='no-result';try{$r=$q->validationCheck(20,1,'USD');$outcome=is_array($r)&&($r['status']??null)===false?'rejected':'accepted';}catch(Throwable $e){$outcome=get_class($e);}
+        checkCase('quote-zero-rate-rejected-with-contract','A04-O05','rejected',$outcome);
+        $blocked[]=['id'=>'all-adapter-callback-matrix','result'=>'NOT_RUN_FULL_GATEWAY_MATRIX','requirement'=>'PayPal subset only; remaining 44 Gateway and all 7 Payout adapters still require per-adapter mocks/signature/status/precision/timeout/reconcile tests.'];
     }
     $pass=count(array_filter($checks,fn($c)=>$c['result']==='PASS_UNIT_PHP'));
     echo json_encode(['stage'=>$input['stage'],'source_sha'=>$input['source_sha'],'php'=>PHP_VERSION,'checks'=>$checks,'blocked'=>$blocked,'pass'=>$pass,'fail'=>count($checks)-$pass,'limits'=>['Actual pinned class methods; DB/ORM/Excel/queue/HTTP/notification dependencies are memory doubles.','Simulated read interleaving is not a MySQL lock/race test. Fault injection is a unit contract, not real rollback.','No app bootstrap/autoload, .env, migration, seeder, queue worker, cron, live account, provider or payment.']],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES),"\n";

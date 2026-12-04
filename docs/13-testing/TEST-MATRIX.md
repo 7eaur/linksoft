@@ -848,3 +848,8 @@ TEST:catalog-visibility/cache/campaign/ratings/admin-ui/ddlلهاقبولمست�
 
 ## A05-R02 — TEST:topup-local-dispatch-and-provider-readiness
 6حالاتPHP=5PASS/1FAILلعقدمزامنةمقترح؛6NOT_RUN_MISSING_ADAPTERمنفصلة(success/failure/timeout/unknown/retry-reconcile/multiproviderfallback). مدخلالوحداتاصطناعيومصدر6classes/traits،لاHTTPأومزودحي. السلوكالمحليmanualpendingمثبتفيالوحدة؛فشلsyncلايعنيلزومupsertلعقدimportالحالي. الدليلA05-R02-isolated-php.json. لااجتيازمتخيللعقدمزودغيرموجود.
+
+
+## A06-R02 — TEST:finance-isolated-fund-refund-quote-paypal
+23حالة/15PASS_UNIT_PHP/8FAIL_UNIT_PHP/exit1. funding5PASS/3FAIL،ledger0/1،refund1/1،PayPal5/1،quote4/2. جميعهااصطناعيةوالتبعياتذاكرة؛حالتاsnapshotوالفشلالمحقونلاتثبتانraceأوrollbackDB. Transactionhookغيرمنفذ؛اختبارالمرجعيراقبالحقولالمُمررةفقط. fullmatrix44Gatewayو7PayoutNOT_RUN،لامساواةPayPalواحدبقبول45بوابة.
+TEST:finance-funding-units وTEST:finance-payout-state-reconciliationأصبحتاPARTIALللجزءالمختبر؛التكاملوHTTPوالتزامنوالتسويةوالتوقيعاتوالدفترالحقيقيباقية. JSONA06-R02-isolated-phpيوثقالexpected/actual/hashوالحدود.
