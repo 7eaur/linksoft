@@ -56,6 +56,10 @@
     {
       "id": "A00-ACCEPTANCE",
       "reason": "A00-R02: 82warning rows/110refs في اللقطة3059df24 راجعت وصنفت دون إخفاء؛ anchors/independent reader NOT_RUN، PARTIAL. أحدثA08 محفوظ بعد مصالحة49f628aa."
+    },
+    {
+      "id": "A01-ACCEPTANCE",
+      "reason": "A01-R04: PHP8.2/tokenizer يعمل؛305syntax PASS/1660تصريحًا؛236حزمةمتطابقةmetadata. الرموزالدلالية/مستهلكوالأعمدةوالقيود/الرخصوالعميلالخارجيباقية؛PARTIAL. لاmigrations/seeders/DB."
     }
   ],
   "remaining_units": [

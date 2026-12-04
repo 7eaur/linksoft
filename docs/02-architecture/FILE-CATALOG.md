@@ -24,3 +24,15 @@ A01 قبل/بعد PARTIAL: جرد مسارات وmetadata مكتمل في الم
 
 ## A01-R02 — استكمال مقام ملف SQL من تعريفاته
 جرد [install.sql](../03-database/TABLES.md#a01-r02--المقام-الكامل-لتعريفات-installsql-ومصالحة-السجل) منDDL فقط:59جدولًا/764عمودًا و117ALTER؛لاصفوفبياناتمصدرّة. blobمتطابقبينالنسخالثلاث،ولميفسّرالفاحصمسارmigrationsأوالإنتاج. بقيتA01PARTIAL؛استكملالسجل11DB/125COLUMN دوناعتبارجردmetadataاكتمالًاوظيفيًا.
+
+
+## A01-R04 — أسماء الرموز والحزم بمفسر PHP فعلي
+2026-12-04 UTC؛target `b405dd9107583929ea280e091a945f0ced4ccba8`؛parent `0a0f23e799fc7c84755f1f8b44294d31ca5791a3`. [النتائج](../17-indexes/machine/manual/A01-R04-packages-symbols.json) و[أداة القياس](../13-testing/checks/review_packages_symbols.py)؛ PHP8.2.32 مع tokenizer فقط و`-n`؛ لا autoload أو تشغيل التطبيق أو `.env`.
+
+الفجوة:1674مرشحًا lexical فيR01 لم تكن مقامًا موثوقًا. حُللت كل305ملفاتapp PHP باستخدام `token_get_all(..., TOKEN_PARSE)`؛305PASS_PHP_SYNTAX،0FAIL. رُصد1660تصريحًا مسمى:288class،16trait،1356function/method مع المسار وسطرالبدء وblobSHA. استبعد tokenizer التعليقات والنصوص؛ لا مساواة بين الرقمين ولا حذف للدليل القديم. هذا مقام التصريحات المسماة فيapp فقط، لاAST للعلاقات/closures أو شرح دلالي لكلرمز؛ خارجapp والمستهلكون والرموزالديناميكية متبقون.
+
+مصالحة `composer.lock` مع236صفًا فيcomposer-packages.csv و236حزمة فيvendor/composer/installed.json:تطابق236/236بالاسم والإصدار؛ الرخص وproduction/dev متطابقة بعد تطبيع الفاصل `;` واسمdev؛0missing/0extra/0mismatch. 198production/38dev محفوظة. الجرد يسرد الرخص المعلنة فقط؛ لا تدقيقنصوصالرخص أوفحصsecurity advisories أوإثباتسلامةكلvendor blob. عدم وجودpackage-lock/npm dependency lock فيالبحثليسشهادةانعداممكتباتJS؛bundlesفيA08مفتوحة.
+
+فحصكل54320مسارًا فيtarget،بعداستبعادvendor/node_modules،لـdart/pubspec/AndroidManifest/Podfile/xcodeproj/apk/ipa/aab:0مرشح؛لايوجد مصدرmobile بهذهالدلالات داخللقطةالمستودع. APIموجود،العميل/مستودعهالخارجيUNKNOWN؛لااختلاقشاشات.
+
+أُعيد20اختبارًااصطناعيًالأدواتDDL/تاريخmigrations(10+10) بعدإتاحةPHPللتأكدمنسلامةقاعدةالأدلة؛كلهاPASS،لاSQLexecution. جردR02/R03وموانعD07/D09وحالةالأعمدةPENDINGباقية؛لامخططDBحيأومهاجراتأوseeders. المرحلةPARTIAL؛تم سدجزءمقامالرموزومطابقةالحزم،لااكتمالوظائفأورخصأوعلاقاتDB.

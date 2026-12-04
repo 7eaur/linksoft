@@ -823,3 +823,10 @@ Mock render known Summernote/FilePond consumers, stack/order/init, ar/en/RTL/dar
 - TEST:review-governance-local-links: PASS_OFFLINE؛1459روابط ملفات inline،0missing. anchors/external/reference links NOT_RUN.
 - independent reader NOT_RUN؛ Chromium wrapper FAIL_ENVIRONMENT/exit127 (executable الداخلي مفقود). لا اختبار تطبيق أو إخفاق UI مستنتج.
 - last_batch/current_unit/next_action ستقارن حرفيًا بالأب قبل الحفظ؛ لا تبديل مؤشر A08.
+
+
+## A01-R04 — قياسات جديدة دون bootstrap
+- TEST:php-named-declaration-census:305PASS_PHP_SYNTAX/0FAIL،1660تصريحًا مسمى(288class/16trait/1356function-method)،PHP8.2.32/tokenizer/TOKEN_PARSE. جردأسماءومواضعلاشرحASTأوتغطيةوظيفية.
+- TEST:composer-package-identity-reconciliation:236/236lock↔inventory↔installed metadata،0mismatch،exit0. لاvulnerability/network/license-compliance test.
+- test_ddl_source_census.py:10PASS؛test_migration_boot_source.py:10PASS(اصطناعيةللأداةفقط).
+- mobile client search:0first-party filename candidatesضمنtarget،client الخارجيUNKNOWN. DDLحي/قيودومستهلكونPENDING؛migrations/seeders NOT_RUNوفقحدودالتفويض.
