@@ -99,3 +99,6 @@ ENDPOINT حسب ملف المصدر: api.php95، admin.php269، web.php88، admi
 
 ## A08-N10f — تقدم الأصول الإدارية والدفع
 2026-12-04 UTC | 14 FILE updates؛ 67 PARTIAL/97 PENDING من 164؛ 38 CURRENT/125 UNRECONCILED/1 STALE. 16 direct asset references، U129/U130 مشروطان، 2 pairs identical blobs دون دمج IDs. [الدليل](../06-components/IMPACT-MATRIX.md). لا إغلاق؛ باقي assets/consumers/graph/PAGE/UI/RTL/runtime، Python validator NOT_RUN. JS scoped 1029 FILE/VIEW؛ التالي N10g.
+
+## A08-N10g — المكتبات ومصالحة البحث وduplicate groups
+2026-12-04 UTC | 28 assets direct evidence، 6 inherited exact blob evidence، 24 direct refs. 164 paths /124 unique blobs /36 duplicate groups؛ 97 PARTIAL/67 PENDING. 44 CURRENT/119 UNRECONCILED/1 STALE. U131/U132 conditional؛ [الدليل](../06-components/IMPACT-MATRIX.md). لا إغلاق؛ remaining headers/source/consumers/PAGE/UI/RTL/runtime. JS scoped 1029 FILE/VIEW؛ full Python NOT_RUN. التالي N10h.

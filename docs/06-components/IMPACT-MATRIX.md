@@ -248,3 +248,87 @@ dynamic refs/DOM/transitive graph غير مكتملة؛ عدم وجود consumer
 - [payment/card L6/L49–87](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/payment/card.blade.php#L6-L87) يستدعي global Card.js CSS/JS في نموذج بيانات بطاقة يدفع عبر ipn. CSS يحمل sprite من cardjs.co.uk إذا selector مستخدم؛ طلب متصفح محتمل لصورة خارجية وmetadata شبكة عادية، ليس دليل إرسال PAN/CVC أو بيانات دفع. U130: حصر origins وسياسة referrer/CSP وإتاحة صورة محلية بعد مراجعة الترخيص، no live checkout. admin/global CSS identical blob `be2167f46033bd711d7d8f92156e471d51cdd2b4`، JS identical `33a4079ee9b53a6b7891692cc4ea9f590b91ef2d`؛ retain IDs مستقلة لأن path consumers مختلفة. admin success CSS مختلف عن global (لا dedup). Stripe CSS source only؛ لا قالب stripe باسم مباشر في views tree؛ لا نفي consumers الآخرين.
 
 تحقق JS scoped 1029 FILE/VIEW IDs/freshness/asset dependency targets/cursor؛ Python/full cross-registry/runtime NOT_RUN. لا إغلاق A08. التالي N10g: حصر headers وsource للأصول المتبقية admin/global، مقارنة exact duplicate groups في شجرة target وربط assets theme/common consumers.
+
+## A08-N10g — المكتبات المتبقية جزئيًا، البحث الإداري، CMS وتطابق blobs
+2026-12-04 UTC | parent `0429507774cd78a84ce1237014ca9560163f060f` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | STATIC_ONLY/PARTIAL. 28 direct asset evidence updates، 24 direct asset consumer refs؛ 6 PENDING→PARTIAL عبر header/source evidence لblob مطابق، ليس نقل consumer أو runtime. 164 target assets: 97 PARTIAL/67 PENDING، 44 CURRENT/119 UNRECONCILED/1 STALE.
+
+| الأصل | دليل المصدر | النتيجة |
+|---|---|---|
+| admin/js/chart.min.js | [L1-L7](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/assets/admin/js/chart.min.js#L1-L7) | HEADER_ONLY — Chart.js 3.8.2 MIT |
+| admin/js/chartjs-chart-matrix.min.js | [L1-L7](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/assets/admin/js/chartjs-chart-matrix.min.js#L1-L7) | HEADER_ONLY — chartjs-chart-matrix 1.1.1 MIT؛ Chart.js/helpers |
+| admin/js/chartjs-plugin-datalabels.min.js | [L1-L7](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/assets/admin/js/chartjs-plugin-datalabels.min.js#L1-L7) | HEADER_ONLY — chartjs-plugin-datalabels 2.0.0 MIT؛ Chart.js/helpers |
+| admin/js/flatpickr.min.js | [L1-L7](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/assets/admin/js/flatpickr.min.js#L1-L7) | HEADER_ONLY — flatpickr 4.6.13 MIT؛ blob مختلف عن global رغم الإصدار |
+| admin/js/moment.min.js | [L1](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/assets/admin/js/moment.min.js#L1) | TARGETED_SOURCE_SCAN — Moment 2.24.0 من version assignment؛ لا header license في العينة |
+| admin/js/select.min.js | [L1-L38](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/assets/admin/js/select.min.js#L1-L38) | TARGETED_SOURCE_SCAN — DataTables Select 1.3.1 من version assignment؛ MIT SpryMedia header |
+| admin/js/jquery-migrate.min.js | [L1-L7](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/assets/admin/js/jquery-migrate.min.js#L1-L7) | HEADER_ONLY — jQuery Migrate 3.4.0 OpenJS license URL |
+| admin/js/jquery-ui.min.js | [L1-L7](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/assets/admin/js/jquery-ui.min.js#L1-L7) | HEADER_ONLY — jQuery UI 1.12.1 2016-09-14؛ license يحتاج تحقق كامل |
+| admin/js/summernote-bs5.min.js | [L1-L7](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/assets/admin/js/summernote-bs5.min.js#L1-L7) | HEADER_ONLY — Summernote 0.8.20 MIT |
+| admin/js/bootstrap.bundle.min.js | [L1-L7](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/assets/admin/js/bootstrap.bundle.min.js#L1-L7) | HEADER_ONLY — Bootstrap 5.2.2 MIT |
+| global/css/select2.min.css | [L1-L7](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/assets/global/css/select2.min.css#L1-L7) | HEADER_ONLY — Select2 CSS، RTL selectors؛ لا version/license header |
+| global/css/flatpickr.min.css | [L1-L7](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/assets/global/css/flatpickr.min.css#L1-L7) | HEADER_ONLY — flatpickr calendar direction:ltr,width 307.875px؛ no version header |
+| admin/css/flatpickr.min.css | [L1-L7](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/assets/admin/css/flatpickr.min.css#L1-L7) | HEADER_ONLY — flatpickr calendar direction:ltr؛ different blob |
+| admin/css/summernote-bs5.min.css | [L1](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/assets/admin/css/summernote-bs5.min.css#L1) | TARGETED_SOURCE_SCAN — @font-face font/summernote.*؛ targets present in tree |
+| admin/css/summernote.min.css | [L1](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/assets/admin/css/summernote.min.css#L1) | TARGETED_SOURCE_SCAN — @font-face ../fonts/summernote.eot/woff2/woff (not in target assets tree at those paths)، font/summernote.ttf exists؛ consumer not established |
+| admin/js/clipboard.min.js | [L1-L7](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/assets/admin/js/clipboard.min.js#L1-L7) | HEADER_ONLY — clipboard.js 2.0.11 MIT |
+| admin/js/sortable.min.js | [L1-L7](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/assets/admin/js/sortable.min.js#L1-L7) | HEADER_ONLY — Sortable 1.15.0 MIT |
+| admin/js/imask.min.js | [L1-L7](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/assets/admin/js/imask.min.js#L1-L7) | HEADER_ONLY — IMask UMD؛ version/license pending |
+| admin/js/appear.min.js | [L1-L7](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/assets/admin/js/appear.min.js#L1-L7) | HEADER_ONLY — appear 1.0.1 header |
+| global/css/daterangepicker.css | [L1-L7](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/assets/global/css/daterangepicker.css#L1-L7) | HEADER_ONLY — daterangepicker CSS width278px background white؛ no version header |
+| global/css/magnific-popup.min.css | [L1-L7](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/assets/global/css/magnific-popup.min.css#L1-L7) | HEADER_ONLY — mfp overlay CSS fixed and z-index؛ no version header |
+| admin/js/hs-counter.min.js | [L1-L7](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/assets/admin/js/hs-counter.min.js#L1-L7) | HEADER_ONLY — HSCounter 2.0.1 webpack eval |
+| admin/js/hs-scrollspy.min.js | [L1-L7](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/assets/admin/js/hs-scrollspy.min.js#L1-L7) | HEADER_ONLY — HSScrollspy 1.0.0 webpack eval؛ includes smoothscroll-polyfill |
+| admin/js/hs-step-form.min.js | [L1-L7](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/assets/admin/js/hs-step-form.min.js#L1-L7) | HEADER_ONLY — HSStepForm 3.0.1 webpack eval |
+| admin/js/hs-sticky-block.min.js | [L1-L7](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/assets/admin/js/hs-sticky-block.min.js#L1-L7) | HEADER_ONLY — HSStickyBlock 3.0.0 webpack eval |
+| admin/js/jquery.uploadPreview.min.js | [L1-L7](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/assets/admin/js/jquery.uploadPreview.min.js#L1-L7) | HEADER_ONLY — jQuery uploadPreview wrapper/FileReader؛ version/license pending |
+| admin/js/js-switch-element.min.js | [L1-L17](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/assets/admin/js/js-switch-element.min.js#L1-L17) | FULL_SOURCE — window.onload initializes HSSideNav and HSFormSearch؛ local menu search, no request؛ literal No Result Found and strips digits, builds HTML from nav links؛ assumes second collection item/mobile toggle |
+| admin/js/hs-file.min.js | [L1-L4](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/assets/admin/js/hs-file.min.js#L1-L4) | FULL_SOURCE — Summernote #summernote init, customBlockSelect marker via innerHTML/pasteHTML, codeview sync, delete/up/down (insert blank p before/after, not move block)؛ raw HTML needs server allowlist U37/U97 |
+
+### مصالحة فجوة البحث الإداري
+[app L120–135](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/layouts/app.blade.php#L120-L135) يحمل js-switch-element بعد HSSideNav وHSFormSearch وjQuery؛ [js-switch L1–17](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/assets/admin/js/js-switch-element.min.js#L1-L17) هو initializer ومنتج النتائج المحلي: window.onload، HSSideNav.init، HSFormSearch('.js-form-search')، input .global-search → #navbarVerticalMenu .nav-item ثم non-dropdown nav links؛ [header L43–96](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/layouts/header.blade.php#L43-L96) و[sidebar L50](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/layouts/sidebar.blade.php#L50) يطابقان selectors. لا AJAX في هذا handler، ليس بحث قاعدة البيانات. مصالحة N10e: init ليس غائبًا رغم تعليق app L143؛ هذه نسخة target. يشترط collection.length فقط قبل getItem(1)، literal No Result Found، يحذف الأرقام من العناوين ويعيد بناء HTML من نص/رابط/أيقونة القائمة. U131: اختبار single/zero/multiple inputs، role visibility/keyboard/RTL وsafe rendering؛ لا إثبات تجاوز صلاحية أو استغلال أو فشل حي. U127 sidebar/init context updated.
+
+### CMS والرسوم والتواريخ
+[hs-file L1–4](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/assets/admin/js/hs-file.min.js#L1-L4) يهيئ Summernote وmodal، customBlockSelect values في [create L185–187](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/page/create.blade.php#L185-L187) و[edit L257–262](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/page/edit.blade.php#L257-L262) من markers [[item]]، ويستخدم pasteHTML؛ onBlurCodeview sync، up/down يدرج p قبل/بعد block لا ينقله؛ لا claim intent سوى label، U132. U37/U97 remain rich HTML/allowlist. bs5 CSS references font/summernote.* موجودة في target tree admin/css/font؛ legacy summernote.min.css references ../fonts (غير موجودة في شجرة assets target لهذه الملفات) plus font/summernote.ttf موجود؛ consumer legacy not established، لا فشل حي. dashboard-alternative L296/L312 Chart.js3.8.2 + HSChartJS، global Chart.js2.8.0؛ admin Moment2.24.0 vs global2.18.1؛ flatpickr versions same, bytes differ. لا تحميل متزامن أو incompatibility مثبت؛ تحقق load order/version scoped وchart plugin contracts وdates/locale باستخدام fixtures. transaction/payment logs flatpickr refs وuser list select/appear/counter مثبتة. لا CVE assertion من الإصدار.
+
+### مجموعات تطابق البايتات
+Tree `767d1b443783f9b8239703ce3e779b5f971026ff` non-truncated: 164 paths / 124 unique blobs / 36 duplicate groups / 76 paths in groups / 40 redundant copies by content. لا dedup أو حذف؛ لكل path سجل مستقل، relative urls/load order تختلف.
+
+| SHA blob | المسارات تحت assets/ |
+|---|---|
+| `7753a5e83d0273dacdedfc0a99ad00c27cdc0c8c` | `admin/css/all.min.css`، `themes/dark/css/all.min.css`، `themes/light/css/all.min.css` |
+| `be2167f46033bd711d7d8f92156e471d51cdd2b4` | `admin/css/card-js.min.css`، `global/css/card-js.min.css` |
+| `52ba835f56f84ecb1ed864552a1cd9607208e9e8` | `admin/css/fontawesome.min.css`، `themes/dark/css/fontawesome.min.css`، `themes/light/css/fontawesome.min.css` |
+| `1d138863be69303362e79fcf5cfabfa07650a583` | `admin/js/bootstrap.bundle.min.js`، `themes/dark/js/bootstrap.bundle.min.js`، `themes/light/js/bootstrap.bundle.min.js` |
+| `33a4079ee9b53a6b7891692cc4ea9f590b91ef2d` | `admin/js/card-js.min.js`، `global/js/card-js.min.js` |
+| `672aa5802278997fa386c9db8ea399bd14acd3d0` | `global/css/flatpickr.min.css`، `themes/dark/css/flatpickr.min.css` |
+| `b3dfda946b55b18952252de8f860cf0779b7f8fd` | `global/js/flatpickr.min.js`، `themes/dark/js/flatpickr.js` |
+| `7f37b5d99122b4928505d1e0ac5ca7279edd56ed` | `global/js/jquery.min.js`، `themes/dark/js/jquery-3.7.1.min.js`، `themes/light/js/jquery-3.7.1.min.js` |
+| `66923fe6a1ee9b53b7136997ac07748c1874b033` | `themes/dark/css/aos.css`، `themes/light/css/aos.css` |
+| `1359b3b7215e4fbbf90ff0c958363deae9b66918` | `themes/dark/css/bootstrap.min.css`، `themes/light/css/bootstrap.min.css` |
+| `e16fcb9ae18456d7b28ddec35b67a75549b80cfe` | `themes/dark/css/intlTelInput.min.css`، `themes/light/css/intlTelInput.min.css` |
+| `8b34de1707611f6a668dd09f78e3322f4fecb08c` | `themes/dark/css/ion.rangeSlider.min.css`، `themes/light/css/ion.rangeSlider.min.css` |
+| `73e555f48934eb425b2cb372b2361abb4bda3749` | `themes/dark/css/jquery-ui.min.css`، `themes/light/css/jquery-ui.min.css` |
+| `e15ae0236e5530c753a6f6b10db1e711c7fb8186` | `themes/dark/css/jquery-ui.structure.min.css`، `themes/light/css/jquery-ui.structure.min.css` |
+| `ffac9d337bb38b6781eed5658614bd509d8cee42` | `themes/dark/css/meanmenu.css`، `themes/light/css/meanmenu.css` |
+| `d72a7cbcc69043f13a2a517e927aee74411f6388` | `themes/dark/css/nice-select.css`، `themes/light/css/nice-select.css` |
+| `a71df11c0177ce0ed8ce0e1ed68aa8773ecc232f` | `themes/dark/css/owl.carousel.min.css`، `themes/light/css/owl.carousel.min.css` |
+| `487088d2e302b7faf557ce3e7cf09098c0cee12e` | `themes/dark/css/owl.theme.default.min.css`، `themes/light/css/owl.theme.default.min.css` |
+| `39a4547ff6bf750e7be6a5345138436a31215390` | `themes/dark/css/select2.min.css`، `themes/light/css/select2.min.css` |
+| `79f87f06583a27be4ad7ccacd4c6a92a6ac6e5a3` | `themes/dark/css/swiper-bundle.min.css`، `themes/light/css/swiper-bundle.min.css` |
+| `9223099f6a286e578d6cf497fc8ef9d14c23ce06` | `themes/dark/js/all_plugins.js`، `themes/light/js/all_plugins.js` |
+| `0ba1c7b632f9b491c81822b667c2b3219bbbbda4` | `themes/dark/js/aos.js`، `themes/light/js/aos.js` |
+| `34972a89d8daf6becde45e270fb5339fd56bff0c` | `themes/dark/js/apexcharts.min.js`، `themes/light/js/apexcharts.min.js` |
+| `a4c40538065389c606acc50e1a6bae0ec9460121` | `themes/dark/js/circle-progress.min.js`، `themes/light/js/circle-progress.min.js` |
+| `351d740e5e9a9351367aaa81fef3ac2b92b56a56` | `themes/dark/js/intlTelInput.min.js`، `themes/light/js/intlTelInput.min.js` |
+| `ebc66b57566594ca95d4c6984fa45e2a7016ce10` | `themes/dark/js/ion.rangeSlider.min.js`، `themes/light/js/ion.rangeSlider.min.js` |
+| `785afd96abd9a47415147a71e658e5ba6b801877` | `themes/dark/js/isotope.js`، `themes/light/js/isotope.js` |
+| `7ca671cbef1d50fecff8a7e3cfae51ca60b7bac9` | `themes/dark/js/isotope.pkgd.min.js`، `themes/light/js/isotope.pkgd.min.js` |
+| `e8877c79adb4477f2c6ff85e0bd02a568b44f987` | `themes/dark/js/jquery-ui.min.js`، `themes/light/js/jquery-ui.min.js` |
+| `99b36316866fe041c10e2a397d6c336671d57fb0` | `themes/dark/js/jquery.countdown.min.js`، `themes/light/js/jquery.countdown.min.js` |
+| `f684a5c9d280970f47b9fe19e1bcdafb7a4a7e7f` | `themes/dark/js/jquery.meanmenu.min.js`، `themes/light/js/jquery.meanmenu.min.js` |
+| `88eb2d6c809c1a7a94dead67f023a2ee2ecf262e` | `themes/dark/js/jquery.nice-select.min.js`، `themes/light/js/jquery.nice-select.min.js` |
+| `fbbffc53407258192a266e7f682f7deab5833c24` | `themes/dark/js/owl.carousel.min.js`، `themes/light/js/owl.carousel.min.js` |
+| `d794ea56df2c0e50cf9c97dc75ee9b2e257770a4` | `themes/dark/js/select2.min.js`، `themes/light/js/select2.min.js` |
+| `034e9b88fb4ed233fe9f7af4078c7292eaf547e0` | `themes/dark/js/socialSharing.js`، `themes/light/js/socialSharing.js` |
+| `d3fa4091dcf348f4ed749ac0933dd7e1d09733f5` | `themes/dark/js/swiper-bundle.min.js`، `themes/light/js/swiper-bundle.min.js` |
+
+تحقق JS scoped 1029 FILE/VIEW: IDs وasset denominator وblob/evidence match وdependencies/freshness/cursor؛ full Python validator/cross-registry/browser/runtime NOT_RUN. لا إغلاق A08.

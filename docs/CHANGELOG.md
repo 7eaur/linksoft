@@ -1808,3 +1808,6 @@ A00-D02 مكتشفة بعد مصالحة parent2e4363b4: next_action.source_path
 
 ## A08-N10f — admin theme forms and payment assets
 2026-12-04 UTC | parent `69d82f66a71a933e39c638cf8d5059418d5a99a7` | 14 FILE updated، 67 PARTIAL/97 PENDING من164؛ 16 direct refs؛ 2 exact duplicate pairs؛ U129/U130 conditional، tests NOT_RUN. [الدليل](06-components/IMPACT-MATRIX.md). JS scoped 1029 FILE/VIEW؛ Python/full cross-registry/runtime NOT_RUN. لا تطبيق/DB/نشر. التالي N10g.
+
+## A08-N10g — library headers, admin search, CMS and exact asset duplicate groups
+2026-12-04 UTC | parent `0429507774cd78a84ce1237014ca9560163f060f` | 28 direct asset evidence، 6 inherited، 24 direct refs، 36 duplicate groups/124 unique blobs؛ 97 PARTIAL/67 PENDING من164؛ U131/U132 conditional. [الدليل](06-components/IMPACT-MATRIX.md). JS scoped 1029 FILE/VIEW؛ full Python/cross-registry/runtime NOT_RUN. لا تطبيق/DB/نشر. التالي N10h.

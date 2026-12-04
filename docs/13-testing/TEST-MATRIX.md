@@ -762,3 +762,8 @@ validate_docs exit=0: 0errors؛ STATE دون تغيير.
 ### A08-N10f — توسعة اختبارات قائمة (NOT_RUN)
 - TEST:ui-admin-control-panel-preview-locale / TEST:admin-customer-lifecycle-contract / TEST:admin-gateway-schema-roundtrip: mock FileAttach empty/cancel/clear/reselect/invalid size/type/target، keyboard/RTL وserver validation؛ password toggle state/auto appearance/CSP. U129.
 - TEST:finance-final-gateway-contract: mock payment/card DOM فقط، Card.js icon sprite origin/failure/referrer/CSP وkeyboard/RTL؛ لا PAN/CVC حقيقي أو اتصال دفع. U130.
+
+### A08-N10g — حالات إضافية (NOT_RUN)
+- TEST:ui-theme-navigation-contract: local menu search ar/en/digits/no results/zero/one/two search inputs وrole-filtered sidebar، keyboard/clear/CSP، safe HTML، بدون طلب حي. U131.
+- CMS acceptance U37/U97/U132: create/edit custom block markers، up/down وparagraph/order roundtrip، codeview/locale/empty/legacy font paths، sanitized fixture HTML فقط؛ لا نشر.
+- dashboard/date acceptance: Chart.js 3.8.2 vs 2.8.0 وMoment 2.24.0 vs 2.18.1، scopes/load order، date/RTL وplugin mock؛ no real data.
