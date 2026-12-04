@@ -1943,3 +1943,9 @@ A00-D01 — استكمال تصحيح الإحالات أثناء A01-R02: أُ�
 
 ## A08-N10n9 — dashboard account and support dependency reconciliation
 2026-12-04 UTC | parent `dd7659672e5329819693568fad36199689fac015` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | PARTIAL / STATIC_ONLY. 12 VIEW reviewed/enriched, 11 previously zero-edge; 60 new registered edges; 433 VIEW, no-edge 28→17, unresolved VIEW 51→53, refs 54→56 (two explicit Fancybox/stack gaps). Empty daybreak password partial remains zero-edge. All affected records PARTIAL. [الدليل](06-components/IMPACT-MATRIX.md). U81 expanded, no application or financial/identity/support operation performed. Scoped JS integrity: 433 VIEW JSONL parsed, required fields/unique IDs/aliases/source paths/reference lists/CURRENT SHA/no self-edge/unchanged unrelated rows; new FILE and ROUTE targets checked against 596 FILE and 11 endpoint shards at parent, VIEW targets against all 433 VIEW. Full Python validator NOT_RUN (connector-only operation without complete local checkout); global reference/doc path validity not certified. PHP/DB/HTTP/browser/RTL/KYC/password/ticket/attachment tests NOT_RUN. No new PAGE/UI/issue IDs. Atomic docs-only update; next A08-N10n10.
+
+## 2026-12-04 UTC — A01-R06:تعريفات KYC والطلبات والقرار
+
+استكمال17عمودًا مترابطًا(7kycs/10user_kycs)منPENDINGإلىPARTIAL،معDDLومعنىوقراء/كتّابوعلاقاتوحدودخصوصية.37وحدةمعزولة=27PASS/10FAIL،بتوسعةS13/S14دونمشاكلمكررة. وثقتفصلisKycMandatoryعنحالةالنوعوحدودالحذف/الاحتفاظ؛لاوثائقأوDBأوتطبيقأوإرسالأوحذفعلي،ومؤشرA08محفوظ.
+
+بوابة A01-R06 بعد المصالحة مع `895ef6cbd8eaa64b49707a80a74df726a484a6ae`:6450 سجلًا/0errors/84warnings؛772 عمودًا منها680PARTIAL و92PENDING؛55 علاقة مصدر/حقل و4 علاقات اختبار جديدة. فحص226 وثيقة/9937 رابطًا بلا مرشحات خطأ محلية. حُفظت حقول استئناف A08-N10n9/next A08-N10n10 كما في الأب؛التحذيران الإضافيان واردان مع تحديث A08. [لقطة الجودة](17-indexes/machine/manual/A01-R06-quality.json).

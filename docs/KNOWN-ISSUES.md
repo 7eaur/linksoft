@@ -911,3 +911,9 @@ A00-D01 [منخفضة؛DOCUMENTATION_ONLY؛تم تصحيح النطاق المك
 
 ### A08-N10n9 — توسعة U81 القائمة
 - U81 [SOURCE_MISMATCH؛ مشروطة بالتحميل؛ A08/A11]: قوالب محادثة الدعم [daybreak L196–197](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/themes/dark/user/daybreak/support_ticket/view.blade.php#L196-L197) و[nightfall L179–180](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/themes/dark/user/nightfall/support_ticket/view.blade.php#L179-L180) تدفع fancybox.umd.js إلى js_libs بينما script partials L3 تسحب js-lib. الأصل غير موجود بالاسم في شجرة assets المثبتة غير المبتورة `767d1b443783f9b8239703ce3e779b5f971026ff`. تحقق loader بديل ومطابقة stack وتوفر الأصل واختبار gallery/نوع الملف/حالة الفشل المعزولة؛ لا إثبات فشل حي ولا معرف مكرر. [مصفوفة الأثر](06-components/IMPACT-MATRIX.md).
+
+## A01-R06 — أدلة KYC تنفيذية محدودة دون مضاعفة المعرفات
+
+A07-S13/S14:37وحدةPHPاصطناعية/27PASS/10FAILعلىالحراسوالتقديمومراجعةالإدارة؛النتيجةتوسعالاختلافاتالمسجلةبينWEB/APIومواصفاتالقراروالـmetadataوتوقيتالإشعار. ستةFAILلتوقعقبولكلنوعوآخرطلب،وهيتحتاجسياسةنهائية،وليسإثباتتجاوزحي. [المتوقعوالفعليوالأسطروالحدود](03-database/TABLES.md#a01-r06--تعريفات-kyc-وطلبات-التحقق-وحقول-القرار).
+
+S15/S16/S20/Q04وD07/D09:تعريفاتDDLوالعلاقاتوالاحتفاظعندحذفالحسابباقيةمشروطة؛لميُنفذتنزيلأورفعأومسحأوقراءةأيهويةحقيقية. لاFK/uniqueزوجيفيتعريفuser_kycsالمرفق،وبحثmigrationوالـcleanupلايثبتانمخططًاوقراراحتفاظحيًا. لاإصلاحأوإغلاقالمخاطرأوإنشاءنسخمنها.

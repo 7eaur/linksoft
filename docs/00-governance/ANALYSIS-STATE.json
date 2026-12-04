@@ -61,7 +61,7 @@
     },
     {
       "id": "A01-ACCEPTANCE",
-      "reason": "A01-R04: PHP8.2/tokenizer يعمل؛305syntax PASS/1660تصريحًا؛236حزمةمتطابقةmetadata. الرموزالدلالية/مستهلكوالأعمدةوالقيود/الرخصوالعميلالخارجيباقية؛PARTIAL. لاmigrations/seeders/DB. A01-R05:15عمودcouponsPENDING→PARTIAL؛معنى/قراء/كتّابومخطط،124→109PENDING.23وحدةCouponPASSلاتغلقDB/HTTP/ORM/التزامن. فروقD07/D09/U30والحذفباقية؛التاليkycsمنالسجلبعدالحفظ،ومؤشرA08مصون."
+      "reason": "A01-R04: PHP8.2/tokenizer يعمل؛305syntax PASS/1660تصريحًا؛236حزمةمتطابقةmetadata. الرموزالدلالية/مستهلكوالأعمدةوالقيود/الرخصوالعميلالخارجيباقية؛PARTIAL. لاmigrations/seeders/DB. A01-R05:15عمودcouponsPENDING→PARTIAL؛معنى/قراء/كتّابومخطط،124→109PENDING.23وحدةCouponPASSلاتغلقDB/HTTP/ORM/التزامن. فروقD07/D09/U30والحذفباقية؛التاليkycsمنالسجلبعدالحفظ،ومؤشرA08مصون. A01-R06:17عمودkycs/user_kycsPENDING→PARTIAL،109→92PENDING؛37وحدةKYC=27PASS/10FAIL. S13/S14أدلةموسعةوباقية،لاDBأووثائقأوتفويضHTTPأوcachehooks؛الاحتفاظوالقيودA12/A13جزئية. التاليحقولmigrationsمنالسجل،ومؤشرA08محفوظ."
     }
   ],
   "remaining_units": [

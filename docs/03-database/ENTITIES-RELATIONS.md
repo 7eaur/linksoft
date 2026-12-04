@@ -13,3 +13,14 @@ T1-20261130T014409Z-manual | d166a513988abce8b705de057665f63a3fe04e70. Order has
 
 ## A07-R02 — فصل FK المادي عن مجال مالك الدور
 [تحليلRole](../11-security/PERMISSIONS.md#a07-r02--مجال-هوية-مالك-الدور-وقيد-قاعدة-البيانات): FKالماديالمثبتroles.user_id→users.id،بينماتسجيلroleCreate تحتadmin يكتبمعرفAdmin. Role.roleUsers→Admin عبرrole_id علاقةأخرىلاتصلحهذاالتعارض. لايفسّرتساويالنوعbigintunsignedهويةالمالك؛يلزمقرارومصالحةومخططمعزول. Q04/S20 وA07-S39جزئيةدونتعديلDBأواثباتفشلحي.
+
+## A01-R06 — علاقات KYC المصدرية وحدودها
+
+مصدر `b405dd9107583929ea280e091a945f0ced4ccba8`؛[معاني الحقول والعقود](TABLES.md#a01-r06--تعريفات-kyc-وطلبات-التحقق-وحقول-القرار). لا علاقة مادّية جديدة أو تغيير قاعدة بيانات.
+
+| طرفا العلاقة | التصريح المثبت | Cardinality منطقية | القيد الفعلي في dump |
+|---|---|---|---|
+| kycs.id ↔ user_kycs.kyc_id | Kyc::userKyc hasMany وUserKyc::kyc belongsTo | تعريف واحد/صفر أو أكثر طلبات؛قديفشلحلأبقديمأوnullعندقراءةسجلغيرمتسق | لاFK؛kyc_idقابللـNULLومننوعint مقابلbigintunsignedلهويةالتعريف |
+| users.id ↔ user_kycs.user_id | UserKyc::user belongsTo | مالكواحدللتقديمالطبيعي؛مجموعةطلباتقديمةمنطقية،ولمأثبتmethodhasManyفيUserبهذهالدفعة | INDEXغيرفريدعلىuser_id،بلاFKأوقيدunique(user_id,kyc_id) |
+
+kyc_typeوkyc_infoلقطتانللاسموالبياناتلاكياناأوعلاقةFKجديدان؛input_formمخططمتغير،وليسجدولحقولversionedمستقلًا. الحارسانيجمعانكلالسجلاتالمطابقةبينماdetailsيختارlatest؛هذهتبعياتقراروليستقيودcardinality. حسمآخرطلب/كلنوعوالحذف/الاحتفاظوالوثائقومخططمعزولباقٍPARTIAL،معS13/S14/S15/S20وD07/D09.

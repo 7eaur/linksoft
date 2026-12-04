@@ -872,3 +872,9 @@ TEST:security-role-policy وTEST:security-verification-factor-contract وTEST:se
 23حالةلوظائفCouponالأصلية:8أهليةقائمةالأب/السلةالفارغة/المختلطة،8خصمواستبدالوتقييدوتقريب،7labelsللحالةوالوقت.23PASS_UNIT_PHP/0FAIL/exit0. التعريفاتإلىPHPمنSHAالمثبتفقط؛لاautoloadأوDBأوseed. حالاتمساواةالوقتتصفالسلوكالموجودولاتقرسياسةقبول؛اختلافWEB/APIموثقفيTABLES. الحراسوالصرفوالقفل/uniqueوالـORM/Carbonالحقيقيغيرمنفذة.
 
 TEST:admin-coupon-validation-and-scopeيبقىقبولهالتكامليمفتوحًا؛هذهوحدةنموذججزئيةوليستتشغيلًاvalidationالإدارةأوHTTP. 15عمودًاPENDING→PARTIALبأدلةمصدر/معنى،لا15اختبارDBناجحًا. النتائجA01-R05-coupon-model-unit.jsonوcoupon-column-source.json؛لمتُعداختباراتالوحداتالـ88لأنأداتهاومصدرهالمتتغيرفيهذهالدفعة.
+
+## A01-R06 — TEST:kyc-isolated-gates-submission-review
+
+37وحدةعلىمصدرمثبت:27PASS_UNIT_PHP/10FAIL_UNIT_PHP/exit1.24حالةحراسWEB/API(18PASS/6FAIL)،6حالاتتقديم(5/1)،3metadata(1/2)،4قراراتإدارة(3/1).6إخفاقاتالحارستفترضقبولكلنوعنشطوآخرطلب؛توقعاتدفاعيةمشروطةبسياسةS14،لاحادثتجاوز. fileUploadيرفضالنداءولميُستدعَ؛كلالحقولنصيةاصطناعية. Model/query/Validator/clock/notifyبدائل،ولااختبارvalidationحقيقيأوDBأوHTTPأوORMcachehooks.
+
+TEST:security-kyc-state-contractيحصلعلىدليلجزئيمنفذمعإخفاقاتمحفوظة،ولايُغلق. TEST:security-kyc-document-privacyوTEST:security-kyc-ui-contractومتطلباتخصوصيةالمستندلايترقيانبهذهالوحدة. السجلالجديديرتبطبـDB:kycs/DB:user_kycsوالملفاتالسابقة؛17عمودًاأصبحPARTIALلا17اختبارقاعدةبياناتناجحًا. الأدلةA01-R06-kyc-unit.jsonوkyc-column-source.json.

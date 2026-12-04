@@ -35,3 +35,9 @@
 `PYTHONDONTWRITEBYTECODE=1 python3 docs/13-testing/checks/coupon_column_source.py` يستخرج أدلة المصدر ومرشحي المستهلكين لمجموعة coupons من الجرد المنقح السابق،ولا يقرأ صفوفSQLأو يشغل التطبيق. معاني الحقول في الناتج مواصفات مراجعة،والبحث اللفظي ليس graphكاملًا.
 
 `python3 docs/13-testing/checks/run_coupon_model_unit.py --php /path/to/php` يشغلclassCouponالأصلية وحدها مع بدائلModel/Order/clock؛يحتاجPHPCLI8.2المتوافق ومكتباته. اختبار23حالةيثبتعقودًا محددة ولا يختبرDB أوLaravel أوseederأوHTTP. لا يغير أداة الوحدات السابقة ولا يحولPARTIALإلىقبولمرحلة.
+
+## أعمدة وحراس KYC — A01-R06
+
+`PYTHONDONTWRITEBYTECODE=1 python3 docs/13-testing/checks/kyc_column_source.py` يجمعDDLالمنقحومعاني17عمودًا ومرشحيالمستهلكينالمفصولينعنالأدلةالمقروءة،دونقيمSQLأوهويةعميل.
+
+`python3 docs/13-testing/checks/run_kyc_contract_unit.py --php /path/to/php` يشغلعقودالحراسوالتقديموالقراربمصدرمثبتفقط،وبدائلذاكرةللطلباتوالنماذجوالتحققوالإشعار. مخرجاتexit1الفاشلةيجبأنتبقىمحفوظة؛لايُغيرالتطبيقأوالمتوقعلتجاوزها. fileUploadمحظور،لامستنداتأوAPI/DB/شبكةأوseed/queue/cron.6حالاترفضفاشلةمشروطةبسياسةكلنوعوآخرطلب؛ليستشهادةاستغلالحي.

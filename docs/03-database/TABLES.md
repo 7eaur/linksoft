@@ -1241,3 +1241,63 @@ GET coupons فيAPIيرشح end_dateغيرالمحدد أواللاحق فقطف
 [وحدة النموذج المعزولة](../17-indexes/machine/manual/A01-R05-coupon-model-unit.json):23PASS_UNIT_PHP/0FAIL،باستخدامPHP8.2.32وclassCouponالأصلية دونbootstrap.8حالاتأهلية،8حدودخصمواستبدال،7حالاتlabelبساعةاصطناعية. Model/Order/detailsوالـcastsوالساعةبدائل؛لاSQLأوORMcasting/uniquenessأوCarbon/timezoneحقيقيأوصلاحياتHTTP. لايجمعنجاحها مع23fixtureأداةMarkdownكأنهما46اختبارتطبيق.
 
 انتقلت15هويةCOLUMN:coupons.*منPENDINGإلىPARTIAL،معمعنىوقراء/كتابوأدلةواحتفاظبالـDDLوبنفسIDs؛بقي109من124عمودًاPENDINGفيهذاالمقامالموروث. الزيادة فيمعلوماتالمستهلكينلاتعنيCOMPLETE؛لمترتقأيهويةإلىVERIFIED. حالةDB:couponsوA01PARTIAL؛التاليأولمجموعةPENDINGفيالسجل(kycs)بعدحفظالدفعة،معحفظمؤشرA08.
+
+## A01-R06 — تعريفات KYC وطلبات التحقق وحقول القرار
+
+المتابعة في عدن:2026-12-05؛المصدر المستهدف `b405dd9107583929ea280e091a945f0ced4ccba8`،والمرصود `55e286591ac09b60129153c364212d4d5f1067aa`. استكملت أول مجموعة PENDING التالية،`kycs`،ومعها `user_kycs` لأنها طرف العلاقة المباشر اللازم لفهم تعريف النموذج وتقديمه وقراره. لا تغيير للمرحلة الجارية A08 أو إنشاء مسار تقدم آخر.
+
+[أدلة المصدر](../17-indexes/machine/manual/A01-R06-kyc-column-source.json) تربط17عمودًا و19ملفًا بنطاقات محددة،وكل19blobمطابق بينtarget/observed. مسح836مسارPHPأظهر34مرشحًا لفظيًا؛لا تعني الكلمة وحدها وجود مستهلك،فـDashboardController يتضمنimportUserKyc دون استدعاء صنف مطابق في البحث المقروء. بقيت القراءات الديناميكية وواجهات العرض الكاملة خارج مقام هذه الدفعة.
+
+### الجداول والحقول والعلاقات
+
+DDLفقط من الجرد المنقح السابق:kycs L802–810،PRIMARY L1936 وAUTO_INCREMENT L2319؛user_kycs L1722–1733،PRIMARY/index L2162–2163 وAUTO_INCREMENT L2511. الجدولانInnoDB/utf8mb4_unicode_ci؛لاFK أو UNIQUE(user_id,kyc_id) في تعريفهما المرفق. علاقةKyc::userKyc هيhasMany،وUserKyc::user/kyc هيbelongsToمنطقية. اختلافkycs.id(bigint unsigned) عنuser_kycs.kyc_id(int signed) يحتاج مصالحة مجال الهوية قبل إضافة قيد؛ليس إثباتًا لخلل حي أو مخطط إنتاج.
+
+| العمود | تعريف المصدر | المعنى والكاتب/القارئ المثبت |
+|---|---|---|
+| kycs.id | bigint unsigned NOT NULL،PK،AI | هوية تعريف النموذج؛الإدارة والمستخدم والحارسان يقرؤونها،ويرتبط بها الطلب منطقيًا عبرkyc_id |
+| kycs.name | varchar255،DEFAULT NULL | اسم النوع الذي تكتبه الإدارة ويعرض في الاختيار؛يُنسخ عند التقديم إلىkyc_typeللتاريخ |
+| kycs.slug | varchar255،DEFAULT NULL | Slugمشتق منnameفيstore/update؛لا route lookupبالـslugعُثر عليه في النطاق،ولا يُصنف غير مستخدم عالميًا |
+| kycs.input_form | text،DEFAULT NULL،cast object | مخطط ديناميكي بمفاتيحclean(field_name) وfield_name/field_label/type/validation؛الإدارة تكتبه وWEB/APIيبنيان القواعد والعرض منه |
+| kycs.status | tinyint1،DEFAULT0 | حالة تعريف النوع؛status1يدخل الاختيار والتقديم والحارسين،بينما0غير نشط؛validationالإدارة لا يغلق كلdomainبالدليل الحالي |
+| kycs.created_at | timestamp NULL،DEFAULT NULL | توقيتإنشاءORMالمشروط؛لا قارئأعمالخاص بهذاالحقل حُسم في النطاق |
+| kycs.updated_at | timestamp NULL،DEFAULT NULL | توقيتتعديلORM،وليسversionثابتًا للنموذج أو للحالة التي اعتمدها المراجع |
+| user_kycs.id | bigint unsigned NOT NULL،PK،AI | هوية الطلب المستعملة فيview/actionوالترتيب؛يسمح DDLبسجلات متعددة لنفسالمالك/النوع |
+| user_kycs.user_id | bigint unsigned،DEFAULT NULL،INDEX | مالك الطلب؛authidعندالتقديم،وشرطمالكفيالحارسين والتفاصيل والتاريخ؛FKغيرمصَرّحفيdump |
+| user_kycs.kyc_id | int signed،DEFAULT NULL | هوية النوع؛first/latestوwhereInللأنواع النشطة؛لاFKماديأوuniqueزوجي مثبت |
+| user_kycs.kyc_type | varchar191،DEFAULT NULL | snapshotاسم النوع وقتالتقديم؛إعادة تسمية التعريف لا تعيد كتابة التاريخ صراحة؛الإدارة والتاريخ يعرضانه ويصفيان به |
+| user_kycs.kyc_info | text،DEFAULT NULL،cast object | بيانات شخصية وmetadata،وفيحقلالملفpath/driver؛يكتبهاWEB/APIويقرأهاعرضالإدارة. لمتُقرأقيمحقيقيةأووثائق |
+| user_kycs.status | tinyint4 NOT NULL،DEFAULT0 |0معلق/1معتمد/2مرفوض حسبالمعالجات؛التقديم ينشئpendingوالإدارة تقرر؛الحارسان يقرآن جميع الطلبات المطابقة لا آخرطلبلكلنوع |
+| user_kycs.reason | longtext،DEFAULT NULL | سبب الرفض الذي يكتبهaction؛يعاد لصاحبالطلبالمرفوض ويظهر فيالإدارة؛الإقرارلايمسحهصراحة |
+| user_kycs.approved_at | timestamp NULL،DEFAULT NULL | يكتبnowعندالاعتماد بتعيين مباشر،رغمعدموجودهفيfillable؛الرفضلايمسحتوقيتموافقةسابقةفيالجسمالمراجع |
+| user_kycs.created_at | timestamp NULL،DEFAULT NULL | توقيتORMيقرأهlatestفيdetailsوالتاريخوفلاترالإدارة؛submitيختارfirstبلاترتيبlatest |
+| user_kycs.updated_at | timestamp NULL،DEFAULT NULL | توقيتORMللتعديل؛ليسدفترقراراتمستقلًا،وقراءهالعامونغيرمغلقين |
+
+الـtimestampsلهاwriterعاممثبتمنHasTimestampsالذي روجعفيR05؛لم تُشغّلORMhooks. الخصوصية والاحتفاظ جزء منمعنىkyc_info/reason/user_id،ولا تُصدّرأي قيم فعلية فيالسجل. جردDDLلايثبتتنفيذقيودأوامتلاكحققراءةمستند.
+
+### الوظيفة الطبيعية والعقود والمستهلكون
+
+Admin/KycController::store/update L30–157 يحول الحقول إلىinput_formويحفظname/slug/status. يدعمtext/textarea/file/date/number وrequired/optional؛تفرد المفاتيح وشكل المصفوفات ونسخ النموذج يحتاج قبولًا مستقلًا. User/Home::kycSettings L207–216 يقرأالأنواعالنشطة؛WEBdetails L18–32 يرجع أحدثطلبلنفسالمالك/النوع معreasonعندالرفض. WEBsubmit L34–120 وAPIProfile::kycSubmit L150–227 يقرآن تعريفًا نشطًا ويحددان الحقول المطابقة فقط؛text max191،textarea3–300،number integer،file JPEG/PNG max10240KB. dateبلاdate ruleصريح فيالنطاق. قواعد Laravel نفسها لم تُنفذ فيالوحدة،ولم يُرفعأيملف.
+
+التقديم يستخدمfirstللسجل السابق،والقراءةlatest؛WEBوAPIيختلفان فيفرعالتحديث وبنيةmetadata. يكتب التقديمkyc_typeكاسم تاريخي وkyc_infoكـsnapshotحقول،لكنلاform_versionصريح. cacheuserKYCRecordمؤشراتإداريةعامة؛UserKyc::saved يمسحه مصدريًا. لا يثبت ذلك أن كل حذف أو كتابة مباشرة تطلق الحدث؛أحداثORMوالإحصاءات/النسبعلىقائمةفارغةغيرمختبرة.
+
+Admin::action L286–322 يقررالاعتماد/الرفضويكتبapproved_atأوreason،ثميحفظ؛استدعاءالإشعارفيالجسمقبلsave. الواجهة العامة للأنواع تعرضstatusوتعديلالنموذج،وزرAJAXفيlistيغيّرBasicControl.isKycMandatory **لإلزاميةKYCالعامة**،وليسtoggleحالةكلنوع. الحارسانKYC/apiKYCيقرآنالأنواعstatus1وجميعطلباتهاوالمالك؛لايقرآنهذاالعلم فيالأجسامالمراجعة. aliasالمصدرKernel L79–81،وتقديمالعميلخارجحارسKYCضمنauthحتىيمكنتقديمه؛دقةتفويضالمراجعومساراتكلدورلمتُختبربـHTTP.
+
+### نتائج الوحدة والفجوات القائمة
+
+[نتائج37وحدة](../17-indexes/machine/manual/A01-R06-kyc-unit.json):27PASS_UNIT_PHP/10FAIL_UNIT_PHP/exit1. تعملالأجسامالأصليةالمثبتةعلىبدائلModel/query/Request/Validator/auth/notify؛السجلذاكرةمنفصلةعننماذجالقراءة. لاautoloadأوDBأوإرسال،والـfileUploadمحظورداخلfixture. المصدرلميتغيرولميخففأيexpectedلتصفيرالفشل.
+
+| النطاق | النجاحات | الإخفاقات وحدود التوقع |
+|---|---:|---|
+| WEBوAPIحارساKYC |18|6؛توقع دفاعي بأنكلنوعنشطمعتمدوأنآخرطلبللنوعيحسمالقرار؛المنفذيمرعندوجودأيموافقةبينالصفوف. سياسةS14النهائيةغيرمحسومة |
+| التقديممنnone/pending/rejectedبـWEB/API |5|1؛pendingفيWEBأنتجسجلينبدلتحديثواحد،بينماAPIحدثالموجودفيالوحدة؛S13 |
+| اتساقmetadataالنصية |1|2؛WEBيحفظlabelومعرفالحقل،APIيختلففيهما؛S13 |
+| قرارالإدارةوالحفظوالإشعار |3|1؛الحفظوالسببوالتوقيتبحدودهاموثقة،والإشعاررأىحالةالذاكرةقبلpersist؛S13/S14 |
+| المحصلة |27|10؛توقعاتعقدوليست10ثغراتأوحوادثمستقلة |
+
+حالاتعدمقراءةisKycMandatoryواحتفاظتاريخاعتمادسابقعندالرفضهيcharacterizationللسلوك،لاتصديقلسياسةمطلوبة. فصلتحصصالموافقةالمختلطةوآخرطلبتوقعقبولدفاعي؛لاادعاءتجاوزحيأوعرضوثيقةحقيقية. لااختبارلتوقيعالملفأوحجمحقيقيأوتشفيرالتخزينأوCarbon/الجلسات/SanctumأوترتيبSQLمضمون.
+
+A07-S13/S14/S15/S16تبقىالمراجعالقائمة:مصالحةحالةالطلبوفرعاWEB/API،سياسةآخرطلب/كلنوع/إلزامية،المخططومفاتيحالديناميكيات،وتخزينخاصوتفويضالتنزيلوالاحتفاظ. اقتراحاتالمعالجةدفاعيةفقط؛لميصلحالتطبيق. D07/D09تحتفظانباختلافمصدرالتثبيت/الترحيل؛البحثالمحددلميعثرعلىliteralKYCفي60migration،ولاينفيDDLديناميكيًا. UserAllRecordDeleteJob::handle L35–75لايسميuser_kycsفيالجسمالمقروء؛معغيابFKبالمصدر،يحتاجالاحتفاظوالحذفقرارًاموثقًاواختبارًاخاصًاتحتS15/S20/Q04،لااستنتاجأنكلطلبقديميحذفأويبقىحيًاولا تنفيذحذف.
+
+### قرار القبول
+
+أضيفمعنىوقراء/كتّابوعلاقاتمصدرللـ17هويةالموجودةدونتكرارIDs؛تنتقلPENDING→PARTIALفقط. يبقى92من109عمودًاPENDINGفيالمقامالموروث،ولاVERIFIEDأوإغلاقA01/A07. التاليأولمجموعةPENDINGبعدالحفظمنالسجل(حقولmigrations)؛مؤشرA08مصون. ملفkyc-column-sourceيحفظالأدلةوالحدود،وليسنظامتقدمبديلًا.

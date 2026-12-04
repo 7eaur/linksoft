@@ -1,0 +1,1502 @@
+{
+  "batch": "A01-R06",
+  "source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
+  "observed_sha": "55e286591ac09b60129153c364212d4d5f1067aa",
+  "documentation_parent": "dd7659672e5329819693568fad36199689fac015",
+  "tables": {
+    "kycs": {
+      "name": "kycs",
+      "create_line": 802,
+      "columns": {
+        "id": {
+          "name": "id",
+          "data_type": "bigint",
+          "type_numbers": [
+            "20"
+          ],
+          "nullable_clause": "NOT NULL",
+          "unsigned": true,
+          "auto_increment": true,
+          "default": {
+            "kind": "ABSENT"
+          },
+          "source_lines": [
+            803,
+            2319
+          ],
+          "check_count": 0
+        },
+        "name": {
+          "name": "name",
+          "data_type": "varchar",
+          "type_numbers": [
+            "255"
+          ],
+          "nullable_clause": "UNSPECIFIED",
+          "unsigned": false,
+          "auto_increment": false,
+          "default": {
+            "kind": "NULL"
+          },
+          "source_lines": [
+            804
+          ],
+          "check_count": 0
+        },
+        "slug": {
+          "name": "slug",
+          "data_type": "varchar",
+          "type_numbers": [
+            "255"
+          ],
+          "nullable_clause": "UNSPECIFIED",
+          "unsigned": false,
+          "auto_increment": false,
+          "default": {
+            "kind": "NULL"
+          },
+          "source_lines": [
+            805
+          ],
+          "check_count": 0
+        },
+        "input_form": {
+          "name": "input_form",
+          "data_type": "text",
+          "type_numbers": [],
+          "nullable_clause": "UNSPECIFIED",
+          "unsigned": false,
+          "auto_increment": false,
+          "default": {
+            "kind": "NULL"
+          },
+          "source_lines": [
+            806
+          ],
+          "check_count": 0
+        },
+        "status": {
+          "name": "status",
+          "data_type": "tinyint",
+          "type_numbers": [
+            "1"
+          ],
+          "nullable_clause": "UNSPECIFIED",
+          "unsigned": false,
+          "auto_increment": false,
+          "default": {
+            "kind": "NUMBER",
+            "value": "0"
+          },
+          "source_lines": [
+            807
+          ],
+          "check_count": 0,
+          "comment": "NOT_EXPORTED"
+        },
+        "created_at": {
+          "name": "created_at",
+          "data_type": "timestamp",
+          "type_numbers": [],
+          "nullable_clause": "NULL",
+          "unsigned": false,
+          "auto_increment": false,
+          "default": {
+            "kind": "NULL"
+          },
+          "source_lines": [
+            808
+          ],
+          "check_count": 0
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "data_type": "timestamp",
+          "type_numbers": [],
+          "nullable_clause": "NULL",
+          "unsigned": false,
+          "auto_increment": false,
+          "default": {
+            "kind": "NULL"
+          },
+          "source_lines": [
+            809
+          ],
+          "check_count": 0
+        }
+      },
+      "constraints": [
+        {
+          "kind": "PRIMARY",
+          "name": "PRIMARY",
+          "columns": [
+            "id"
+          ],
+          "line": 1936
+        }
+      ],
+      "options": {
+        "engine": "InnoDB",
+        "charset": "utf8mb4",
+        "collate": "utf8mb4_unicode_ci"
+      }
+    },
+    "user_kycs": {
+      "name": "user_kycs",
+      "create_line": 1722,
+      "columns": {
+        "id": {
+          "name": "id",
+          "data_type": "bigint",
+          "type_numbers": [
+            "20"
+          ],
+          "nullable_clause": "NOT NULL",
+          "unsigned": true,
+          "auto_increment": true,
+          "default": {
+            "kind": "ABSENT"
+          },
+          "source_lines": [
+            1723,
+            2511
+          ],
+          "check_count": 0
+        },
+        "user_id": {
+          "name": "user_id",
+          "data_type": "bigint",
+          "type_numbers": [
+            "20"
+          ],
+          "nullable_clause": "UNSPECIFIED",
+          "unsigned": true,
+          "auto_increment": false,
+          "default": {
+            "kind": "NULL"
+          },
+          "source_lines": [
+            1724
+          ],
+          "check_count": 0
+        },
+        "kyc_id": {
+          "name": "kyc_id",
+          "data_type": "int",
+          "type_numbers": [
+            "11"
+          ],
+          "nullable_clause": "UNSPECIFIED",
+          "unsigned": false,
+          "auto_increment": false,
+          "default": {
+            "kind": "NULL"
+          },
+          "source_lines": [
+            1725
+          ],
+          "check_count": 0
+        },
+        "kyc_type": {
+          "name": "kyc_type",
+          "data_type": "varchar",
+          "type_numbers": [
+            "191"
+          ],
+          "nullable_clause": "UNSPECIFIED",
+          "unsigned": false,
+          "auto_increment": false,
+          "default": {
+            "kind": "NULL"
+          },
+          "source_lines": [
+            1726
+          ],
+          "check_count": 0
+        },
+        "kyc_info": {
+          "name": "kyc_info",
+          "data_type": "text",
+          "type_numbers": [],
+          "nullable_clause": "UNSPECIFIED",
+          "unsigned": false,
+          "auto_increment": false,
+          "default": {
+            "kind": "NULL"
+          },
+          "source_lines": [
+            1727
+          ],
+          "check_count": 0
+        },
+        "status": {
+          "name": "status",
+          "data_type": "tinyint",
+          "type_numbers": [
+            "4"
+          ],
+          "nullable_clause": "NOT NULL",
+          "unsigned": false,
+          "auto_increment": false,
+          "default": {
+            "kind": "NUMBER",
+            "value": "0"
+          },
+          "source_lines": [
+            1728
+          ],
+          "check_count": 0,
+          "comment": "NOT_EXPORTED"
+        },
+        "reason": {
+          "name": "reason",
+          "data_type": "longtext",
+          "type_numbers": [],
+          "nullable_clause": "UNSPECIFIED",
+          "unsigned": false,
+          "auto_increment": false,
+          "default": {
+            "kind": "NULL"
+          },
+          "source_lines": [
+            1729
+          ],
+          "check_count": 0,
+          "comment": "NOT_EXPORTED"
+        },
+        "approved_at": {
+          "name": "approved_at",
+          "data_type": "timestamp",
+          "type_numbers": [],
+          "nullable_clause": "NULL",
+          "unsigned": false,
+          "auto_increment": false,
+          "default": {
+            "kind": "NULL"
+          },
+          "source_lines": [
+            1730
+          ],
+          "check_count": 0
+        },
+        "created_at": {
+          "name": "created_at",
+          "data_type": "timestamp",
+          "type_numbers": [],
+          "nullable_clause": "NULL",
+          "unsigned": false,
+          "auto_increment": false,
+          "default": {
+            "kind": "NULL"
+          },
+          "source_lines": [
+            1731
+          ],
+          "check_count": 0
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "data_type": "timestamp",
+          "type_numbers": [],
+          "nullable_clause": "NULL",
+          "unsigned": false,
+          "auto_increment": false,
+          "default": {
+            "kind": "NULL"
+          },
+          "source_lines": [
+            1732
+          ],
+          "check_count": 0
+        }
+      },
+      "constraints": [
+        {
+          "kind": "PRIMARY",
+          "name": "PRIMARY",
+          "columns": [
+            "id"
+          ],
+          "line": 2162
+        },
+        {
+          "kind": "INDEX",
+          "name": "user_kycs_user_id_index",
+          "columns": [
+            "user_id"
+          ],
+          "line": 2163
+        }
+      ],
+      "options": {
+        "engine": "InnoDB",
+        "charset": "utf8mb4",
+        "collate": "utf8mb4_unicode_ci"
+      }
+    }
+  },
+  "fields": [
+    {
+      "id": "COLUMN:kycs.id",
+      "ddl": {
+        "name": "id",
+        "data_type": "bigint",
+        "type_numbers": [
+          "20"
+        ],
+        "nullable_clause": "NOT NULL",
+        "unsigned": true,
+        "auto_increment": true,
+        "default": {
+          "kind": "ABSENT"
+        },
+        "source_lines": [
+          803,
+          2319
+        ],
+        "check_count": 0
+      },
+      "meaning": "Generated definition identifier; user_kycs.kyc_id relates logically to this field, without a physical FK in the source dump."
+    },
+    {
+      "id": "COLUMN:kycs.name",
+      "ddl": {
+        "name": "name",
+        "data_type": "varchar",
+        "type_numbers": [
+          "255"
+        ],
+        "nullable_clause": "UNSPECIFIED",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NULL"
+        },
+        "source_lines": [
+          804
+        ],
+        "check_count": 0
+      },
+      "meaning": "Administrative KYC definition label; copied into user_kycs.kyc_type at submission as a historical display snapshot."
+    },
+    {
+      "id": "COLUMN:kycs.slug",
+      "ddl": {
+        "name": "slug",
+        "data_type": "varchar",
+        "type_numbers": [
+          "255"
+        ],
+        "nullable_clause": "UNSPECIFIED",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NULL"
+        },
+        "source_lines": [
+          805
+        ],
+        "check_count": 0
+      },
+      "meaning": "Label-derived slug written by definition create/update; no explicit slug route consumer identified in the reviewed subset."
+    },
+    {
+      "id": "COLUMN:kycs.input_form",
+      "ddl": {
+        "name": "input_form",
+        "data_type": "text",
+        "type_numbers": [],
+        "nullable_clause": "UNSPECIFIED",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NULL"
+        },
+        "source_lines": [
+          806
+        ],
+        "check_count": 0
+      },
+      "meaning": "Dynamic form specification cast to object; keyed by cleaned field name with field_name/field_label/type/validation. Controls user input rules and display, with no explicit version identifier."
+    },
+    {
+      "id": "COLUMN:kycs.status",
+      "ddl": {
+        "name": "status",
+        "data_type": "tinyint",
+        "type_numbers": [
+          "1"
+        ],
+        "nullable_clause": "UNSPECIFIED",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NUMBER",
+          "value": "0"
+        },
+        "source_lines": [
+          807
+        ],
+        "check_count": 0,
+        "comment": "NOT_EXPORTED"
+      },
+      "meaning": "Definition activation flag, source default 0; both submission channels and resource guards select status=1 definitions."
+    },
+    {
+      "id": "COLUMN:kycs.created_at",
+      "ddl": {
+        "name": "created_at",
+        "data_type": "timestamp",
+        "type_numbers": [],
+        "nullable_clause": "NULL",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NULL"
+        },
+        "source_lines": [
+          808
+        ],
+        "check_count": 0
+      },
+      "meaning": "ORM creation timestamp when timestamps are enabled. No separate definition-specific business reader identified in this subset."
+    },
+    {
+      "id": "COLUMN:kycs.updated_at",
+      "ddl": {
+        "name": "updated_at",
+        "data_type": "timestamp",
+        "type_numbers": [],
+        "nullable_clause": "NULL",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NULL"
+        },
+        "source_lines": [
+          809
+        ],
+        "check_count": 0
+      },
+      "meaning": "ORM update timestamp when enabled; not an explicit immutable schema version in the reviewed workflow."
+    },
+    {
+      "id": "COLUMN:user_kycs.id",
+      "ddl": {
+        "name": "id",
+        "data_type": "bigint",
+        "type_numbers": [
+          "20"
+        ],
+        "nullable_clause": "NOT NULL",
+        "unsigned": true,
+        "auto_increment": true,
+        "default": {
+          "kind": "ABSENT"
+        },
+        "source_lines": [
+          1723,
+          2511
+        ],
+        "check_count": 0
+      },
+      "meaning": "Generated submission identifier used for admin view/action and history ordering; no physical uniqueness by user/type in source DDL."
+    },
+    {
+      "id": "COLUMN:user_kycs.user_id",
+      "ddl": {
+        "name": "user_id",
+        "data_type": "bigint",
+        "type_numbers": [
+          "20"
+        ],
+        "nullable_clause": "UNSPECIFIED",
+        "unsigned": true,
+        "auto_increment": false,
+        "default": {
+          "kind": "NULL"
+        },
+        "source_lines": [
+          1724
+        ],
+        "check_count": 0
+      },
+      "meaning": "Logical owner id referencing users through belongsTo; auth id writes and guard/history filters read it. DDL has a nonunique index, not an FK."
+    },
+    {
+      "id": "COLUMN:user_kycs.kyc_id",
+      "ddl": {
+        "name": "kyc_id",
+        "data_type": "int",
+        "type_numbers": [
+          "11"
+        ],
+        "nullable_clause": "UNSPECIFIED",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NULL"
+        },
+        "source_lines": [
+          1725
+        ],
+        "check_count": 0
+      },
+      "meaning": "Logical KYC definition id; compared by active-type guards and submission lookups. Source int field differs from unsigned bigint definition id and is not physically FK constrained in the dump."
+    },
+    {
+      "id": "COLUMN:user_kycs.kyc_type",
+      "ddl": {
+        "name": "kyc_type",
+        "data_type": "varchar",
+        "type_numbers": [
+          "191"
+        ],
+        "nullable_clause": "UNSPECIFIED",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NULL"
+        },
+        "source_lines": [
+          1726
+        ],
+        "check_count": 0
+      },
+      "meaning": "KYC name snapshot copied at creation and used by admin/user history; changing the definition name does not explicitly rewrite historical snapshots."
+    },
+    {
+      "id": "COLUMN:user_kycs.kyc_info",
+      "ddl": {
+        "name": "kyc_info",
+        "data_type": "text",
+        "type_numbers": [],
+        "nullable_clause": "UNSPECIFIED",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NULL"
+        },
+        "source_lines": [
+          1727
+        ],
+        "check_count": 0
+      },
+      "meaning": "Sensitive submitted values plus field metadata and optional file path/driver, cast to object. Web/API metadata shapes differ; live content is never read by this review."
+    },
+    {
+      "id": "COLUMN:user_kycs.status",
+      "ddl": {
+        "name": "status",
+        "data_type": "tinyint",
+        "type_numbers": [
+          "4"
+        ],
+        "nullable_clause": "NOT NULL",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NUMBER",
+          "value": "0"
+        },
+        "source_lines": [
+          1728
+        ],
+        "check_count": 0,
+        "comment": "NOT_EXPORTED"
+      },
+      "meaning": "Submission state: 0 pending, 1 approved, 2 rejected in the reviewed handlers. Source default 0; guards inspect all matching rows for any approval, not the latest per type."
+    },
+    {
+      "id": "COLUMN:user_kycs.reason",
+      "ddl": {
+        "name": "reason",
+        "data_type": "longtext",
+        "type_numbers": [],
+        "nullable_clause": "UNSPECIFIED",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NULL"
+        },
+        "source_lines": [
+          1729
+        ],
+        "check_count": 0,
+        "comment": "NOT_EXPORTED"
+      },
+      "meaning": "Rejection explanation written by the admin reject branch; approval and pending updates do not explicitly clear it in their bodies."
+    },
+    {
+      "id": "COLUMN:user_kycs.approved_at",
+      "ddl": {
+        "name": "approved_at",
+        "data_type": "timestamp",
+        "type_numbers": [],
+        "nullable_clause": "NULL",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NULL"
+        },
+        "source_lines": [
+          1730
+        ],
+        "check_count": 0
+      },
+      "meaning": "Timestamp assigned explicitly on admin approval; reject does not clear an earlier timestamp. Not in fillable, but assigned directly in action()."
+    },
+    {
+      "id": "COLUMN:user_kycs.created_at",
+      "ddl": {
+        "name": "created_at",
+        "data_type": "timestamp",
+        "type_numbers": [],
+        "nullable_clause": "NULL",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NULL"
+        },
+        "source_lines": [
+          1731
+        ],
+        "check_count": 0
+      },
+      "meaning": "ORM creation time consumed by latest() detail lookup, history ordering/report filtering, and date display; submit lookup first() has no latest ordering."
+    },
+    {
+      "id": "COLUMN:user_kycs.updated_at",
+      "ddl": {
+        "name": "updated_at",
+        "data_type": "timestamp",
+        "type_numbers": [],
+        "nullable_clause": "NULL",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NULL"
+        },
+        "source_lines": [
+          1732
+        ],
+        "check_count": 0
+      },
+      "meaning": "ORM update time, not an explicit decision history/version. No dedicated business reader identified in this subset."
+    }
+  ],
+  "direct_consumers": {
+    "project/project/app/Models/Kyc.php": [
+      "kycs.id",
+      "user_kycs.kyc_id"
+    ],
+    "project/project/app/Models/UserKyc.php": [
+      "user_kycs.user_id",
+      "user_kycs.kyc_id",
+      "kycs.id",
+      "user_kycs.kyc_info"
+    ],
+    "project/project/app/Http/Controllers/Admin/KycController.php": [
+      "kycs.id",
+      "kycs.name",
+      "kycs.slug",
+      "kycs.input_form",
+      "kycs.status",
+      "user_kycs.id",
+      "user_kycs.user_id",
+      "user_kycs.kyc_type",
+      "user_kycs.status",
+      "user_kycs.created_at",
+      "user_kycs.reason",
+      "user_kycs.approved_at"
+    ],
+    "project/project/app/Http/Controllers/User/KycVerificationController.php": [
+      "kycs.id",
+      "kycs.name",
+      "kycs.input_form",
+      "kycs.status",
+      "user_kycs.id",
+      "user_kycs.user_id",
+      "user_kycs.kyc_id",
+      "user_kycs.kyc_type",
+      "user_kycs.kyc_info",
+      "user_kycs.status",
+      "user_kycs.reason",
+      "user_kycs.created_at"
+    ],
+    "project/project/app/Http/Controllers/Api/ProfileController.php": [
+      "kycs.id",
+      "kycs.name",
+      "kycs.input_form",
+      "kycs.status",
+      "user_kycs.user_id",
+      "user_kycs.kyc_id",
+      "user_kycs.kyc_type",
+      "user_kycs.kyc_info",
+      "user_kycs.status"
+    ],
+    "project/project/app/Http/Middleware/KYC.php": [
+      "kycs.id",
+      "kycs.status",
+      "user_kycs.user_id",
+      "user_kycs.kyc_id",
+      "user_kycs.status"
+    ],
+    "project/project/app/Http/Middleware/apiKYC.php": [
+      "kycs.id",
+      "kycs.status",
+      "user_kycs.user_id",
+      "user_kycs.kyc_id",
+      "user_kycs.status"
+    ],
+    "project/project/app/Http/Controllers/User/HomeController.php": [
+      "kycs.status"
+    ],
+    "project/project/app/Http/Controllers/Admin/UsersController.php": [
+      "user_kycs.id",
+      "user_kycs.user_id",
+      "user_kycs.kyc_type",
+      "user_kycs.status",
+      "user_kycs.created_at"
+    ]
+  },
+  "reviewed_files": [
+    {
+      "path": "project/project/app/Models/Kyc.php",
+      "reviewed_range": "L8-21: fillable/cast/hasMany",
+      "sha256": "d68dd47c8653624de2ba0fbf1508918c25b2be6407d2e103391be2fc676cc5db",
+      "target_blob": "4425ccc89e1255005db61b5342e71c8fed1b6a3f",
+      "observed_blob": "4425ccc89e1255005db61b5342e71c8fed1b6a3f"
+    },
+    {
+      "path": "project/project/app/Models/UserKyc.php",
+      "reviewed_range": "L10-37: fillable/cast/belongsTo/saved cache hook",
+      "sha256": "5cc00f06fa5cc8c7c1dbeaa59f755dbae486f0c029cd9d8a4f584c6fd7108da8",
+      "target_blob": "7a1b1597761ac418efc8f56853c7958819e9d2ad",
+      "observed_blob": "7a1b1597761ac418efc8f56853c7958819e9d2ad"
+    },
+    {
+      "path": "project/project/app/Http/Controllers/Admin/KycController.php",
+      "reviewed_range": "L20-357: definition, list/search/action, notifications and mandatory writer",
+      "sha256": "2c5573440b24fa9ef7bbe2595047c4376e1f3fdb9e88ec73cd9de368144b50a5",
+      "target_blob": "5e995108b8f08bf9dc8ef40a62bbecf183a98b12",
+      "observed_blob": "5e995108b8f08bf9dc8ef40a62bbecf183a98b12"
+    },
+    {
+      "path": "project/project/app/Http/Controllers/User/KycVerificationController.php",
+      "reviewed_range": "L18-126: details/submission/history",
+      "sha256": "32867677e0a3910923af3683cd8e886f235db1e88b31d88b270f4876496b9ce7",
+      "target_blob": "70caefae2c4621d99374defd0c0e3cc61b2113cd",
+      "observed_blob": "70caefae2c4621d99374defd0c0e3cc61b2113cd"
+    },
+    {
+      "path": "project/project/app/Http/Controllers/Api/ProfileController.php",
+      "reviewed_range": "L150-238: kycSubmit; unrelated methods not exercised",
+      "sha256": "0fbdce2e5d647625a45e66d3f62f037732e66c1520613036fd8fc94f6e29a064",
+      "target_blob": "c613df95b0f53d3abce8449e21c9162bc4675af8",
+      "observed_blob": "c613df95b0f53d3abce8449e21c9162bc4675af8"
+    },
+    {
+      "path": "project/project/app/Http/Middleware/KYC.php",
+      "reviewed_range": "L20-38: active definitions and matching submission states",
+      "sha256": "f71e4ce52619b942956ed87fdbf10ff4d96c9dd5f062779002c254ea9adff219",
+      "target_blob": "8c5cc032f50430a14a37803e58f51a86c4b060db",
+      "observed_blob": "8c5cc032f50430a14a37803e58f51a86c4b060db"
+    },
+    {
+      "path": "project/project/app/Http/Middleware/apiKYC.php",
+      "reviewed_range": "L23-43: active definitions and matching submission states",
+      "sha256": "de0c7a6be3cdd78b45869bc079f52488a9af45f19facfa9a03b6a5261f1c48f2",
+      "target_blob": "decf6ba921041359ecffa71013d825a5a9521cd8",
+      "observed_blob": "decf6ba921041359ecffa71013d825a5a9521cd8"
+    },
+    {
+      "path": "project/project/app/Http/Controllers/User/HomeController.php",
+      "reviewed_range": "L207-216: active definitions",
+      "sha256": "4abbd26e13a2f02bdce1cc9d6c8b103b891f3c04dfbf2b34e6972d78c1c2408f",
+      "target_blob": "0984d93caa87a8aaaec15ad0b666a9a885cd1513",
+      "observed_blob": "0984d93caa87a8aaaec15ad0b666a9a885cd1513"
+    },
+    {
+      "path": "project/project/app/Http/Controllers/Admin/UsersController.php",
+      "reviewed_range": "L1018-1093: customer KYC list/search",
+      "sha256": "96eff5151acbe1097a01115568107040bc0c9af38a351415fbe51cced57aba93",
+      "target_blob": "af04e877b2220245f6a32adee509ad6f9208a38c",
+      "observed_blob": "af04e877b2220245f6a32adee509ad6f9208a38c"
+    },
+    {
+      "path": "project/project/app/Jobs/UserAllRecordDeleteJob.php",
+      "reviewed_range": "L35-75: inspected cleanup body only; not executed",
+      "sha256": "c2370346c604f3ad864a6ccb2894751549bb74dcfe32a826b9037b930dbdea15",
+      "target_blob": "4a0c051c43978d7c053da7ca17611f95949410c2",
+      "observed_blob": "4a0c051c43978d7c053da7ca17611f95949410c2"
+    },
+    {
+      "path": "project/project/resources/views/admin/kyc/list.blade.php",
+      "reviewed_range": "L1-175: type list and global mandatory toggle",
+      "sha256": "1fda9494d21fa3908d7578555a5e485e2c30618a4b01e4de0c10bc4a4ecf34b5",
+      "target_blob": "f9a965d285a5fdaeec8217e3da9f98f290909490",
+      "observed_blob": "f9a965d285a5fdaeec8217e3da9f98f290909490"
+    },
+    {
+      "path": "project/project/resources/views/admin/kyc/view.blade.php",
+      "reviewed_range": "L68-129: state/metadata/file URL/reason display",
+      "sha256": "4dfeeba2c65adf77aa6f2f6335a275cdf1cc0d21e8202c3d6198a0100907d59b",
+      "target_blob": "a1b2da6beaf9f325f95fbc14cbbeffec48535320",
+      "observed_blob": "a1b2da6beaf9f325f95fbc14cbbeffec48535320"
+    },
+    {
+      "path": "project/project/resources/views/themes/dark/user/daybreak/profile/kyc_history.blade.php",
+      "reviewed_range": "L18-64: state and submitted/approved timestamps",
+      "sha256": "c5e0e362ca3de17591db3c078304aadced2f884d306a934f800fa0dd782070c7",
+      "target_blob": "b393b4a727dc8dda7145a7aaffc819875a1978d1",
+      "observed_blob": "b393b4a727dc8dda7145a7aaffc819875a1978d1"
+    },
+    {
+      "path": "project/project/resources/views/themes/dark/user/nightfall/profile/kyc_history.blade.php",
+      "reviewed_range": "L13-59: state and submitted/approved timestamps",
+      "sha256": "49d7c270684c1cf411ddefc4ba2517ba2a5072548a13b2249eceeb073079dc07",
+      "target_blob": "bdce846fe6ca5447b0e84cf01703df661f368751",
+      "observed_blob": "bdce846fe6ca5447b0e84cf01703df661f368751"
+    },
+    {
+      "path": "project/project/app/Http/Kernel.php",
+      "reviewed_range": "L79-81: middleware aliases",
+      "sha256": "0595b0facafc0138505bb7c8eaef7b994772ec5588f94bb0536c54a4f4345e2e",
+      "target_blob": "96483953831dc7e616e97a5679f7aeea5eeba548",
+      "observed_blob": "96483953831dc7e616e97a5679f7aeea5eeba548"
+    },
+    {
+      "path": "project/project/routes/admin.php",
+      "reviewed_range": "L394-395,L451-463: KYC routes and context",
+      "sha256": "66fef47749f9cd2a831cf5ed9f2f70f9d9660621446d4fe2d9c45d4057fefb7f",
+      "target_blob": "c2a3232ff80099513dab88d51387acd39b52b6fa",
+      "observed_blob": "c2a3232ff80099513dab88d51387acd39b52b6fa"
+    },
+    {
+      "path": "project/project/routes/web.php",
+      "reviewed_range": "L92-98: submit/read outside KYC resource gate",
+      "sha256": "a3cd8831b791d538ddb27d9488ea957ee9eedff18ba64bbb5c1d8f365fbd8473",
+      "target_blob": "8582fee80793617727013cb84fb3df11a2efc1a7",
+      "observed_blob": "8582fee80793617727013cb84fb3df11a2efc1a7"
+    },
+    {
+      "path": "project/project/routes/api.php",
+      "reviewed_range": "L55-74: authentication/status groups; submit before apiKYC",
+      "sha256": "35c99d5ae41b19a08fea775d163e6bae8093af33f372fcdfaf8bd0932e83d4b9",
+      "target_blob": "d44d30a3eb672049845477e43178b69050b04428",
+      "observed_blob": "d44d30a3eb672049845477e43178b69050b04428"
+    },
+    {
+      "path": "project/project/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Concerns/HasTimestamps.php",
+      "reviewed_range": "L14,L62-79,L132-135: ORM timestamp lifecycle, read only",
+      "sha256": "3d5bf702fd7060d2b474d7b32435414a0308924262f1b57f8ff251aa46cea1d1",
+      "target_blob": "2b6dfab6548ec5b2f7d275f711c1d1d79eb8dc47",
+      "observed_blob": "2b6dfab6548ec5b2f7d275f711c1d1d79eb8dc47"
+    }
+  ],
+  "lexical_scan_php_paths": 836,
+  "lexical_candidate_files": [
+    {
+      "path": "project/project/app/Http/Controllers/Admin/DashboardController.php",
+      "matching_lines": [
+        12
+      ],
+      "meaning": "LEXICAL_CANDIDATE_ONLY"
+    },
+    {
+      "path": "project/project/app/Http/Controllers/Admin/KycController.php",
+      "matching_lines": [
+        6,
+        7,
+        15,
+        22,
+        23,
+        28,
+        67,
+        74,
+        78,
+        88,
+        89,
+        92,
+        137,
+        138,
+        141,
+        148,
+        152,
+        159,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        173,
+        175,
+        178,
+        187,
+        192,
+        214,
+        230,
+        249,
+        266,
+        278,
+        279,
+        281,
+        303,
+        305,
+        306,
+        308,
+        310,
+        311,
+        313,
+        316,
+        327,
+        329,
+        341,
+        345,
+        349,
+        354,
+        355
+      ],
+      "meaning": "LEXICAL_CANDIDATE_ONLY"
+    },
+    {
+      "path": "project/project/app/Http/Controllers/Admin/UsersController.php",
+      "matching_lines": [
+        19,
+        1018,
+        1024,
+        1030,
+        1039,
+        1043,
+        1069,
+        1086
+      ],
+      "meaning": "LEXICAL_CANDIDATE_ONLY"
+    },
+    {
+      "path": "project/project/app/Http/Controllers/Api/ProfileController.php",
+      "matching_lines": [
+        8,
+        11,
+        46,
+        47,
+        150,
+        152,
+        153,
+        155,
+        185,
+        208,
+        209,
+        210,
+        211,
+        213,
+        215,
+        217,
+        218,
+        219,
+        222
+      ],
+      "meaning": "LEXICAL_CANDIDATE_ONLY"
+    },
+    {
+      "path": "project/project/app/Http/Controllers/User/HomeController.php",
+      "matching_lines": [
+        13,
+        22,
+        207,
+        210,
+        212
+      ],
+      "meaning": "LEXICAL_CANDIDATE_ONLY"
+    },
+    {
+      "path": "project/project/app/Http/Controllers/User/KycVerificationController.php",
+      "matching_lines": [
+        6,
+        7,
+        14,
+        18,
+        20,
+        21,
+        22,
+        24,
+        25,
+        27,
+        28,
+        31,
+        36,
+        37,
+        38,
+        40,
+        42,
+        75,
+        101,
+        102,
+        103,
+        104,
+        105,
+        110,
+        112,
+        113,
+        114,
+        117,
+        123,
+        125
+      ],
+      "meaning": "LEXICAL_CANDIDATE_ONLY"
+    },
+    {
+      "path": "project/project/app/Http/Kernel.php",
+      "matching_lines": [
+        79,
+        81
+      ],
+      "meaning": "LEXICAL_CANDIDATE_ONLY"
+    },
+    {
+      "path": "project/project/app/Http/Middleware/KYC.php",
+      "matching_lines": [
+        5,
+        6,
+        13,
+        22,
+        23,
+        24,
+        25,
+        26,
+        28,
+        29,
+        31,
+        33
+      ],
+      "meaning": "LEXICAL_CANDIDATE_ONLY"
+    },
+    {
+      "path": "project/project/app/Http/Middleware/apiKYC.php",
+      "matching_lines": [
+        5,
+        6,
+        12,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31,
+        32,
+        34,
+        36
+      ],
+      "meaning": "LEXICAL_CANDIDATE_ONLY"
+    },
+    {
+      "path": "project/project/app/Models/Kyc.php",
+      "matching_lines": [
+        8,
+        16,
+        18
+      ],
+      "meaning": "LEXICAL_CANDIDATE_ONLY"
+    },
+    {
+      "path": "project/project/app/Models/UserKyc.php",
+      "matching_lines": [
+        9,
+        13,
+        16,
+        24,
+        26,
+        33
+      ],
+      "meaning": "LEXICAL_CANDIDATE_ONLY"
+    },
+    {
+      "path": "project/project/resources/views/admin/kyc/create.blade.php",
+      "matching_lines": [
+        2,
+        15,
+        16,
+        19,
+        24,
+        29,
+        32,
+        48,
+        50,
+        52,
+        57,
+        59,
+        61
+      ],
+      "meaning": "LEXICAL_CANDIDATE_ONLY"
+    },
+    {
+      "path": "project/project/resources/views/admin/kyc/edit.blade.php",
+      "matching_lines": [
+        2,
+        13,
+        14,
+        17,
+        22,
+        27,
+        30,
+        39,
+        47,
+        49,
+        54,
+        55,
+        56,
+        88,
+        91,
+        93,
+        96,
+        100,
+        116,
+        118,
+        120,
+        122,
+        124,
+        141,
+        143
+      ],
+      "meaning": "LEXICAL_CANDIDATE_ONLY"
+    },
+    {
+      "path": "project/project/resources/views/admin/kyc/list.blade.php",
+      "matching_lines": [
+        2,
+        15,
+        18,
+        25,
+        26,
+        41,
+        45,
+        48,
+        50,
+        55,
+        131,
+        140,
+        142,
+        147,
+        152
+      ],
+      "meaning": "LEXICAL_CANDIDATE_ONLY"
+    },
+    {
+      "path": "project/project/resources/views/admin/kyc/user_kyc.blade.php",
+      "matching_lines": [
+        2,
+        5,
+        12,
+        15,
+        16,
+        20,
+        31,
+        34,
+        35,
+        39,
+        51,
+        55,
+        56,
+        61,
+        75,
+        79,
+        80,
+        84,
+        106,
+        107,
+        323,
+        348
+      ],
+      "meaning": "LEXICAL_CANDIDATE_ONLY"
+    },
+    {
+      "path": "project/project/resources/views/admin/kyc/view.blade.php",
+      "matching_lines": [
+        2,
+        15,
+        17,
+        20,
+        32,
+        40,
+        43,
+        48,
+        49,
+        51,
+        54,
+        65,
+        66,
+        70,
+        74,
+        80,
+        83,
+        104,
+        112,
+        118,
+        126,
+        130,
+        132,
+        134,
+        136,
+        142,
+        158,
+        159,
+        168,
+        199,
+        201,
+        203
+      ],
+      "meaning": "LEXICAL_CANDIDATE_ONLY"
+    },
+    {
+      "path": "project/project/resources/views/admin/layouts/sidebar.blade.php",
+      "matching_lines": [
+        319,
+        322,
+        323,
+        325,
+        329,
+        330,
+        332,
+        334,
+        336,
+        338,
+        339,
+        340,
+        342,
+        343,
+        344,
+        346,
+        347,
+        348,
+        350,
+        351,
+        352,
+        375
+      ],
+      "meaning": "LEXICAL_CANDIDATE_ONLY"
+    },
+    {
+      "path": "project/project/resources/views/admin/payment_methods/manual/edit.blade.php",
+      "matching_lines": [
+        138,
+        141,
+        143,
+        146,
+        150,
+        166,
+        168,
+        170,
+        172,
+        174,
+        191,
+        193
+      ],
+      "meaning": "LEXICAL_CANDIDATE_ONLY"
+    },
+    {
+      "path": "project/project/resources/views/admin/user_management/components/header_user_profile.blade.php",
+      "matching_lines": [
+        69,
+        70
+      ],
+      "meaning": "LEXICAL_CANDIDATE_ONLY"
+    },
+    {
+      "path": "project/project/resources/views/admin/user_management/mail_all_user.blade.php",
+      "matching_lines": [
+        25
+      ],
+      "meaning": "LEXICAL_CANDIDATE_ONLY"
+    },
+    {
+      "path": "project/project/resources/views/admin/user_management/send_mail_form.blade.php",
+      "matching_lines": [
+        8
+      ],
+      "meaning": "LEXICAL_CANDIDATE_ONLY"
+    },
+    {
+      "path": "project/project/resources/views/admin/user_management/user_kyc.blade.php",
+      "matching_lines": [
+        237,
+        273
+      ],
+      "meaning": "LEXICAL_CANDIDATE_ONLY"
+    },
+    {
+      "path": "project/project/resources/views/themes/dark/partials/user/daybreak/topbar.blade.php",
+      "matching_lines": [
+        72
+      ],
+      "meaning": "LEXICAL_CANDIDATE_ONLY"
+    },
+    {
+      "path": "project/project/resources/views/themes/dark/partials/user/nightfall/topbar.blade.php",
+      "matching_lines": [
+        64,
+        65
+      ],
+      "meaning": "LEXICAL_CANDIDATE_ONLY"
+    },
+    {
+      "path": "project/project/resources/views/themes/dark/user/daybreak/profile/kyc.blade.php",
+      "matching_lines": [
+        15,
+        20,
+        36,
+        68,
+        69,
+        70,
+        71,
+        72,
+        83,
+        87,
+        93,
+        100,
+        107,
+        108,
+        112,
+        116,
+        161
+      ],
+      "meaning": "LEXICAL_CANDIDATE_ONLY"
+    },
+    {
+      "path": "project/project/resources/views/themes/dark/user/daybreak/profile/kyc_history.blade.php",
+      "matching_lines": [
+        2,
+        31,
+        36,
+        38,
+        41,
+        64
+      ],
+      "meaning": "LEXICAL_CANDIDATE_ONLY"
+    },
+    {
+      "path": "project/project/resources/views/themes/dark/user/daybreak/profile/partials/kyc.blade.php",
+      "matching_lines": [
+        4,
+        10,
+        18,
+        19,
+        20,
+        21,
+        25,
+        29
+      ],
+      "meaning": "LEXICAL_CANDIDATE_ONLY"
+    },
+    {
+      "path": "project/project/resources/views/themes/dark/user/daybreak/profile/partials/topMenu.blade.php",
+      "matching_lines": [
+        5
+      ],
+      "meaning": "LEXICAL_CANDIDATE_ONLY"
+    },
+    {
+      "path": "project/project/resources/views/themes/dark/user/nightfall/profile/kyc.blade.php",
+      "matching_lines": [
+        14,
+        20,
+        26,
+        34,
+        35,
+        36,
+        37,
+        41,
+        45,
+        75,
+        107,
+        108,
+        109,
+        110,
+        111,
+        122,
+        126,
+        132,
+        139,
+        146,
+        147,
+        151,
+        155,
+        200
+      ],
+      "meaning": "LEXICAL_CANDIDATE_ONLY"
+    },
+    {
+      "path": "project/project/resources/views/themes/dark/user/nightfall/profile/kyc_history.blade.php",
+      "matching_lines": [
+        2,
+        26,
+        31,
+        33,
+        36,
+        59
+      ],
+      "meaning": "LEXICAL_CANDIDATE_ONLY"
+    },
+    {
+      "path": "project/project/routes/admin.php",
+      "matching_lines": [
+        12,
+        394,
+        395,
+        451,
+        452,
+        453,
+        454,
+        455,
+        456,
+        457,
+        458,
+        459,
+        460,
+        461,
+        462,
+        463
+      ],
+      "meaning": "LEXICAL_CANDIDATE_ONLY"
+    },
+    {
+      "path": "project/project/routes/api.php",
+      "matching_lines": [
+        67,
+        73
+      ],
+      "meaning": "LEXICAL_CANDIDATE_ONLY"
+    },
+    {
+      "path": "project/project/routes/module/user-module.php",
+      "matching_lines": [
+        12
+      ],
+      "meaning": "LEXICAL_CANDIDATE_ONLY"
+    },
+    {
+      "path": "project/project/routes/web.php",
+      "matching_lines": [
+        4,
+        92,
+        93,
+        94,
+        95,
+        98
+      ],
+      "meaning": "LEXICAL_CANDIDATE_ONLY"
+    }
+  ],
+  "kyc_literal_migration_hits": [],
+  "cleanup_job_contains_user_kycs_literal": false,
+  "limits": [
+    "Prior redacted DDL only; no SQL row values, uploaded files or live identity read.",
+    "Reviewed ranges and lexical candidates are not full semantic/global/dynamic consumer closure.",
+    "No actual schema, migration, seed, cleanup job, cache event, notification, storage or application execution by this script.",
+    "All column/phase acceptance remains PARTIAL pending real constraints, HTTP authorization, privacy, lifecycle and concurrency tests."
+  ]
+}

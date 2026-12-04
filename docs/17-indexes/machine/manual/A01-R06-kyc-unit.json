@@ -1,0 +1,374 @@
+{
+  "batch": "A01-R06",
+  "source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
+  "php": "8.2.32",
+  "cases": [
+    {
+      "id": "App\\Http\\Middleware\\KYC:no-active-type",
+      "issue": "A07-S14",
+      "expected": true,
+      "actual": true,
+      "oracle": "DEFENSIVE_ACCEPTANCE_EXPECTATION",
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "App\\Http\\Middleware\\KYC:missing-submission",
+      "issue": "A07-S14",
+      "expected": false,
+      "actual": false,
+      "oracle": "DEFENSIVE_ACCEPTANCE_EXPECTATION",
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "App\\Http\\Middleware\\KYC:only-pending",
+      "issue": "A07-S14",
+      "expected": false,
+      "actual": false,
+      "oracle": "DEFENSIVE_ACCEPTANCE_EXPECTATION",
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "App\\Http\\Middleware\\KYC:only-approved",
+      "issue": "A07-S14",
+      "expected": true,
+      "actual": true,
+      "oracle": "DEFENSIVE_ACCEPTANCE_EXPECTATION",
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "App\\Http\\Middleware\\KYC:only-rejected",
+      "issue": "A07-S14",
+      "expected": false,
+      "actual": false,
+      "oracle": "DEFENSIVE_ACCEPTANCE_EXPECTATION",
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "App\\Http\\Middleware\\KYC:both-types-approved",
+      "issue": "A07-S14",
+      "expected": true,
+      "actual": true,
+      "oracle": "DEFENSIVE_ACCEPTANCE_EXPECTATION",
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "App\\Http\\Middleware\\KYC:required-type-missing",
+      "issue": "A07-S14",
+      "expected": false,
+      "actual": false,
+      "oracle": "DEFENSIVE_ACCEPTANCE_EXPECTATION",
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "App\\Http\\Middleware\\KYC:all-types-need-approval-not-one",
+      "issue": "A07-S14",
+      "expected": false,
+      "actual": true,
+      "oracle": "DEFENSIVE_ACCEPTANCE_EXPECTATION",
+      "result": "FAIL_UNIT_PHP"
+    },
+    {
+      "id": "App\\Http\\Middleware\\KYC:rejected-second-type-not-covered-by-approved-first",
+      "issue": "A07-S14",
+      "expected": false,
+      "actual": true,
+      "oracle": "DEFENSIVE_ACCEPTANCE_EXPECTATION",
+      "result": "FAIL_UNIT_PHP"
+    },
+    {
+      "id": "App\\Http\\Middleware\\KYC:older-approval-does-not-override-latest-rejection",
+      "issue": "A07-S14",
+      "expected": false,
+      "actual": true,
+      "oracle": "DEFENSIVE_ACCEPTANCE_EXPECTATION",
+      "result": "FAIL_UNIT_PHP"
+    },
+    {
+      "id": "App\\Http\\Middleware\\KYC:other-user-approval-not-counted",
+      "issue": "A07-S14",
+      "expected": false,
+      "actual": false,
+      "oracle": "DEFENSIVE_ACCEPTANCE_EXPECTATION",
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "App\\Http\\Middleware\\KYC:current-source-does-not-read-mandatory-setting",
+      "issue": "A07-S14",
+      "expected": 0,
+      "actual": 0,
+      "oracle": "CURRENT_SOURCE_CHARACTERIZATION_NOT_POLICY_APPROVAL",
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "App\\Http\\Middleware\\apiKYC:no-active-type",
+      "issue": "A07-S14",
+      "expected": true,
+      "actual": true,
+      "oracle": "DEFENSIVE_ACCEPTANCE_EXPECTATION",
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "App\\Http\\Middleware\\apiKYC:missing-submission",
+      "issue": "A07-S14",
+      "expected": false,
+      "actual": false,
+      "oracle": "DEFENSIVE_ACCEPTANCE_EXPECTATION",
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "App\\Http\\Middleware\\apiKYC:only-pending",
+      "issue": "A07-S14",
+      "expected": false,
+      "actual": false,
+      "oracle": "DEFENSIVE_ACCEPTANCE_EXPECTATION",
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "App\\Http\\Middleware\\apiKYC:only-approved",
+      "issue": "A07-S14",
+      "expected": true,
+      "actual": true,
+      "oracle": "DEFENSIVE_ACCEPTANCE_EXPECTATION",
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "App\\Http\\Middleware\\apiKYC:only-rejected",
+      "issue": "A07-S14",
+      "expected": false,
+      "actual": false,
+      "oracle": "DEFENSIVE_ACCEPTANCE_EXPECTATION",
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "App\\Http\\Middleware\\apiKYC:both-types-approved",
+      "issue": "A07-S14",
+      "expected": true,
+      "actual": true,
+      "oracle": "DEFENSIVE_ACCEPTANCE_EXPECTATION",
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "App\\Http\\Middleware\\apiKYC:required-type-missing",
+      "issue": "A07-S14",
+      "expected": false,
+      "actual": false,
+      "oracle": "DEFENSIVE_ACCEPTANCE_EXPECTATION",
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "App\\Http\\Middleware\\apiKYC:all-types-need-approval-not-one",
+      "issue": "A07-S14",
+      "expected": false,
+      "actual": true,
+      "oracle": "DEFENSIVE_ACCEPTANCE_EXPECTATION",
+      "result": "FAIL_UNIT_PHP"
+    },
+    {
+      "id": "App\\Http\\Middleware\\apiKYC:rejected-second-type-not-covered-by-approved-first",
+      "issue": "A07-S14",
+      "expected": false,
+      "actual": true,
+      "oracle": "DEFENSIVE_ACCEPTANCE_EXPECTATION",
+      "result": "FAIL_UNIT_PHP"
+    },
+    {
+      "id": "App\\Http\\Middleware\\apiKYC:older-approval-does-not-override-latest-rejection",
+      "issue": "A07-S14",
+      "expected": false,
+      "actual": true,
+      "oracle": "DEFENSIVE_ACCEPTANCE_EXPECTATION",
+      "result": "FAIL_UNIT_PHP"
+    },
+    {
+      "id": "App\\Http\\Middleware\\apiKYC:other-user-approval-not-counted",
+      "issue": "A07-S14",
+      "expected": false,
+      "actual": false,
+      "oracle": "DEFENSIVE_ACCEPTANCE_EXPECTATION",
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "App\\Http\\Middleware\\apiKYC:current-source-does-not-read-mandatory-setting",
+      "issue": "A07-S14",
+      "expected": 0,
+      "actual": 0,
+      "oracle": "CURRENT_SOURCE_CHARACTERIZATION_NOT_POLICY_APPROVAL",
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "WEB:submission-from-none",
+      "issue": "A07-S13",
+      "expected": 1,
+      "actual": 1,
+      "oracle": "DEFENSIVE_ACCEPTANCE_EXPECTATION",
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "WEB:submission-from-0",
+      "issue": "A07-S13",
+      "expected": 1,
+      "actual": 2,
+      "oracle": "DEFENSIVE_ACCEPTANCE_EXPECTATION",
+      "result": "FAIL_UNIT_PHP"
+    },
+    {
+      "id": "WEB:submission-from-2",
+      "issue": "A07-S13",
+      "expected": 2,
+      "actual": 2,
+      "oracle": "DEFENSIVE_ACCEPTANCE_EXPECTATION",
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "API:submission-from-none",
+      "issue": "A07-S13",
+      "expected": 1,
+      "actual": 1,
+      "oracle": "DEFENSIVE_ACCEPTANCE_EXPECTATION",
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "API:submission-from-0",
+      "issue": "A07-S13",
+      "expected": 1,
+      "actual": 1,
+      "oracle": "DEFENSIVE_ACCEPTANCE_EXPECTATION",
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "API:submission-from-2",
+      "issue": "A07-S13",
+      "expected": 2,
+      "actual": 2,
+      "oracle": "DEFENSIVE_ACCEPTANCE_EXPECTATION",
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "web-preserves-field-label",
+      "issue": "A07-S13",
+      "expected": "Synthetic note",
+      "actual": "Synthetic note",
+      "oracle": "DEFENSIVE_ACCEPTANCE_EXPECTATION",
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "api-preserves-field-label",
+      "issue": "A07-S13",
+      "expected": "Synthetic note",
+      "actual": "fixture_note",
+      "oracle": "DEFENSIVE_ACCEPTANCE_EXPECTATION",
+      "result": "FAIL_UNIT_PHP"
+    },
+    {
+      "id": "web-api-submitted-metadata-shape",
+      "issue": "A07-S13",
+      "expected": [
+        "field_name",
+        "field_label",
+        "validation",
+        "field_value",
+        "type"
+      ],
+      "actual": [
+        "field_label",
+        "validation",
+        "field_value",
+        "type"
+      ],
+      "oracle": "DEFENSIVE_ACCEPTANCE_EXPECTATION",
+      "result": "FAIL_UNIT_PHP"
+    },
+    {
+      "id": "admin-approval-persists-status-and-time",
+      "issue": "A07-S13",
+      "expected": [
+        1,
+        "2000-01-01T00:00:00Z"
+      ],
+      "actual": [
+        1,
+        "2000-01-01T00:00:00Z"
+      ],
+      "oracle": "DEFENSIVE_ACCEPTANCE_EXPECTATION",
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "admin-notifies-after-persistence",
+      "issue": "A07-S14",
+      "expected": [
+        1
+      ],
+      "actual": [
+        0
+      ],
+      "oracle": "DEFENSIVE_ACCEPTANCE_EXPECTATION",
+      "result": "FAIL_UNIT_PHP"
+    },
+    {
+      "id": "admin-rejection-persists-status-and-reason",
+      "issue": "A07-S13",
+      "expected": [
+        2,
+        "SYNTHETIC-REASON"
+      ],
+      "actual": [
+        2,
+        "SYNTHETIC-REASON"
+      ],
+      "oracle": "DEFENSIVE_ACCEPTANCE_EXPECTATION",
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "current-rejection-retains-previous-approval-time",
+      "issue": "A07-S13",
+      "expected": "2000-01-01T00:00:00Z",
+      "actual": "2000-01-01T00:00:00Z",
+      "oracle": "CURRENT_SOURCE_CHARACTERIZATION_NOT_POLICY_APPROVAL",
+      "result": "PASS_UNIT_PHP"
+    }
+  ],
+  "pass": 27,
+  "fail": 10,
+  "exit_code": 1,
+  "limits": [
+    "Original pinned methods; Eloquent queries/persistence, Request, Validator, notifications and cache lifecycle are doubles.",
+    "Defensive guard expectations require all active types approved and the latest request per type; policy finalization remains open in S14.",
+    "Current-source setting/retained-field characterization cases are not policy acceptance.",
+    "Only synthetic text fields and integer account identifiers; fileUpload is forbidden; no document/image or real identity read.",
+    "No HTTP auth pipeline, database FK/unique/locking/transaction/casting, actual validation, ORM cache hooks, network, queue, cron, seeder or migration executed."
+  ],
+  "sources": [
+    {
+      "path": "project/project/app/Traits/ApiValidation.php",
+      "sha256": "037974086a8404a4bd64a9e7fe8cb8c81c3be17b904b6ed21f18bd2459e0f385"
+    },
+    {
+      "path": "project/project/app/Models/Kyc.php",
+      "sha256": "d68dd47c8653624de2ba0fbf1508918c25b2be6407d2e103391be2fc676cc5db"
+    },
+    {
+      "path": "project/project/app/Models/UserKyc.php",
+      "sha256": "5cc00f06fa5cc8c7c1dbeaa59f755dbae486f0c029cd9d8a4f584c6fd7108da8"
+    },
+    {
+      "path": "project/project/app/Http/Middleware/KYC.php",
+      "sha256": "f71e4ce52619b942956ed87fdbf10ff4d96c9dd5f062779002c254ea9adff219"
+    },
+    {
+      "path": "project/project/app/Http/Middleware/apiKYC.php",
+      "sha256": "de0c7a6be3cdd78b45869bc079f52488a9af45f19facfa9a03b6a5261f1c48f2"
+    },
+    {
+      "path": "project/project/app/Http/Controllers/User/KycVerificationController.php",
+      "sha256": "32867677e0a3910923af3683cd8e886f235db1e88b31d88b270f4876496b9ce7"
+    },
+    {
+      "path": "project/project/app/Http/Controllers/Api/ProfileController.php",
+      "sha256": "0fbdce2e5d647625a45e66d3f62f037732e66c1520613036fd8fc94f6e29a064"
+    },
+    {
+      "path": "project/project/app/Http/Controllers/Admin/KycController.php",
+      "sha256": "2c5573440b24fa9ef7bbe2595047c4376e1f3fdb9e88ec73cd9de368144b50a5"
+    }
+  ]
+}
