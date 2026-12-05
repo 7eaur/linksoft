@@ -914,3 +914,7 @@ No new test IDs or promotions. Existing test matrix must be reconciled with prov
 
 ### A08-N10n18 — customer dashboard/payout UI (NOT_RUN)
 [PAGE/UI map](../05-pages/customer-dashboard-payout-ui-map.md). Reuse existing A06/A07 fixtures; role/owner, empty/error/filter, closed-day/quote/conditional gateway form, chart errors, privacy, locale/RTL/keyboard/mobile; no actual financial or provider operation. No test status promoted.
+
+
+### A08-N10n19a — customer account PAGE/UI (NOT_RUN)
+Reuse existing admin-customer-list/creation/permissions tests; synthetic active/deleted/empty users, count/cache parity, combined filters and DataTables JSON/error, create→edit optional state/zip and language preservation, password masked review, success links, 2FA/ownership and latest-five profile; ar/en/RTL/theme/keyboard/mobile; no test promotion. [الدليل](../05-pages/admin-customer-ledger-map.md).

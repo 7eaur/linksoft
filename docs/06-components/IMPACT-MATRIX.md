@@ -682,3 +682,8 @@ Summernote init في blog create L278/edit389، notification default116/edit198/
 
 ## A08-N10n18 — dashboard and payout source graph
 2026-12-05 UTC | parent `bc065ca9d59fec7975559f3c570eb07ec388a211` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | PARTIAL / STATIC_ONLY / VISUAL_NOT_TESTED. 4 PAGE and 91 UI-ELEMENT new; 4 VIEW enriched with 20 registered edges; PAGE 84→88, UI 3545→3636, VIEW 433. [الدليل](../05-pages/customer-dashboard-payout-ui-map.md). Dashboard/history direct controller, route, layout and script edges; conditional payout gateway variants under one page; no runtime claim.
+
+
+## A08-N10n19a — customer account PAGE/UI reconciliation
+2026-12-05 UTC | parent `5532667eaa7b68fb74153ec7ccf2c27ee0794934` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | PARTIAL / STATIC_ONLY / VISUAL_NOT_TESTED. 5 PAGE and 88 UI-ELEMENT new; 5 VIEW enriched with 29 new registered edges; PAGE 88→93, UI 3636→3724, VIEW 433. A08 PARTIAL. 
+ [الدليل](../05-pages/admin-customer-ledger-map.md). Scoped JS validation: 88 existing PAGE + 100 VIEW in view-02 + endpoint-09 + file-01 parsed; new IDs and all new references checked, 88 new UI IDs unique within new shard; 35 existing UI shards scanned by target namespace before write; other 95 VIEW in shard unchanged; full cross-shard uniqueness, global doc links and Python validator NOT_RUN (no complete local checkout). Next A08-N10n19b: remaining customer histories and activity; marketplace/orders after that.
