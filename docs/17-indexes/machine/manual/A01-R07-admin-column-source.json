@@ -1,0 +1,928 @@
+{
+  "batch": "A01-R07",
+  "source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
+  "observed_sha": "55e286591ac09b60129153c364212d4d5f1067aa",
+  "documentation_parent": "ec14625810083ec21c715487b7e3e5d51047537f",
+  "fields": [
+    {
+      "id": "COLUMN:migrations.id",
+      "meaning": "Database-generated surrogate primary key for a journal row; repository operations identify a migration by name rather than this id.",
+      "ddl": {
+        "name": "id",
+        "data_type": "int",
+        "type_numbers": [
+          "10"
+        ],
+        "nullable_clause": "NOT NULL",
+        "unsigned": true,
+        "auto_increment": true,
+        "default": {
+          "kind": "ABSENT"
+        },
+        "source_lines": [
+          917,
+          2349
+        ],
+        "check_count": 0
+      }
+    },
+    {
+      "id": "COLUMN:migrations.migration",
+      "meaning": "Migration basename used to exclude already recorded files and to locate rollback files; log inserts it and delete removes rows by name. No unique name constraint in the source dump.",
+      "ddl": {
+        "name": "migration",
+        "data_type": "varchar",
+        "type_numbers": [
+          "255"
+        ],
+        "nullable_clause": "NOT NULL",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "ABSENT"
+        },
+        "source_lines": [
+          918
+        ],
+        "check_count": 0
+      }
+    },
+    {
+      "id": "COLUMN:migrations.batch",
+      "meaning": "Execution group assigned from max(batch)+1; read by chronological history, last group, step and explicit batch rollback. Step mode increments per file. No timestamps in this table.",
+      "ddl": {
+        "name": "batch",
+        "data_type": "int",
+        "type_numbers": [
+          "11"
+        ],
+        "nullable_clause": "NOT NULL",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "ABSENT"
+        },
+        "source_lines": [
+          919
+        ],
+        "check_count": 0
+      }
+    },
+    {
+      "id": "COLUMN:roles.id",
+      "meaning": "Role primary key used by role CRUD, Admin.role_id and Role.roleUsers; used-role deletion checks the Admin relationship.",
+      "ddl": {
+        "name": "id",
+        "data_type": "bigint",
+        "type_numbers": [
+          "20"
+        ],
+        "nullable_clause": "NOT NULL",
+        "unsigned": true,
+        "auto_increment": true,
+        "default": {
+          "kind": "ABSENT"
+        },
+        "source_lines": [
+          1381,
+          2421
+        ],
+        "check_count": 0
+      }
+    },
+    {
+      "id": "COLUMN:roles.user_id",
+      "meaning": "Owner written from the authenticated administrator by roleCreate; source dump FK instead targets users.id. Cleanup also filters this value. A07-S39 remains unresolved.",
+      "ddl": {
+        "name": "user_id",
+        "data_type": "bigint",
+        "type_numbers": [
+          "20"
+        ],
+        "nullable_clause": "NOT NULL",
+        "unsigned": true,
+        "auto_increment": false,
+        "default": {
+          "kind": "ABSENT"
+        },
+        "source_lines": [
+          1382
+        ],
+        "check_count": 0
+      }
+    },
+    {
+      "id": "COLUMN:roles.name",
+      "meaning": "Staff role display label and role-list search value, required on create/update; source varchar255 but local validation only requires presence.",
+      "ddl": {
+        "name": "name",
+        "data_type": "varchar",
+        "type_numbers": [
+          "255"
+        ],
+        "nullable_clause": "NOT NULL",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "ABSENT"
+        },
+        "source_lines": [
+          1383
+        ],
+        "check_count": 0
+      }
+    },
+    {
+      "id": "COLUMN:roles.permission",
+      "meaning": "Text serialized through Eloquent array cast; admin access[] values replace the array. Middleware and adminAccessRoute compare module names; an empty/missing permission list permits continuation in those bodies.",
+      "ddl": {
+        "name": "permission",
+        "data_type": "text",
+        "type_numbers": [],
+        "nullable_clause": "NOT NULL",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "ABSENT"
+        },
+        "source_lines": [
+          1384
+        ],
+        "check_count": 0
+      }
+    },
+    {
+      "id": "COLUMN:roles.status",
+      "meaning": "Role activation marker, required boolean on write; available-role selectors filter status=1. The reviewed permission consumers do not check role.status directly; existing assignment revocation needs integration tests.",
+      "ddl": {
+        "name": "status",
+        "data_type": "tinyint",
+        "type_numbers": [
+          "1"
+        ],
+        "nullable_clause": "UNSPECIFIED",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NUMBER",
+          "value": "1"
+        },
+        "source_lines": [
+          1385
+        ],
+        "check_count": 0,
+        "comment": "NOT_EXPORTED"
+      }
+    },
+    {
+      "id": "COLUMN:roles.created_at",
+      "meaning": "ORM creation timestamp when timestamps are enabled; generic role JSON can serialize it. No explicit role-specific business ordering by this field in the reviewed methods.",
+      "ddl": {
+        "name": "created_at",
+        "data_type": "timestamp",
+        "type_numbers": [],
+        "nullable_clause": "NULL",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NULL"
+        },
+        "source_lines": [
+          1386
+        ],
+        "check_count": 0
+      }
+    },
+    {
+      "id": "COLUMN:roles.updated_at",
+      "meaning": "ORM update timestamp when timestamps are enabled; generic role JSON can serialize it. No explicit role-specific business rule reads it in the reviewed methods.",
+      "ddl": {
+        "name": "updated_at",
+        "data_type": "timestamp",
+        "type_numbers": [],
+        "nullable_clause": "NULL",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NULL"
+        },
+        "source_lines": [
+          1387
+        ],
+        "check_count": 0
+      }
+    },
+    {
+      "id": "COLUMN:subscribers.id",
+      "meaning": "Database-generated subscription primary key, used for COUNT(id) statistics and descending administrative ordering.",
+      "ddl": {
+        "name": "id",
+        "data_type": "bigint",
+        "type_numbers": [
+          "20"
+        ],
+        "nullable_clause": "NOT NULL",
+        "unsigned": true,
+        "auto_increment": true,
+        "default": {
+          "kind": "ABSENT"
+        },
+        "source_lines": [
+          1529,
+          2463
+        ],
+        "check_count": 0
+      }
+    },
+    {
+      "id": "COLUMN:subscribers.email",
+      "meaning": "Public newsletter address written after required/email/min8/max100/unique validation; admin displays it and performs LIKE filters. Source varchar255, with no email unique constraint in the dump.",
+      "ddl": {
+        "name": "email",
+        "data_type": "varchar",
+        "type_numbers": [
+          "255"
+        ],
+        "nullable_clause": "NOT NULL",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "ABSENT"
+        },
+        "source_lines": [
+          1530
+        ],
+        "check_count": 0
+      }
+    },
+    {
+      "id": "COLUMN:subscribers.created_at",
+      "meaning": "ORM creation timestamp consumed by today/week/month/year statistics, single/range date filters and formatted subscription date.",
+      "ddl": {
+        "name": "created_at",
+        "data_type": "timestamp",
+        "type_numbers": [],
+        "nullable_clause": "NULL",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NULL"
+        },
+        "source_lines": [
+          1531
+        ],
+        "check_count": 0
+      }
+    },
+    {
+      "id": "COLUMN:subscribers.updated_at",
+      "meaning": "ORM update timestamp when enabled; no subscriber-specific business read or update endpoint was found in the reviewed controller methods. Generic serialization remains possible.",
+      "ddl": {
+        "name": "updated_at",
+        "data_type": "timestamp",
+        "type_numbers": [],
+        "nullable_clause": "NULL",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NULL"
+        },
+        "source_lines": [
+          1532
+        ],
+        "check_count": 0
+      }
+    }
+  ],
+  "tables": {
+    "migrations": {
+      "name": "migrations",
+      "create_line": 916,
+      "columns": {
+        "id": {
+          "name": "id",
+          "data_type": "int",
+          "type_numbers": [
+            "10"
+          ],
+          "nullable_clause": "NOT NULL",
+          "unsigned": true,
+          "auto_increment": true,
+          "default": {
+            "kind": "ABSENT"
+          },
+          "source_lines": [
+            917,
+            2349
+          ],
+          "check_count": 0
+        },
+        "migration": {
+          "name": "migration",
+          "data_type": "varchar",
+          "type_numbers": [
+            "255"
+          ],
+          "nullable_clause": "NOT NULL",
+          "unsigned": false,
+          "auto_increment": false,
+          "default": {
+            "kind": "ABSENT"
+          },
+          "source_lines": [
+            918
+          ],
+          "check_count": 0
+        },
+        "batch": {
+          "name": "batch",
+          "data_type": "int",
+          "type_numbers": [
+            "11"
+          ],
+          "nullable_clause": "NOT NULL",
+          "unsigned": false,
+          "auto_increment": false,
+          "default": {
+            "kind": "ABSENT"
+          },
+          "source_lines": [
+            919
+          ],
+          "check_count": 0
+        }
+      },
+      "constraints": [
+        {
+          "kind": "PRIMARY",
+          "name": "PRIMARY",
+          "columns": [
+            "id"
+          ],
+          "line": 1966
+        }
+      ],
+      "options": {
+        "engine": "InnoDB",
+        "charset": "utf8mb4",
+        "collate": "utf8mb4_unicode_ci"
+      }
+    },
+    "roles": {
+      "name": "roles",
+      "create_line": 1380,
+      "columns": {
+        "id": {
+          "name": "id",
+          "data_type": "bigint",
+          "type_numbers": [
+            "20"
+          ],
+          "nullable_clause": "NOT NULL",
+          "unsigned": true,
+          "auto_increment": true,
+          "default": {
+            "kind": "ABSENT"
+          },
+          "source_lines": [
+            1381,
+            2421
+          ],
+          "check_count": 0
+        },
+        "user_id": {
+          "name": "user_id",
+          "data_type": "bigint",
+          "type_numbers": [
+            "20"
+          ],
+          "nullable_clause": "NOT NULL",
+          "unsigned": true,
+          "auto_increment": false,
+          "default": {
+            "kind": "ABSENT"
+          },
+          "source_lines": [
+            1382
+          ],
+          "check_count": 0
+        },
+        "name": {
+          "name": "name",
+          "data_type": "varchar",
+          "type_numbers": [
+            "255"
+          ],
+          "nullable_clause": "NOT NULL",
+          "unsigned": false,
+          "auto_increment": false,
+          "default": {
+            "kind": "ABSENT"
+          },
+          "source_lines": [
+            1383
+          ],
+          "check_count": 0
+        },
+        "permission": {
+          "name": "permission",
+          "data_type": "text",
+          "type_numbers": [],
+          "nullable_clause": "NOT NULL",
+          "unsigned": false,
+          "auto_increment": false,
+          "default": {
+            "kind": "ABSENT"
+          },
+          "source_lines": [
+            1384
+          ],
+          "check_count": 0
+        },
+        "status": {
+          "name": "status",
+          "data_type": "tinyint",
+          "type_numbers": [
+            "1"
+          ],
+          "nullable_clause": "UNSPECIFIED",
+          "unsigned": false,
+          "auto_increment": false,
+          "default": {
+            "kind": "NUMBER",
+            "value": "1"
+          },
+          "source_lines": [
+            1385
+          ],
+          "check_count": 0,
+          "comment": "NOT_EXPORTED"
+        },
+        "created_at": {
+          "name": "created_at",
+          "data_type": "timestamp",
+          "type_numbers": [],
+          "nullable_clause": "NULL",
+          "unsigned": false,
+          "auto_increment": false,
+          "default": {
+            "kind": "NULL"
+          },
+          "source_lines": [
+            1386
+          ],
+          "check_count": 0
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "data_type": "timestamp",
+          "type_numbers": [],
+          "nullable_clause": "NULL",
+          "unsigned": false,
+          "auto_increment": false,
+          "default": {
+            "kind": "NULL"
+          },
+          "source_lines": [
+            1387
+          ],
+          "check_count": 0
+        }
+      },
+      "constraints": [
+        {
+          "kind": "PRIMARY",
+          "name": "PRIMARY",
+          "columns": [
+            "id"
+          ],
+          "line": 2059
+        },
+        {
+          "kind": "INDEX",
+          "name": "user_id",
+          "columns": [
+            "user_id"
+          ],
+          "line": 2060
+        },
+        {
+          "kind": "FOREIGN",
+          "name": "roles_ibfk_1",
+          "columns": [
+            "user_id"
+          ],
+          "line": 2533,
+          "references_table": "users",
+          "references_columns": [
+            "id"
+          ]
+        }
+      ],
+      "options": {
+        "engine": "InnoDB",
+        "charset": "utf8mb4",
+        "collate": "utf8mb4_general_ci"
+      }
+    },
+    "subscribers": {
+      "name": "subscribers",
+      "create_line": 1528,
+      "columns": {
+        "id": {
+          "name": "id",
+          "data_type": "bigint",
+          "type_numbers": [
+            "20"
+          ],
+          "nullable_clause": "NOT NULL",
+          "unsigned": true,
+          "auto_increment": true,
+          "default": {
+            "kind": "ABSENT"
+          },
+          "source_lines": [
+            1529,
+            2463
+          ],
+          "check_count": 0
+        },
+        "email": {
+          "name": "email",
+          "data_type": "varchar",
+          "type_numbers": [
+            "255"
+          ],
+          "nullable_clause": "NOT NULL",
+          "unsigned": false,
+          "auto_increment": false,
+          "default": {
+            "kind": "ABSENT"
+          },
+          "source_lines": [
+            1530
+          ],
+          "check_count": 0
+        },
+        "created_at": {
+          "name": "created_at",
+          "data_type": "timestamp",
+          "type_numbers": [],
+          "nullable_clause": "NULL",
+          "unsigned": false,
+          "auto_increment": false,
+          "default": {
+            "kind": "NULL"
+          },
+          "source_lines": [
+            1531
+          ],
+          "check_count": 0
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "data_type": "timestamp",
+          "type_numbers": [],
+          "nullable_clause": "NULL",
+          "unsigned": false,
+          "auto_increment": false,
+          "default": {
+            "kind": "NULL"
+          },
+          "source_lines": [
+            1532
+          ],
+          "check_count": 0
+        }
+      },
+      "constraints": [
+        {
+          "kind": "PRIMARY",
+          "name": "PRIMARY",
+          "columns": [
+            "id"
+          ],
+          "line": 2107
+        }
+      ],
+      "options": {
+        "engine": "InnoDB",
+        "charset": "utf8mb4",
+        "collate": "utf8mb4_general_ci"
+      }
+    }
+  },
+  "reviewed_files": [
+    {
+      "path": "project/project/vendor/laravel/framework/src/Illuminate/Database/Migrations/DatabaseMigrationRepository.php",
+      "reviewed_range": "L43-171,L180-206: journal readers/writers/schema declaration; NONE EXECUTED",
+      "sha256": "2a7c5e3b55f38e96352cab303128661e9635116132baec39992c5399b948cbe5",
+      "target_blob": "bd8ee4963129ffd58a02b50163dd15644bb35752",
+      "observed_blob": "bd8ee4963129ffd58a02b50163dd15644bb35752"
+    },
+    {
+      "path": "project/project/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php",
+      "reviewed_range": "L118-149,L175-192,L211-229,L267-315,L380-398: pending/step/log/rollback consumer; NONE EXECUTED",
+      "sha256": "3b66840b2529347d283776d650b8a6240025a456808ede25bbe5c7c362891ecd",
+      "target_blob": "6622d45fe0eed7c3a9e85d7fcec0c3fab5753f74",
+      "observed_blob": "6622d45fe0eed7c3a9e85d7fcec0c3fab5753f74"
+    },
+    {
+      "path": "project/project/vendor/laravel/framework/src/Illuminate/Database/MigrationServiceProvider.php",
+      "reviewed_range": "L59-65,L78-81: config binding",
+      "sha256": "7742373887967a199c5b41d480a57e7750c0cbd254ce92c3562380342435c4cf",
+      "target_blob": "d61f4423240cc33f4730d659a628ee44d3b9af68",
+      "observed_blob": "d61f4423240cc33f4730d659a628ee44d3b9af68"
+    },
+    {
+      "path": "project/project/config/database.php",
+      "reviewed_range": "L101-109: journal table name only",
+      "sha256": "e3bcc1bdcef78ee6b45171de26d3b4d46eeb75b103f5a03e26afed55a6a8aca2",
+      "target_blob": "63c7fb8a4539f63d3c8afbd2100cfbd726412763",
+      "observed_blob": "63c7fb8a4539f63d3c8afbd2100cfbd726412763"
+    },
+    {
+      "path": "railway/start.sh",
+      "reviewed_range": "L40-66: table/name probe and selected migration command; NEVER EXECUTED",
+      "sha256": "380b092e41f0bfd77f2972ee1630a19294c193c0af02d617901502dcb325f867",
+      "target_blob": "2d79838410d2ff82002c04957affcc85ed530164",
+      "observed_blob": "b23becdd5522d241fe32125c9edbe52a40fa2551"
+    },
+    {
+      "path": "project/project/app/Http/Controllers/Admin/RolePermissionController.php",
+      "reviewed_range": "L18-49,L57-126,L129-145,L194-304: role list/read/create/update/delete/staff assignment",
+      "sha256": "e9a24a7092178360b59d9b4b5133f4567f9e688123424aa7e7da370421470e00",
+      "target_blob": "a6e45427e5f49618085f0eb3d36fcea5dabcfcb6",
+      "observed_blob": "a6e45427e5f49618085f0eb3d36fcea5dabcfcb6"
+    },
+    {
+      "path": "project/project/app/Models/Role.php",
+      "reviewed_range": "L8-21: guarded id, permission cast, roleUsers",
+      "sha256": "2da2370015d45122e3565e5858af490423a28421545e7faef67657e88b72452c",
+      "target_blob": "6ce285d2662cbf153bd7d484107cc0e209d1772a",
+      "observed_blob": "6ce285d2662cbf153bd7d484107cc0e209d1772a"
+    },
+    {
+      "path": "project/project/app/Models/Admin.php",
+      "reviewed_range": "L86-89: role relation",
+      "sha256": "504822bdc4d2850e95e945c0af697757df93ebea0fdcc1193749497d52491bca",
+      "target_blob": "894457528046168353c9bcc9ad872eb2a630bc0c",
+      "observed_blob": "894457528046168353c9bcc9ad872eb2a630bc0c"
+    },
+    {
+      "path": "project/project/app/Http/Middleware/AdminAuthorizeMiddleware.php",
+      "reviewed_range": "L16-26: permission consumer and empty-permission branch",
+      "sha256": "94b344beffd4ea13e396650eeee35ca43e09311c5926a9141a9ea002687eec44",
+      "target_blob": "9fa0db840840a89f9673ab4763e26a6cdfdd2847",
+      "observed_blob": "9fa0db840840a89f9673ab4763e26a6cdfdd2847"
+    },
+    {
+      "path": "project/project/app/Helpers/helpers.php",
+      "reviewed_range": "L1196-1208: adminAccessRoute permission consumer",
+      "sha256": "3d70fc1c88b6c1186fe8ec0533c2803d89975ba32c1fabfc1c5f1d2e3739cf5c",
+      "target_blob": "d2c049fa986822310bcd57b55d010b7f58365247",
+      "observed_blob": "d2c049fa986822310bcd57b55d010b7f58365247"
+    },
+    {
+      "path": "project/project/config/role.php",
+      "reviewed_range": "L3-18: flat module vocabulary",
+      "sha256": "a41fb29109f1648ef8ef9fed57c16496de737176dc73b56e6d0e21f0bcece98e",
+      "target_blob": "a086806290b06ca041f7b91e5a4d76ea0ad1b742",
+      "observed_blob": "a086806290b06ca041f7b91e5a4d76ea0ad1b742"
+    },
+    {
+      "path": "project/project/app/Jobs/UserAllRecordDeleteJob.php",
+      "reviewed_range": "L35-71: roles.user_id cleanup reader, NEVER EXECUTED",
+      "sha256": "c2370346c604f3ad864a6ccb2894751549bb74dcfe32a826b9037b930dbdea15",
+      "target_blob": "4a0c051c43978d7c053da7ca17611f95949410c2",
+      "observed_blob": "4a0c051c43978d7c053da7ca17611f95949410c2"
+    },
+    {
+      "path": "project/project/resources/views/admin/role_permission/index.blade.php",
+      "reviewed_range": "L30-44,L150-230,L246-320: form name/status/access and hidden role id",
+      "sha256": "c67c2d0c005728aec58975f51329f3a34614035fb3f745ba9975f90ec02e263f",
+      "target_blob": "8ee460a95c69810aa862fde9d93bf46541292c14",
+      "observed_blob": "8ee460a95c69810aa862fde9d93bf46541292c14"
+    },
+    {
+      "path": "project/project/app/Models/Subscriber.php",
+      "reviewed_range": "L7-11: table and guarded id",
+      "sha256": "889e091397b8a47b7f86068769352a251d860a1d679349947cc017afead1697b",
+      "target_blob": "5cc60e4510bf0a3ae3a785549168dbabb178a6e0",
+      "observed_blob": "5cc60e4510bf0a3ae3a785549168dbabb178a6e0"
+    },
+    {
+      "path": "project/project/app/Http/Controllers/FrontendController.php",
+      "reviewed_range": "L140-154: subscribe validation/write/redirect",
+      "sha256": "211aec27e84e38404326c6b2a5d35a689d26cec15c9e9fea9bed50361e7273c5",
+      "target_blob": "20296c1e5864736146c8a94b800e2597566996fb",
+      "observed_blob": "20296c1e5864736146c8a94b800e2597566996fb"
+    },
+    {
+      "path": "project/project/app/Http/Controllers/Admin/SubscribeController.php",
+      "reviewed_range": "L13-74: count, email/date filtering, DataTables output",
+      "sha256": "6a6c8230e482ab49649634cc8606881798b8adf9645f016213149acb4550948f",
+      "target_blob": "b9acad48cbe235df949cbb4c6354cb330f55baa2",
+      "observed_blob": "b9acad48cbe235df949cbb4c6354cb330f55baa2"
+    },
+    {
+      "path": "project/project/resources/views/admin/subscribe/list.blade.php",
+      "reviewed_range": "L1-105,L297-345: stats and AJAX field readers/filter; VISUAL_NOT_TESTED",
+      "sha256": "d90dcfa765ff100d1a06efb6fb6495da5651cc79979535bde7f82f5431eaab46",
+      "target_blob": "b6960f39b68f68640799e34a315e5257182032cc",
+      "observed_blob": "b6960f39b68f68640799e34a315e5257182032cc"
+    },
+    {
+      "path": "project/project/routes/web.php",
+      "reviewed_range": "L74,L161: maintenance group and public subscribe declaration",
+      "sha256": "a3cd8831b791d538ddb27d9488ea957ee9eedff18ba64bbb5c1d8f365fbd8473",
+      "target_blob": "8582fee80793617727013cb84fb3df11a2efc1a7",
+      "observed_blob": "8582fee80793617727013cb84fb3df11a2efc1a7"
+    },
+    {
+      "path": "project/project/routes/admin.php",
+      "reviewed_range": "L102-145,L416-421: auth/demo/Manage Staff and All Marketing declarations",
+      "sha256": "66fef47749f9cd2a831cf5ed9f2f70f9d9660621446d4fe2d9c45d4057fefb7f",
+      "target_blob": "c2a3232ff80099513dab88d51387acd39b52b6fa",
+      "observed_blob": "c2a3232ff80099513dab88d51387acd39b52b6fa"
+    },
+    {
+      "path": "project/project/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Concerns/HasTimestamps.php",
+      "reviewed_range": "L14,L62-79,L132-135: ORM timestamp writer when enabled",
+      "sha256": "3d5bf702fd7060d2b474d7b32435414a0308924262f1b57f8ff251aa46cea1d1",
+      "target_blob": "2b6dfab6548ec5b2f7d275f711c1d1d79eb8dc47",
+      "observed_blob": "2b6dfab6548ec5b2f7d275f711c1d1d79eb8dc47"
+    }
+  ],
+  "direct_consumers": {
+    "project/project/app/Http/Controllers/Admin/RolePermissionController.php": [
+      "roles.id",
+      "roles.user_id",
+      "roles.name",
+      "roles.status",
+      "roles.permission"
+    ],
+    "project/project/app/Models/Role.php": [
+      "roles.id",
+      "roles.permission"
+    ],
+    "project/project/app/Models/Admin.php": [
+      "roles.id"
+    ],
+    "project/project/app/Http/Middleware/AdminAuthorizeMiddleware.php": [
+      "roles.permission"
+    ],
+    "project/project/app/Helpers/helpers.php": [
+      "roles.permission"
+    ],
+    "project/project/app/Jobs/UserAllRecordDeleteJob.php": [
+      "roles.user_id"
+    ],
+    "project/project/app/Http/Controllers/FrontendController.php": [
+      "subscribers.email"
+    ],
+    "project/project/app/Http/Controllers/Admin/SubscribeController.php": [
+      "subscribers.id",
+      "subscribers.email",
+      "subscribers.created_at"
+    ]
+  },
+  "source_checks": [
+    {
+      "id": "journal-name-read-write-delete",
+      "path": "project/project/vendor/laravel/framework/src/Illuminate/Database/Migrations/DatabaseMigrationRepository.php",
+      "result": "PASS_SOURCE_EVIDENCE",
+      "matching_lines": [
+        53,
+        120,
+        133
+      ]
+    },
+    {
+      "id": "journal-batch-read",
+      "path": "project/project/vendor/laravel/framework/src/Illuminate/Database/Migrations/DatabaseMigrationRepository.php",
+      "result": "PASS_SOURCE_EVIDENCE",
+      "matching_lines": [
+        80,
+        108,
+        153
+      ]
+    },
+    {
+      "id": "journal-schema-declaration",
+      "path": "project/project/vendor/laravel/framework/src/Illuminate/Database/Migrations/DatabaseMigrationRepository.php",
+      "result": "PASS_SOURCE_EVIDENCE",
+      "matching_lines": [
+        169,
+        170,
+        171
+      ]
+    },
+    {
+      "id": "pending-and-log-consumers",
+      "path": "project/project/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php",
+      "result": "PASS_SOURCE_EVIDENCE",
+      "matching_lines": [
+        126,
+        229,
+        335,
+        398,
+        737
+      ]
+    },
+    {
+      "id": "missing-rollback-file-skips",
+      "path": "project/project/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php",
+      "result": "PASS_SOURCE_EVIDENCE",
+      "matching_lines": [
+        304,
+        305,
+        307
+      ]
+    },
+    {
+      "id": "role-owner-writer",
+      "path": "project/project/app/Http/Controllers/Admin/RolePermissionController.php",
+      "result": "PASS_SOURCE_EVIDENCE",
+      "matching_lines": [
+        263
+      ]
+    },
+    {
+      "id": "role-write-fields",
+      "path": "project/project/app/Http/Controllers/Admin/RolePermissionController.php",
+      "result": "PASS_SOURCE_EVIDENCE",
+      "matching_lines": [
+        21,
+        196,
+        255,
+        256,
+        266,
+        277,
+        278,
+        287
+      ]
+    },
+    {
+      "id": "role-cast-and-assignment",
+      "path": "project/project/app/Models/Role.php",
+      "result": "PASS_SOURCE_EVIDENCE",
+      "matching_lines": [
+        15,
+        20
+      ]
+    },
+    {
+      "id": "middleware-permission-not-status-consumer",
+      "path": "project/project/app/Http/Middleware/AdminAuthorizeMiddleware.php",
+      "result": "PASS_SOURCE_EVIDENCE",
+      "matching_lines": [
+        18,
+        19,
+        20,
+        23
+      ]
+    },
+    {
+      "id": "newsletter-write-contract",
+      "path": "project/project/app/Http/Controllers/FrontendController.php",
+      "result": "PASS_SOURCE_EVIDENCE",
+      "matching_lines": [
+        143,
+        150,
+        151
+      ]
+    },
+    {
+      "id": "newsletter-field-readers",
+      "path": "project/project/app/Http/Controllers/Admin/SubscribeController.php",
+      "result": "PASS_SOURCE_EVIDENCE",
+      "matching_lines": [
+        15,
+        16,
+        17,
+        19,
+        21,
+        23,
+        39,
+        52,
+        69
+      ]
+    }
+  ],
+  "observed_boot_delta": {
+    "target": "L41-66: three selected names, applied count 3",
+    "observed": "L41-68: identity migration added, four selected names, applied count 4",
+    "meaning": "Existing observed overlay from SOURCE-DELTA; target retained; not boot execution"
+  },
+  "environment": {
+    "php_cli": null,
+    "python": "3.12.16"
+  },
+  "limits": [
+    "DDL metadata only reused; no SQL INSERT rows or customer addresses exported.",
+    "Source checks assert bounded source evidence, not PHP execution, global consumer completeness, actual database schema, or functional/visual acceptance.",
+    "No migrations, seeders, worker, cron, database, HTTP, email, live roles or subscriber writes executed.",
+    "Source permissions and owner mismatch retain A07-S01/S02/S04/S39 and Q04/S20; no new duplicate issue identities."
+  ]
+}

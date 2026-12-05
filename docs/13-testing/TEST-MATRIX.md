@@ -884,3 +884,15 @@ Reuse existing payout/marketplace visual matrices; mock currency/quote/bank form
 
 ### A08-N10n11 — residual component contract (NOT_RUN)
 Reuse existing password/empty/error/payout/payment matrices. Isolated fixture: verify named route/layout reachability, ensure password fields never repopulate on validation failure, escaped errors, empty-state image/style stack in RTL/LTR and both dashboard image/loader states. No test status promoted.
+
+## A01-R07 — أعمدة سجل الترحيلات والأدوار والمشتركين
+
+2026-12-05 UTC؛ source `b405dd9107583929ea280e091a945f0ced4ccba8`. [دليل المصدر](../17-indexes/machine/manual/A01-R07-admin-column-source.json): 11 PASS_SOURCE_EVIDENCE، وليست اختبارات تشغيل. 20 نطاق ملف/14 حقلًا، ومقارنة target/observed؛ start.sh وحده متغير في هذا النطاق. لا إعادة لنتائج PHP السابقة أو جمعها مع هذه المطابقات.
+
+| الخطة القائمة | التوسعة والنتيجة الحالية | شرط القبول المتبقي |
+|---|---|---|
+| TEST:migration-boot-source-reconciliation | ربط الحقول الثلاثة بقراء/كتاب المستودع وpending/rollback؛ SOURCE_ONLY | سجل وهمي ومخطط مصرح، اختلاف الاسم/batch/ملف مفقود ونجاح/فشل التنفيذ؛ migrate وrollback لم ينفذا |
+| TEST:security-role-owner-fk-contract | حقول الدور السبعة؛ S39 وS01/S02/S04 وQ04 محفوظة؛ لا حل لـFAIL_SOURCE_CONTRACT السابق | هويتا Admin/User مختلفتان وFK، حالة الدور/فراغ الصلاحيات/الحذف والإسناد والتدقيق؛ PHP/DB/HTTP NOT_RUN |
+| TEST:admin-subscriber-filter-empty-boundaries | حقول المشترك الأربعة، validation والكاتب والإحصاءات والمرشحات؛ تبقى PENDING | uniqueness متزامن، صفر إجمالي، حدود اليوم/الأسبوع، تاريخ غير صالح، auth/locale/UI وبيانات اتصال اصطناعية |
+
+البيئة الحالية: Python متاح، `php` غير موجود في PATH؛ لا bootstrap أو DB/HTTP/browser/إرسال بريد/queue/cron/seeder. جميع الفحوص المرئية VISUAL_NOT_TESTED. لا ترقية TEST إلى VERIFIED_TEST ولا إغلاق مرحلة.

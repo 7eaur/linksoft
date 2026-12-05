@@ -41,3 +41,7 @@
 `PYTHONDONTWRITEBYTECODE=1 python3 docs/13-testing/checks/kyc_column_source.py` يجمعDDLالمنقحومعاني17عمودًا ومرشحيالمستهلكينالمفصولينعنالأدلةالمقروءة،دونقيمSQLأوهويةعميل.
 
 `python3 docs/13-testing/checks/run_kyc_contract_unit.py --php /path/to/php` يشغلعقودالحراسوالتقديموالقراربمصدرمثبتفقط،وبدائلذاكرةللطلباتوالنماذجوالتحققوالإشعار. مخرجاتexit1الفاشلةيجبأنتبقىمحفوظة؛لايُغيرالتطبيقأوالمتوقعلتجاوزها. fileUploadمحظور،لامستنداتأوAPI/DB/شبكةأوseed/queue/cron.6حالاترفضفاشلةمشروطةبسياسةكلنوعوآخرطلب؛ليستشهادةاستغلالحي.
+
+## أعمدة الإدارة والسجل التشغيلي
+
+`python3 docs/13-testing/checks/pending_admin_columns_source.py` يعيد دليل A01-R07 من Git وDDL المنقح: 14 عمودًا، 20 نطاق ملف، 11 مطابقة مصدرية. لا يقرأ INSERT أو ينفذ PHP/SQL/HTTP أو shell بدء التشغيل. النتيجة SOURCE_EVIDENCE فقط؛ توافر PHP السابق لا يفترض استمراره في بيئة أخرى. لا يغلق السجل الديناميكي أو القبول الوظيفي.

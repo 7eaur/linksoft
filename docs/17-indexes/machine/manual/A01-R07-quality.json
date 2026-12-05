@@ -1,0 +1,40 @@
+{
+  "batch": "A01-R07",
+  "parent": "ec14625810083ec21c715487b7e3e5d51047537f",
+  "validator": {
+    "records": 6454,
+    "statuses": {
+      "PARTIAL": 6213,
+      "PENDING": 240,
+      "BLOCKED": 1
+    },
+    "dependency_states": {
+      "UNKNOWN": 275,
+      "PARTIAL": 6179
+    },
+    "warnings": 87,
+    "errors": 0
+  },
+  "markdown": {
+    "document_count": 226,
+    "parsed_link_count": 9969,
+    "counts": {
+      "PASS_LOCAL_TARGET": 1502,
+      "EXTERNAL_NOT_REQUESTED": 8409,
+      "PASS_HEADING_FRAGMENT_MODEL": 58
+    },
+    "failures": [],
+    "unresolved_reference_candidates": [],
+    "malformed_inline_link_candidates": []
+  },
+  "column_statuses": {
+    "PARTIAL": 693,
+    "PENDING": 79
+  },
+  "cursor_preserved": true,
+  "php_runtime": "NOT_RUN_NO_PHP_CLI",
+  "source_evidence_matches": 11,
+  "application_runtime_or_visual_tests": 0,
+  "new_edges": 26,
+  "unresolved_warning_rows_unchanged_from_parent": 87
+}

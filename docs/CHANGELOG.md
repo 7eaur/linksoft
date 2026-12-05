@@ -1955,3 +1955,9 @@ A00-D01 — استكمال تصحيح الإحالات أثناء A01-R02: أُ�
 
 ## A08-N10n11 — residual views and image dependency IDs
 2026-12-05 UTC | parent `61a3fe94f1ad92bac954a191be4ea58cc25d6b12` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | PARTIAL / STATIC_ONLY / VISUAL_NOT_TESTED. 433 VIEW; zero-edge 4→3; unresolved VIEW 60→56; unresolved refs 63→59; FILE 597→601; 8 VIEW enriched, 9 new asset edges, 4 new FILE IDs. Parent recount 597 (441+2+100+54), not 596 in prior batch narrative; historical record preserved. [الدليل](06-components/IMPACT-MATRIX.md). Scoped JS validation: 433 VIEW and 601 FILE records parsed; required fields, unique IDs/aliases/reference lists, CURRENT SHA, no self-edges, exactly 8 changed VIEW and 4 new FILE, new edge targets present. Full Python validator NOT_RUN (no complete checkout); other registry types/global links not certified. PHP/DB/HTTP/browser/RTL/runtime NOT_RUN. Docs-only; next A08-N10n12.
+
+## 2026-12-05 UTC — A01-R07: سجل الترحيلات والأدوار والمشتركين
+
+استكملت معنى وقراء/كتاب وأثر 14 عمودًا، منها 13 PENDING→PARTIAL (92→79 معلقة من 772)، مع 26 علاقة سجل جديدة و3 خطط اختبار قائمة. 11 مطابقة مصدرية ناجحة؛ لا PHP في البيئة الحالية ولا تشغيل DB/HTTP/browser. حُفظت إخفاقات الأمان السابقة وفروق observed، دون إصلاح أو قبول المراحل. صولح تحديث A08-N10n11 في الأب `ec14625810083ec21c715487b7e3e5d51047537f` وحفظ next A08-N10n12؛ المرجع الدلالي التالي payout_methods. الحفظ توثيقي فقط.
+
+بوابة A01-R07: 6454 سجلًا، 0 errors و87 warnings لمراجع غير محسومة. فحص الروابط المحلية وأقسام Markdown بلا مرشحات خطأ؛ التحذيرات لا تساوي قبولًا. [لقطة الجودة](17-indexes/machine/manual/A01-R07-quality.json).
