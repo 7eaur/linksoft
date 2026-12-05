@@ -902,3 +902,6 @@ Reuse TEST:customer-product-collection-reachability-parity and existing password
 
 ### A08-N10n14 — special asset and notification producer/event contract (NOT_RUN)
 Reuse existing customer support/payout and shared notification UI matrices. Isolated test: assert correct stack and asset resolution, native preview independent from missing plugin, file validation and attachment ownership; use mocked broadcast and DB fixtures for per-recipient authorization, disabled flag, localized template missing/disabled, save-before-event failure, admin fan-out partial failure, refresh and scoped deletion. Verify ar/en and both dashboards, keyboard/mobile/empty/error. No live provider or account; no test status promoted.
+
+### A08-N10n15 — chat transport/reconciliation (NOT_RUN)
+Reuse existing marketplace chat/security tests: isolated synthetic participant/non-participant history/send, distinct read vs delete, consistent offer identifier refresh, history/event overlap and duplicate/reconnect, mock push failure and recipient scope, both dashboards/admin RTL; no real messages, tokens, provider requests or test status promotion.
