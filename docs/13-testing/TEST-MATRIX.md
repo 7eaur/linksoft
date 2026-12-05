@@ -922,3 +922,7 @@ Reuse existing admin-customer-list/creation/permissions tests; synthetic active/
 
 ### A08-N10n19b1 — admin customer ledger UI (NOT_RUN)
 Reuse existing admin ledger/A06/A07 plans: synthetic scoped users, empty/large result, combined filters, malformed/date boundaries and Arabic/encoded query, status 4 renderer, base and gateway currency, manual modal read-only/decision guards, reset and AJAX failure; payout view resolution and permissions; ar/en/default/dark/360–768–1440/keyboard. No test status promoted. [الدليل](../05-pages/admin-customer-ledger-map.md).
+
+
+### A08-N10n19b2 — admin customer order/KYC/activity/mail (NOT_RUN)
+Reuse A04/A07 and admin customer tests: synthetic paid/unpaid/card/topup/status 0/1/2/3/unknown; filter+pagination, null relation, safe DOM and modal state/locale; User Management vs All Orders and KYC details denial; multi-user activity scope/retention/redaction, empty and large fixtures; Mail::fake/Queue::fake explicit recipient/group and invalid target, no actual messages; ar/en/default/dark/360–768–1440/keyboard. No test status promoted. [الدليل](../05-pages/admin-customer-ledger-map.md).

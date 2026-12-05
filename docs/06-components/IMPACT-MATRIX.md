@@ -692,3 +692,8 @@ Summernote init في blog create L278/edit389، notification default116/edit198/
 ## A08-N10n19b1 — admin customer transaction/payment histories
 2026-12-05 UTC | parent `ad3c1650de056c97009f01cf80432941bd5ced6a` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | PARTIAL / STATIC_ONLY / VISUAL_NOT_TESTED. 2 PAGE and 41 UI-ELEMENT new; 2 VIEW enriched with 9 registered edges; PAGE 93→95, UI 3724→3765, VIEW 433. A08 PARTIAL.
  [الدليل](../05-pages/admin-customer-ledger-map.md). Direct route/controller/model dependencies; shared profile header/payment modal retained; payout resolver unresolved (U06). No duplicate component identity.
+
+
+## A08-N10n19b2 — admin customer order/KYC/activity/mail PAGE/UI
+2026-12-05 UTC | parent `42d3742b7781b531cdbf2ffbf47ff874040800f9` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | PARTIAL / STATIC_ONLY / VISUAL_NOT_TESTED. 7 PAGE and 116 UI-ELEMENT new; 7 VIEW enriched with 46 registered edges; PAGE 95→102, UI 3765→3881, VIEW 433. A08 PARTIAL.
+ [الدليل](../05-pages/admin-customer-ledger-map.md). Direct route/controller/model/mail dependencies; order actions cross permission group All Orders; KYC details route; global activity dormant JS action dependency recorded, not proof of UI availability. Shared header/modals reused. No duplicate component identity.
