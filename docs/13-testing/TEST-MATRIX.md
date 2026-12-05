@@ -908,3 +908,6 @@ Reuse existing marketplace chat/security tests: isolated synthetic participant/n
 
 ### A08-N10n16 — API docs contract and navigation (NOT_RUN)
 Reuse API documentation auth/catalog/order tests: synthetic token generation, error envelope/guard differences, list/filter/detail/review contracts, separate order/payment, header/prefix and order-history URI parity, fragment navigation/clipboard/keyboard/RTL both themes. No real API/credential/CDN/payment calls; no test status promoted.
+
+### A08-N10n17 — A08 acceptance gap census (NOT_RUN)
+No new test IDs or promotions. Existing test matrix must be reconciled with proven PAGE/role/theme/locale/device/state identities; prioritize dashboard/payout and admin customer pages, then fixture-based source/visual/functional and graph verification. No production.
