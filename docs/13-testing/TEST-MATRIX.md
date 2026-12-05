@@ -911,3 +911,6 @@ Reuse API documentation auth/catalog/order tests: synthetic token generation, er
 
 ### A08-N10n17 — A08 acceptance gap census (NOT_RUN)
 No new test IDs or promotions. Existing test matrix must be reconciled with proven PAGE/role/theme/locale/device/state identities; prioritize dashboard/payout and admin customer pages, then fixture-based source/visual/functional and graph verification. No production.
+
+### A08-N10n18 — customer dashboard/payout UI (NOT_RUN)
+[PAGE/UI map](../05-pages/customer-dashboard-payout-ui-map.md). Reuse existing A06/A07 fixtures; role/owner, empty/error/filter, closed-day/quote/conditional gateway form, chart errors, privacy, locale/RTL/keyboard/mobile; no actual financial or provider operation. No test status promoted.
