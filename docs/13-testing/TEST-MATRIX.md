@@ -918,3 +918,7 @@ No new test IDs or promotions. Existing test matrix must be reconciled with prov
 
 ### A08-N10n19a — customer account PAGE/UI (NOT_RUN)
 Reuse existing admin-customer-list/creation/permissions tests; synthetic active/deleted/empty users, count/cache parity, combined filters and DataTables JSON/error, create→edit optional state/zip and language preservation, password masked review, success links, 2FA/ownership and latest-five profile; ar/en/RTL/theme/keyboard/mobile; no test promotion. [الدليل](../05-pages/admin-customer-ledger-map.md).
+
+
+### A08-N10n19b1 — admin customer ledger UI (NOT_RUN)
+Reuse existing admin ledger/A06/A07 plans: synthetic scoped users, empty/large result, combined filters, malformed/date boundaries and Arabic/encoded query, status 4 renderer, base and gateway currency, manual modal read-only/decision guards, reset and AJAX failure; payout view resolution and permissions; ar/en/default/dark/360–768–1440/keyboard. No test status promoted. [الدليل](../05-pages/admin-customer-ledger-map.md).
