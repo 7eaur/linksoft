@@ -905,3 +905,6 @@ Reuse existing customer support/payout and shared notification UI matrices. Isol
 
 ### A08-N10n15 — chat transport/reconciliation (NOT_RUN)
 Reuse existing marketplace chat/security tests: isolated synthetic participant/non-participant history/send, distinct read vs delete, consistent offer identifier refresh, history/event overlap and duplicate/reconnect, mock push failure and recipient scope, both dashboards/admin RTL; no real messages, tokens, provider requests or test status promotion.
+
+### A08-N10n16 — API docs contract and navigation (NOT_RUN)
+Reuse API documentation auth/catalog/order tests: synthetic token generation, error envelope/guard differences, list/filter/detail/review contracts, separate order/payment, header/prefix and order-history URI parity, fragment navigation/clipboard/keyboard/RTL both themes. No real API/credential/CDN/payment calls; no test status promoted.
