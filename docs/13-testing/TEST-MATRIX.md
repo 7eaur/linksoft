@@ -896,3 +896,6 @@ Reuse existing password/empty/error/payout/payment matrices. Isolated fixture: v
 | TEST:admin-subscriber-filter-empty-boundaries | حقول المشترك الأربعة، validation والكاتب والإحصاءات والمرشحات؛ تبقى PENDING | uniqueness متزامن، صفر إجمالي، حدود اليوم/الأسبوع، تاريخ غير صالح، auth/locale/UI وبيانات اتصال اصطناعية |
 
 البيئة الحالية: Python متاح، `php` غير موجود في PATH؛ لا bootstrap أو DB/HTTP/browser/إرسال بريد/queue/cron/seeder. جميع الفحوص المرئية VISUAL_NOT_TESTED. لا ترقية TEST إلى VERIFIED_TEST ولا إغلاق مرحلة.
+
+### A08-N10n12 — collection/legacy and active password contract (NOT_RUN)
+Reuse TEST:customer-product-collection-reachability-parity and existing password/admin website matrix. Verify route:list/producer/model and ownership before enabling collection; fixture empty-state style stack and removal modal, named slug, locale. Compare standalone custom link with modal/AJAX producer and validation; verify legacy vs current password route and no repopulation with synthetic values; no test status promoted.
