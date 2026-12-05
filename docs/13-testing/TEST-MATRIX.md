@@ -881,3 +881,6 @@ TEST:security-kyc-state-contractيحصلعلىدليلجزئيمنفذمعإخف
 
 ### A08-N10n10 — payout/marketplace assets and dependency contract (NOT_RUN)
 Reuse existing payout/marketplace visual matrices; mock currency/quote/bank forms and error state, fixture file preview and missing script A08-U155, wallet/loader path resolution, nightfall order filter U55 and date persistence, chat history/send/broadcast failure, payment lock/quote lifecycle; ar/en/RTL/360–768–1440 and both dashboards. No live gateway, provider, payment, chat or browser execution. No test status promoted.
+
+### A08-N10n11 — residual component contract (NOT_RUN)
+Reuse existing password/empty/error/payout/payment matrices. Isolated fixture: verify named route/layout reachability, ensure password fields never repopulate on validation failure, escaped errors, empty-state image/style stack in RTL/LTR and both dashboard image/loader states. No test status promoted.
