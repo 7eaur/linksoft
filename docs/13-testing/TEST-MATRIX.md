@@ -926,3 +926,7 @@ Reuse existing admin ledger/A06/A07 plans: synthetic scoped users, empty/large r
 
 ### A08-N10n19b2 — admin customer order/KYC/activity/mail (NOT_RUN)
 Reuse A04/A07 and admin customer tests: synthetic paid/unpaid/card/topup/status 0/1/2/3/unknown; filter+pagination, null relation, safe DOM and modal state/locale; User Management vs All Orders and KYC details denial; multi-user activity scope/retention/redaction, empty and large fixtures; Mail::fake/Queue::fake explicit recipient/group and invalid target, no actual messages; ar/en/default/dark/360–768–1440/keyboard. No test status promoted. [الدليل](../05-pages/admin-customer-ledger-map.md).
+
+
+### A08-N10n20a — admin marketplace UI (NOT_RUN)
+Reuse N06e1/e2 plans: category translation/field schema/image/linked deletion; status filter/global metrics/zero totals and selection reachability; listing price/dynamic validation and image replacement; offer no UUID/empty participants, mocked transport/error/reconnect and permission; synthetic seller vs buyer, release codes and transition under worker mock, credential minimization, ar/en/default/dark/360–768–1440/keyboard. No test status promoted. [الدليل](../05-pages/admin-module-marketplace-map.md).

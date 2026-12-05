@@ -697,3 +697,8 @@ Summernote init في blog create L278/edit389، notification default116/edit198/
 ## A08-N10n19b2 — admin customer order/KYC/activity/mail PAGE/UI
 2026-12-05 UTC | parent `42d3742b7781b531cdbf2ffbf47ff874040800f9` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | PARTIAL / STATIC_ONLY / VISUAL_NOT_TESTED. 7 PAGE and 116 UI-ELEMENT new; 7 VIEW enriched with 46 registered edges; PAGE 95→102, UI 3765→3881, VIEW 433. A08 PARTIAL.
  [الدليل](../05-pages/admin-customer-ledger-map.md). Direct route/controller/model/mail dependencies; order actions cross permission group All Orders; KYC details route; global activity dormant JS action dependency recorded, not proof of UI availability. Shared header/modals reused. No duplicate component identity.
+
+
+## A08-N10n20a — admin marketplace PAGE/UI reconciliation
+2026-12-05 UTC | parent `df263c41364af14cfe9c471a70589775918404a0` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | PARTIAL / STATIC_ONLY / VISUAL_NOT_TESTED. 7 PAGE and 150 UI-ELEMENT new; 7 VIEW enriched with 44 registered edges; PAGE 102→109, UI 3881→4031, VIEW 433. A08 PARTIAL.
+ [الدليل](../05-pages/admin-module-marketplace-map.md). Category schema → listing editor; list/detail/offer and settlement consumers, single offer/chat PAGE shared by two routes, financial and authorization boundaries F16/U34/S26 retained. No new VIEW or duplicated shared components.
