@@ -930,3 +930,7 @@ Reuse A04/A07 and admin customer tests: synthetic paid/unpaid/card/topup/status 
 
 ### A08-N10n20a — admin marketplace UI (NOT_RUN)
 Reuse N06e1/e2 plans: category translation/field schema/image/linked deletion; status filter/global metrics/zero totals and selection reachability; listing price/dynamic validation and image replacement; offer no UUID/empty participants, mocked transport/error/reconnect and permission; synthetic seller vs buyer, release codes and transition under worker mock, credential minimization, ar/en/default/dark/360–768–1440/keyboard. No test status promoted. [الدليل](../05-pages/admin-module-marketplace-map.md).
+
+
+### A08-N10n20b — admin orders PAGE/UI (NOT_RUN)
+Reuse A02/A04/A06/A07 and TEST:admin-order-list-detail-parity: synthetic paid/unpaid/card/topup/status 0/1/2/3, list vs details guard, filter intersections/metrics/empty, breadcrumb and exact type action, authorization, null relations and locale, codeSend/stock shortage/duplicate refund/concurrent retry with isolated doubles, ledger and notification fake; no real code or customer info. AR/EN/default/dark/360–768–1440 keyboard/overflow. No test status promoted. [الدليل](../05-pages/admin-module-orders-map.md).
