@@ -2007,3 +2007,9 @@ A00-D01 — استكمال تصحيح الإحالات أثناء A01-R02: أُ�
 ## A08-N10n20b — admin card/topup order PAGE/UI reconciliation
 2026-12-05 UTC | parent `0284638f02ac126bc1840c0e20725921a634e691` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | PARTIAL / STATIC_ONLY / VISUAL_NOT_TESTED. 4 PAGE and 130 UI-ELEMENT new; 4 VIEW enriched with 49 registered edges; PAGE 109→113, UI 4031→4161, VIEW 433. A08 PARTIAL.
 [الدليل](05-pages/admin-module-orders-map.md). Scoped JS validation: 109 PAGE, view-01/02, endpoint-02/09/10, file-01 parsed; all 39 prior UI shards (4031 rows) checked for target namespace and PAGE prefix, zero matches. New IDs, dependency targets, source range bounds, state and docs-only write scope checked. Global uniqueness/doc links and Python validator NOT_RUN (no complete checkout). No PHP/DB/HTTP/browser/financial delivery or notification execution. Next A08-N10n21a.
+
+
+## A08-N10n21a — global financial PAGE/UI
+2026-12-07 UTC | parent `eba401da71af3da947d6af92d391a65f9329189e` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | PARTIAL / STATIC_ONLY / VISUAL_NOT_TESTED. 4 PAGE and 135 UI-ELEMENT new; 4 VIEW enriched with 60 registered edges; PAGE 113→117, UI 4161→4296, VIEW 433. A08 PARTIAL.
+Scoped JS: 113 PAGE, view-01/02, endpoint-02/09/10, file-01/03/04 parsed; 40 existing UI shards (4161 rows) checked for source paths/new PAGE prefix, zero matches. New IDs, dependency targets and source range bounds checked. Full Python validator/global links/cross-shard uniqueness NOT_RUN (local checkout unavailable; DNS failed). All 4 Blade blobs match observed deployment; controller/route observed drift not rechecked. PHP/DB/HTTP/route:list/browser/financial execution NOT_RUN. Next A08-N10n21b.
+[الدليل](05-pages/admin-customer-ledger-map.md).

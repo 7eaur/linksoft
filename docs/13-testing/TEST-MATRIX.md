@@ -934,3 +934,6 @@ Reuse N06e1/e2 plans: category translation/field schema/image/linked deletion; s
 
 ### A08-N10n20b — admin orders PAGE/UI (NOT_RUN)
 Reuse A02/A04/A06/A07 and TEST:admin-order-list-detail-parity: synthetic paid/unpaid/card/topup/status 0/1/2/3, list vs details guard, filter intersections/metrics/empty, breadcrumb and exact type action, authorization, null relations and locale, codeSend/stock shortage/duplicate refund/concurrent retry with isolated doubles, ledger and notification fake; no real code or customer info. AR/EN/default/dark/360–768–1440 keyboard/overflow. No test status promoted. [الدليل](../05-pages/admin-module-orders-map.md).
+
+### A08-N10n21a — NOT_RUN
+Reuse TEST:finance-ledger-reader-consistency and TEST:admin-financial-review-transition: synthetic empty/status 0–4/unknown/missing relation/inactive method, metric vs list/cache, count vs percentage/cancel denominator, grouped search+filters/UTF8/date, payment pending/manual only, payout scope/permission/pending handler, repeated modal events/feedback/reset/JSON failures, fake ledger/notify/adapter. 48 planned combinations default/dark × AR/EN × 360/768/1440 × 4 pages; keyboard/overflow. No test status promoted. [الدليل](../05-pages/admin-customer-ledger-map.md).

@@ -938,3 +938,8 @@ S15/S16/S20/Q04وD07/D09:تعريفاتDDLوالعلاقاتوالاحتفاظع
 - توسعة S25/S26/S35 وF16/U34: [الدليل](05-pages/admin-module-marketplace-map.md) حالة بداية المحادثة/UUID، فشل النقل، صحة دور البائع وحالة التحرير؛ لا بيانات شخصية أو إفصاح أو رسائل أو مال حي. U32/U33/U06 قائمة؛ لا إعادة تسجيل المعرفات.
 
 - توسعة A02-UI01/UI07 وA04-UI04 وD06/S28/U157: [جرد صفحات الطلبات](05-pages/admin-module-orders-map.md) يثبت اختلاف مسارات إجراء تفاصيل البطاقة عن القائمة، وحالة المعلق وPaid/breadcrumb، والعدادات بين سجل العميل المدفوع وعدد النوع الكلي؛ تحقق من توحيد العقود والنطاق والتفويض، ومن إخراج الحقول الحساسة والتكرار ببيانات وهمية. لا معرف مكرر أو حادثة مالية مثبتة.
+
+## A08-N10n21a — توسعات بلا تكرار IDs
+- A06-F07: payment/logs L12–22 وL76–86 إجمالي العدد كنسبة ومقام الإلغاء؛ payout/logs L12–20 كذلك. cache aggregates vs list يحتاج مصالحة denominator/zero/refresh؛ no live financial corruption.
+- A08-U156: global payment/logs L175 يتيح Failed=4 بينما PaymentLogController L141–151 يعرّف 0–3 فقط؛ توحيد enum/renderer واختبار اصطناعي.
+- A08-U19/U125: query/reset وrequest handler إضافي؛ تحقق encoding وscope وتداخل الأحداث. A08-U06: global payout pending handler غير مثبت؛ global logs مثبت بخلاف user-scoped missing view. A07/A06: تحقق نطاق وصلاحية السحب ودمج OR والقرار المالي بعزل. [الدليل](05-pages/admin-customer-ledger-map.md).
