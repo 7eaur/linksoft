@@ -710,3 +710,6 @@ Summernote init في blog create L278/edit389، notification default116/edit198/
 
 ## A08-N10n21a
 4 PAGE and 135 UI-ELEMENT new; 4 VIEW enriched with 60 registered edges; PAGE 113→117, UI 4161→4296, VIEW 433. A08 PARTIAL. Layout, DataTables/tom-select/flatpickr, reset, empty assets and payment/payout modal consumers linked; no duplicate modal fields. [الدليل](../05-pages/admin-customer-ledger-map.md). STATIC_ONLY.
+
+## A08-N10n21b
+9 PAGE and 282 UI-ELEMENT new; 9 VIEW enriched with 72 registered edges; PAGE 117→126, UI 4296→4578, VIEW 433. A08 PARTIAL. Method forms/lists, dynamic currency and field row definitions, shared layout, uploader/editor/TomSelect/Sortable/Clipboard and config consumer links; exact sort route resolves to Gateway writer, not payout writer. [الدفع](../05-pages/admin-support-website-map.md) و[السحب](../05-pages/admin-kyc-payout-map.md). STATIC_ONLY.

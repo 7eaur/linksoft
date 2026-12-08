@@ -943,3 +943,8 @@ S15/S16/S20/Q04وD07/D09:تعريفاتDDLوالعلاقاتوالاحتفاظع
 - A06-F07: payment/logs L12–22 وL76–86 إجمالي العدد كنسبة ومقام الإلغاء؛ payout/logs L12–20 كذلك. cache aggregates vs list يحتاج مصالحة denominator/zero/refresh؛ no live financial corruption.
 - A08-U156: global payment/logs L175 يتيح Failed=4 بينما PaymentLogController L141–151 يعرّف 0–3 فقط؛ توحيد enum/renderer واختبار اصطناعي.
 - A08-U19/U125: query/reset وrequest handler إضافي؛ تحقق encoding وscope وتداخل الأحداث. A08-U06: global payout pending handler غير مثبت؛ global logs مثبت بخلاف user-scoped missing view. A07/A06: تحقق نطاق وصلاحية السحب ودمج OR والقرار المالي بعزل. [الدليل](05-pages/admin-customer-ledger-map.md).
+
+## A08-N10n21b — توسعات ومصالحة الدليل
+- A06-F19: manual create L53–60 status vs store L36/L107 manual_gateway_status/status؛ upload قبل validate L85/L95؛ تحقق roundtrip/validation/file rollback وbounds.
+- A08-U27: payout manual/create L389 default currency_symbol مقابل L593 dynamic currency، store L42 expects currency_symbol؛ تحقق صفوف متعددة ورفض/استعادة بدون مال. U26 L449–450 يبقى. U06 manualEdit غير مثبت.
+- A06-F19/A08-U27: حل sort route في payout_methods/list L228–238 إلى PaymentMethodController L22–26 Gateway.sort_by؛ لا PayoutMethod writer في هذا العقد، أثر محتمل عند تطابق code، اختبار معزول فقط. A06-F08/F19: autoUpdate L278–310 base/rounding/invalid quotes؛ A05-M38: withdrawDays config file/cache/timezone. لا فشل أو أثر مالي حي. [الدفع](05-pages/admin-support-website-map.md) و[السحب](05-pages/admin-kyc-payout-map.md).
