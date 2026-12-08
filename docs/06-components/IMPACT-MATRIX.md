@@ -719,3 +719,6 @@ Summernote init في blog create L278/edit389، notification default116/edit198/
 
 ## A08-N10n22b
 2 PAGE and 82 UI-ELEMENT new; 2 VIEW enriched with 25 registered edges; 1 existing header VIEW and 8 existing UI-ELEMENT enriched (10 UI edges), no new notification PAGE. PAGE 131→133, UI 4730→4812, VIEW 433. A08 PARTIAL. Support list/filter/DataTables and chat/reply/FilePond/storage/notification post-commit; header existing Vue/Axios/Pusher/guard/readAt/readAll contract enriched; no duplicate header page. [الدليل](../05-pages/admin-support-website-map.md). STATIC_ONLY.
+
+## A08-N10n23a
+5 existing PAGE and 5 existing VIEW reconciled, 15 of 90 existing UI-ELEMENT enriched; 42 PAGE + 53 VIEW + 28 UI registered edges added; no new PAGE/UI/VIEW. PAGE 133, UI 4812, VIEW 433 unchanged. A08 PARTIAL. CMS writer→Page/PageDetail/Language/ManageMenu/Translatable, editor marker wrapper→Frontend renderer, shared metadata→public page, explicit status/theme/type/language scopes and observed parity; no duplicate page. [الدليل](../05-pages/admin-support-website-map.md). STATIC_ONLY.
