@@ -1011,3 +1011,8 @@ Reuse TEST:admin-menu-isolation-validation and TEST:admin-content-schema-localiz
 
 - PASS_SYNTAX فقط لـ`sh -n` على start.sh وdemo-setup.sh وcampaign-worker.sh في target وobserved، دون تنفيذ الأوامر.
 - أعد استخدام `TEST:observed-identity-startup` وT5-TEST-003 لحالات DB فارغة/جزئية، نسختين تبدأان معًا، volume غائب، فشل backup، استعادة DB+assets، وحالة health بعد فقد اعتماد. افحص سياق البناء والطبقات بملفات اصطناعية وأسماء مسارات. NOT_RUN. [عقد الإقلاع](../12-infrastructure/foundation/RUNTIME.md#a13-n01--بناء-الصورة-والإقلاع-والاستعادة)
+
+### A13-N02 — الجدولة وموصلات التشغيل
+
+- SOURCE_CHECK: مطابقة signatures الخمسة مع Kernel ومقام ستة jobs، ومقارنة مخطط جداول البرامج الاختيارية. لا يكافئ ذلك schedule:list أو تشغيل Laravel.
+- NOT_RUN: عامل صفري/واحد/عاملان وتهيئة sync/database، فشل بعد حفظ أثر وقبل تأكيد المهمة، منع ازدواج فحص الحملة، تعطيل تحديث العملة، وفقد الاتصال؛ استخدم fake jobs/DB وشبكة محجوبة. تحقق من احتفاظ Deposit المتأخر عند حدود الزمن، وTTL وعزل cache/session والتخزين بين نسختين. [عقد التشغيل](../12-infrastructure/jobs/JOBS-SCHEDULER.md)

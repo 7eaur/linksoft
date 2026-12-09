@@ -4,26 +4,25 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A13-N01",
+  "last_batch": "A13-N02",
   "current_unit": "A13",
   "next_action": {
-    "id": "A13-N02",
-    "description": "صالح عقود التشغيل للعامل والجدولة والطوابير والكاش والجلسات والتخزين. اربط Laravel Kernel وcampaign-worker وconfig مع المهام والاعتماديات ومخاطر إيقاف/إعادة محاولة التشغيل دون أوامر حية. بعد ذلك افحص ارتباطات المورّد والرخص في حزمة الاستقلالية.",
+    "id": "A13-N03",
+    "description": "صالح مراجعة الارتباطات الخارجية والرخص والاستقلالية مع فرع docs/security-operational-independence والمصدر المثبّت، وثبت حدود ما تغيّر وسلّم A13 إلى A14 مع الفجوات التشغيلية. افصل إثبات الكود وحقوق الترخيص ونتائج الشبكة، ولا تفتح الاعتمادات أو تتصل بمزود.",
     "source_paths": [
-      "railway/start.sh",
-      "railway/campaign-worker.sh",
-      "project/project/app/Console/Kernel.php",
-      "project/project/config/queue.php",
-      "project/project/config/cache.php",
-      "project/project/config/session.php",
-      "project/project/config/filesystems.php",
-      "project/project/routes/console.php"
+      "Dockerfile",
+      ".dockerignore",
+      ".github/workflows/import-release.yml",
+      "project/project/composer.json",
+      "project/project/composer.lock",
+      "project/project/app/Providers/AppServiceProvider.php",
+      "project/project/app/Providers/RouteServiceProvider.php"
     ],
     "read_first": [
-      "docs/12-infrastructure/jobs/JOBS-SCHEDULER.md",
       "docs/12-infrastructure/foundation/RUNTIME.md",
-      "docs/09-settings/infrastructure-config-contracts.md",
-      "docs/14-audit/A12-HANDOFF.md"
+      "docs/12-infrastructure/jobs/JOBS-SCHEDULER.md",
+      "docs/14-audit/SOURCE-DELTA.md",
+      "docs/11-security/PERMISSIONS.md"
     ]
   },
   "blocked": [
@@ -81,7 +80,7 @@
     },
     {
       "id": "A13-RUNTIME",
-      "reason": "N01 STATIC_ONLY و6 sh -n PASS؛ A13-R01/R02 وD07/D09/A05-D03/T1-F001 مفتوحة. image build/DB/HTTP/Apache/restore/Railway NOT_RUN؛ التالي N02 للworker/queue/scheduler/cache/storage. A13 PARTIAL."
+      "reason": "N01/N02 STATIC_ONLY؛ 6 sh -n PASS؛ SOURCE_CHECK لخمسة أوامر وستة تعريفات وست مهام وجداول drivers. A13-R01/R02/R03 وS01–S06/Q01–Q06 مفتوحة. PHP/DB/HTTP/queue/schedule/Storage/Railway NOT_RUN. التالي N03 للاستقلالية؛ A13 PARTIAL."
     }
   ],
   "remaining_units": [
