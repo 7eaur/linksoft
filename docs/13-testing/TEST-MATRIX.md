@@ -970,3 +970,8 @@ Reuse TEST:admin-menu-isolation-validation and TEST:admin-content-schema-localiz
 
 - `TEST:security-support-ticket-ownership` و`TEST:customer-support-ticket-conversation-parity`: أدوار اصطناعية وعزل منظور الكائن، رقم تذكرة مكرر في مخطط معزول، رسالة فارغة مع أو دون ملف، JSON لمرفق واحد وعدة مرفقات، تدقيق الفاعل عند الإغلاق.
 - `TEST:customer-support-ticket-list-create-parity` و`TEST:admin-ticket-reply-failure-consistency`: فشل ملف بعد كتابة ملف سابق، فشل metadata وrollback وتنظيف، فشل قناة بعد commit، وإعادة المحاولة دون تكرار الرد. PENDING / NOT_RUN. [الأدلة](../07-scenarios/support-ticket-lifecycle.md)
+
+### A11-N02 — قوالب الإشعار وعقد التسليم
+
+- توسعة `TEST:security-notification-isolation` و`TEST:customer-notification-preferences-channel-parity`: مالكان اصطناعيان بمعرف رقمي متساوٍ ونوع مختلف، جمهور موظف الدعم مقابل أدوار أخرى، سجل تفضيل مفقود/فارغ، قالب لغة معطل أو مفقود، وإبطال الجهاز. Fake broadcast وFirebase فقط.
+- توسعة `TEST:shared-mail-auth-render` و`TEST:admin-ticket-reply-failure-consistency`: تطابق أسماء المواضع وترجمة fallback ونص اصطناعي يحوي رموز HTML، بريد موقوف، فشل إدراج الطابور، فشل قناة بعد حفظ الرد، والتحقق من نتيجة كل قناة ومنع تكرار الرد. PENDING / NOT_RUN. [تسليم A11](../07-scenarios/A11-HANDOFF.md)

@@ -11,3 +11,5 @@ Manifest القديمة تاريخية مجمدة. السجل ليس جردًا 
 - [A10-HANDOFF — قواعد التسويق والاشتراك والتقييمات](../08-business-rules/A10-HANDOFF.md)
 
 - [A11-N01 — دورة التذاكر في Web وAPI والإدارة](../07-scenarios/support-ticket-lifecycle.md)
+
+- [A11-HANDOFF — تسليم التذاكر والقوالب والقنوات](../07-scenarios/A11-HANDOFF.md)

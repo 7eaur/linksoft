@@ -4,27 +4,27 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A11-N01",
-  "current_unit": "A11",
+  "last_batch": "A11-N02",
+  "current_unit": "A12",
   "next_action": {
-    "id": "A11-N02",
-    "description": "حلل دورة قوالب وإشعارات الدعم وبقية القنوات المشتركة: Notify وNotificationTemplate::forRecipient وNotificationSettings وInAppNotificationController وأحداث البث والبريد والطابور. صالح أذونات المستلمين وحالة القناة واللغة وخصوصية البيانات وفشل التسليم مع A07/A08/A09، ثم جهّز تسليم A11 بعد توثيق الفجوات.",
+    "id": "A12-N01",
+    "description": "ثبت مقامات الجداول والأعمدة من dump والترحيلات المطابقة للهدف مع فصل baseline/observed/schema الفعلي. ابدأ مصالحة التذاكر والرسائل والمرفقات والإشعارات والتفضيلات والأجهزة، ثم اربط قيود الملكية والقراء والكتّاب وعقود API الخاصة بها مع السجل القائم. لا تعد جرد A01 أو أحكام A11 إلا لفجوة.",
     "source_paths": [
-      "project/project/app/Traits/Notify.php",
-      "project/project/app/Models/NotificationTemplate.php",
+      "project/SQL/install.sql",
+      "project/project/database/migrations/2023_06_20_080624_create_support_tickets_table.php",
+      "project/project/database/migrations/2023_06_20_080731_create_support_ticket_messages_table.php",
+      "project/project/database/migrations/2023_06_20_080833_create_support_ticket_attachments_table.php",
       "project/project/app/Models/NotificationSettings.php",
-      "project/project/app/Http/Controllers/InAppNotificationController.php",
-      "project/project/app/Events/AdminNotification.php",
-      "project/project/app/Events/UserNotification.php",
-      "project/project/app/Mail/SendMail.php"
+      "project/project/app/Models/NotificationTemplate.php",
+      "project/project/app/Models/FireBaseToken.php",
+      "project/project/routes/api.php"
     ],
     "read_first": [
-      "docs/07-scenarios/support-ticket-lifecycle.md",
-      "docs/09-settings/notification-localization-config-contracts.md",
-      "docs/09-settings/notification-language-plugin-writers.md",
-      "docs/05-pages/shared-feedback-navigation-notification-map.md",
-      "docs/05-pages/customer-notification-preferences-ui-map.md",
-      "docs/13-testing/TEST-MATRIX.md"
+      "docs/03-database/TABLES.md",
+      "docs/03-database/migration-inventory-a05.md",
+      "docs/10-integrations/API-CONTRACTS.md",
+      "docs/14-audit/API-ROW-RECONCILIATION.md",
+      "docs/07-scenarios/A11-HANDOFF.md"
     ]
   },
   "blocked": [
@@ -74,7 +74,7 @@
     },
     {
       "id": "A11-RUNTIME",
-      "reason": "N01 STATIC_ONLY: دورة Web/API/Admin، A11-T01..T03 وA07-S30/S31 مفتوحة. DDL فعلي وPHP/HTTP/Storage/queue/browser/notification NOT_RUN؛ VISUAL_NOT_TESTED. التالي N02 للقوالب والمستلمين والقنوات والخصوصية وفشل التسليم."
+      "reason": "N01/N02 STATIC_ONLY؛ A11-T01..T06 وA07-S30/S31/S33/S34/S35 مفتوحة. A11-HANDOFF يربط التذاكر والقوالب والقنوات والخصوصية والاختبارات. schema فعلي وPHP/HTTP/Storage/queue/browser/providers NOT_RUN؛ VISUAL_NOT_TESTED. A11 PARTIAL في remaining_units؛ انتقل A12."
     }
   ],
   "remaining_units": [
