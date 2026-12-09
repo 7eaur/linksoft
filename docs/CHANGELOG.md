@@ -2055,3 +2055,8 @@ Scoped JS: 133 PAGE, view-01, endpoint-03/08, file-01/03/04 and ui-element-29 pa
 - 2026-12-09 UTC؛ ChatGPT؛ docs/change-history؛ parent 7edee8bc34f438dc79149189f353b68759d9aa80؛ target b405dd9107583929ea280e091a945f0ced4ccba8، observed 55e286591ac09b60129153c364212d4d5f1067aa (رأس Git ثابت، لا إثبات deploy حي).
 - تحديث docs/09-settings/{SETTINGS-REGISTRY,control-panel-writers,notification-language-plugin-writers}.md؛ setting-01.jsonl 45→51 صفًا (6 إضافة و1 توسعة)، ANALYSIS-STATE.json next_action=A09-N01b. ربط A03-W04/A08-U24/A05-M42 دون تكرار معرف مشكلة. لا تغيير التطبيق/DB/Railway أو نشر.
 - تحقق JS محدود: JSONL parse، uniqueness داخل جزء SETTING، الحقول المطلوبة، SHA/status/dep state، المراجع الجديدة DB/COLUMN/FILE مثبتة من الأجزاء المقروءة، حالة الاستئناف والمستندات المعدلة. لا checkout محلي ولا تشغيل validate_docs.py الكامل؛ لا PHP/DB/HTTP/browser. PARTIAL. التراجع بعكس commit التوثيق بعد مراجعة أثر الاستئناف، دون force.
+
+### A09-N01b1 — الهوية وCMS وSEO والقوائم
+- 2026-12-09 UTC؛ ChatGPT؛ parent 458b28b6585bbf6c3c19903d88adec90927f27d0؛ docs/change-history؛ target b405dd9107583929ea280e091a945f0ced4ccba8؛ observed unchanged، لا نشر.
+- تحديث ثلاثة مراجع settings، setting-01.jsonl 51→70 (19 إضافة و2 توسعة)، ANALYSIS-STATE.json next_action=A09-N01b2، هذا السجل. لا تعديل تطبيق أو DB أو Railway.
+- تحقق محدود JS: JSONL/IDs داخل الجزء/required fields/status/SHA/state؛ DB وFILE للمراجع الجديدة موجودة في الأجزاء المقروءة؛ لا validator Python الكامل ولا اختبار تشغيل أو بصر أو تخزين. لا claim global completeness. التراجع بعكس commit التوثيق بعد مراجعة الاستئناف.

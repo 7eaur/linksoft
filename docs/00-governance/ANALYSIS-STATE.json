@@ -4,26 +4,25 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A09-N01a",
+  "last_batch": "A09-N01b1",
   "current_unit": "A09",
   "next_action": {
-    "id": "A09-N01b",
-    "description": "استكمل N01 بمصالحة إعدادات CMS والهوية وSEO والقوائم: اقرأ handoff A08 وContentController/PageController/ManageMenuController وLogoController أو الكاتب المثبت من routes؛ سجل SETTING الفردية غير المسجلة ومصادر DB/cache/validation/locale؛ ثم catalog override والعملة. لا تكرر الثيم واللغة N01a؛ تحقق بقية المستهلكين ضمن الحزم المالكة.",
+    "id": "A09-N01b2",
+    "description": "صالح جميع حقول config/contents.php لكل section/type/field (26 sections حسب العقد السابق؛ تحقق العدد الفعلي) مع ContentController/Content/ContentDetails وVIEW المستهلكين من A08. سجل خيارات SETTING غير المسجلة لكل field مع validation/storage/locale/media وغياب rule، لا تكرر الهوية/SEO/القوائم. ثم catalog override والترجمة والعملة.",
     "source_paths": [
-      "project/project/routes/admin.php",
+      "project/project/config/contents.php",
       "project/project/app/Http/Controllers/Admin/ContentController.php",
-      "project/project/app/Http/Controllers/Admin/PageController.php",
-      "project/project/app/Http/Controllers/Admin/ManageMenuController.php",
+      "project/project/app/Models/Content.php",
+      "project/project/app/Models/ContentDetails.php",
+      "project/project/app/Traits/Frontend.php",
       "project/project/resources/views/admin/frontend_management",
-      "project/project/resources/views/admin/control_panel",
-      "project/project/config/contents.php"
+      "project/project/resources/views/themes"
     ],
     "read_first": [
       "docs/09-settings/SETTINGS-REGISTRY.md",
-      "docs/09-settings/control-panel-writers.md",
-      "docs/09-settings/notification-language-plugin-writers.md",
       "docs/09-settings/content-presentation-config-contracts.md",
-      "docs/05-pages/admin-control-panel-map.md",
+      "docs/05-pages/storefront-cms-ui-map.md",
+      "docs/05-pages/admin-support-website-map.md",
       "docs/05-pages/customer-orders-shared-exit-map.md"
     ]
   },
@@ -66,7 +65,7 @@
     },
     {
       "id": "A09-RUNTIME",
-      "reason": "N01a 6 SETTING جديدة و1 توسعة؛ STATIC_ONLY، لا PHP/DB/HTTP/browser/Azure، defaults DDL/كل المستهلكين والقبول متبقٍ. لا full Python validator؛ تحقق JS محلي من الصفوف الجديدة والاعتماديات المختارة والمراجع والحالة. الرأس المرصود ثابت؛ لا إثبات نشر حي. N01b CMS/identity/SEO ثم catalog/عملة."
+      "reason": "N01a 6 SETTING جديدة و1 توسعة؛ STATIC_ONLY، لا PHP/DB/HTTP/browser/Azure، defaults DDL/كل المستهلكين والقبول متبقٍ. لا full Python validator؛ تحقق JS محلي من الصفوف الجديدة والاعتماديات المختارة والمراجع والحالة. الرأس المرصود ثابت؛ لا إثبات نشر حي. N01b CMS/identity/SEO ثم catalog/عملة. N01b1: 19 new SETTING +2 reconciled; identity/SEO/page/menu STATIC_ONLY; content fields N01b2; no full Python validator/PHP/DB/HTTP/browser/storage."
     }
   ],
   "remaining_units": [
