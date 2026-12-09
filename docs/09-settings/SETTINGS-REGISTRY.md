@@ -86,3 +86,6 @@ T3-SET-AUTH-GOOGLE: google_recaptcha + google_recaptcha_admin_login + GOOGLE_REC
 
 ## A09-N01c-N02 — استكمال حزم الترجمة والعملات والقنوات
 [قاموس الترجمة](notification-language-plugin-writers.md) · [العملات](currency-catalog-contracts.md) · [الصيانة والقنوات](control-panel-writers.md). [setting-03](../17-indexes/registry/setting-03.jsonl) 98 خيارًا جديدًا؛ total 309 هويات عبر 3 أجزاء؛ لا مقام كل إعدادات المشروع. scope خيارات schema وكتّاب DB/env/config/operation، لا قيم حية ولا أسرار. A09-S02.
+
+## A09-EXIT — تسليم الإعدادات
+[مصفوفة التسليم والفجوات](A09-HANDOFF.md)؛ 15 SETTING جديدة، الإجمالي 324 عبر ثلاثة أجزاء. تصنيف PARTIAL؛ لا مقام كامل للمشروع ولا نجاح تشغيل. انتقال المسار إلى A10 مع بقاء A09 في remaining_units.
