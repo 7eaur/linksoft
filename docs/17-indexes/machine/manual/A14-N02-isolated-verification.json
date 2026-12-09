@@ -1,0 +1,122 @@
+{
+  "batch": "A14-N02",
+  "source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
+  "observed_sha": "55e286591ac09b60129153c364212d4d5f1067aa",
+  "php_cli": "8.2.32",
+  "php_units": [
+    {
+      "suite": "A02",
+      "pass_count": 4,
+      "fail_count": 6,
+      "blocked_count": 0,
+      "reference": "A02-R04-isolated-php.json",
+      "cases_sha256": "5a7b4600fd7de8b6a430fda2f8dec178957058ffbfe5ca9cdb37b1aebf57b245",
+      "same_results": true
+    },
+    {
+      "suite": "A03",
+      "pass_count": 12,
+      "fail_count": 7,
+      "blocked_count": 0,
+      "reference": "A03-R02-isolated-php.json",
+      "cases_sha256": "c97d620df202d817f3b336bc9af770723fbed70227179d03f659790770e980c7",
+      "same_results": true
+    },
+    {
+      "suite": "A04",
+      "pass_count": 7,
+      "fail_count": 4,
+      "blocked_count": 0,
+      "reference": "A04-R02-isolated-php.json",
+      "cases_sha256": "631ad8d30f71e2a7efe7a6ace7e158c91d82a9eaa2683eaed7a851206a9720e4",
+      "same_results": true
+    },
+    {
+      "suite": "A05",
+      "pass_count": 5,
+      "fail_count": 1,
+      "blocked_count": 6,
+      "reference": "A05-R02-isolated-php.json",
+      "cases_sha256": "08543b0c680d5a614e7a656c00db757a4bc0952b6464733bd5587570ae117f3c",
+      "same_results": true
+    },
+    {
+      "suite": "A06",
+      "pass_count": 15,
+      "fail_count": 8,
+      "blocked_count": 1,
+      "reference": "A06-R02-isolated-php.json",
+      "cases_sha256": "7aea240dca06a5aabcc0ba20240cab5daf5ee4df462d93d2def80b61d2584fb8",
+      "same_results": true
+    },
+    {
+      "suite": "A07",
+      "pass_count": 13,
+      "fail_count": 6,
+      "blocked_count": 8,
+      "reference": "A07-R03-isolated-php.json",
+      "cases_sha256": "7b85ed8f6155130cbdf7b90ed748ba78a3894023f3a9919d62c5679d45ecf917",
+      "same_results": true
+    },
+    {
+      "suite": "coupon",
+      "pass_count": 23,
+      "fail_count": 0,
+      "blocked_count": 0,
+      "reference": "A01-R05-coupon-model-unit.json",
+      "cases_sha256": "abeb39859037b3aefa8c73247a8a379548bf8d30197fa98bb64746945bae89bc",
+      "same_results": true
+    },
+    {
+      "suite": "kyc",
+      "pass_count": 27,
+      "fail_count": 10,
+      "blocked_count": 0,
+      "reference": "A01-R06-kyc-unit.json",
+      "cases_sha256": "275492cc46b703e3b49510d70bb8065856d09c3376013470454f68e3021f85e9",
+      "same_results": true
+    }
+  ],
+  "php_total": {
+    "pass_count": 106,
+    "fail_count": 42,
+    "blocked_count": 15
+  },
+  "js_units": [
+    {
+      "ref": "target",
+      "source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
+      "counts": {
+        "pass": 7,
+        "fail": 4
+      },
+      "same_results": true,
+      "cases_sha256": "c2c1c65bbe40c12a34a60bbbf522812d9d586c90439677bd40c8221333b016df"
+    },
+    {
+      "ref": "observed",
+      "source_sha": "55e286591ac09b60129153c364212d4d5f1067aa",
+      "counts": {
+        "pass": 7,
+        "fail": 4
+      },
+      "same_results": true,
+      "cases_sha256": "c2c1c65bbe40c12a34a60bbbf522812d9d586c90439677bd40c8221333b016df"
+    }
+  ],
+  "static_check": {
+    "target_php_files": 305,
+    "target_php_syntax_failures": 0,
+    "named_declarations": 1660,
+    "composer_metadata_records": 236,
+    "composer_metadata_mismatches": 0,
+    "observed_changed_php_lint_pass": 3
+  },
+  "not_run": [
+    "Laravel bootstrap and DDL integration",
+    "HTTP and rendered visual parity",
+    "queue/scheduler integration and restores",
+    "external services",
+    "independent reader review"
+  ]
+}

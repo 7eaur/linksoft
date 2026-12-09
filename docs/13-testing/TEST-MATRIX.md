@@ -1021,3 +1021,7 @@ Reuse TEST:admin-menu-isolation-validation and TEST:admin-content-schema-localiz
 
 - PASS_SOURCE_CHECK: 51 blob للحزمتين عبر المرجعين و9 ملفات بناء/تحميل محددة، ومطابقة 236 صف بيانات Composer بين lock وinstalled.json.
 - NOT_RUN: اختبار تشغيل معزول وفق تصريح المالك، وحدود كتابة الملفات وملكية الخدمات وفشل الموصلات وأثرها، وفحص الشبكة بنقل وهمي فقط. لا أثر على الترخيص أو التشغيل من نتائج المطابقة وحدها. [التسليم](../12-infrastructure/foundation/A13-HANDOFF.md)
+
+### A14-N02 — إعادة الإنتاج في PHP وNode
+
+أعيد تشغيل الوحدات القائمة على PHP CLI 8.2.32 ببدائل محلية: A02–A07 والقسائم وKYC. المجموع 148 حالة، 106 PASS و42 FAIL، و15 حالة مشروطة بقيت خارج التنفيذ. لكل من target/observed أعادت وحدات تحديد المخزون 7 PASS و4 FAIL. تطابقت المقارنات حالةً بحالة مع الأدلة السابقة. لا Laravel أو DB أو HTTP أو عرض متصفح أو تشغيل دفعات أو اتصالات حية. [الدليل](../17-indexes/machine/manual/A14-N02-isolated-verification.json)

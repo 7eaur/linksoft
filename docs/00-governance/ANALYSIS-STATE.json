@@ -4,11 +4,11 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A14-N01",
+  "last_batch": "A14-N02",
   "current_unit": "A14",
   "next_action": {
-    "id": "A14-N02",
-    "description": "أكمل القبول فقط عند توفر مختبر واختبارات مصرح بها: ابدأ من التقرير النهائي ونتائج الوحدات المحفوظة، ثم نفذ التحقق من DDL/HTTP/RTL والثيمين والأدوار وqueue/restore والاعتمادات على بيانات اصطناعية وموصلات وهمية. سجّل نتائج مستقلة لكل بوابة وتحقق بقارئ مستقل. أبقِ الحالات التي لم تُختبر مفتوحة. لا تستخدم الإنتاج ولا تنفّذ إصلاحات.",
+    "id": "A14-RUNTIME-ACCEPTANCE",
+    "description": "التحليل وإعادة الوحدات المحلية محفوظان. عند توفر مختبر Laravel حاضر بمخطط اصطناعي، وإتاحة اختبار واجهات معزولة وقارئ مستقل، استأنف بوابات DDL/HTTP/RTL والأدوار والطوابير والاستعادة والاستقلال. راجع حدود الصلاحية قبل تشغيل أي إجراء مُغيّر، وأثبت النتائج لكل بوابة دون لمس الإنتاج أو تشغيل موصل حي.",
     "source_paths": [
       "Dockerfile",
       "railway/start.sh",
@@ -20,7 +20,7 @@
     "read_first": [
       "docs/14-audit/FINAL-ACCEPTANCE.md",
       "docs/13-testing/TEST-MATRIX.md",
-      "docs/14-audit/A12-HANDOFF.md",
+      "docs/17-indexes/machine/manual/A14-N02-isolated-verification.json",
       "docs/12-infrastructure/foundation/A13-HANDOFF.md"
     ]
   },
@@ -83,7 +83,7 @@
     },
     {
       "id": "A14-RUNTIME",
-      "reason": "A14-N01 سلّم التحليل المصدري؛ 8574 سجلًا و0 أخطاء و91 تحذيرًا دلاليًا. مصالحة 7 هويات دليل، 20 parser/23 Markdown/6 shell PASS؛ JS stock 7PASS/4FAIL لكل مرجع، PHP 56PASS/32FAIL تاريخية. لا PHP CLI أو Docker هنا؛ DDL/HTTP/Browser/queue/providers/Railway NOT_RUN، والتحقق بقارئ مستقل غير منفذ. A14 PARTIAL؛ N02 مشروطة بمختبر وتصريح الاختبارات."
+      "reason": "A14-N02: PHP CLI مستعاد؛ 148 وحدة PHP (106PASS/42FAIL) و15 غير منفذة، JS 7PASS/4FAIL لكل SHA، 305+3 syntax PASS. المقارنة مطابقة للسابق. تكامل Laravel/DDL/HTTP وواجهات الدور والثيم واللغة والطابور/الاستعادة والاستقلال وقارئ مستقل NOT_RUN. القبول PARTIAL؛ الاستكمال المشروط A14-RUNTIME-ACCEPTANCE."
     }
   ],
   "remaining_units": [
