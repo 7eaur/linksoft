@@ -4,26 +4,27 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A12-N03",
+  "last_batch": "A12-N04",
   "current_unit": "A12",
   "next_action": {
-    "id": "A12-N04",
-    "description": "صالح عقود API المتبقية لتنفيذ الدفع والسحب والطلبات المرتبطة بالسوق مع ApiPayment وPayoutController وMyOrderController، واربط مخرجاتها بمخطط A12-N02/N03 وقيود المالك والأثر المالي. أعد استخدام أدلة A06 ولا تتصل بمزود.",
+    "id": "A12-N05",
+    "description": "طابق مخطط الكتالوج والمخزون والمزودين مع عقود API العامة والخاصة بالمنتجات والخدمات. ابدأ Card وTopUp والفئات والخدمات والمخزون، واربط معالجات القائمة والتفاصيل والتقييم والقسائم مع أدلة A02/A03/A05/A10 دون إعادة دورة الأسعار.",
     "source_paths": [
+      "project/SQL/install.sql",
       "project/project/routes/api.php",
-      "project/project/app/Traits/ApiPayment.php",
+      "project/project/app/Http/Controllers/Api/CardController.php",
+      "project/project/app/Http/Controllers/Api/TopUpController.php",
       "project/project/app/Http/Controllers/Api/ShopController.php",
-      "project/project/app/Http/Controllers/Api/PayoutController.php",
-      "project/project/app/Http/Controllers/Api/MyOrderController.php",
-      "project/project/app/Models/Payout.php",
-      "project/project/app/Models/SellPostPayment.php"
+      "project/project/app/Http/Controllers/Api/CouponController.php",
+      "project/project/app/Models/CardService.php",
+      "project/project/app/Models/TopUpService.php"
     ],
     "read_first": [
       "docs/03-database/TABLES.md",
       "docs/10-integrations/API-CONTRACTS.md",
-      "docs/04-modules/models/content-finance-settings-notifications.md",
-      "docs/07-scenarios/business/order-payment-confirmation.md",
-      "docs/07-scenarios/business/wallet-funding-ledger.md"
+      "docs/04-modules/models/catalog-category-topup.md",
+      "docs/05-pages/storefront-api-docs-auth-catalog-map.md",
+      "docs/08-business-rules/marketing-price-lifecycle.md"
     ]
   },
   "blocked": [
@@ -77,7 +78,7 @@
     },
     {
       "id": "A12-RUNTIME",
-      "reason": "N01..N03 STATIC_ONLY؛ المصدر 59/764. الدعم 7/57 و5 API، السوق 7/86 و7 API، الطلبات والدفتر 5/83 و13 API؛ A12-M01/M02 ونتائج A04/A06 مفتوحة. DDL حي/تثبيت/ترقية وPHP/HTTP/عميل/دفع NOT_RUN. التالي N04 عقود التنفيذ المالي؛ A12 PARTIAL."
+      "reason": "N01..N04 STATIC_ONLY؛ dump 59/764. الدعم 7/57 و5 API، السوق 7/86 و7 API، الطلبات والدفتر 5/83 و13 API، التنفيذ المالي والسوق 12 API وwalletPayment غير محسوم. A12-M01..M04 مفتوحة؛ DB/HTTP/Storage/queue/providers/client NOT_RUN. التالي N05 للكتالوج؛ A12 PARTIAL."
     }
   ],
   "remaining_units": [
