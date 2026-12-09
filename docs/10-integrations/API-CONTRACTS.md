@@ -6,15 +6,15 @@
 
 | ID | Method | URI | Handler | Gate | حالة العقد |
 |---|---|---|---|---|---|
-| T4-API-L33 | GET | /api/user | Closure | Sanctum  | PARTIAL (route only) |
-| T4-API-L38 | GET | /api/register/form | AuthController::registerUserForm | public  | PARTIAL (route only) |
-| T4-API-L39 | POST | /api/register | AuthController::registerUser | public  | PARTIAL (route only) |
-| T4-API-L40 | POST | /api/login | AuthController::loginUser | public  | PARTIAL (route only) |
-| T4-API-L41 | POST | /api/recovery-pass/get-email | AuthController::getEmailForRecoverPass | public  | PARTIAL (route only) |
-| T4-API-L42 | POST | /api/recovery-pass/get-code | AuthController::getCodeForRecoverPass | public  | PARTIAL (route only) |
-| T4-API-L43 | POST | /api/update-pass | AuthController::updatePass | public  | PARTIAL (route only) |
-| T4-API-L45 | POST | /api/generate/authorization-token | AuthController::generateBearer | public  | PARTIAL (route only) |
-| T4-API-L49 | GET | /api/language/{id?} | HomeController::language | public  | PARTIAL (route only) |
+| T4-API-L33 | GET | /api/user | Closure | Sanctum  | PARTIAL ([معالج البيانات](#a12-n06)) |
+| T4-API-L38 | GET | /api/register/form | AuthController::registerUserForm | public  | PARTIAL ([معالج البيانات](#a12-n06)) |
+| T4-API-L39 | POST | /api/register | AuthController::registerUser | public  | PARTIAL ([معالج البيانات](#a12-n06)) |
+| T4-API-L40 | POST | /api/login | AuthController::loginUser | public  | PARTIAL ([معالج البيانات](#a12-n06)) |
+| T4-API-L41 | POST | /api/recovery-pass/get-email | AuthController::getEmailForRecoverPass | public  | PARTIAL ([معالج البيانات](#a12-n06)) |
+| T4-API-L42 | POST | /api/recovery-pass/get-code | AuthController::getCodeForRecoverPass | public  | PARTIAL ([معالج البيانات](#a12-n06)) |
+| T4-API-L43 | POST | /api/update-pass | AuthController::updatePass | public  | PARTIAL ([معالج البيانات](#a12-n06)) |
+| T4-API-L45 | POST | /api/generate/authorization-token | AuthController::generateBearer | public  | PARTIAL ([معالج البيانات](#a12-n06)) |
+| T4-API-L49 | GET | /api/language/{id?} | HomeController::language | public  | PARTIAL ([معالج البيانات](#a12-n06)) |
 | T4-API-L50 | GET | /api/app/config | HomeController::appConfig | public  | PARTIAL ([handler reviewed](contracts/HOME.md)) |
 | T4-API-L51 | GET | /api/get/gateways | HomeController::getGateways | public  | PARTIAL ([handler reviewed](contracts/HOME.md)) |
 | T4-API-L52 | GET | /api/campaign | HomeController::campaign | public  | PARTIAL ([handler reviewed](contracts/HOME.md)) |
@@ -22,26 +22,26 @@
 | T4-API-L59 | POST | /api/mail-verify | VerificationController::mailVerify | Sanctum  | VERIFIED-SOURCE (handler) |
 | T4-API-L60 | POST | /api/sms-verify | VerificationController::smsVerify | Sanctum  | VERIFIED-SOURCE (handler) |
 | T4-API-L61 | GET | /api/resend-code | VerificationController::resendCode | Sanctum  | VERIFIED-SOURCE (handler) |
-| T4-API-L67 | POST | /api/profile/kyc/submit | ProfileController::kycSubmit | Sanctum CheckStatusApi  | PARTIAL (route only) |
-| T4-API-L68 | GET | /api/profile | ProfileController::profile | Sanctum CheckStatusApi  | PARTIAL (route only) |
-| T4-API-L69 | DELETE | /api/account/delete | ProfileController::accountDelete | Sanctum CheckStatusApi  | PARTIAL (route only) |
+| T4-API-L67 | POST | /api/profile/kyc/submit | ProfileController::kycSubmit | Sanctum CheckStatusApi  | PARTIAL ([معالج البيانات](#a12-n06)) |
+| T4-API-L68 | GET | /api/profile | ProfileController::profile | Sanctum CheckStatusApi  | PARTIAL ([معالج البيانات](#a12-n06)) |
+| T4-API-L69 | DELETE | /api/account/delete | ProfileController::accountDelete | Sanctum CheckStatusApi  | PARTIAL ([معالج البيانات](#a12-n06)) |
 | T4-API-L70 | POST | /api/firebase-token/save | ProfileController::firebaseTokenSave | Sanctum CheckStatusApi  | PARTIAL ([معالج البيانات](#a12-n01)) |
-| T4-API-L76 | GET | /api/pusher/config | HomeController::pusherConfig | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
-| T4-API-L77 | GET | /api/dashboard | HomeController::dashboard | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L76 | GET | /api/pusher/config | HomeController::pusherConfig | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n06)) |
+| T4-API-L77 | GET | /api/dashboard | HomeController::dashboard | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n06)) |
 | T4-API-L79 | GET | /api/transaction | HomeController::transaction | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n03)) |
 | T4-API-L80 | GET | /api/transaction/search | HomeController::transactionSearch | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n03)) |
 | T4-API-L82 | GET | /api/payment-log | HomeController::paymentHistory | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n03)) |
 | T4-API-L83 | GET | /api/payment-log/search | HomeController::paymentHistorySearch | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n03)) |
 | T4-API-L85 | GET | /api/payout-history | HomeController::payoutHistory | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n03)) |
 | T4-API-L86 | GET | /api/payout-history/search | HomeController::payoutHistorySearch | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n03)) |
-| T4-API-L88 | GET | /api/api-key | HomeController::apiKey | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
-| T4-API-L89 | POST | /api/api-key | HomeController::apiKeyUpdate | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
-| T4-API-L93 | POST | /api/profile/image/upload | ProfileController::profileImageUpload | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
-| T4-API-L94 | POST | /api/profile/information/update | ProfileController::profileInfoUpdate | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
-| T4-API-L95 | POST | /api/profile/password/update | ProfileController::profilePassUpdate | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
-| T4-API-L99 | GET | /api/2FA-security | TwoFASecurityController::twoFASecurity | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
-| T4-API-L100 | POST | /api/2FA-security/enable | TwoFASecurityController::twoFASecurityEnable | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
-| T4-API-L101 | POST | /api/2FA-security/disable | TwoFASecurityController::twoFASecurityDisable | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L88 | GET | /api/api-key | HomeController::apiKey | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n06)) |
+| T4-API-L89 | POST | /api/api-key | HomeController::apiKeyUpdate | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n06)) |
+| T4-API-L93 | POST | /api/profile/image/upload | ProfileController::profileImageUpload | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n06)) |
+| T4-API-L94 | POST | /api/profile/information/update | ProfileController::profileInfoUpdate | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n06)) |
+| T4-API-L95 | POST | /api/profile/password/update | ProfileController::profilePassUpdate | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n06)) |
+| T4-API-L99 | GET | /api/2FA-security | TwoFASecurityController::twoFASecurity | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n06)) |
+| T4-API-L100 | POST | /api/2FA-security/enable | TwoFASecurityController::twoFASecurityEnable | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n06)) |
+| T4-API-L101 | POST | /api/2FA-security/disable | TwoFASecurityController::twoFASecurityDisable | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n06)) |
 | T4-API-L105 | GET | /api/support-ticket/list | SupportTicketController::ticketList | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n01)) |
 | T4-API-L106 | POST | /api/support-ticket/create | SupportTicketController::ticketCreate | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n01)) |
 | T4-API-L107 | GET | /api/support-ticket/view/{id} | SupportTicketController::ticketView | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n01)) |
@@ -50,12 +50,12 @@
 | T4-API-L113 | GET | /api/card/order | MyOrderController::cardOrder | Sanctum CheckStatusApi apiKYC ModuleApi:card | PARTIAL ([معالج البيانات](#a12-n03)) |
 | T4-API-L118 | GET | /api/id/purchases | MyOrderController::idPurchase | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL ([معالج البيانات](#a12-n04)) |
 | T4-API-L119 | GET | /api/my/order | MyOrderController::myOrder | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL ([معالج البيانات](#a12-n04)) |
-| T4-API-L123 | GET | /api/sell-post/category | SellPostController::sellPostCategory | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL (route only) |
-| T4-API-L124 | POST | /api/sell-post/create | SellPostController::sellPostCreate | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL (route only) |
-| T4-API-L125 | GET | /api/sell-post/list | SellPostController::sellPostList | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL (route only) |
-| T4-API-L126 | GET | /api/sell-post/edit | SellPostController::sellPostEdit | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL (route only) |
-| T4-API-L127 | POST | /api/sell-post/update | SellPostController::sellPostUpdate | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL (route only) |
-| T4-API-L128 | DELETE | /api/sell-post/delete | SellPostController::sellPostDelete | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL (route only) |
+| T4-API-L123 | GET | /api/sell-post/category | SellPostController::sellPostCategory | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL ([معالج البيانات](#a12-n07)) |
+| T4-API-L124 | POST | /api/sell-post/create | SellPostController::sellPostCreate | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL ([معالج البيانات](#a12-n07)) |
+| T4-API-L125 | GET | /api/sell-post/list | SellPostController::sellPostList | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL ([معالج البيانات](#a12-n07)) |
+| T4-API-L126 | GET | /api/sell-post/edit | SellPostController::sellPostEdit | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL ([معالج البيانات](#a12-n07)) |
+| T4-API-L127 | POST | /api/sell-post/update | SellPostController::sellPostUpdate | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL ([معالج البيانات](#a12-n07)) |
+| T4-API-L128 | DELETE | /api/sell-post/delete | SellPostController::sellPostDelete | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL ([معالج البيانات](#a12-n07)) |
 | T4-API-L130 | GET | /api/offer/list | SellPostController::offerList | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL ([معالج البيانات](#a12-n02)) |
 | T4-API-L131 | POST | /api/offer/accept | SellPostController::offerAccept | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL ([معالج البيانات](#a12-n02)) |
 | T4-API-L132 | POST | /api/offer/reject | SellPostController::offerReject | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL ([معالج البيانات](#a12-n02)) |
@@ -77,7 +77,7 @@
 | T4-API-L158 | POST | /api/card/make-order | ShopController::cardOrder | Sanctum CheckStatusApi apiKYC ModuleApi:card | PARTIAL ([معالج البيانات](#a12-n03)) |
 | T4-API-L159 | POST | /api/card/make-payment | ShopController::cardMakePayment | Sanctum CheckStatusApi apiKYC ModuleApi:card | PARTIAL ([معالج البيانات](#a12-n03)) |
 | T4-API-L160 | POST | /api/add-fund | ShopController::addFund | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n03)) |
-| T4-API-L162 | POST | /api/wallet-payment | ShopController::walletPayment | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L162 | POST | /api/wallet-payment | ShopController::walletPayment | Sanctum CheckStatusApi apiKYC  | PARTIAL (handler غير محسوم؛ A04-O09/A08-U06) |
 | T4-API-L163 | POST | /api/payment-done | ShopController::paymentDone | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n04)) |
 | T4-API-L164 | POST | /api/card-payment | ShopController::cardPayment | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n04)) |
 | T4-API-L165 | POST | /api/show-other-payment | ShopController::showOtherPayment | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n04)) |
@@ -94,13 +94,13 @@
 | T4-API-L186 | GET | /api/card/services | CardController::cardServices | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n05)) |
 | T4-API-L187 | GET | /api/card/review | CardController::cardReview | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n05)) |
 | T4-API-L188 | POST | /api/card/review | CardController::cardReviewPost | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n05)) |
-| T4-API-L192 | GET | /api/buy/id | BuyController::buyList | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
-| T4-API-L193 | GET | /api/buy/id/details | BuyController::buyIdDetails | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL (route only) |
-| T4-API-L194 | POST | /api/buy/id/make-payment | BuyController::buyIdMakePayment | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL (route only) |
-| T4-API-L195 | POST | /api/make/offer | BuyController::makeOffer | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL (route only) |
+| T4-API-L192 | GET | /api/buy/id | BuyController::buyList | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n07)) |
+| T4-API-L193 | GET | /api/buy/id/details | BuyController::buyIdDetails | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL ([معالج البيانات](#a12-n07)) |
+| T4-API-L194 | POST | /api/buy/id/make-payment | BuyController::buyIdMakePayment | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL ([معالج البيانات](#a12-n07)) |
+| T4-API-L195 | POST | /api/make/offer | BuyController::makeOffer | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL ([معالج البيانات](#a12-n07)) |
 | T4-API-L199 | GET | /api/get-category | HomeController::getCategory | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n05)) |
 | T4-API-L200 | GET | /api/get-campaign | HomeController::getCampaign | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n05)) |
-| T4-API-L201 | POST | /api/make/payment | HomeController::makePayment | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L201 | POST | /api/make/payment | HomeController::makePayment | Sanctum CheckStatusApi apiKYC  | PARTIAL (handler غير محسوم؛ A04-O09/A08-U06) |
 
 [مصدر المسارات](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/routes/api.php#L33) · [تسجيل المسارات](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/app/Providers/RouteServiceProvider.php#L29) · [Kernel](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/app/Http/Kernel.php#L48)
 
@@ -250,3 +250,41 @@ L162 يبقى PARTIAL مع handler غير محسوم A04-O09. HTTP/DB/Storage/qu
 | L52/L199/L200 | campaign العامة تعيد الحملة وخدمات TopUp النشطة المعلّمة، وgetCampaign تعيد مجموعتي Card/TopUp، وgetCategory تعيد التصنيفات النشطة بالترتيب. | حالة الحملة والقيد الزمني مستمدان من عقد دورة الحملة والـworker. الخروج يتأثر بالخدمات المخزنة والعلاقات، واختبار تعطل التحديث والحذف مع A03/A13. |
 
 [معالجات Card](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Controllers/Api/CardController.php#L24-L228) · [معالجات TopUp](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Controllers/Api/TopUpController.php#L67-L287) · [Shop L75–227](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Controllers/Api/ShopController.php#L75-L227) · [Coupon L18–94](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Controllers/Api/CouponController.php#L18-L94) · [المخطط](../03-database/TABLES.md#a12-n05--مطابقة-الكتالوج-والمخزون). عميل الهاتف وHTTP/DB والـworker وواجهات العرض NOT_RUN.
+
+## A12-N06
+
+2026-12-09 UTC | ChatGPT | PARTIAL / STATIC_ONLY | `b405dd9107583929ea280e091a945f0ced4ccba8`. عقود الهوية والملف الشخصي. [مصدر المسارات L33–101](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/routes/api.php#L33-L101)
+
+| التعريفات | المدخل والتحقق | المخرجات والتأثير |
+|---|---|---|
+| L33 | Sanctum | يرجع نموذج مستخدم الطلب مباشرة. يجب التحقق من إسقاط الاستجابة بأقل الحقول اللازمة، مع S19 وسياسة بيانات الهوية. |
+| L38–45 | التسجيل والدخول والاستعادة وإصدار Bearer كما في عقد AUTH. | التسجيل/الدخول يعيدان token منفصلًا عن message؛ إصدار Bearer يعيد bearer_token، ويرفض اعتمادًا غير صالح بـ401. التحقق من الحساب ودورة حياة الرمز والاستعادة عبر S08/S10/S11/S19. [عقد AUTH](contracts/AUTH.md) |
+| L49 | id اختياري؛ عند توفيره يبحث عن لغة مفعلة. | قائمة لغات أو كائن قاموس مختار عبر LocalizationService. الفشل ضمن غلاف status/message. |
+| L58–61 | Sanctum فقط لتتمكن الجلسة من استكمال التحقق. | عقود الرمز/العامل الثاني وإعادة الإرسال أعلاه. لا تشغيل أو إثبات إرسال. |
+| L67–69 | KYC يقرأ id لنوع نشط ثم قواعد الحقول الديناميكية. الملف يقرأ صاحب الجلسة. الحذف ينطلق من المستخدم المصادق. | KYC يحدّث طلبًا معلقًا أو ينشئ طلبًا جديدًا؛ الملف يعيد معلومات الملف واللغة وأنواع KYC وحالاتها؛ الحذف يرسل job ثم forceDelete في المعالج. S13–S16/S20 وQ04. |
+| L76/77 | إعدادات إشعار ولوحة مستخدم مصادق. | إعداد قنوات العميل ومؤشرات الطلبات والرصيد والسوق والدعم. راجع تطابق هوية قناة المحادثة مع حدث البث، ونطاق تجميع upcoming ضمن S35/F06. |
+| L88/89 | مفاتيح المستخدم المصادق. GET يُنشئ عند الغياب، وPOST يدور الاعتماد. | GET يعيد القيم المقروءة أولًا، وPOST يعيد رسالة نجاح. إبطال الرموز المشتقة وآثار التدوير والتسلسل ضمن S19. |
+| L93–95 | image، أو firstname/lastname/address وحقول اللغة والاسم والمنطقة الزمنية، أو current_password وكلمة مرور مؤكدة. | كتابة الملف أو البيانات أو كلمة المرور؛ تحقّق من حفظ الحقول الاختيارية، اتساق قواعد التعقيد، MIME/الحجم، والاستجابة عند فشل التخزين. |
+| L99–101 | عرض إعداد العامل الثاني، تفعيل بالرمز، وتعطيل بكلمة المرور. | يعرض بيانات الإعداد وQR ضمن نطاق الحساب ويهيئ السر عند غيابه، ويكتب حالة العامل الثاني. تبقى سياسة إعادة التحقق والإبطال وعزل الأسرار ضمن A07. |
+
+العقود المقروءة تعتمد على users وpersonal_access_tokens وkycs وuser_kycs وlanguages. إصدار الرموز يعتمد على Sanctum؛ استعادة API الحالية تتعامل مع حقول User، ومسار Web broker له عقد منفصل. التسجيل يبحث عن sponsor داخل نطاق مشروط لكنه لا يحفظه في user create المقروء؛ عقد الإحالة يبقى UNKNOWN كما في A10. [Auth](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Controllers/Api/AuthController.php#L24-L264) · [Profile](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Controllers/Api/ProfileController.php#L25-L241) · [TwoFA](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Controllers/Api/TwoFASecurityController.php#L18-L88) · [الصلاحيات](../11-security/PERMISSIONS.md)
+
+## A12-N07
+
+2026-12-09 UTC | ChatGPT | PARTIAL / STATIC_ONLY | `b405dd9107583929ea280e091a945f0ced4ccba8`. عقود إنشاء الإعلان وشرائه وإرسال العرض. حالة المصادقة والقيود المحددة في صفوف المسارات، وstatus/message غلاف مشترك. [المسارات](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/routes/api.php#L116-L195)
+
+| التعريفات | المدخلات والقراءة | الخرج والكتابة |
+|---|---|---|
+| L123 | category_id اختياري؛ تصنيفات نشطة مع التفاصيل. | category عند تحديده أو مجموعة فئات؛ غلاف failure للسجل المفقود. |
+| L124 | category وprice رقمي موجب وtitle/comments/image وحقول ديناميكية من التصنيف. | ينشئ إعلانًا لمالك الجلسة بمواصفاته وملفاته. توثّق A07-S24 وA05-M56 فشل التخزين والقيود. |
+| L125/L126 | قائمة المالك مع title/datetrx والصفحة؛ تعديل بالمعرف ضمن المالك للقراءة. | القائمة paginator، ونموذج التعديل يعيد الإعلان وتعريفات حقول التصنيف لاستعادة المدخلات. راجع حصر حقول التسليم. |
+| L127/L128 | المعرف وحقول التحرير في الأول، والمعرف في الحذف. | تحديث الإعلان والمرفقات وسجل النشاط، أو حذف الإعلان وصوره. افحص تفويض صاحب الكائن وحالة العرض/الدفع قبل الكتابة، وفشل التخزين والاحتفاظ بالسجلات التابعة. A07-S24. |
+| L192/L193 | قائمة سوق مع الفئة والبحث ونطاق السعر والفرز، وتفاصيل إعلان نشط حسب المعرف مع أفضل العروض والبوابات. | paginator مع الفئات وحدود السعر أو عقد التفاصيل وحالة الشراء وسعر العرض. تقليل بيانات الإعلان إلى الحقول العامة وسياسة حالة الإعلان والعلاقة ضمن A07-S24/S25. |
+| L194 | sellPostId وgateway/selectedCurrency الاختياريان. | يكتب SellPostPayment؛ المحفظة تؤثر في الرصيد والإعلان والعروض والدفتر، والوسيلة الخارجية تهيئ Deposit وتعيد trxId. مصالحة A12-M07 وA06-F05/F11. |
+| L195 | sell_post_id وamount وdescription وفق حالة المعروض وإتاحة الشراء. | ينشئ عرضًا أو يعيد تقديمه ويرسل الإشعار. حدود التأثير والملكية وتواريخ القفل والردود ضمن S25 وA12-N02. |
+
+السحب من المحفظة عند مساواة الرصيد للمبلغ وقيد المعاملة يحتاج اختبار قبول موحد. فصل عرض بيانات الإعلان قبل الشراء عن التسليم بعد تحقق الدفع ضمن الضوابط القائمة. [SellPostController](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Controllers/Api/SellPostController.php#L27) · [BuyController](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Controllers/Api/BuyController.php#L27-L352) · [المخطط](../03-database/TABLES.md#a12-n02--مطابقة-مخطط-السوق)
+
+### مصالحة A12 للنطاق المصدرّي
+
+جدول L33–201 يضم 95 تعريفًا، 93 موثقة عبر هذا المرجع وعقوده المرتبطة، وتعريفان غير محسومين هما L162 وL201. [تسليم A12](../14-audit/A12-HANDOFF.md)

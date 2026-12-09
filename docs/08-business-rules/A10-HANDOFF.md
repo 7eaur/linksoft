@@ -22,3 +22,5 @@
 | قبول وظيفي وبصري | [مصفوفة الاختبارات](../13-testing/TEST-MATRIX.md) · NOT_RUN وVISUAL_NOT_TESTED. مقامات التغطية الوظيفية/البصرية والـDDL الحي غير مكتملة، وA10 يبقى PARTIAL في remaining_units. |
 
 تبدأ A11 بتذاكر العميل Web/API والإدارة وحالات التذكرة ومرفقاتها، وتستفيد من سجلي A07/A08 ثم تتتبع الإشعارات وقوالبها وفشل التسليم.
+
+مصالحة A12-N06: يقرأ AuthController::registerUser قيمة sponsor الاختيارية للبحث باسم المستخدم، ولا يمرر نتيجة البحث إلى User::create أو يكتب referral_id في هذا المعالج. يظل عقد الإحالة UNKNOWN. [عقد الهوية](../10-integrations/API-CONTRACTS.md#a12-n06)

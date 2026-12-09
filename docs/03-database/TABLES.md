@@ -1425,3 +1425,121 @@ DDL: L1528–1532، PRIMARY L2107 وAUTO_INCREMENT L2463. `Subscriber` يحدد 
 | reviews | 9 | فهرس الكيان المتعدد الأشكال وفهرس user_id. الكاتب Web/API يربط المنتج والمستخدم، والإدارة تعدّل الحالة، والـjob والأمر يقرآن لتجميع العدد والمتوسط. S03/Q02/A05-M54. |
 
 الكتالوج المقروء يستخدم هويات المنتجات والخدمات المحلية. لا ربط مثبت بين خدمة TopUp ومعرف مزود أو محاولة تنفيذ داخل هذه الجداول والعقود؛ تبقى A05-P01 من الأدلة القائمة. جرد DDL لا يثبت تطابق مخطط التثبيت الفعلي. [العقد](../10-integrations/API-CONTRACTS.md#a12-n05) · [دورة التسويق](../08-business-rules/marketing-price-lifecycle.md) · [دليل المزودين](../10-integrations/topup-provider-readiness.md)
+
+## A12-N08 — الأعمدة المعلقة ومصالحة سجل المخطط
+
+2026-12-09 UTC | ChatGPT | PARTIAL / STATIC_ONLY | `b405dd9107583929ea280e091a945f0ced4ccba8`. تدقيق 79 عمودًا موزعة على آخر خمسة جداول كانت لها صفوف COLUMN بحالة PENDING. أسماء الأعمدة وأنواعها في قائمة الدليل أدناه؛ اكتمال تسجيل الحقول لا يثبت اكتمال جميع المستهلكين ولا المخطط الفعلي.
+
+| الجدول | استخدام مجموعات الحقول ومرجع الكتابة والقراءة |
+|---|---|
+| payout_methods | الإدارة تكتب هوية الطريقة ولغتها الوصفية والبنوك والمعلمات ونماذج الحقول وقائمة العملات والأيقونة، وتحدّث أسعار الصرف وتفعيل الطريقة. API يقرأ الطرق الفعالة والنماذج والقيم الوجهية؛ اختيار البيئة وإتاحة التحويل الآلي تحتاج تحقق موصل معزول. الحقول التقنية من معلمات الموصل تُراجع عبر A06-F09 وحراس A07. لا قيم اعتماد في الدليل. [معالج الإدارة](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Controllers/Admin/PayoutMethodController.php#L31-L310) |
+| payouts | ملكية المستخدم ومرجع الطريقة والمبالغ الستة بعملتي العملية والأساس يكتبها بدء السحب. information وmeta_field تحملان حقولًا ديناميكية؛ يسجل سجل الإدارة feedback وresponse_id، وتكتب بعض الموصلات last_error. قارئ السجل يختار مالك الجلسة. trx_id يولد من Payout، والجدول يعرّف meta_field NOT NULL بينما بعض الكتاب يضعون null، وأجسام الإنشاء الأولية لا تعيّنه. A12-M08. [الكاتب](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Controllers/Api/PayoutController.php#L72-L518) · [النموذج](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/Payout.php#L13) |
+| sell_post_payments | user_id/sell_post_id هوية المشتري والإعلان. price/discount وسهم البائع والإدارة وtransaction يكتبها شراء السوق. payment_status يحكم الإتاحة، وpayment_release/released_at يكتبهما أمر التسوية أو إجراء الإدارة للحجز. status وpayment_status مفتاحان مختلفان؛ توقيت انتهاء القفل في الإعلان. [الشراء](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Controllers/Api/BuyController.php#L282-L305) · [التحرير](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Console/Commands/SellPostPaymentRelease.php#L40) |
+| razorpay_contacts | قارئ الموصل يطابق name/email ويستعمل contact_id. المسار المقروء عند غياب المطابقة يعيد معرف جواب الموصل؛ مسار حفظ contact_id/entity والحقول الأخرى محليًا غير مثبت في هذا النطاق. قابلية الموصل الفعلية وخصوصية حقول جهة الاتصال من A06/A13. [الموصل](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Services/Payout/razorpay/Card.php#L75-L103) |
+| user_trackings | UserTrackingJob يكتب user_id وIP وبيانات الموقع والجهاز والملاحظة، وتوقيتات Eloquent تبين زمن الصف. الإدارة تبحث وتعرض النشاط العام ونشاط المستخدم. browser/os ضمن قراءة الإدارة، وكتابتهما غائبة من job المقروء؛ المستهلكون الآخرون وأثر الاحتفاظ غير محسومين. لا قراءة سجل فعلي. [الكاتب](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Jobs/UserTrackingJob.php#L35-L53) · [القارئ](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Controllers/Admin/UsersController.php#L1597-L1624) |
+
+### دليل الأعمدة الـ79
+
+#### payout_methods
+
+| العمود | النوع والقيد في ملف التثبيت | الدليل |
+|---|---|---|
+| `id` | `bigint(20) UNSIGNED NOT NULL` | [L1281](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1281) |
+| `name` | `varchar(255) DEFAULT NULL` | [L1282](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1282) |
+| `code` | `varchar(255) DEFAULT NULL` | [L1283](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1283) |
+| `description` | `varchar(255) DEFAULT NULL` | [L1284](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1284) |
+| `bank_name` | `text DEFAULT NULL` | [L1285](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1285) |
+| `banks` | `text DEFAULT NULL` | [L1286](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1286) |
+| `parameters` | `text DEFAULT NULL` | [L1287](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1287) |
+| `extra_parameters` | `text DEFAULT NULL` | [L1288](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1288) |
+| `inputForm` | `text DEFAULT NULL` | [L1289](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1289) |
+| `currency_lists` | `text DEFAULT NULL` | [L1290](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1290) |
+| `supported_currency` | `text DEFAULT NULL` | [L1291](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1291) |
+| `payout_currencies` | `text DEFAULT NULL` | [L1292](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1292) |
+| `is_active` | `tinyint(4) NOT NULL DEFAULT 1` | [L1293](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1293) |
+| `is_automatic` | `tinyint(4) NOT NULL DEFAULT 0` | [L1294](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1294) |
+| `is_sandbox` | `tinyint(4) NOT NULL DEFAULT 0` | [L1295](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1295) |
+| `environment` | `enum('test','live') NOT NULL DEFAULT 'live'` | [L1296](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1296) |
+| `confirm_payout` | `tinyint(1) NOT NULL DEFAULT 1` | [L1297](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1297) |
+| `is_auto_update` | `tinyint(4) NOT NULL DEFAULT 1` | [L1298](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1298) |
+| `currency_type` | `tinyint(1) NOT NULL DEFAULT 1` | [L1299](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1299) |
+| `logo` | `varchar(255) DEFAULT NULL` | [L1300](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1300) |
+| `driver` | `varchar(20) DEFAULT NULL` | [L1301](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1301) |
+| `created_at` | `timestamp NULL DEFAULT NULL` | [L1302](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1302) |
+| `updated_at` | `timestamp NULL DEFAULT NULL` | [L1303](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1303) |
+
+#### payouts
+
+| العمود | النوع والقيد في ملف التثبيت | الدليل |
+|---|---|---|
+| `id` | `int(11) UNSIGNED NOT NULL` | [L1253](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1253) |
+| `user_id` | `int(11) UNSIGNED DEFAULT NULL` | [L1254](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1254) |
+| `payout_method_id` | `int(11) UNSIGNED DEFAULT NULL` | [L1255](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1255) |
+| `payout_currency_code` | `varchar(50) DEFAULT NULL` | [L1256](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1256) |
+| `amount` | `decimal(18,8) DEFAULT 0.00000000` | [L1257](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1257) |
+| `charge` | `decimal(18,8) DEFAULT 0.00000000` | [L1258](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1258) |
+| `net_amount` | `decimal(18,8) DEFAULT 0.00000000` | [L1259](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1259) |
+| `amount_in_base_currency` | `decimal(18,8) NOT NULL DEFAULT 0.00000000` | [L1260](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1260) |
+| `charge_in_base_currency` | `decimal(18,8) NOT NULL DEFAULT 0.00000000` | [L1261](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1261) |
+| `net_amount_in_base_currency` | `decimal(18,8) NOT NULL DEFAULT 0.00000000` | [L1262](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1262) |
+| `response_id` | `varchar(255) DEFAULT NULL` | [L1263](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1263) |
+| `last_error` | `varchar(255) DEFAULT NULL` | [L1264](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1264) |
+| `information` | `text DEFAULT NULL` | [L1265](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1265) |
+| `meta_field` | `varchar(255) NOT NULL` | [L1266](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1266) |
+| `feedback` | `text DEFAULT NULL` | [L1267](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1267) |
+| `trx_id` | `varchar(50) DEFAULT NULL` | [L1268](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1268) |
+| `status` | `tinyint(1) DEFAULT NULL` | [L1269](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1269) |
+| `created_at` | `timestamp NULL DEFAULT NULL` | [L1270](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1270) |
+| `updated_at` | `timestamp NULL DEFAULT NULL` | [L1271](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1271) |
+
+#### sell_post_payments
+
+| العمود | النوع والقيد في ملف التثبيت | الدليل |
+|---|---|---|
+| `id` | `bigint(20) UNSIGNED NOT NULL` | [L1506](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1506) |
+| `user_id` | `int(11) DEFAULT NULL` | [L1507](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1507) |
+| `sell_post_id` | `int(11) DEFAULT NULL` | [L1508](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1508) |
+| `price` | `decimal(8,2) NOT NULL DEFAULT 0.00` | [L1509](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1509) |
+| `discount` | `decimal(8,2) NOT NULL DEFAULT 0.00` | [L1510](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1510) |
+| `seller_amount` | `decimal(10,2) NOT NULL DEFAULT 0.00` | [L1511](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1511) |
+| `admin_amount` | `decimal(10,2) NOT NULL DEFAULT 0.00` | [L1512](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1512) |
+| `status` | `tinyint(4) NOT NULL DEFAULT 0` | [L1513](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1513) |
+| `payment_status` | `tinyint(4) NOT NULL DEFAULT 0` | [L1514](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1514) |
+| `payment_release` | `tinyint(1) NOT NULL DEFAULT 0` | [L1515](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1515) |
+| `released_at` | `timestamp NULL DEFAULT NULL` | [L1516](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1516) |
+| `transaction` | `varchar(50) DEFAULT NULL` | [L1517](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1517) |
+| `created_at` | `timestamp NULL DEFAULT NULL` | [L1518](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1518) |
+| `updated_at` | `timestamp NULL DEFAULT NULL` | [L1519](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1519) |
+
+#### razorpay_contacts
+
+| العمود | النوع والقيد في ملف التثبيت | الدليل |
+|---|---|---|
+| `id` | `bigint(20) UNSIGNED NOT NULL` | [L1347](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1347) |
+| `contact_id` | `varchar(255) DEFAULT NULL` | [L1348](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1348) |
+| `entity` | `varchar(255) DEFAULT NULL` | [L1349](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1349) |
+| `name` | `varchar(255) DEFAULT NULL` | [L1350](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1350) |
+| `email` | `varchar(255) DEFAULT NULL` | [L1351](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1351) |
+| `created_at` | `timestamp NULL DEFAULT NULL` | [L1352](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1352) |
+| `updated_at` | `timestamp NULL DEFAULT NULL` | [L1353](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1353) |
+
+#### user_trackings
+
+| العمود | النوع والقيد في ملف التثبيت | الدليل |
+|---|---|---|
+| `id` | `bigint(20) UNSIGNED NOT NULL` | [L1764](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1764) |
+| `user_id` | `bigint(20) UNSIGNED NOT NULL` | [L1765](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1765) |
+| `ip` | `varchar(255) DEFAULT NULL` | [L1766](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1766) |
+| `country_name` | `varchar(255) DEFAULT NULL` | [L1767](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1767) |
+| `country_code` | `varchar(255) DEFAULT NULL` | [L1768](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1768) |
+| `region_name` | `varchar(255) DEFAULT NULL` | [L1769](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1769) |
+| `city_name` | `varchar(255) DEFAULT NULL` | [L1770](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1770) |
+| `latitude` | `varchar(255) DEFAULT NULL` | [L1771](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1771) |
+| `longitude` | `varchar(255) DEFAULT NULL` | [L1772](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1772) |
+| `timezone` | `varchar(255) DEFAULT NULL` | [L1773](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1773) |
+| `browser` | `varchar(255) DEFAULT NULL` | [L1774](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1774) |
+| `os` | `varchar(255) DEFAULT NULL` | [L1775](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1775) |
+| `device` | `varchar(255) DEFAULT NULL` | [L1776](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1776) |
+| `remark` | `text DEFAULT NULL` | [L1777](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1777) |
+| `created_at` | `timestamp NULL DEFAULT NULL` | [L1778](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1778) |
+| `updated_at` | `timestamp NULL DEFAULT NULL` | [L1779](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1779) |

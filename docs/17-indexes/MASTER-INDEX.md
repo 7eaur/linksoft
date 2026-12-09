@@ -13,3 +13,5 @@ Manifest القديمة تاريخية مجمدة. السجل ليس جردًا 
 - [A11-N01 — دورة التذاكر في Web وAPI والإدارة](../07-scenarios/support-ticket-lifecycle.md)
 
 - [A11-HANDOFF — تسليم التذاكر والقوالب والقنوات](../07-scenarios/A11-HANDOFF.md)
+
+- [A12-HANDOFF — تسليم البيانات وعقود API](../14-audit/A12-HANDOFF.md)

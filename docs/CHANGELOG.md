@@ -2117,3 +2117,8 @@ Scoped JS: 133 PAGE, view-01, endpoint-03/08, file-01/03/04 and ui-element-29 pa
 
 - 2026-12-09 UTC، ChatGPT، parent 614af0ca6148c4ee4c3f886ef4a250248dd7783b، target b405dd9107583929ea280e091a945f0ced4ccba8. طابقت 9 DB و133 COLUMN وربطت 18 معالجًا، وأضافت الدفعة A12-M05/M06. الاستكمال A12-N06 للهوية. A12 PARTIAL.
 - فاحص Python: 8571 سجلًا و0 أخطاء و91 تحذيرًا قائمًا. DB/HTTP/client/queue/providers NOT_RUN.
+
+### A12-N06..N08 — تسليم البيانات وواجهة التطبيق
+
+- 2026-12-09 UTC، ChatGPT، parent 4da0b433692a8ee1ccbce12b23f6e69455a2bf7f، target b405dd9107583929ea280e091a945f0ced4ccba8. مصالحة 32 معالجًا لعقود الهوية والسوق؛ أصبح مقام API 93 عقدًا مصدرّيًا و2 غير محسومة من 95. مراجعة 79 عمودًا في خمسة جداول وإضافة A12-M07/M08. A12-HANDOFF مع بقاء A12 PARTIAL وnext_action=A13-N01.
+- فاحص Python لكامل التوثيق، وتحقق الهوية والأدلة والروابط. اختبارات DB/HTTP/client/providers وعقود النشر NOT_RUN.
