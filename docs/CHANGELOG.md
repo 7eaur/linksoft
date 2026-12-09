@@ -2122,3 +2122,8 @@ Scoped JS: 133 PAGE, view-01, endpoint-03/08, file-01/03/04 and ui-element-29 pa
 
 - 2026-12-09 UTC، ChatGPT، parent 4da0b433692a8ee1ccbce12b23f6e69455a2bf7f، target b405dd9107583929ea280e091a945f0ced4ccba8. مصالحة 32 معالجًا لعقود الهوية والسوق؛ أصبح مقام API 93 عقدًا مصدرّيًا و2 غير محسومة من 95. مراجعة 79 عمودًا في خمسة جداول وإضافة A12-M07/M08. A12-HANDOFF مع بقاء A12 PARTIAL وnext_action=A13-N01.
 - فاحص Python لكامل التوثيق، وتحقق الهوية والأدلة والروابط. اختبارات DB/HTTP/client/providers وعقود النشر NOT_RUN.
+
+### A13-N01 — بناء صورة النشر والإقلاع
+
+- 2026-12-09 UTC، ChatGPT، parent 15d6a6f2c741aa9482f3b4ccb44dd162082c05fe، target b405dd9107583929ea280e091a945f0ced4ccba8. مصالحة ست هويات FILE، منها ثلاث جديدة. A13-R01/R02 وحدود التخزين والنسخ والفحص موثقة. الاستكمال A13-N02.
+- 6 PASS_SYNTAX عبر sh -n. فاحص Python: 8574 سجلًا و0 أخطاء و91 تحذيرًا قائمًا. image build وDB/Apache/HTTP/restore/Railway NOT_RUN.

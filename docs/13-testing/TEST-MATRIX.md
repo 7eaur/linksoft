@@ -1006,3 +1006,8 @@ Reuse TEST:admin-menu-isolation-validation and TEST:admin-content-schema-localiz
 - أعد استعمال اختبارات A07 للهوية والاستعادة والرموز والعامل الثاني وحذف الحساب، مع fake mail/storage/queue وضبط الساعة. تحقق من مخرجات الملف والقاموس والرموز ضمن allowlist لكل دور.
 - في اختبار السوق الاصطناعي قارن تفاصيل الإعلان قبل الدفع وبعده بقارئ المشتريات، ووازن نتيجة المحفظة عند حد الرصيد واتجاه القيد وعلاقته مع فشل الحفظ. A12-M07.
 - قارن مخطط dump وتثبيت migrations وترقية نسخة قديمة في بيئة معزولة، وأثبت سياسة meta_field في مسارات السحب، وافحص حدود الإشعار والتكامل بمعالجات وهمية. A12-M08. NOT_RUN.
+
+### A13-N01 — التثبيت والإقلاع
+
+- PASS_SYNTAX فقط لـ`sh -n` على start.sh وdemo-setup.sh وcampaign-worker.sh في target وobserved، دون تنفيذ الأوامر.
+- أعد استخدام `TEST:observed-identity-startup` وT5-TEST-003 لحالات DB فارغة/جزئية، نسختين تبدأان معًا، volume غائب، فشل backup، استعادة DB+assets، وحالة health بعد فقد اعتماد. افحص سياق البناء والطبقات بملفات اصطناعية وأسماء مسارات. NOT_RUN. [عقد الإقلاع](../12-infrastructure/foundation/RUNTIME.md#a13-n01--بناء-الصورة-والإقلاع-والاستعادة)

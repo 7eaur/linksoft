@@ -4,25 +4,26 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A12-N08",
+  "last_batch": "A13-N01",
   "current_unit": "A13",
   "next_action": {
-    "id": "A13-N01",
-    "description": "صالح التثبيت والإقلاع وإعدادات Railway وDocker ضمن المصدر، بما في ذلك تعاقب اختيار الترحيلات ونسخ التخزين والحالة الصحية والفشل، واستعمل أدلة A01/A05 وSOURCE-DELTA قبل تتبع worker/scheduler والارتباطات الخارجية والاستقلالية. لا نشر أو تشغيل حي.",
+    "id": "A13-N02",
+    "description": "صالح عقود التشغيل للعامل والجدولة والطوابير والكاش والجلسات والتخزين. اربط Laravel Kernel وcampaign-worker وconfig مع المهام والاعتماديات ومخاطر إيقاف/إعادة محاولة التشغيل دون أوامر حية. بعد ذلك افحص ارتباطات المورّد والرخص في حزمة الاستقلالية.",
     "source_paths": [
-      "Dockerfile",
       "railway/start.sh",
-      "railway/apache.conf",
       "railway/campaign-worker.sh",
-      "railway/demo-setup.sh",
-      "project/project/routes/console.php",
-      "project/project/app/Console/Kernel.php"
+      "project/project/app/Console/Kernel.php",
+      "project/project/config/queue.php",
+      "project/project/config/cache.php",
+      "project/project/config/session.php",
+      "project/project/config/filesystems.php",
+      "project/project/routes/console.php"
     ],
     "read_first": [
-      "docs/14-audit/A12-HANDOFF.md",
-      "docs/12-infrastructure/foundation/RUNTIME.md",
       "docs/12-infrastructure/jobs/JOBS-SCHEDULER.md",
-      "docs/14-audit/SOURCE-DELTA.md"
+      "docs/12-infrastructure/foundation/RUNTIME.md",
+      "docs/09-settings/infrastructure-config-contracts.md",
+      "docs/14-audit/A12-HANDOFF.md"
     ]
   },
   "blocked": [
@@ -77,6 +78,10 @@
     {
       "id": "A12-RUNTIME",
       "reason": "A12-N01..N08 STATIC_ONLY؛ A12-HANDOFF. سجل 61 DB و772 COLUMN PARTIAL، 95 API منها 93 عقدًا مصدرّيًا و2 غير محسومة. A12-M01..M08 مفتوحة. لا DDL حي/DB/HTTP/Storage/browser/queue/provider/عميل مثبت؛ قبول A12 يبقى PARTIAL، التالي A13."
+    },
+    {
+      "id": "A13-RUNTIME",
+      "reason": "N01 STATIC_ONLY و6 sh -n PASS؛ A13-R01/R02 وD07/D09/A05-D03/T1-F001 مفتوحة. image build/DB/HTTP/Apache/restore/Railway NOT_RUN؛ التالي N02 للworker/queue/scheduler/cache/storage. A13 PARTIAL."
     }
   ],
   "remaining_units": [
