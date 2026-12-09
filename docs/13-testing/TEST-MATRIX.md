@@ -1016,3 +1016,8 @@ Reuse TEST:admin-menu-isolation-validation and TEST:admin-content-schema-localiz
 
 - SOURCE_CHECK: مطابقة signatures الخمسة مع Kernel ومقام ستة jobs، ومقارنة مخطط جداول البرامج الاختيارية. لا يكافئ ذلك schedule:list أو تشغيل Laravel.
 - NOT_RUN: عامل صفري/واحد/عاملان وتهيئة sync/database، فشل بعد حفظ أثر وقبل تأكيد المهمة، منع ازدواج فحص الحملة، تعطيل تحديث العملة، وفقد الاتصال؛ استخدم fake jobs/DB وشبكة محجوبة. تحقق من احتفاظ Deposit المتأخر عند حدود الزمن، وTTL وعزل cache/session والتخزين بين نسختين. [عقد التشغيل](../12-infrastructure/jobs/JOBS-SCHEDULER.md)
+
+### A13-N03 — التحقق من قابلية نقل أدلة الاستقلال
+
+- PASS_SOURCE_CHECK: 51 blob للحزمتين عبر المرجعين و9 ملفات بناء/تحميل محددة، ومطابقة 236 صف بيانات Composer بين lock وinstalled.json.
+- NOT_RUN: اختبار تشغيل معزول وفق تصريح المالك، وحدود كتابة الملفات وملكية الخدمات وفشل الموصلات وأثرها، وفحص الشبكة بنقل وهمي فقط. لا أثر على الترخيص أو التشغيل من نتائج المطابقة وحدها. [التسليم](../12-infrastructure/foundation/A13-HANDOFF.md)

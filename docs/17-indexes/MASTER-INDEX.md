@@ -15,3 +15,5 @@ Manifest القديمة تاريخية مجمدة. السجل ليس جردًا 
 - [A11-HANDOFF — تسليم التذاكر والقوالب والقنوات](../07-scenarios/A11-HANDOFF.md)
 
 - [A12-HANDOFF — تسليم البيانات وعقود API](../14-audit/A12-HANDOFF.md)
+
+- [A13-HANDOFF — تسليم التشغيل والاستقلالية](../12-infrastructure/foundation/A13-HANDOFF.md)

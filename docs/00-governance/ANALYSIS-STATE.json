@@ -4,25 +4,27 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A13-N02",
-  "current_unit": "A13",
+  "last_batch": "A13-N03",
+  "current_unit": "A14",
   "next_action": {
-    "id": "A13-N03",
-    "description": "صالح مراجعة الارتباطات الخارجية والرخص والاستقلالية مع فرع docs/security-operational-independence والمصدر المثبّت، وثبت حدود ما تغيّر وسلّم A13 إلى A14 مع الفجوات التشغيلية. افصل إثبات الكود وحقوق الترخيص ونتائج الشبكة، ولا تفتح الاعتمادات أو تتصل بمزود.",
+    "id": "A14-N01",
+    "description": "اجمع تقرير القبول والتسليم لكل A00–A13، وصالح مصفوفة الحالات والأدلة والمقامات ومراجع المشاكل المفتوحة. نفّذ فاحص السجل والروابط وتحقق قارئ جديد؛ شغّل فقط الاختبارات المعزولة المصرح بها والمتاحة، واربط غير المنفذ ببيئة/سبب ومعيار واضح. أخرج أولويات الإصلاح والتسليم دون تنفيذ إصلاح أو نشر.",
     "source_paths": [
       "Dockerfile",
-      ".dockerignore",
-      ".github/workflows/import-release.yml",
-      "project/project/composer.json",
-      "project/project/composer.lock",
-      "project/project/app/Providers/AppServiceProvider.php",
-      "project/project/app/Providers/RouteServiceProvider.php"
+      "railway/start.sh",
+      "project/SQL/install.sql",
+      "project/project/routes/api.php",
+      "project/project/app/Traits/MakeOrder.php",
+      "project/project/app/Console/Kernel.php"
     ],
     "read_first": [
-      "docs/12-infrastructure/foundation/RUNTIME.md",
-      "docs/12-infrastructure/jobs/JOBS-SCHEDULER.md",
-      "docs/14-audit/SOURCE-DELTA.md",
-      "docs/11-security/PERMISSIONS.md"
+      "docs/14-audit/COVERAGE.md",
+      "docs/14-audit/GAPS.md",
+      "docs/14-audit/A12-HANDOFF.md",
+      "docs/12-infrastructure/foundation/A13-HANDOFF.md",
+      "docs/KNOWN-ISSUES.md",
+      "docs/13-testing/TEST-MATRIX.md",
+      "docs/00-governance/COMPREHENSIVE-AUDIT.md"
     ]
   },
   "blocked": [
@@ -80,7 +82,7 @@
     },
     {
       "id": "A13-RUNTIME",
-      "reason": "N01/N02 STATIC_ONLY؛ 6 sh -n PASS؛ SOURCE_CHECK لخمسة أوامر وستة تعريفات وست مهام وجداول drivers. A13-R01/R02/R03 وS01–S06/Q01–Q06 مفتوحة. PHP/DB/HTTP/queue/schedule/Storage/Railway NOT_RUN. التالي N03 للاستقلالية؛ A13 PARTIAL."
+      "reason": "N01..N03 STATIC_ONLY؛ 6 sh -n PASS؛ 51 blob +9 مواضع بناء/تحميل و236 قيد Composer؛ A13-HANDOFF، تدقيق فرع الاستقلال عند B11/B12. A13-R01..R03 وملكية الخدمات والتشغيل الفعلي غير محسومة؛ Docker/DB/HTTP/queue/egress/Railway NOT_RUN. A13 PARTIAL ويتجه المسار إلى A14."
     }
   ],
   "remaining_units": [
