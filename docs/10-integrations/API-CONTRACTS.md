@@ -28,12 +28,12 @@
 | T4-API-L70 | POST | /api/firebase-token/save | ProfileController::firebaseTokenSave | Sanctum CheckStatusApi  | PARTIAL ([معالج البيانات](#a12-n01)) |
 | T4-API-L76 | GET | /api/pusher/config | HomeController::pusherConfig | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
 | T4-API-L77 | GET | /api/dashboard | HomeController::dashboard | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
-| T4-API-L79 | GET | /api/transaction | HomeController::transaction | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
-| T4-API-L80 | GET | /api/transaction/search | HomeController::transactionSearch | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
-| T4-API-L82 | GET | /api/payment-log | HomeController::paymentHistory | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
-| T4-API-L83 | GET | /api/payment-log/search | HomeController::paymentHistorySearch | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
-| T4-API-L85 | GET | /api/payout-history | HomeController::payoutHistory | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
-| T4-API-L86 | GET | /api/payout-history/search | HomeController::payoutHistorySearch | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L79 | GET | /api/transaction | HomeController::transaction | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n03)) |
+| T4-API-L80 | GET | /api/transaction/search | HomeController::transactionSearch | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n03)) |
+| T4-API-L82 | GET | /api/payment-log | HomeController::paymentHistory | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n03)) |
+| T4-API-L83 | GET | /api/payment-log/search | HomeController::paymentHistorySearch | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n03)) |
+| T4-API-L85 | GET | /api/payout-history | HomeController::payoutHistory | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n03)) |
+| T4-API-L86 | GET | /api/payout-history/search | HomeController::payoutHistorySearch | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n03)) |
 | T4-API-L88 | GET | /api/api-key | HomeController::apiKey | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
 | T4-API-L89 | POST | /api/api-key | HomeController::apiKeyUpdate | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
 | T4-API-L93 | POST | /api/profile/image/upload | ProfileController::profileImageUpload | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
@@ -46,8 +46,8 @@
 | T4-API-L106 | POST | /api/support-ticket/create | SupportTicketController::ticketCreate | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n01)) |
 | T4-API-L107 | GET | /api/support-ticket/view/{id} | SupportTicketController::ticketView | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n01)) |
 | T4-API-L108 | POST | /api/support-ticket/reply | SupportTicketController::ticketReply | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n01)) |
-| T4-API-L112 | GET | /api/topUp/order | MyOrderController::topUpOrder | Sanctum CheckStatusApi apiKYC ModuleApi:top_up | PARTIAL (route only) |
-| T4-API-L113 | GET | /api/card/order | MyOrderController::cardOrder | Sanctum CheckStatusApi apiKYC ModuleApi:card | PARTIAL (route only) |
+| T4-API-L112 | GET | /api/topUp/order | MyOrderController::topUpOrder | Sanctum CheckStatusApi apiKYC ModuleApi:top_up | PARTIAL ([معالج البيانات](#a12-n03)) |
+| T4-API-L113 | GET | /api/card/order | MyOrderController::cardOrder | Sanctum CheckStatusApi apiKYC ModuleApi:card | PARTIAL ([معالج البيانات](#a12-n03)) |
 | T4-API-L118 | GET | /api/id/purchases | MyOrderController::idPurchase | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL (route only) |
 | T4-API-L119 | GET | /api/my/order | MyOrderController::myOrder | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL (route only) |
 | T4-API-L123 | GET | /api/sell-post/category | SellPostController::sellPostCategory | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL (route only) |
@@ -72,11 +72,11 @@
 | T4-API-L152 | GET | /api/top-up/list | ShopController::topUpList | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
 | T4-API-L153 | GET | /api/top-up/details | ShopController::topUpDetails | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
 | T4-API-L154 | GET | /api/top-up/categories | ShopController::topUpCategories | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
-| T4-API-L156 | POST | /api/top-up/make-order | ShopController::topUpOrder | Sanctum CheckStatusApi apiKYC ModuleApi:top_up | PARTIAL (route only) |
-| T4-API-L157 | POST | /api/top-up/make-payment | ShopController::topUpMakePayment | Sanctum CheckStatusApi apiKYC ModuleApi:top_up | PARTIAL (route only) |
-| T4-API-L158 | POST | /api/card/make-order | ShopController::cardOrder | Sanctum CheckStatusApi apiKYC ModuleApi:card | PARTIAL (route only) |
-| T4-API-L159 | POST | /api/card/make-payment | ShopController::cardMakePayment | Sanctum CheckStatusApi apiKYC ModuleApi:card | PARTIAL (route only) |
-| T4-API-L160 | POST | /api/add-fund | ShopController::addFund | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L156 | POST | /api/top-up/make-order | ShopController::topUpOrder | Sanctum CheckStatusApi apiKYC ModuleApi:top_up | PARTIAL ([معالج البيانات](#a12-n03)) |
+| T4-API-L157 | POST | /api/top-up/make-payment | ShopController::topUpMakePayment | Sanctum CheckStatusApi apiKYC ModuleApi:top_up | PARTIAL ([معالج البيانات](#a12-n03)) |
+| T4-API-L158 | POST | /api/card/make-order | ShopController::cardOrder | Sanctum CheckStatusApi apiKYC ModuleApi:card | PARTIAL ([معالج البيانات](#a12-n03)) |
+| T4-API-L159 | POST | /api/card/make-payment | ShopController::cardMakePayment | Sanctum CheckStatusApi apiKYC ModuleApi:card | PARTIAL ([معالج البيانات](#a12-n03)) |
+| T4-API-L160 | POST | /api/add-fund | ShopController::addFund | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n03)) |
 | T4-API-L162 | POST | /api/wallet-payment | ShopController::walletPayment | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
 | T4-API-L163 | POST | /api/payment-done | ShopController::paymentDone | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
 | T4-API-L164 | POST | /api/card-payment | ShopController::cardPayment | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
@@ -199,3 +199,19 @@ T4-API-L156..L159: PARTIAL/SOURCE_ONLY؛ [المدخلات والمخرجات و
 | T4-API-L137 | offer_id رقمي وamount رقمي لا يقل عن 1، ويتحقق المعالج من صاحب العرض في جهة الإعلان ومن سبق القفل أو وجود مرجع دفع. | يكتب مبلغ العرض ثم حالة قفل الإعلان ووقته والمشتري والمرجع بإجرائين، ثم الإشعار؛ اختبارات الفشل الجزئي والتزامن والتسوية تبقى في A06-F05. |
 
 [معالجات API L624–1034](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Controllers/Api/SellPostController.php#L624-L1034) · [Web L892–955](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Controllers/User/SellPostController.php#L892-L955) · [واجهة العروض](../05-pages/customer-marketplace-offers-ui-map.md) · [واجهة المحادثة](../05-pages/customer-marketplace-chat-ui-map.md). العميل المحمول واختبارات HTTP/DB والواجهات والبث والدفع غير متحققة.
+
+## A12-N03
+
+2026-12-09 UTC | ChatGPT | PARTIAL / STATIC_ONLY | `b405dd9107583929ea280e091a945f0ced4ccba8`. مصالحة 13 معالج API تحت Sanctum وCheckStatusApi وapiKYC، مع قيد ModuleApi المناسب لمسارات Card/TopUp. صفحات القوائم تستعمل basicControl.paginate وترد عبر status/message. أخطاء الحارس والتحقق خارج الأغلفة تحتاج HTTP معزول. [المسارات L73–160](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/routes/api.php#L73-L160)
+
+| API rows | القراءة أو الكتابة | الخرج والفروق |
+|---|---|---|
+| L79/80 | سجل Transaction لمالك الجلسة. البحث transaction_id/remark/datetrx يرشّح trx_id/remarks/created_at. | paginator لمرجع الحركة والاتجاه والتصنيف والمبلغ والعملة الحالية والوقت. A06-F03/F07/F18. |
+| L82/83 | Deposit لمالك الجلسة مع استبعاد status=0؛ البحث name/date_time/status. | paginator لاسم البوابة وصورتها والمرجع والمبلغ والحالة والوقت. اسم البوابة يعالج غياب العلاقة، وقراءة حقول الصورة تعتمد على وجودها. |
+| L85/86 | Payout لمالك الجلسة مع استبعاد status=0؛ البحث name/date_time/status. | paginator لصورة الطريقة واسمها والمبالغ والعملات والحالة والتغذية الإدارية ومعلومات الدفع المتغيرة. list/search يعكسان gateway/gatewayImage؛ A06-F14. |
+| L112/113 | طلبات TopUp/Card المدفوعة لمالك الجلسة عبر own/payment/type؛ datetrx وtransaction_id. | paginator لمرجع utr والسعر والحالة والتفاصيل ومعلومات الطلب. فلتر transaction_id يقرأ orders.transaction الغائب من dump المقروء؛ A04-O08. حدود تسليم البطاقة وفقد علاقة الخدمة ضمن A04/A07. |
+| L156/158 | إنشاء TopUp عبر topUpId/serviceId وحقول الخدمة، وCard عبر serviceIds/quantity للخدمات النشطة. يكتب orders/order_details. | message يحمل utr. إنشاء TopUp عبر API يرث WEB من وسيط MakeOrder الافتراضي، وإنشاء Card يصرّح API. A12-M02. |
+| L157/159 | يجلب الطلب حسب utr ثم يطلب الإتمام بالمحفظة أو ينشئ Deposit مرتبطًا بالطلب. TopUp يقرأ supported_currency؛ Card يتحقق من selectedCurrency ويقرأ supported_currency. | message يحوي id للإيداع أو نتيجة الطلب. قيد مالك الطلب يحتاج تطبيقًا على مستوى الكائن في المعالجات المقروءة A04/A07، وعقد حقول العملة A04-O04. |
+| L160 | amount/gateway/selectedCurrency ثم تحقق مبلغ وطريقة، ويكتب Deposit بانتظار الدفع. | message يحوي trxId وبيانات التحقق المستخدمة في العرض. A06-F01 لمصالحة charge_base_currency مقابل dump وفرق الرسوم. |
+
+[سجل المال L74–375](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Controllers/Api/HomeController.php#L74-L375) · [سجل الطلبات L17–187](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Controllers/Api/MyOrderController.php#L17-L187) · [كتابة الطلب والدفع L229–442](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Controllers/Api/ShopController.php#L229-L442) · [تمويل المحفظة L33–73](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Controllers/Api/ShopController.php#L33-L73) · [المخطط](../03-database/TABLES.md#a12-n03--طلبات-الشراء-والدفتر-المالي). walletPayment يبقى handler محليًا غير محسوم A04-O09؛ معالجات تنفيذ مزود الدفع والسحب تؤخذ في حزمة العقود المتبقية. عميل الهاتف وDB/HTTP NOT_RUN.

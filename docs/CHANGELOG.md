@@ -2102,3 +2102,8 @@ Scoped JS: 133 PAGE, view-01, endpoint-03/08, file-01/03/04 and ui-element-29 pa
 
 - 2026-12-09 UTC، ChatGPT، parent ab39edfec88f8afe5e0489037e14ec967903f34e، target b405dd9107583929ea280e091a945f0ced4ccba8. تحققت من 7 DB و86 COLUMN، وربطت 7 معالجات قائمة وعقد processing في A12-M01. سجل الاستكمال A12-N03 للطلبات والدفتر. A12 PARTIAL.
 - فاحص Python: 8571 سجلًا، 0 أخطاء و91 تحذيرًا قائمًا. فحوص DB/HTTP/عميل/دفع NOT_RUN.
+
+### A12-N03 — مخطط الطلبات والدفتر المالي
+
+- 2026-12-09 UTC، ChatGPT، parent 3266d9fb48344a4dfc573f230215641ca71379d8، target b405dd9107583929ea280e091a945f0ced4ccba8. 5 DB و83 COLUMN موجودة، 13 معالج API ربطت بأدلة القراءة والكتابة، وA12-M02 لمصدر طلب TopUp. سجل الاستكمال A12-N04 لعقود التنفيذ المالي. A12 PARTIAL.
+- فاحص Python: 8571 سجلًا و0 أخطاء و91 تحذيرًا قائمًا. DB/HTTP/client/payment NOT_RUN.

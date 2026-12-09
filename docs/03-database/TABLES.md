@@ -1393,3 +1393,19 @@ DDL: L1528–1532، PRIMARY L2107 وAUTO_INCREMENT L2463. `Subscriber` يحدد 
 | activity_logs | 8 | فهرس sell_post_id، ونوع الفاعل ومعرّفه يربطان الأثر بالإعلان. مستهلكو القوائم الإدارية وصفحات الحالة في سجل النماذج. |
 
 أجسام CREATE في خمسة ملفات السوق وactivity_logs تبدأ بـid/timestamps فقط. ترحيل version4.1 يضيف سبعة أعمدة SEO للإعلان، ولا يستكمل حقول دورة البيع الأساسية في ذلك المسار. أعد ربط A05-M56/M57 بدل تكرار المعرفات، وأضف حالة جدول المدفوعات إلى اختبار التثبيت الصافي. المخطط الفعلي وترحيل البيانات القديمة ونتائج القيود غير متحققة. [SEO migration](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/database/migrations/2025_10_12_104959_version4.1.php#L35-L43) · [النماذج](../04-modules/models/marketplace-support-transactions.md) · [عقود السوق](../10-integrations/API-CONTRACTS.md#a12-n02)
+
+## A12-N03 — طلبات الشراء والدفتر المالي
+
+2026-12-09 UTC | ChatGPT | PARTIAL / STATIC_ONLY | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa`. 5 جداول و83 عمودًا من dump موجودة في السجل. ملفات DDL والمعالجات والنماذج المالية المقروءة ثابتة بين المرجعين.
+
+| الجدول | أعمدة dump | العقد والقيود |
+|---|---:|---|
+| orders | 15 | user_id مفهرس. utr مرجع الطلب، ولا فهرس فريد معلن له في dump. payment_status مستقل عن حالة التنفيذ status، وorder_for مستقل عن order_interface. payment_method_id signed يدعم sentinel للمحفظة. مبلغ الطلب double والخصم float. |
+| order_details | 17 | فهارس user_id/order_id وفهرس الزوج polymorphic. parent_id signed int مقابل مفاتيح المنتجات الأكبر. يحفظ MakeOrder اسم وسعر وخصم وصورة وكمية وقت الإنشاء، بينما قارئ الطلب يعتمد أيضًا على علاقات الخدمة الحالية. |
+| deposits | 22 | فهارس user_id/payment_method_id. depositable_id signed int مقابل ID الطلب unsigned bigint. trx_id وpayment_id قابلان لـNULL دون قيد فريد ظاهر. مبلغ البوابة والرسوم decimal(18,8). ترحيل يناير يضيف payment_crypto_currency وdown بلا عكس. A06-F01 لاختلاف حقول تمويل WEB/API. |
+| transactions | 10 | فهرس user_id، ومرجع transactional_type/id متعدد الأشكال مع id signed int. amount_in_base double وtrx_type اتجاه الحركة، ولا قيد تفرّد معلن لـtrx_id. MakeOrder يولّد قيد شراء لكلا مساري المحفظة والدفع الخارجي؛ رصيد المحفظة يخزن على User. A06-F03. |
+| payouts | 19 | PK unsigned int، user_id unsigned int أمام PK المستخدم unsigned bigint، وحقول المالك والطريقة دون فهرس إضافي معلن في dump المقروء. reference/response منفصلان عن status. البحث عن إنشاء/تعديل الجدول باسمه في migrations المتعقبة لم يثبت مسار إنشائه في تثبيت migrations. |
+
+يربط MakeOrder عملية الشراء بمرجع الطلب ويكتب حالة الدفع والعدادات وسجل Transaction ويطلق مهام التسليم. payByWallet يخصم الرصيد ويهيئ كائن Deposit سياقي داخل الدالة ثم يستدعي إتمام الطلب دون حفظ هذا الكائن في المسار المقروء. لذلك يحتاج تقرير المصالحة إلى ربط الطلب بالحركة والرصيد ووسيلة الدفع حسب نوع العملية. تبقى F01/F03 وA04-O01/O03 مرجع الذرّية والتكرار. [MakeOrder L23–109](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Traits/MakeOrder.php#L23-L109) · [مسار المحفظة L208–256](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Traits/MakeOrder.php#L208-L256) · [عقود API](../10-integrations/API-CONTRACTS.md#a12-n03)
+
+القبول يتطلب مطابقة قيود وفهارس المخطط الفعلي وترحيل البيانات القديمة، ومصالحة الرصيد والمرجع والدقة والعمليات المتزامنة في DB معزولة. NOT_RUN. [الدفتر](../07-scenarios/business/wallet-funding-ledger.md) · [تأكيد الطلب](../07-scenarios/business/order-payment-confirmation.md)

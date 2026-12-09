@@ -985,3 +985,8 @@ Reuse TEST:admin-menu-isolation-validation and TEST:admin-content-schema-localiz
 
 - توسعة `TEST:security-marketplace-ownership` و`TEST:marketplace-chat-lock-ui-parity`: اعزل الأدوار الاصطناعية والحالة ومطابقة الإعلان والعرض، تحقق من الإسقاط الأدنى للرسالة، واستخدم بثًا وطابورًا وهميين. توسعة `TEST:marketplace-offer-list-filter-action-parity` بمقارنة وسم processing مع الفلاتر حول حد الدقيقة واليوم.
 - توسعة `TEST:finance-market-checkout-contract`: قارن تثبيت dump وترحيلات نظيفة في DB معزولة، وافحص وجود جدول التسوية وعلاقات المرجع وأنواع المفاتيح، وفشل حفظ القفل بين الخطوتين واستعادة الحالة. NOT_RUN. [عقود السوق](../10-integrations/API-CONTRACTS.md#a12-n02)
+
+### A12-N03 — سجلات المال والطلبات
+
+- أضف إلى اختبارات A04/A06 عينات معزولة لإنشاء Card/TopUp عبر WEB/API والتحقق من order_interface وحقول المالك والعنصر، والبحث في الطلب بالمرجع، وعكس gateway/gatewayImage بين بحث السحب وقائمته، وغياب علاقة البوابة، وإسقاط معلومات الدفع ضمن حساب المالك.
+- صالح شراء محفظة ودفع خارجي وتمويل وسحب في DB معزولة مع قيد ومرجع اصطناعيين، وافحص تثبيت dump مقابل الترحيلات، وتكرار الحدث والدقة والاتجاه بعد تغيير عملة العرض. NOT_RUN. [عقود API](../10-integrations/API-CONTRACTS.md#a12-n03)
