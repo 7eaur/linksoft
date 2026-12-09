@@ -4,31 +4,27 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A08-EXIT-CUSTOMER-SHARED",
+  "last_batch": "A09-N01a",
   "current_unit": "A09",
   "next_action": {
-    "id": "A09-N01",
-    "description": "ابدأ A09 بحزمة إعدادات المحتوى واللغة والثيمات: اقرأ السجل الحالي SETTING وdocs/09-settings، اربط control_panel وfrontend_management وlanguage وtranslate_controls وcurrency والملفات المرتبطة في handoff A08؛ استخرج writer/reader/validation/cache/DB/locale وPAGE/UI من المصدر، لا تعِد تحليل A08. قسّم فقط حسب المجال الوظيفي؛ plugin/storage مع A13؛ A08 PARTIAL remains in remaining_units.",
+    "id": "A09-N01b",
+    "description": "استكمل N01 بمصالحة إعدادات CMS والهوية وSEO والقوائم: اقرأ handoff A08 وContentController/PageController/ManageMenuController وLogoController أو الكاتب المثبت من routes؛ سجل SETTING الفردية غير المسجلة ومصادر DB/cache/validation/locale؛ ثم catalog override والعملة. لا تكرر الثيم واللغة N01a؛ تحقق بقية المستهلكين ضمن الحزم المالكة.",
     "source_paths": [
       "project/project/routes/admin.php",
-      "project/project/resources/views/admin/control_panel",
+      "project/project/app/Http/Controllers/Admin/ContentController.php",
+      "project/project/app/Http/Controllers/Admin/PageController.php",
+      "project/project/app/Http/Controllers/Admin/ManageMenuController.php",
       "project/project/resources/views/admin/frontend_management",
-      "project/project/resources/views/admin/language",
-      "project/project/resources/views/admin/translate_controls",
-      "project/project/app/Http/Controllers/Admin",
-      "project/project/app/Helpers/helpers.php",
-      "project/project/config"
+      "project/project/resources/views/admin/control_panel",
+      "project/project/config/contents.php"
     ],
     "read_first": [
       "docs/09-settings/SETTINGS-REGISTRY.md",
-      "docs/09-settings/content-presentation-config-contracts.md",
       "docs/09-settings/control-panel-writers.md",
       "docs/09-settings/notification-language-plugin-writers.md",
-      "docs/09-settings/notification-localization-config-contracts.md",
-      "docs/05-pages/customer-orders-shared-exit-map.md",
+      "docs/09-settings/content-presentation-config-contracts.md",
       "docs/05-pages/admin-control-panel-map.md",
-      "docs/05-pages/admin-notification-language-map.md",
-      "docs/00-governance/ANALYSIS-PLAN.md"
+      "docs/05-pages/customer-orders-shared-exit-map.md"
     ]
   },
   "blocked": [
@@ -67,6 +63,10 @@
     {
       "id": "A01-ACCEPTANCE",
       "reason": "A01-R04: PHP8.2/tokenizer يعمل؛305syntax PASS/1660تصريحًا؛236حزمةمتطابقةmetadata. الرموزالدلالية/مستهلكوالأعمدةوالقيود/الرخصوالعميلالخارجيباقية؛PARTIAL. لاmigrations/seeders/DB. A01-R05:15عمودcouponsPENDING→PARTIAL؛معنى/قراء/كتّابومخطط،124→109PENDING.23وحدةCouponPASSلاتغلقDB/HTTP/ORM/التزامن. فروقD07/D09/U30والحذفباقية؛التاليkycsمنالسجلبعدالحفظ،ومؤشرA08مصون. A01-R06:17عمودkycs/user_kycsPENDING→PARTIAL،109→92PENDING؛37وحدةKYC=27PASS/10FAIL. S13/S14أدلةموسعةوباقية،لاDBأووثائقأوتفويضHTTPأوcachehooks؛الاحتفاظوالقيودA12/A13جزئية. التاليحقولmigrationsمنالسجل،ومؤشرA08محفوظ. A01-R07: 14 حقلًا موثقة دلاليًا، 13 PENDING→PARTIAL؛ 11 مطابقة مصدرية، PHP/DB/HTTP NOT_RUN. التالي payout_methods."
+    },
+    {
+      "id": "A09-RUNTIME",
+      "reason": "N01a 6 SETTING جديدة و1 توسعة؛ STATIC_ONLY، لا PHP/DB/HTTP/browser/Azure، defaults DDL/كل المستهلكين والقبول متبقٍ. لا full Python validator؛ تحقق JS محلي من الصفوف الجديدة والاعتماديات المختارة والمراجع والحالة. الرأس المرصود ثابت؛ لا إثبات نشر حي. N01b CMS/identity/SEO ثم catalog/عملة."
     }
   ],
   "remaining_units": [

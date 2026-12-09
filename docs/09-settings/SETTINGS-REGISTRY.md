@@ -74,3 +74,6 @@ T3-SET-AUTH-GOOGLE: google_recaptcha + google_recaptcha_admin_login + GOOGLE_REC
 |---|---|
 | SETTING:users.language_id | قائمةمن Language::all ،تكتب preferencesUpdate في User ؛لا تثبتتفعيلاللغةأو default الموقع. |
 | SETTING:users.time_zone | string1–100 في preferencesUpdate إلى User ؛ membership في timezone list و defaults DDL غيرمحسومة. |
+
+## A09-N01a — مصالحة الثيم واللغة
+[عقد الثيم](control-panel-writers.md#a09-n01a--عقد-إعداد-الثيم-العام-والمعاينة) و[عقد اللغة](notification-language-plugin-writers.md#a09-n01a--مصالحة-خيارات-إدارة-اللغة-وحفظها). أضيفت ست هويات SETTING: basic-controls.theme وlanguages.name/short_name/rtl/status/flag، وتوسعة languages.default_status القائمة. flag_driver مشتق موثق وليس خيارًا مستقلًا؛ لا مقام كامل ولا قبول تشغيل. A03-W04/A08-U24/A05-M42 قائمة.
