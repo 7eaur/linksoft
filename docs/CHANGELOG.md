@@ -2082,3 +2082,8 @@ Scoped JS: 133 PAGE, view-01, endpoint-03/08, file-01/03/04 and ui-element-29 pa
 
 - 2026-12-09 UTC، ChatGPT، parent fcc843d030d28c5d9cb02c3fa83ae2b86b7be532، target b405dd9107583929ea280e091a945f0ced4ccba8. A10-HANDOFF، مراجعة schema الإحالات وAll Marketing والاشتراك والتقييمات، A10-M03، TEST واحد جديد و3 حالات قائمة مرتبطة بالأدلة، A10 PARTIAL، next_action=A11-N01. قابل للتراجع بعكس commit التوثيق.
 - فاحص Python لكامل التوثيق: 8571 سجلًا و0 أخطاء و91 تحذيرًا قائمة. اختبارات التطبيق والعرض NOT_RUN.
+
+### A11-N01 — دورة التذاكر
+
+- 2026-12-09 UTC، ChatGPT، parent d7c366db8f322403ad66c7be06efcb8d468330c8، target b405dd9107583929ea280e091a945f0ced4ccba8. وثّقت انتقالات Web/API/Admin والمرفقات والإشعارات، أضفت A11-T01..T03 وربطت أربعة اختبارات قائمة، وحدّثت الاستئناف إلى A11-N02. A11 PARTIAL.
+- فاحص Python لكامل السجل: 8571 سجلًا، 0 أخطاء و91 تحذيرًا قائمة. اختبارات التشغيل والعرض NOT_RUN.

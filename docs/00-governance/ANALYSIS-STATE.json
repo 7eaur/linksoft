@@ -4,26 +4,26 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A10-N02",
+  "last_batch": "A11-N01",
   "current_unit": "A11",
   "next_action": {
-    "id": "A11-N01",
-    "description": "ابدأ A11 بحزمة دورة التذكرة Web/API/Admin؛ صالح القوائم والإنشاء والرد والإغلاق والمرفقات مع S30/S31 وخرائط A08، وتتبّع انتقال الحالة والملكية وعمليات التخزين وفشل الإشعار من المعالجات إلى القنوات. سجل الفجوات المصدرية وأدلة الاختبار، واترك تحليل القوالب والقنوات المشتركة للحزمة التالية.",
+    "id": "A11-N02",
+    "description": "حلل دورة قوالب وإشعارات الدعم وبقية القنوات المشتركة: Notify وNotificationTemplate::forRecipient وNotificationSettings وInAppNotificationController وأحداث البث والبريد والطابور. صالح أذونات المستلمين وحالة القناة واللغة وخصوصية البيانات وفشل التسليم مع A07/A08/A09، ثم جهّز تسليم A11 بعد توثيق الفجوات.",
     "source_paths": [
-      "project/project/app/Http/Controllers/User/SupportTicketController.php",
-      "project/project/app/Http/Controllers/Api/SupportTicketController.php",
-      "project/project/app/Http/Controllers/Admin/SupportTicketController.php",
-      "project/project/routes/web.php",
-      "project/project/routes/api.php",
-      "project/project/routes/admin.php",
-      "project/project/app/Models/SupportTicket.php"
+      "project/project/app/Traits/Notify.php",
+      "project/project/app/Models/NotificationTemplate.php",
+      "project/project/app/Models/NotificationSettings.php",
+      "project/project/app/Http/Controllers/InAppNotificationController.php",
+      "project/project/app/Events/AdminNotification.php",
+      "project/project/app/Events/UserNotification.php",
+      "project/project/app/Mail/SendMail.php"
     ],
     "read_first": [
-      "docs/08-business-rules/A10-HANDOFF.md",
-      "docs/05-pages/customer-support-ticket-list-create-ui-map.md",
-      "docs/05-pages/customer-support-ticket-conversation-ui-map.md",
-      "docs/04-modules/controllers/admin-support-website-contracts.md",
-      "docs/04-modules/models/marketplace-support-transactions.md",
+      "docs/07-scenarios/support-ticket-lifecycle.md",
+      "docs/09-settings/notification-localization-config-contracts.md",
+      "docs/09-settings/notification-language-plugin-writers.md",
+      "docs/05-pages/shared-feedback-navigation-notification-map.md",
+      "docs/05-pages/customer-notification-preferences-ui-map.md",
       "docs/13-testing/TEST-MATRIX.md"
     ]
   },
@@ -71,6 +71,10 @@
     {
       "id": "A10-RUNTIME",
       "reason": "A10-N01/N02 STATIC_ONLY؛ السعر/القسائم/الحملة A10-M01/M02، الإحالات schema فقط وعقدها UNKNOWN، الاشتراك A10-M03، التقييمات/U29/S03/Q02 مفتوحة. A10-HANDOFF يربط الاختبارات والفجوات؛ PHP/DB/HTTP/browser/queue/mail NOT_RUN، VISUAL_NOT_TESTED. A10 PARTIAL ويبقى في remaining_units؛ انتقل A11."
+    },
+    {
+      "id": "A11-RUNTIME",
+      "reason": "N01 STATIC_ONLY: دورة Web/API/Admin، A11-T01..T03 وA07-S30/S31 مفتوحة. DDL فعلي وPHP/HTTP/Storage/queue/browser/notification NOT_RUN؛ VISUAL_NOT_TESTED. التالي N02 للقوالب والمستلمين والقنوات والخصوصية وفشل التسليم."
     }
   ],
   "remaining_units": [

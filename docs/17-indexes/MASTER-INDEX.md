@@ -9,3 +9,5 @@ Manifest القديمة تاريخية مجمدة. السجل ليس جردًا 
 - [جدولقبولمراجعة A00–A07 والمقاماتوالاختباراتوالالتزامات](../14-audit/COVERAGE.md) · [قياساتمشتقةمنالسجلالوحيد](machine/manual/A00-A07-review-measurements.json).
 
 - [A10-HANDOFF — قواعد التسويق والاشتراك والتقييمات](../08-business-rules/A10-HANDOFF.md)
+
+- [A11-N01 — دورة التذاكر في Web وAPI والإدارة](../07-scenarios/support-ticket-lifecycle.md)

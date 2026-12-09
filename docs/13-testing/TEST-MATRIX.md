@@ -965,3 +965,8 @@ Reuse TEST:admin-menu-isolation-validation and TEST:admin-content-schema-localiz
 
 - `TEST:newsletter-subscribe-contract` PENDING / NOT_RUN. بيانات اصطناعية لبريد صالح/مكرر/مفقود/غير صالح وحدود الطول، طلبان متزامنان لنفس القيمة، CSRF وسلوك الرجوع ورسائل النجاح والخطأ، ومقارنة المخطط المعزول مع dump. تحقّق من Light/Dark × العربية RTL والإنجليزية LTR × 360/768/1440 وفوكس زر الأيقونة ورسالة الحقل. لا إرسال.
 - أعد استخدام `TEST:admin-subscriber-filter-empty-boundaries` لحصر عرض البريد في `All Marketing` وحالات رفض الوصول، و`TEST:catalog-ratings` و`TEST:admin-marketing-bulk-selection` لتعطيل/حذف آخر تقييم قديم، اختلاف عداد Web/API ونتيجة الـjob والأمر، وتقاطع ID بين Card/TopUp. [تسليم A10](../08-business-rules/A10-HANDOFF.md)
+
+### A11-N01 — مصالحة دعم Web/API والإدارة
+
+- `TEST:security-support-ticket-ownership` و`TEST:customer-support-ticket-conversation-parity`: أدوار اصطناعية وعزل منظور الكائن، رقم تذكرة مكرر في مخطط معزول، رسالة فارغة مع أو دون ملف، JSON لمرفق واحد وعدة مرفقات، تدقيق الفاعل عند الإغلاق.
+- `TEST:customer-support-ticket-list-create-parity` و`TEST:admin-ticket-reply-failure-consistency`: فشل ملف بعد كتابة ملف سابق، فشل metadata وrollback وتنظيف، فشل قناة بعد commit، وإعادة المحاولة دون تكرار الرد. PENDING / NOT_RUN. [الأدلة](../07-scenarios/support-ticket-lifecycle.md)
