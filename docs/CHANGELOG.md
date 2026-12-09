@@ -2065,3 +2065,7 @@ Scoped JS: 133 PAGE, view-01, endpoint-03/08, file-01/03/04 and ui-element-29 pa
 - 2026-12-09 UTC؛ ChatGPT؛ parent bdf92a2d332aa810331154fcfb68880d857e9bbc؛ target b405dd9107583929ea280e091a945f0ced4ccba8؛ docs/change-history فقط.
 - setting-02.jsonl جديد (141 SETTING PARTIAL؛ setting-01 70 محفوظ دون تعديل)، عقد المحتوى وسجل الإعدادات وKNOWN-ISSUES (A09-S01)، الحالة next_action=A09-N01c وهذا السجل. لا تعديل التطبيق/DB/Railway أو نشر.
 - تحقق JS محدود: extraction 26/33/141، 34 shared، 2 missing/1 orphan؛ uniqueness عبر جزأي SETTING والحقول/sha/state؛ DB/COLUMN/FILE من الأجزاء المقروءة. لا validator Python الكامل، لا PHP/DB/HTTP/browser. لا قبول كامل أو اختبار فعلي. التراجع بعكس commit بعد مراجعة الاستئناف.
+
+### A09-N01c-N02 — قاموس الترجمة والعملات وإعدادات القنوات والصيانة والإضافات
+- 2026-12-09 UTC؛ ChatGPT؛ docs/change-history؛ parent ba4e22fbee5cb08ca929fdc417202b8f530d03fa؛ target b405dd9107583929ea280e091a945f0ced4ccba8؛ observed Git head ثابت. تحديث ثلاثة مراجع settings وإضافة عقد العملة وsetting-03 (98 خيارًا جديدًا؛ 309 تراكميًا)، KNOWN-ISSUES A09-S02، حالة A09-EXIT، CHANGELOG. لا تعديل التطبيق/DB/Railway أو نشر.
+- تحقق JS محدود من JSONL/IDs عبر ثلاثة أجزاء والحقول وSHA والحالة، بعض FILE edges مؤجلة عمدًا للتحقق، لا validator Python الكامل (لا checkout) أو تشغيل PHP/DB/HTTP/browser/SMTP/Azure/FX. PARTIAL؛ التراجع بعكس commit التوثيق بعد مراجعة الاستئناف.

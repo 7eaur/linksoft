@@ -4,26 +4,24 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A09-N01b2",
+  "last_batch": "A09-N01c-N02",
   "current_unit": "A09",
   "next_action": {
-    "id": "A09-N01c",
-    "description": "استكمل catalog override/إدارة الكلمات والترجمة: LocalizationService وDatabaseTranslationLoader أو loader المثبت من شجرة المصدر، LanguageController keywords/import/translate وTranslateAPISettingController وواجهات language/translate_controls. صالح الخيارات الفردية وstorage/cache/placeholder/concurrency دون إعادة حقول اللغة أو المحتوى؛ ثم العملة. حافظ على A09 PARTIAL وفجوات field consumers/runtime.",
+    "id": "A09-EXIT",
+    "description": "مصالحة خروج A09 في دفعة واحدة: راجع SETTING-01..03 وتحقق من dependencies (بما فيها SmsConfig/NotificationTemplate/Socialite)، الخيارات المتبقية (notification template channel schema، gateway/payout config، user dashboard/themeMode/session currency، manual SMS/storage، config-only defaults) وتصنيفها بوضوح حسب A11/A12/A13؛ لا تعيد تحليل N01/N02. أجر validator الكامل إن توفر checkout وإلا تحقق scoped؛ وثّق handoff ثم انتقل A10 التسويق، أبق A09 PARTIAL في remaining_units.",
     "source_paths": [
-      "project/project/app/Services/LocalizationService.php",
-      "project/project/app/Http/Controllers/Admin/LanguageController.php",
-      "project/project/app/Http/Controllers/Admin/TranslateAPISettingController.php",
-      "project/project/app/Services/Translate",
-      "project/project/resources/views/admin/language",
-      "project/project/resources/views/admin/translate_controls",
-      "project/project/config/translateconfig.php"
+      "project/project/routes/admin.php",
+      "project/project/app/Http/Controllers/Admin",
+      "project/project/app/Helpers/helpers.php",
+      "project/project/config"
     ],
     "read_first": [
       "docs/09-settings/SETTINGS-REGISTRY.md",
       "docs/09-settings/notification-language-plugin-writers.md",
+      "docs/09-settings/control-panel-writers.md",
+      "docs/09-settings/currency-catalog-contracts.md",
       "docs/09-settings/notification-localization-config-contracts.md",
-      "docs/04-modules/controllers/mail-localization-loader.md",
-      "docs/05-pages/admin-notification-language-map.md"
+      "docs/00-governance/ANALYSIS-PLAN.md"
     ]
   },
   "blocked": [
@@ -65,7 +63,7 @@
     },
     {
       "id": "A09-RUNTIME",
-      "reason": "N01a 6 SETTING جديدة و1 توسعة؛ STATIC_ONLY، لا PHP/DB/HTTP/browser/Azure، defaults DDL/كل المستهلكين والقبول متبقٍ. لا full Python validator؛ تحقق JS محلي من الصفوف الجديدة والاعتماديات المختارة والمراجع والحالة. الرأس المرصود ثابت؛ لا إثبات نشر حي. N01b CMS/identity/SEO ثم catalog/عملة. N01b1: 19 new SETTING +2 reconciled; identity/SEO/page/menu STATIC_ONLY; content fields N01b2; no full Python validator/PHP/DB/HTTP/browser/storage. N01b2: 141 schema SETTING (26 sections/33 groups; 34 shared/107 per language), 2 no rule/1 orphan; A09-S01; exact consumers/runtime/DDL defaults remain; no full Python validator or PHP/DB/browser. N01c catalog/translation then currency."
+      "reason": "N01a 6 SETTING جديدة و1 توسعة؛ STATIC_ONLY، لا PHP/DB/HTTP/browser/Azure، defaults DDL/كل المستهلكين والقبول متبقٍ. لا full Python validator؛ تحقق JS محلي من الصفوف الجديدة والاعتماديات المختارة والمراجع والحالة. الرأس المرصود ثابت؛ لا إثبات نشر حي. N01b CMS/identity/SEO ثم catalog/عملة. N01b1: 19 new SETTING +2 reconciled; identity/SEO/page/menu STATIC_ONLY; content fields N01b2; no full Python validator/PHP/DB/HTTP/browser/storage. N01b2: 141 schema SETTING (26 sections/33 groups; 34 shared/107 per language), 2 no rule/1 orphan; A09-S01; exact consumers/runtime/DDL defaults remain; no full Python validator or PHP/DB/browser. N01c catalog/translation then currency. N01c-N02: 98 SETTING new, catalog/translation/currency/maintenance/plugins/channels source contracts; A09-S02; exact consumer/default/permissions/runtime incomplete, A09-EXIT next; no full validator/PHP/DB/browser/network."
     }
   ],
   "remaining_units": [
