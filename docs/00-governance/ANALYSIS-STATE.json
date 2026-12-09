@@ -4,11 +4,11 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A13-N03",
+  "last_batch": "A14-N01",
   "current_unit": "A14",
   "next_action": {
-    "id": "A14-N01",
-    "description": "اجمع تقرير القبول والتسليم لكل A00–A13، وصالح مصفوفة الحالات والأدلة والمقامات ومراجع المشاكل المفتوحة. نفّذ فاحص السجل والروابط وتحقق قارئ جديد؛ شغّل فقط الاختبارات المعزولة المصرح بها والمتاحة، واربط غير المنفذ ببيئة/سبب ومعيار واضح. أخرج أولويات الإصلاح والتسليم دون تنفيذ إصلاح أو نشر.",
+    "id": "A14-N02",
+    "description": "أكمل القبول فقط عند توفر مختبر واختبارات مصرح بها: ابدأ من التقرير النهائي ونتائج الوحدات المحفوظة، ثم نفذ التحقق من DDL/HTTP/RTL والثيمين والأدوار وqueue/restore والاعتمادات على بيانات اصطناعية وموصلات وهمية. سجّل نتائج مستقلة لكل بوابة وتحقق بقارئ مستقل. أبقِ الحالات التي لم تُختبر مفتوحة. لا تستخدم الإنتاج ولا تنفّذ إصلاحات.",
     "source_paths": [
       "Dockerfile",
       "railway/start.sh",
@@ -18,13 +18,10 @@
       "project/project/app/Console/Kernel.php"
     ],
     "read_first": [
-      "docs/14-audit/COVERAGE.md",
-      "docs/14-audit/GAPS.md",
-      "docs/14-audit/A12-HANDOFF.md",
-      "docs/12-infrastructure/foundation/A13-HANDOFF.md",
-      "docs/KNOWN-ISSUES.md",
+      "docs/14-audit/FINAL-ACCEPTANCE.md",
       "docs/13-testing/TEST-MATRIX.md",
-      "docs/00-governance/COMPREHENSIVE-AUDIT.md"
+      "docs/14-audit/A12-HANDOFF.md",
+      "docs/12-infrastructure/foundation/A13-HANDOFF.md"
     ]
   },
   "blocked": [
@@ -83,6 +80,10 @@
     {
       "id": "A13-RUNTIME",
       "reason": "N01..N03 STATIC_ONLY؛ 6 sh -n PASS؛ 51 blob +9 مواضع بناء/تحميل و236 قيد Composer؛ A13-HANDOFF، تدقيق فرع الاستقلال عند B11/B12. A13-R01..R03 وملكية الخدمات والتشغيل الفعلي غير محسومة؛ Docker/DB/HTTP/queue/egress/Railway NOT_RUN. A13 PARTIAL ويتجه المسار إلى A14."
+    },
+    {
+      "id": "A14-RUNTIME",
+      "reason": "A14-N01 سلّم التحليل المصدري؛ 8574 سجلًا و0 أخطاء و91 تحذيرًا دلاليًا. مصالحة 7 هويات دليل، 20 parser/23 Markdown/6 shell PASS؛ JS stock 7PASS/4FAIL لكل مرجع، PHP 56PASS/32FAIL تاريخية. لا PHP CLI أو Docker هنا؛ DDL/HTTP/Browser/queue/providers/Railway NOT_RUN، والتحقق بقارئ مستقل غير منفذ. A14 PARTIAL؛ N02 مشروطة بمختبر وتصريح الاختبارات."
     }
   ],
   "remaining_units": [

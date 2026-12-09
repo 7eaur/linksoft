@@ -17,3 +17,5 @@ Manifest القديمة تاريخية مجمدة. السجل ليس جردًا 
 - [A12-HANDOFF — تسليم البيانات وعقود API](../14-audit/A12-HANDOFF.md)
 
 - [A13-HANDOFF — تسليم التشغيل والاستقلالية](../12-infrastructure/foundation/A13-HANDOFF.md)
+
+- [A14 — تقرير التسليم الهندسي ومعايير القبول](../14-audit/FINAL-ACCEPTANCE.md)
