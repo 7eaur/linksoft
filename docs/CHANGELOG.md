@@ -2077,3 +2077,8 @@ Scoped JS: 133 PAGE, view-01, endpoint-03/08, file-01/03/04 and ui-element-29 pa
 ### A10-N01 — قواعد السعر والحملات والقسائم
 - 2026-12-09 UTC؛ ChatGPT؛ parent adc07a7b1477c90935ad6fdc06649e278ca39556؛ target b405dd9107583929ea280e091a945f0ced4ccba8؛ docs/change-history فقط. عقد marketing-price-lifecycle، A10-M01/M02، TEST-MATRIX/4 existing TEST evidence، setting-04 (25 new، 349 total)، سجل الإعدادات والحالة next_action=A10-N02 وهذا السجل. لا تعديل تطبيق أو DB أو Railway أو نشر.
 - تحقق JS محدود: uniqueness across 4 SETTING parts، required keys، source SHA/state، 4 existing TEST IDs retained، DB/FILE targets مثبتة سابقًا. حساب اصطناعي توضيحي وليس تشغيل PHP. لا full Python validator ولا اختبار functional/visual. PARTIAL؛ التراجع بعكس commit بعد مراجعة الاستئناف.
+
+### A10-N02 — تسليم التسويق واستئناف الدعم
+
+- 2026-12-09 UTC، ChatGPT، parent fcc843d030d28c5d9cb02c3fa83ae2b86b7be532، target b405dd9107583929ea280e091a945f0ced4ccba8. A10-HANDOFF، مراجعة schema الإحالات وAll Marketing والاشتراك والتقييمات، A10-M03، TEST واحد جديد و3 حالات قائمة مرتبطة بالأدلة، A10 PARTIAL، next_action=A11-N01. قابل للتراجع بعكس commit التوثيق.
+- فاحص Python لكامل التوثيق: 8571 سجلًا و0 أخطاء و91 تحذيرًا قائمة. اختبارات التطبيق والعرض NOT_RUN.

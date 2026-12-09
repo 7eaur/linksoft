@@ -7,3 +7,5 @@ Manifest القديمة تاريخية مجمدة. السجل ليس جردًا 
 - A01-R01: [جرد الملفات الكامل وقيوده](../02-architecture/FILE-CATALOG.md)، [القياسات](inventory/A01-measurements.json)، [المصدر والفروق](../14-audit/SOURCE-DELTA.md).
 
 - [جدولقبولمراجعة A00–A07 والمقاماتوالاختباراتوالالتزامات](../14-audit/COVERAGE.md) · [قياساتمشتقةمنالسجلالوحيد](machine/manual/A00-A07-review-measurements.json).
+
+- [A10-HANDOFF — قواعد التسويق والاشتراك والتقييمات](../08-business-rules/A10-HANDOFF.md)

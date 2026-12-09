@@ -960,3 +960,8 @@ Reuse TEST:admin-menu-isolation-validation and TEST:admin-content-schema-localiz
 - TEST:catalog-campaign: قبل البدء/حد مستنفد/disabled/end، تغيّر السعر بعد add/order، qty/lines، حملة جديدة بعد إنهاء، seed vs writer، worker absent/overlap، atomic counter.
 - TEST:api-docs-auth-category-campaign-contract: public topup مقابل getCampaign النوعين، flag/window/parent eligibility ومقارنة light/dark وأمثلة response، fake فقط.
 لا PHP/DB/HTTP/browser/queue/مال أو اختبار validator الكامل. لا ترقية PENDING أو إعادة عد التركيبات السابقة.
+
+### A10-N02 — الاشتراك البريدي وتسليم التسويق
+
+- `TEST:newsletter-subscribe-contract` PENDING / NOT_RUN. بيانات اصطناعية لبريد صالح/مكرر/مفقود/غير صالح وحدود الطول، طلبان متزامنان لنفس القيمة، CSRF وسلوك الرجوع ورسائل النجاح والخطأ، ومقارنة المخطط المعزول مع dump. تحقّق من Light/Dark × العربية RTL والإنجليزية LTR × 360/768/1440 وفوكس زر الأيقونة ورسالة الحقل. لا إرسال.
+- أعد استخدام `TEST:admin-subscriber-filter-empty-boundaries` لحصر عرض البريد في `All Marketing` وحالات رفض الوصول، و`TEST:catalog-ratings` و`TEST:admin-marketing-bulk-selection` لتعطيل/حذف آخر تقييم قديم، اختلاف عداد Web/API ونتيجة الـjob والأمر، وتقاطع ID بين Card/TopUp. [تسليم A10](../08-business-rules/A10-HANDOFF.md)

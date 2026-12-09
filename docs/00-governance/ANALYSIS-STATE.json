@@ -4,26 +4,26 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A10-N01",
-  "current_unit": "A10",
+  "last_batch": "A10-N02",
+  "current_unit": "A11",
   "next_action": {
-    "id": "A10-N02",
-    "description": "حزمة خروج A10: تحقق من users.referral_id schema/مصادر القراء والكتّاب المحتملة دون إثبات غياب عالمي؛ صالح subscribers/newsletter/reviews وAll Marketing مع A08/U29/S03/Q02؛ تحقق من تسليم الاختبارات والاعتماديات ومصفوفة القبول؛ وثق A10-HANDOFF ثم انتقل A11 مع إبقاء A10 PARTIAL. لا تكرر دورة السعر والقسيمة والحملة.",
+    "id": "A11-N01",
+    "description": "ابدأ A11 بحزمة دورة التذكرة Web/API/Admin؛ صالح القوائم والإنشاء والرد والإغلاق والمرفقات مع S30/S31 وخرائط A08، وتتبّع انتقال الحالة والملكية وعمليات التخزين وفشل الإشعار من المعالجات إلى القنوات. سجل الفجوات المصدرية وأدلة الاختبار، واترك تحليل القوالب والقنوات المشتركة للحزمة التالية.",
     "source_paths": [
-      "project/project/app/Models/User.php",
-      "project/project/app/Http/Controllers/Auth/RegisterController.php",
-      "project/project/app/Http/Controllers/Api/AuthController.php",
-      "project/project/app/Http/Controllers/Admin/SubscribeController.php",
-      "project/project/app/Http/Controllers/Admin/Module/ReviewController.php",
-      "project/project/app/Traits/Rating.php",
-      "project/project/app/Jobs/UpdateReviewAndRatingJob.php",
-      "project/SQL/install.sql"
+      "project/project/app/Http/Controllers/User/SupportTicketController.php",
+      "project/project/app/Http/Controllers/Api/SupportTicketController.php",
+      "project/project/app/Http/Controllers/Admin/SupportTicketController.php",
+      "project/project/routes/web.php",
+      "project/project/routes/api.php",
+      "project/project/routes/admin.php",
+      "project/project/app/Models/SupportTicket.php"
     ],
     "read_first": [
-      "docs/08-business-rules/marketing-price-lifecycle.md",
-      "docs/05-pages/admin-module-marketing-map.md",
-      "docs/04-modules/controllers/admin-marketing-contracts.md",
-      "docs/07-scenarios/admin-customer-ledger-review.md",
+      "docs/08-business-rules/A10-HANDOFF.md",
+      "docs/05-pages/customer-support-ticket-list-create-ui-map.md",
+      "docs/05-pages/customer-support-ticket-conversation-ui-map.md",
+      "docs/04-modules/controllers/admin-support-website-contracts.md",
+      "docs/04-modules/models/marketplace-support-transactions.md",
       "docs/13-testing/TEST-MATRIX.md"
     ]
   },
@@ -70,7 +70,7 @@
     },
     {
       "id": "A10-RUNTIME",
-      "reason": "N01: source price/coupon/campaign lifecycle reconciled; 25 marketing SETTING, 4 existing TEST scenarios expanded, A10-M01/M02; referral_id field exists but implementation UNKNOWN, N02 referral/subscriber/review/handoff. No full validator or PHP/DB/HTTP/browser/queue/real payment. A10 PARTIAL."
+      "reason": "A10-N01/N02 STATIC_ONLY؛ السعر/القسائم/الحملة A10-M01/M02، الإحالات schema فقط وعقدها UNKNOWN، الاشتراك A10-M03، التقييمات/U29/S03/Q02 مفتوحة. A10-HANDOFF يربط الاختبارات والفجوات؛ PHP/DB/HTTP/browser/queue/mail NOT_RUN، VISUAL_NOT_TESTED. A10 PARTIAL ويبقى في remaining_units؛ انتقل A11."
     }
   ],
   "remaining_units": [
