@@ -2060,3 +2060,8 @@ Scoped JS: 133 PAGE, view-01, endpoint-03/08, file-01/03/04 and ui-element-29 pa
 - 2026-12-09 UTC؛ ChatGPT؛ parent 458b28b6585bbf6c3c19903d88adec90927f27d0؛ docs/change-history؛ target b405dd9107583929ea280e091a945f0ced4ccba8؛ observed unchanged، لا نشر.
 - تحديث ثلاثة مراجع settings، setting-01.jsonl 51→70 (19 إضافة و2 توسعة)، ANALYSIS-STATE.json next_action=A09-N01b2، هذا السجل. لا تعديل تطبيق أو DB أو Railway.
 - تحقق محدود JS: JSONL/IDs داخل الجزء/required fields/status/SHA/state؛ DB وFILE للمراجع الجديدة موجودة في الأجزاء المقروءة؛ لا validator Python الكامل ولا اختبار تشغيل أو بصر أو تخزين. لا claim global completeness. التراجع بعكس commit التوثيق بعد مراجعة الاستئناف.
+
+### A09-N01b2 — حصر حقول المحتوى الديناميكية
+- 2026-12-09 UTC؛ ChatGPT؛ parent bdf92a2d332aa810331154fcfb68880d857e9bbc؛ target b405dd9107583929ea280e091a945f0ced4ccba8؛ docs/change-history فقط.
+- setting-02.jsonl جديد (141 SETTING PARTIAL؛ setting-01 70 محفوظ دون تعديل)، عقد المحتوى وسجل الإعدادات وKNOWN-ISSUES (A09-S01)، الحالة next_action=A09-N01c وهذا السجل. لا تعديل التطبيق/DB/Railway أو نشر.
+- تحقق JS محدود: extraction 26/33/141، 34 shared، 2 missing/1 orphan؛ uniqueness عبر جزأي SETTING والحقول/sha/state؛ DB/COLUMN/FILE من الأجزاء المقروءة. لا validator Python الكامل، لا PHP/DB/HTTP/browser. لا قبول كامل أو اختبار فعلي. التراجع بعكس commit بعد مراجعة الاستئناف.

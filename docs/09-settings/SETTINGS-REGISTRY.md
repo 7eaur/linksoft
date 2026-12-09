@@ -80,3 +80,6 @@ T3-SET-AUTH-GOOGLE: google_recaptcha + google_recaptcha_admin_login + GOOGLE_REC
 
 ## A09-N01b1 — الهوية والصفحات والقوائم وSEO
 [عقد الهوية](control-panel-writers.md) · [عقود CMS](content-presentation-config-contracts.md). 19 SETTING جديدة و2 توسعة للقائم؛ driver/sections مشتقة لا خيارات مستقلة. fields الديناميكية لكل section/type/field في N01b2، لا مقام كامل أو قبول تشغيل.
+
+## A09-N01b2 — حقول المحتوى الديناميكية
+[العقد](content-presentation-config-contracts.md) و[السجل الفردي](../17-indexes/registry/setting-02.jsonl): 141 خيارًا في 26 قسمًا/33 مجموعة؛ 34 media مشتركة و107 نصوص/قيم لكل لغة. PARTIAL؛ التغطية هنا مقام schema لا كل إعدادات المشروع أو نجاح جميع المستهلكين. A05-M31/U159/A09-S01.

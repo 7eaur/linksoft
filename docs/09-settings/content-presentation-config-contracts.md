@@ -81,3 +81,41 @@ app 305/305، config 35/40 (5 متبقية: banks.php، demo.php، requirements.
 [ManageMenu saved L15–22](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Models/ManageMenu.php#L15) يمحو headerMenu/footerMenu، لكن [getPageDetails L931–955](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Helpers/helpers.php#L931) cache locale/name 30 دقيقة بلا theme في query؛ تحديث Page/custom_link لا invalidation صريح لهذا المفتاح في الكاتب المقروء. A03-W04/U02/U142–U144/U158؛ لا تكرار issue. header-menu-items معرف قائم.
 [ContentController L18–104/L117–172/L196–269](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Controllers/Admin/ContentController.php#L18) يقرأ config contents ويكتب Content.media (مشترك بين اللغات) وContentDetails.description (per language)، cast object في الموديلين وTranslatable في ContentDetails؛ Frontend::getSectionsData L24–48 يفصل single/multiple ويدمج media. [AppServiceProvider L65–83](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Providers/AppServiceProvider.php#L65) footer/cookie cache locale 30 دقيقة؛ لا invalidation صريح في الكاتب. U159/M31/W04 قائمة. حقول كل section لا تسجل هنا كخيار عام واحد؛ N01b2 يصالح field_name/validation/media مع السجل لكل section/type/field.
 اختبارات قبول: fixtures صفحتان بثيمين ولغتين، تغيير slug/name/status/sections، رفض قيم robots متعارضة، فشل رفع، menu tree/حذف/rename/cache وجلستان، content single/multiple؛ كل browser/PHP/DB/HTTP NOT_RUN. A12 للقيود والـDDL، A13 للكاش/التخزين، A14 للقبول.
+
+## A09-N01b2 — جرد حقول المحتوى الفعلية ومصالحة التخزين
+2026-12-09 UTC | parent bdf92a2d332aa810331154fcfb68880d857e9bbc | target b405dd9107583929ea280e091a945f0ced4ccba8 | PARTIAL / STATIC_ONLY. observed head unchanged؛ لا full blob parity أو deploy حي.
+استخراج سطر بسطر من config/contents.php، field_name داخل single/multiple فقط، استبعاد message وcontent_media كخريطتي مساعدة. 26 قسمًا (10 dark، 12 light، 4 shared)، 33 مجموعة، 141 هوية SETTING مستقلة (108 text، 2 textarea، 15 url، 16 file). 34 مشتركة عبر Content.media منها 16 file و15 url و3 icon text، و107 per language في ContentDetails.description. 139/141 لها matching wildcard rule، 2 دون قاعدة مطابقة و1 orphan rule؛ لا يعني 139 قبول runtime. سجل الحقول وقواعدها وأرقام الأسطر وstorage/locale/UI في [setting-02.jsonl](../17-indexes/registry/setting-02.jsonl)، لا تكرار صفوف قسم/لغة/جهاز/قيمة DB.
+| section | single | multiple | shared media | total |
+|---|---:|---:|---:|---:|
+| dark_hero | 2 | 6 | 1 | 8 |
+| dark_about | 5 | 0 | 2 | 5 |
+| dark_exclusive_card | 4 | 0 | 1 | 4 |
+| dark_campaign | 4 | 0 | 1 | 4 |
+| dark_top_up | 4 | 0 | 1 | 4 |
+| dark_why_chose_us | 3 | 2 | 1 | 5 |
+| dark_testimonial | 3 | 5 | 2 | 8 |
+| dark_blog | 3 | 0 | 1 | 3 |
+| dark_contact | 9 | 0 | 1 | 9 |
+| dark_buy_game_id | 4 | 0 | 1 | 4 |
+| light_hero | 0 | 8 | 4 | 8 |
+| light_blog | 3 | 0 | 1 | 3 |
+| light_testimonial | 3 | 5 | 2 | 8 |
+| light_why_chose_us | 5 | 2 | 2 | 7 |
+| light_top_up | 4 | 0 | 1 | 4 |
+| light_campaign | 4 | 0 | 1 | 4 |
+| light_about | 5 | 0 | 2 | 5 |
+| light_brand | 0 | 2 | 1 | 2 |
+| light_exclusive_card | 4 | 0 | 1 | 4 |
+| light_trending_item | 2 | 0 | 0 | 2 |
+| light_contact | 8 | 0 | 0 | 8 |
+| light_buy_game_id | 4 | 0 | 1 | 4 |
+| authentication | 5 | 0 | 1 | 5 |
+| footer | 10 | 3 | 2 | 13 |
+| social | 3 | 3 | 2 | 6 |
+| app_page | 4 | 0 | 1 | 4 |
+### قواعد الحفظ والإدارة
+- [routes L334–341](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/routes/admin.php#L334) و[admin index L49–160](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/index.blade.php#L49) و[create L48–148](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/create.blade.php#L48) و[edit L50–160](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/admin/frontend_management/content/edit.blade.php#L50): Website Management وفق A08؛ text/textarea لكل language tab، file/url للـdefault فقط؛ لا إثبات الحراسة runtime. media keys من [config L665–676](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/config/contents.php#L665) هي محدد التخزين وليست type field. route language يستخدم لفهرسة input؛ الصور باسم غير مفهرس.
+- [ContentController L49–104](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Controllers/Admin/ContentController.php#L49) single، [L117–175](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Controllers/Admin/ContentController.php#L117) multiple create، [L196–251](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Controllers/Admin/ContentController.php#L196) update: validate حسب schema، upload إلى filelocation.contents.path وتحويل webp؛ media من الخريطة العامة، حفظ old_data إذا غاب الحقل، description من field_name بعد استبعاد media. لا تحقق من membership language محلي صريح في هذه الكتّاب؛ schema defaults/rows الحية UNKNOWN. Content.media وContentDetails.description cast object؛ [Translatable L11–33](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Traits/Translatable.php#L11) locale فعال ثم fallback ولكل content_id، يتجاوز admin driver. حذف L255–269 لا يظهر حذف كل media keys أو transaction شاملة؛ مراجعة C02/M35. 
+- [Frontend::getSectionsData L24–48](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Traits/Frontend.php#L24) يدمج description وmedia حسب القسم والنوع. [مرجع A08 للـVIEW](../05-pages/storefront-cms-ui-map.md) يثبت 22 section-level consumers للثيمين ومستهلكي footer المشترك؛ لا يعني أن كل حقل يظهر. dark_hero L19–25 يستعمل sub_title/title/description/kew-text وbackground_image؛ box_type غير مثبت في مواضع العرض المقروءة. dark_top_up CTA ثابت route حسب A08 رغم button_link configured؛ تحقق field consumer. auth/social/footers مستهلكون مشتركون يحتاجون حصرًا دقيقًا؛ app_page consumer UNKNOWN. هذا فصل مقصود بين وجود الإعداد وفعاليته. 
+- تطابق config فقط: dark_hero.multiple.sub_title L17 وbox_type L20 بلا matching rules؛ sub_sub_title.* L25 orphan؛ M31. من 15 حقول url، 13 button_link قواعد required|max بلا url rule و2 my_link required|url. [dark_hero view L19](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/resources/views/themes/dark/sections/dark_hero.blade.php#L19) يثبت استخدام sub_title. file inputs unindexed مقابل wildcard rules؛ يلزم اختبار فعالية validator، لا حكم bypass. icon text (light_brand/footer/social) يظهر لكل لغة ويقرأ description في edit/index بينما writer يخزنه media مشتركًا؛ A09-S01. rating نصي required|max100 دون range؛ لا ضمان قيمة رقمية. 
+- الاختبار المقترح: fixtures 33 مجموعات، create/update/delete لكل schema، حفظ ar ثم en وعكسهما، media roundtrip، الحقول الغائبة، قواعد URL/rating/file، 3 صور light hero مستقلة، fallback/cache/restart، RTL/LTR × viewport × theme. لا PHP/DB/HTTP/browser أو خدمة حية؛ VISUAL_NOT_TESTED. لا full Python validator؛ scoped JS extraction/IDs/dependency targets من registry المقرأ سابقًا. لا قبول A09؛ المرحلة التالية catalog overrides/translate controls ثم currency، مع بقاء consumers/runtime في blocked.
