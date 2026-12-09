@@ -2112,3 +2112,8 @@ Scoped JS: 133 PAGE, view-01, endpoint-03/08, file-01/03/04 and ui-element-29 pa
 
 - 2026-12-09 UTC، ChatGPT، parent f7469fb8c77d0d7546ef849903ac1f0d0b9dca94، target b405dd9107583929ea280e091a945f0ced4ccba8. ربطت أدلة 12 معالجًا قائمًا وأضفت A12-M03/M04، وأبقيت walletPayment غير محسوم. الاستكمال A12-N05 للكتالوج. A12 PARTIAL.
 - فاحص Python: 8571 سجلًا و0 أخطاء و91 تحذيرًا قائمًا. DB/HTTP/client/payment/providers NOT_RUN.
+
+### A12-N05 — الكتالوج والمخزون وعقود API
+
+- 2026-12-09 UTC، ChatGPT، parent 614af0ca6148c4ee4c3f886ef4a250248dd7783b، target b405dd9107583929ea280e091a945f0ced4ccba8. طابقت 9 DB و133 COLUMN وربطت 18 معالجًا، وأضافت الدفعة A12-M05/M06. الاستكمال A12-N06 للهوية. A12 PARTIAL.
+- فاحص Python: 8571 سجلًا و0 أخطاء و91 تحذيرًا قائمًا. DB/HTTP/client/queue/providers NOT_RUN.

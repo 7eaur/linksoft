@@ -4,27 +4,25 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A12-N04",
+  "last_batch": "A12-N05",
   "current_unit": "A12",
   "next_action": {
-    "id": "A12-N05",
-    "description": "طابق مخطط الكتالوج والمخزون والمزودين مع عقود API العامة والخاصة بالمنتجات والخدمات. ابدأ Card وTopUp والفئات والخدمات والمخزون، واربط معالجات القائمة والتفاصيل والتقييم والقسائم مع أدلة A02/A03/A05/A10 دون إعادة دورة الأسعار.",
+    "id": "A12-N06",
+    "description": "صالح عقود API للهوية والملف الشخصي والتحقق مع users/personal_access_tokens/KYC وما يثبت من الجداول المساندة، وحدد نطاق الهوية ومخرجات التسجيل والدخول والاستعادة والرموز وربط العميل. اعتمد أدلة الحراس من A07 دون إعادة تحليلها.",
     "source_paths": [
       "project/SQL/install.sql",
       "project/project/routes/api.php",
-      "project/project/app/Http/Controllers/Api/CardController.php",
-      "project/project/app/Http/Controllers/Api/TopUpController.php",
-      "project/project/app/Http/Controllers/Api/ShopController.php",
-      "project/project/app/Http/Controllers/Api/CouponController.php",
-      "project/project/app/Models/CardService.php",
-      "project/project/app/Models/TopUpService.php"
+      "project/project/app/Http/Controllers/Api/AuthController.php",
+      "project/project/app/Http/Controllers/Api/ProfileController.php",
+      "project/project/app/Http/Controllers/Api/VerificationController.php",
+      "project/project/app/Models/User.php",
+      "project/project/app/Traits/ApiValidation.php"
     ],
     "read_first": [
       "docs/03-database/TABLES.md",
       "docs/10-integrations/API-CONTRACTS.md",
-      "docs/04-modules/models/catalog-category-topup.md",
-      "docs/05-pages/storefront-api-docs-auth-catalog-map.md",
-      "docs/08-business-rules/marketing-price-lifecycle.md"
+      "docs/11-security/PERMISSIONS.md",
+      "docs/05-pages/storefront-api-docs-auth-catalog-map.md"
     ]
   },
   "blocked": [
@@ -78,7 +76,7 @@
     },
     {
       "id": "A12-RUNTIME",
-      "reason": "N01..N04 STATIC_ONLY؛ dump 59/764. الدعم 7/57 و5 API، السوق 7/86 و7 API، الطلبات والدفتر 5/83 و13 API، التنفيذ المالي والسوق 12 API وwalletPayment غير محسوم. A12-M01..M04 مفتوحة؛ DB/HTTP/Storage/queue/providers/client NOT_RUN. التالي N05 للكتالوج؛ A12 PARTIAL."
+      "reason": "A12-N01..N05 STATIC_ONLY: dump 59/764. حزم الدعم والسوق والمال والكتالوج مرتبطة بعقودها؛ N05 طابق 9 جداول و133 عمودًا و18 معالجًا. A12-M01..M06 مفتوحة، DB/HTTP/client/queue/providers NOT_RUN. استكمال N06 للهوية، A12 PARTIAL."
     }
   ],
   "remaining_units": [
