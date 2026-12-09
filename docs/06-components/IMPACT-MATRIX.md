@@ -725,3 +725,6 @@ Summernote init في blog create L278/edit389، notification default116/edit198/
 
 ## A08-N10n23b
 4 PAGE + 5 VIEW + 17 existing UI-ELEMENT enriched; 39 PAGE + 52 VIEW + 58 UI edges added. No new PAGE/UI/VIEW IDs. Menu PAGE/VIEW → writer + Page/PageDetail/ManageMenu/Language/helper + DB + route؛ nav/footer Dark/Light → helper/ManageMenu/Page/PageDetail/composer (documented, registry updates pending)؛ content PAGE/VIEW → config, Content/ContentDetails, Upload, Translatable, DB, route. Recursive header_menu without self-edge. [المصدر](../05-pages/admin-support-website-map.md). لا حصر عكسي شامل أو runtime.
+
+## A08-N10n24a1
+Public nav/footer (4 existing VIEW) → helpers → ManageMenu/Page/PageDetail → manage_menus/pages/page_details (24 indirect registered edges); composer remains separate shared content/language/currency dependency. [الدليل](../05-pages/admin-support-website-map.md). PARTIAL, STATIC_ONLY; W04/U02/U158 retained.
