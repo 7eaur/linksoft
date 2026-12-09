@@ -278,3 +278,46 @@ Scoped JS: 133 PAGE, view-01, endpoint-03/08, file-01/03/04 and ui-element-29 pa
 
 ## A08-N10n24a2
 2026-12-09 UTC | {"page-01":3,"view-01":3,"ui-element-28":10,"ui-element-31":11,"setting-01":10} changed rows; {"page-01":23,"view-01":26,"ui-element-28":20,"ui-element-31":17,"setting-01":20} new edges; 1017 scoped rows parsed; no new identities. 11 target/observed blob pairs equal (3 Blade, controller, admin routes, model, Kernel, schedulelist, generalsettings, API HomeController and API routes). Full Python/global registry validation NOT_RUN; PHP/DB/HTTP/browser/scheduler NOT_RUN. A08 PARTIAL. [Evidence](../05-pages/admin-control-panel-map.md). Next A08-EXIT: inventory-based bounded exit sweep, then A09, retaining unresolved acceptance blockers.
+
+## A08-EXIT-01 — حصر نهائي موجه للفجوات لا إعلان إغلاق
+2026-12-09 UTC | parent `392913363a9f3a25b654b86d80e6378ccd268d8e` | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa` | PARTIAL. رأس railway-deployment ما زال observed. جرد كامل للأجزاء المسجلة PAGE (1) وVIEW (5) وUI-ELEMENT (44)، وليس جرداً مستقلاً لكل عنصر في شجرة المصدر. لا إعادة تحليل N10n24a1/a2.
+
+| المقياس | PAGE | VIEW | UI-ELEMENT |
+|---|---:|---:|---:|
+| الصفوف المقروءة |133|433|4812|
+| PARTIAL |133|433|4812|
+| CURRENT |132|428|4780|
+| STALE |1|5|32|
+| dependency_state PARTIAL |133|433|4812|
+| صفوف unresolved_dependencies |6|56|0|
+| مراجع unresolved_dependencies |7|59|0|
+| VISUAL_NOT_TESTED |131|غير مقاس لهذا النوع|4752|
+| BLOCKED_RENDER |2|غير مقاس لهذا النوع|60|
+| runtime_result NOT_RUN |133|غير مقاس لهذا النوع|1928|
+| runtime_result غائب (ليس PASS) |0|غير مقاس لهذا النوع|2884|
+
+UI shards 01–15: 1805 (1745 VISUAL_NOT_TESTED/60 BLOCKED_RENDER; 111 NOT_RUN/1694 absent runtime_result), 16–30: 1449 (259 NOT_RUN/1190 absent), 31–44: 1558 (1526 CURRENT/32 STALE; 1558 NOT_RUN). تحقق التفرد داخل كل مجموعة على حدة (1805/1449/1558 IDs) وداخل PAGE+VIEW (566 IDs). لا ادعاء تفرد عبر المجموعات أو تحقق كامل لمراجع السجل خارج PAGE→VIEW. 237 هدف VIEW مباشر مميز من PAGE، جميعها موجودة في VIEW؛ 196 بلا حافة مباشرة (103 admin، 49 dark، 32 light، 12 أخرى). غياب حافة PAGE ليس غياب صفحة: includes/modal/partials/layouts/payment templates قد تكون مستهلكة غير مباشرة؛ لا تولّد PAGE من المسار. لا نسبة إنجاز من 5378 صفًا مختلطًا.
+
+### توزيع الـ196 مرشحًا بحسب المسار (لا تصنيف وظيفي نهائي)
+- Admin 103: auth 2، campaign 1، card 12، category 2، control_panel 9، coupon 3، currency 2، delete-modal 1، email_controls 2، frontend_management 2، language 9، layouts 5، notification_templates 9، partials 5، plugin_controls 6، review 1، sms_controls 3، storage 2، subscribe 1، templete 1، topUp 11، translate_controls 2، user_management 12.
+- Dark 49: layouts 3، partials 26، sections 13، user 7. Light 32: auth 1، layouts 2، partials 15، sections 14. Other 12: banned 1، components 2، email 1، empty 1، errors 1، instruction-page 1، layouts 2، mobile-payment 1، plugins 1، seo 1.
+
+### حزم الاستكمال المصدرية وحدودها
+| الحزمة | نطاق مرشح من الأرقام أعلاه | إجراء ومعيار انتقال |
+|---|---|---|
+| A08-EXIT-CATALOG | admin card 12 / category 2 / topUp 11 / review 1 | route→controller→Blade؛ تمييز الصفحات عن modals/partials؛ ربط الصفحة والعناصر القائمة أو إنشاء هوية مثبتة فقط، استكمال actions/stock/permissions وإحالة runtime إلى A02/A03/A14 |
+| A08-EXIT-CUSTOMER-SHARED | dark user 7، admin user_management 12، admin/auth 2، shared layouts/partials and other fragments | تحديد صفحات سجل الطلبات الفعلية في dashboard variants، مستهلكو المكونات لا صفحات وهمية؛ مراجعة remaining source-contract blockers من IDs القائمة لا إعادة مسح كافة UI؛ مراجعة حواف الثيمات المشتركة وملفات STALE دون تغيير target؛ تسجيل الباقي غير المثبت بأدلة وحدود بحث |
+| A09 | control_panel 9، frontend_management 2، language 9، translate_controls 2، currency 2، plugin_controls 6، storage 2 (الأخيران مع A13) | إعدادات/محتوى/ثيم/ترجمة، writer/reader/validation/cache وPAGE/UI في الحزمة المالكة، currency مع A06؛ no duplicate records |
+| A10 | campaign 1، coupon 3، subscribe 1 | ربط routes/CRUD/UI/rules/expiry وتسويق، subscribe مع A11 عند ثبوت عقد القناة |
+| A11 | email_controls 2، sms_controls 3، notification_templates 9، email 1، templete 1 (تحديد وظيفة الأخير من المصدر قبل الإسناد النهائي) | قنوات وقوالب وخصوصية وفشل وUI، مع A09 للإعدادات |
+| A12/A13/A14 | mobile-payment/root/payment resolver، missing producer/runtime assets، 32 UI و5 VIEW و1 PAGE stale، الاختبارات غير المنفذة | تحقق العقد الفعلي والـruntime والتغطية الشاملة وبيئة معزولة؛ إعادة تصنيف عند دليل فقط. لا استثناء للقبول ولا حذف من remaining_units |
+
+هذه حزم نطاق وليست مقامات مستقلة أو مجموعًا إضافيًا للـ196؛ shared components قد تتقاطع. يجب تثبيت مصدر producer لكل مرشح؛ لا تسند جميع مرشحي other أو layouts إلى مرحلة أخرى دون إثبات. الانتقال إلى A09 بعد حزمتي A08 أعلاه وتوثيق الموانع المعروفة والاختبارات المتبقية، لا إعلان VERIFIED.
+
+### دليل المصدر للتركيز في الحزمة التالية
+- [admin-module.php L39–135](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/routes/module/admin-module.php#L39-L135): category CRUD/list/search؛ top-up list/store/edit/seo/sort/status/delete/services؛ Card/Service/Code groups. [L163–195](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/routes/module/admin-module.php#L163-L195): review/coupon/campaign. الـroute المصدرية تثبت المرشحين لا عدد صفحاتها؛ قراءة controllers إلزامية.
+- [user-module.php L13–19](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/routes/module/user-module.php#L13-L19): topUp/orders وcard/orders مع module middleware؛ تحقق Daybreak/Nightfall controller resolver قبل PAGE. المسار routes/user.php غير موجود (404)؛ الصحيح routes/module/user-module.php من جرد دليل routes. [frontend-module.php L17–43](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/routes/module/frontend-module.php#L17-L43): مسارات الكتالوج العامة موجودة؛ لا إعادة حصر صفحاتها السابقة.
+- تطابق blob SHA للملفات الثلاثة target/observed: admin-module 96d354f2ab6db94c1c951d3a6dcdc8e6a7365979؛ user-module 8d172cff6df1937eadc6123297670f850785e66d؛ frontend-module 0a386e8c5bd4ea15d7a3b448d2c5b98fbaa019e5. ليست مطابقة كل التطبيق.
+- الـ3 VIEW صفر حواف: admin/auth/passwords/change (extends admin.layouts.master L1، route admin.home L10 وadmin.change.password L25، ما زال resolver غير مثبت)؛ errors/error (L1–5 يعرض validation error bag، reverse consumers غير مثبتة)؛ dark/user/daybreak/profile/partials/password (blob فارغ، e69de29bb2d1d6434b8b29ae775ad8c2e48c5391، الدليل السابق N10n11 موجود، لا ادعاء عدم الاستهلاك). لا مشكلة جديدة ولا إعادة كتابة سجل مُصالح بلا دليل إضافي.
+- STALE محفوظة: admin/user_management/list؛ dark/layouts/app؛ light/partials/style؛ light/sections/light_exclusive_card وlight_top_up؛ PAGE admin-customer-list. لا تبديل target SHA، راجع [SOURCE-DELTA](SOURCE-DELTA.md) و[A08-VIEW-FRESHNESS-RECONCILIATION](A08-VIEW-FRESHNESS-RECONCILIATION.md). 6 PAGE unresolved: customer-product-collection (2)، legacy password change، legacy email link verification، payout-confirm، admin-customer-list، admin-customer-profile (كل منها 1). 56 VIEW/59 refs تبقى؛ التصنيف التاريخي N10n17 لا يُكرر؛ لا حذف strings أو ادعاء حلها.
+- اختبار قبول مشترك A14: render + role/route:list + AR/EN/RTL/LTR/theme/360–768–1440 + empty/errors/keyboard + safe mocked provider + source target/observed reconciliation؛ [TEST-MATRIX](../13-testing/TEST-MATRIX.md) مرجع الاختبارات القائمة. Full Python validator NOT_RUN (no full local checkout); PHP/HTTP/DB/browser NOT_RUN. A08 PARTIAL.
