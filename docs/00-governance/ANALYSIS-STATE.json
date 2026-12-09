@@ -4,27 +4,25 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A11-N02",
+  "last_batch": "A12-N01",
   "current_unit": "A12",
   "next_action": {
-    "id": "A12-N01",
-    "description": "ثبت مقامات الجداول والأعمدة من dump والترحيلات المطابقة للهدف مع فصل baseline/observed/schema الفعلي. ابدأ مصالحة التذاكر والرسائل والمرفقات والإشعارات والتفضيلات والأجهزة، ثم اربط قيود الملكية والقراء والكتّاب وعقود API الخاصة بها مع السجل القائم. لا تعد جرد A01 أو أحكام A11 إلا لفجوة.",
+    "id": "A12-N02",
+    "description": "صالح مخطط السوق المرتبط بالإعلانات والعروض والمحادثات مع dump والترحيلات وقيود المالك والرسائل. اربط مصدر API لعروض البيع والمحادثة وعقود الواجهة مع A05-M56/M57 وA07 وA08. استعمل مقام A12-N01، ولا تعد الجرد أو دورة الدعم.",
     "source_paths": [
       "project/SQL/install.sql",
-      "project/project/database/migrations/2023_06_20_080624_create_support_tickets_table.php",
-      "project/project/database/migrations/2023_06_20_080731_create_support_ticket_messages_table.php",
-      "project/project/database/migrations/2023_06_20_080833_create_support_ticket_attachments_table.php",
-      "project/project/app/Models/NotificationSettings.php",
-      "project/project/app/Models/NotificationTemplate.php",
-      "project/project/app/Models/FireBaseToken.php",
-      "project/project/routes/api.php"
+      "project/project/routes/api.php",
+      "project/project/app/Http/Controllers/Api/SellPostController.php",
+      "project/project/app/Http/Controllers/User/SellPostController.php",
+      "project/project/app/Models/SellPost.php",
+      "project/project/app/Models/SellPostOffer.php",
+      "project/project/app/Models/SellPostChat.php"
     ],
     "read_first": [
       "docs/03-database/TABLES.md",
-      "docs/03-database/migration-inventory-a05.md",
       "docs/10-integrations/API-CONTRACTS.md",
-      "docs/14-audit/API-ROW-RECONCILIATION.md",
-      "docs/07-scenarios/A11-HANDOFF.md"
+      "docs/04-modules/models/marketplace-support-transactions.md",
+      "docs/14-audit/API-ROW-RECONCILIATION.md"
     ]
   },
   "blocked": [
@@ -75,6 +73,10 @@
     {
       "id": "A11-RUNTIME",
       "reason": "N01/N02 STATIC_ONLY؛ A11-T01..T06 وA07-S30/S31/S33/S34/S35 مفتوحة. A11-HANDOFF يربط التذاكر والقوالب والقنوات والخصوصية والاختبارات. schema فعلي وPHP/HTTP/Storage/queue/browser/providers NOT_RUN؛ VISUAL_NOT_TESTED. A11 PARTIAL في remaining_units؛ انتقل A12."
+    },
+    {
+      "id": "A12-RUNTIME",
+      "reason": "N01 STATIC_ONLY: dump 59 جدولًا و764 عمودًا لها IDs؛ مصالحة التذاكر والإشعارات 7 جداول و57 عمودًا و5 API. DDL حي/تثبيت/ترقية وPHP/HTTP/عميل API/معاينة NOT_RUN. بقية قيود الجداول والقراء والكتاب والعقود PARTIAL؛ التالي السوق N02."
     }
   ],
   "remaining_units": [

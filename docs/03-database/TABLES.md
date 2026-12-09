@@ -1357,3 +1357,23 @@ DDL: L1528–1532، PRIMARY L2107 وAUTO_INCREMENT L2463. `Subscriber` يحدد 
 11 مطابقة مصدرية نجحت بأداة Python؛ هي مطابقة عقود نصية محددة، وليست 11 اختبار PHP أو تكامل. PHP CLI غير موجود في البيئة الحالية؛ الأدلة السابقة لتشغيل PHP محفوظة ولا تلغى، ولم تعد هذه الدفعة تنفيذها. لا DB/HTTP/browser/رسائل/worker/seed/migrate، وجميع الجوانب المرئية VISUAL_NOT_TESTED.
 
 استكملت 14 هوية COLUMN، منها 13 انتقلت PENDING→PARTIAL؛ roles.user_id كانت PARTIAL وحفظت أدلتها وموانعها. المقام المسجل ما زال 772 عمودًا: 693 PARTIAL و79 PENDING. أضيفت 26 علاقة سجل فعلية بين المستهلك والحقل أو خطة الاختبار والحقل؛ لا graph كامل ولا اختبارات بعدد العلاقات. [سجل الفرق](../17-indexes/machine/manual/A01-R07-registry-change.json) يحفظ IDs ونقطة A08 المصونة. بقية الأعمدة المعلقة: payout_methods 23، payouts 19، razorpay_contacts 7، sell_post_payments 14، user_trackings 16. A01/A07 وكل قرارات قبول A00–A07 تبقى PARTIAL؛ الاستكمال الدلالي يبدأ payout_methods وربطها بالسحب والأثر المالي، دون تغيير مؤشر التحليل الجاري A08.
+
+## A12-N01 — مطابقة مقامات DDL وعلاقات الدعم والإشعارات
+
+2026-12-09 UTC | المالك ChatGPT | PARTIAL / STATIC_ONLY | baseline `d166a513988abce8b705de057665f63a3fe04e70`، target `b405dd9107583929ea280e091a945f0ced4ccba8`، observed `55e286591ac09b60129153c364212d4d5f1067aa`.
+
+استخرجنا أسماء الجداول من كتل CREATE TABLE وأسماء الأعمدة من سطور تعريفها فقط، دون قراءة صفوف INSERT كبيانات. [install.sql](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql) يحمل blob `66eb43f2eda641e36f9a7a4b6b65b3f000779294` في المراجع الثلاثة. المطابقة الآلية بالهوية أعادت **59/59 جدولًا و764/764 عمودًا** من dump في السجل. إجمالي السجل **61 جدولًا و772 عمودًا**، والفرق ثمانية أعمدة لجدولي collections وlanguage_catalog_overrides خارج dump. عدد ملفات migration المباشرة 59/60/61 للمراجع الثلاثة بالترتيب. هذه مقامات للجرد، وتظل قيود التثبيت والترقية والقراء والكتّاب مقامات مستقلة. [جرد الترحيلات](migration-inventory-a05.md) · [فرق المصدر](../14-audit/SOURCE-DELTA.md)
+
+### سبعة جداول و57 عمودًا في نطاق الدفعة
+
+| الجدول | أعمدة dump | القيود والعلاقات التي يعتمد عليها العقد |
+|---|---:|---|
+| support_tickets | 8 | فهرس user_id بلا FK ظاهر؛ ticket قابل لـNULL وغير فريد؛ status افتراضي 0 وlast_reply قابل لـNULL. Web/API يكتبان المالك والرقم والحالة، والإدارة تقرأ الجميع تحت الإذن وتحدّث حالة الرد والإغلاق. A11-T03/S30. |
+| support_ticket_messages | 6 | مراجع التذكرة والإدارة nullable unsigned bigint ومفهرسة؛ علاقات Eloquent دون FK ظاهر. Web/API يكتبان نص الرسالة ويربطانه بالتذكرة، والإدارة تكتب admin_id لإسناد الرد. |
+| support_ticket_attachments | 6 | رابط الرسالة signed int nullable وبلا فهرس في DDL المقروء مقابل PK unsigned bigint للرسالة؛ علاقة hasMany هي مدخل العرض والتسلسل والتنزيل. file/driver يكتبهما Upload والمعالج، ومعناهما مسار تخزين وما يلزم لحله. S31/A11-T01. |
+| fire_base_tokens | 6 | هوية المالك id/type متعددة الأشكال وقابلة لـNULL، وtoken نص قابل لـNULL. DDL المقروء يحمل PK فقط. Web والإدارة يضيفان عبر علاقة المالك، وAPI يبحث بالرمز وحده عند firstOrCreate. Notify يقرأ السياق بحسب مسار القناة؛ حالة تبديل الحساب والتكرار تتبع S34/S19. |
+| in_app_notifications | 6 | هوية المالك id/type nullable مع description نص مطلوب. DDL المقروء يحمل PK فقط. Notify يحفظ عبر العلاقة، والقوائم والحذف الجماعي يقرآن بالنوع والمعرف، ويظل الحذف المفرد ضمن S33. |
+| notification_settings | 9 | id/type nullable وحقول قائمة القنوات الأربع نصوص تقرأ كمصفوفات، بلا قيد فريد معلن لهوية المالك في dump. ترحيل أبريل يطابق الحقول، وترحيل ديسمبر ينشئ الاسم نفسه بثلاثة أعمدة فقط. لا تغيير على A05-M53/Q05. |
+| notification_templates | 16 | فهرس language_id دون FK أو تفرّد مركب معلن لهوية لغة/مفتاح/جمهور. المهاجر المنشئ وdump يعرّفان حقول الهوية والنصوص والقنوات؛ Notify يختار بواسطة forRecipient، والكاتب الإداري وseeders يغذيان العقد. A05-M50 وA08-U10. |
+
+حصرنا سبع هويات DB و57 هوية COLUMN موجودة سابقًا. ملفات CREATE/ALTER المقروءة تعطي تعريفًا مصدرّيًا، واستعلامات النماذج تحدد العلاقات التطبيقية، وشكل المخطط الفعلي ووجود سجلات يتيمة أو مكررة UNKNOWN. اختبارات تثبيت dump والترحيل النظيف والترقية والـrollback وتطابق API تبقى NOT_RUN. [دورة التذكرة](../07-scenarios/support-ticket-lifecycle.md) · [الإشعارات](../07-scenarios/A11-HANDOFF.md) · [عقود API](../10-integrations/API-CONTRACTS.md#a12-n01)

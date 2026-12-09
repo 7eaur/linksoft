@@ -25,7 +25,7 @@
 | T4-API-L67 | POST | /api/profile/kyc/submit | ProfileController::kycSubmit | Sanctum CheckStatusApi  | PARTIAL (route only) |
 | T4-API-L68 | GET | /api/profile | ProfileController::profile | Sanctum CheckStatusApi  | PARTIAL (route only) |
 | T4-API-L69 | DELETE | /api/account/delete | ProfileController::accountDelete | Sanctum CheckStatusApi  | PARTIAL (route only) |
-| T4-API-L70 | POST | /api/firebase-token/save | ProfileController::firebaseTokenSave | Sanctum CheckStatusApi  | PARTIAL (route only) |
+| T4-API-L70 | POST | /api/firebase-token/save | ProfileController::firebaseTokenSave | Sanctum CheckStatusApi  | PARTIAL ([معالج البيانات](#a12-n01)) |
 | T4-API-L76 | GET | /api/pusher/config | HomeController::pusherConfig | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
 | T4-API-L77 | GET | /api/dashboard | HomeController::dashboard | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
 | T4-API-L79 | GET | /api/transaction | HomeController::transaction | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
@@ -42,10 +42,10 @@
 | T4-API-L99 | GET | /api/2FA-security | TwoFASecurityController::twoFASecurity | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
 | T4-API-L100 | POST | /api/2FA-security/enable | TwoFASecurityController::twoFASecurityEnable | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
 | T4-API-L101 | POST | /api/2FA-security/disable | TwoFASecurityController::twoFASecurityDisable | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
-| T4-API-L105 | GET | /api/support-ticket/list | SupportTicketController::ticketList | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
-| T4-API-L106 | POST | /api/support-ticket/create | SupportTicketController::ticketCreate | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
-| T4-API-L107 | GET | /api/support-ticket/view/{id} | SupportTicketController::ticketView | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
-| T4-API-L108 | POST | /api/support-ticket/reply | SupportTicketController::ticketReply | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
+| T4-API-L105 | GET | /api/support-ticket/list | SupportTicketController::ticketList | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n01)) |
+| T4-API-L106 | POST | /api/support-ticket/create | SupportTicketController::ticketCreate | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n01)) |
+| T4-API-L107 | GET | /api/support-ticket/view/{id} | SupportTicketController::ticketView | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n01)) |
+| T4-API-L108 | POST | /api/support-ticket/reply | SupportTicketController::ticketReply | Sanctum CheckStatusApi apiKYC  | PARTIAL ([معالج البيانات](#a12-n01)) |
 | T4-API-L112 | GET | /api/topUp/order | MyOrderController::topUpOrder | Sanctum CheckStatusApi apiKYC ModuleApi:top_up | PARTIAL (route only) |
 | T4-API-L113 | GET | /api/card/order | MyOrderController::cardOrder | Sanctum CheckStatusApi apiKYC ModuleApi:card | PARTIAL (route only) |
 | T4-API-L118 | GET | /api/id/purchases | MyOrderController::idPurchase | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL (route only) |
@@ -170,3 +170,17 @@ T4-API-L156..L159: PARTIAL/SOURCE_ONLY؛ [المدخلات والمخرجات و
 - مسح أسماء الدوال في 14 controller على target: 94 controller definitions، 6 بلا method محلي؛ 4 منها محلولة عبر [ApiPayment](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Traits/ApiPayment.php#L77) L77/97/132/185 (L163–166)، 2 غير محلولة (L162 walletPayment معروف A04-O09؛ L201 HomeController::makePayment لا method محلي ولا في ApiValidation/Notify المقروءتين؛ مجرد import MakeOrder/PaymentValidationCheck ليس استخدام trait). [Controller](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Controllers/Controller.php#L9) طبقة الميراث المحلية. لا ادعاء dispatch حي أو حسم framework ديناميكي. النتيجة 88 محلية +4 trait +2 UNRESOLVED +1 closure =95. U06/A04-O09.
 - مقارنة بصمات ملفات Controllers/Api بين baseline/target: 13/14 متطابقة؛ CouponController تغير (`7bd00c24614ee0b78a00551f780b8c9004b90191`). [المعالج الحالي](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Controllers/Api/CouponController.php#L17): coupons يقرأ قائمة نهاية غير منتهية/بلا نهاية، بينما couponApply يتحقق utr/couponCode وown/payment_status=0 وstatus/start/end/appliesTo/usage قبل discountFor وكتابة order.coupon_id/coupon_code/amount/discount؛ نجاح JSON envelope، الرفض withErrors؛ القائمة لا تعني أهلية التطبيق. راجع A03/المسار المالي وA10 لسياسة العرض والخصومات؛ لا اختبار أو تعديل مالي. تطابق بقية controllers لا يثبت تطابق جميع تبعياتهم.
 - المستهلكون: عميل API غير مثبت، وظائف المصادقة وbootstrap والحساب والسجل والدعم والكتالوج والشراء والتسويات والمحادثة والقسائم حسب أسماء وعقود المسارات المقروءة. قوالب بوابات الدفع موثقة في A04؛ لا تسجيل PAGE/VIEW وهمي لكل JSON endpoint، ولا زيادة مقام UI. A12 يعيد مصالحة الحقول والأنواع والأغلفة ونسخة العميل عند توفرها؛ A08-N07b للتسجيل الديناميكي وweb/module.
+
+## A12-N01
+
+2026-12-09 UTC | المالك ChatGPT | PARTIAL / STATIC_ONLY | `b405dd9107583929ea280e091a945f0ced4ccba8`. تدقيق أجسام خمسة معالجات قائمة. نطاق API Sanctum وCheckStatusApi، وتضاف apiKYC للتذاكر. كل الاستدعاءات أدناه معرفة تحت /api عبر RouteServiceProvider؛ إصدار العميل الفعلي غير مثبت. [تعريفات المسارات](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/routes/api.php#L54-L109)
+
+| الهوية | المدخلات وسلوك الحفظ | خرج المعالج وحدوده |
+|---|---|---|
+| T4-API-L105 | قائمة مالك الجلسة، صفحة paginator، الحجم من basicControl.paginate | message يعيد paginator يحوي ticket وsubject وstatus المعربة وlastReply؛ حالة غياب جلسة أو exception تعود بغلاف failed داخل المعالج. |
+| T4-API-L106 | subject مطلوب حتى 100، message مطلوب، attachments اختيارية. ينشئ تذكرة 0 ورسالة ومرفقات ويطلب إشعار الإدارة | message نص نجاح أو خطأ. الفشل الجزئي وصحة validator للمرفقات ضمن S31 وA11-T04 لطباعة الاسم. |
+| T4-API-L107 | قيمة المسار تمثل رقم التذكرة المعروض. يقرأ المحادثة، بينما lastReply النسبي يظهر في القائمة | message كائن id/page_title/userImage/userUsername/status وmessages عند وجودها؛ حقول الرسالة من النموذج مع adminImage وattachments. الملكية والتسلسل وحصر الإسقاط موثقة في S30 وA11-T01. |
+| T4-API-L108 | replayTicket يحدد الرد أو الإغلاق وid مفتاح داخلي. الرد يكتب رسالة ومرفقات وحالة 2، والإغلاق يكتب حالة 3، وكلاهما يحدّث last_reply | message نص. التحقق من message في فرع وجود المرفقات، وبعض أخطاء التحقق أو عدم العثور في الإغلاق خارج catch المحلي. |
+| T4-API-L70 | fcm_token مطلوب باختبار truthy محلي. firstOrCreate يبحث بالرمز أولًا ويكتب نوع User ومعرف الجلسة في فرع الإنشاء | status/message مع نص حفظ، أو failed عند غياب القيمة أو catch. نجاح طلب لرمز مسجل سابقًا لا يثبت نقل ملكيته أو إبطال تسجيله القديم. S34/S19. |
+
+المسارات الخمسة PARTIAL. أغلفة المعالج `status: success/failed` و`message`، وresponse()->json بلا رمز صريح في الفروع المغلفة. رموز HTTP التي تسبق المعالج أو تأتي من التحقق والاستثناءات غير المغلفة تحتاج fixtures لحراس Sanctum وCheckStatusApi وapiKYC. اعتمد التحقق من تسلسل الرسائل على سياسات الإسقاط واللغة والخصوصية، ومن التسجيل على تبديل حساب اصطناعي بنفس الجهاز. لا عميل تطبيق مثبت لهذا النطاق. [ApiValidation L25–32](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Traits/ApiValidation.php#L25-L32) · [التذاكر L19–257](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Controllers/Api/SupportTicketController.php#L19-L257) · [الأجهزة L244–265](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Controllers/Api/ProfileController.php#L244-L265) · [DDL](../03-database/TABLES.md)

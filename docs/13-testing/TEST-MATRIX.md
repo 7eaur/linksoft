@@ -975,3 +975,8 @@ Reuse TEST:admin-menu-isolation-validation and TEST:admin-content-schema-localiz
 
 - توسعة `TEST:security-notification-isolation` و`TEST:customer-notification-preferences-channel-parity`: مالكان اصطناعيان بمعرف رقمي متساوٍ ونوع مختلف، جمهور موظف الدعم مقابل أدوار أخرى، سجل تفضيل مفقود/فارغ، قالب لغة معطل أو مفقود، وإبطال الجهاز. Fake broadcast وFirebase فقط.
 - توسعة `TEST:shared-mail-auth-render` و`TEST:admin-ticket-reply-failure-consistency`: تطابق أسماء المواضع وترجمة fallback ونص اصطناعي يحوي رموز HTML، بريد موقوف، فشل إدراج الطابور، فشل قناة بعد حفظ الرد، والتحقق من نتيجة كل قناة ومنع تكرار الرد. PENDING / NOT_RUN. [تسليم A11](../07-scenarios/A11-HANDOFF.md)
+
+### A12-N01 — مقامات البيانات وعقود الدعم
+
+- أعد استعمال `TEST:security-support-ticket-ownership` و`TEST:customer-support-ticket-conversation-parity` لإثبات envelope/status لكل حارس، تسلسل paginator/رسائل/مرفقات، ونطاق الحقول المرسلة. أضف لمسار `TEST:security-notification-isolation` تسجيلًا وهميًا مكررًا عبر نوعي المالك وتبديل الحساب ورفض طلب غير مصادق. لا إرسال.
+- في بيئة DB معزولة قارن DDL بعد التثبيت من dump وبعد تسلسل الترحيلات، مع ترك A05-M53 ومراجع العلاقات غير المتكافئة مفتوحة. اختبر مرجعًا مفقودًا وتفرّد رقم التذكرة وهوية القالب ودورة ترقية/استعادة آمنة. NOT_RUN. [مطابقة المخطط](../03-database/TABLES.md)
