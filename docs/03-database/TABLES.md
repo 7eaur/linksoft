@@ -1377,3 +1377,19 @@ DDL: L1528–1532، PRIMARY L2107 وAUTO_INCREMENT L2463. `Subscriber` يحدد 
 | notification_templates | 16 | فهرس language_id دون FK أو تفرّد مركب معلن لهوية لغة/مفتاح/جمهور. المهاجر المنشئ وdump يعرّفان حقول الهوية والنصوص والقنوات؛ Notify يختار بواسطة forRecipient، والكاتب الإداري وseeders يغذيان العقد. A05-M50 وA08-U10. |
 
 حصرنا سبع هويات DB و57 هوية COLUMN موجودة سابقًا. ملفات CREATE/ALTER المقروءة تعطي تعريفًا مصدرّيًا، واستعلامات النماذج تحدد العلاقات التطبيقية، وشكل المخطط الفعلي ووجود سجلات يتيمة أو مكررة UNKNOWN. اختبارات تثبيت dump والترحيل النظيف والترقية والـrollback وتطابق API تبقى NOT_RUN. [دورة التذكرة](../07-scenarios/support-ticket-lifecycle.md) · [الإشعارات](../07-scenarios/A11-HANDOFF.md) · [عقود API](../10-integrations/API-CONTRACTS.md#a12-n01)
+
+## A12-N02 — مطابقة مخطط السوق
+
+2026-12-09 UTC | ChatGPT | PARTIAL / STATIC_ONLY | target `b405dd9107583929ea280e091a945f0ced4ccba8` | observed `55e286591ac09b60129153c364212d4d5f1067aa`. ثبتت 7 جداول و86 عمودًا من dump في نطاق السوق وربطها بالمستهلكين أدناه. لم يتغير dump أو معالج API المقروء في الفرق المرصود. [أقسام DDL](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/SQL/install.sql#L1396-L1520)
+
+| الجدول | أعمدة dump | عقد العلاقة والفهرسة |
+|---|---:|---|
+| sell_posts | 27 | user_id مالك الإعلان وcategory_id مرجع التصنيف المفهرس. القائمة/التفاصيل/الإدارة تقرأ حالة الإعلان، وكتّاب قفل الدفع يخزنون lock_for/lock_at/payment_lock/payment_uuid. lock_for signed int مقابل معرف مستخدم unsigned bigint. لا قيد فرادة مرصود لـpayment_uuid. |
+| sell_post_categories | 9 | PK فقط في قسم الفهارس. التصنيف يربط الإعلان بتفاصيله المترجمة، ويحدّد الاختيارات في إنشاء الإعلان واستعراضه. |
+| sell_post_category_details | 6 | فهرس sell_post_category_id. قارئ بيانات التصنيف يستهلك المحتوى المترجم؛ الفهرس المسمى foreign في dump لا يثبت FK. |
+| sell_post_offers | 12 | user_id صاحب العرض وauthor_id صاحب الإعلان وsell_post_id المرجع؛ فهرس user_id فقط عدا PK. author_id signed int مقابل PK المستهدف unsigned bigint. uuid رابط المحادثة دون تفرد ظاهر. status للعرض منفصل عن payment_status. |
+| sell_post_chats | 10 | رابطا sell_post_id وoffer_id يربطان الرسالة بسياق العرض. offer_id signed int مقابل PK العرض unsigned bigint. فهرس sell_post_id ومركب chatable_type/chatable_id، وحقلا القراءة منفصلان للإدارة والعميل. لا قيد مركب يثبت مطابقة العرض للإعلان في DDL المقروء. |
+| sell_post_payments | 14 | سجل المبلغ والتوزيع ودورة التسوية. user_id وsell_post_id signed int وقابلان لـNULL، ودليل dump يظهر PK فقط. البحث عن الاسم الحرفي في migrations المتعقبة للهدف أعاد صفرًا؛ مصدر إنشاء الجدول في مسارات التثبيت الأخرى يبقى UNKNOWN. |
+| activity_logs | 8 | فهرس sell_post_id، ونوع الفاعل ومعرّفه يربطان الأثر بالإعلان. مستهلكو القوائم الإدارية وصفحات الحالة في سجل النماذج. |
+
+أجسام CREATE في خمسة ملفات السوق وactivity_logs تبدأ بـid/timestamps فقط. ترحيل version4.1 يضيف سبعة أعمدة SEO للإعلان، ولا يستكمل حقول دورة البيع الأساسية في ذلك المسار. أعد ربط A05-M56/M57 بدل تكرار المعرفات، وأضف حالة جدول المدفوعات إلى اختبار التثبيت الصافي. المخطط الفعلي وترحيل البيانات القديمة ونتائج القيود غير متحققة. [SEO migration](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/database/migrations/2025_10_12_104959_version4.1.php#L35-L43) · [النماذج](../04-modules/models/marketplace-support-transactions.md) · [عقود السوق](../10-integrations/API-CONTRACTS.md#a12-n02)

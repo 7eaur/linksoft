@@ -2097,3 +2097,8 @@ Scoped JS: 133 PAGE, view-01, endpoint-03/08, file-01/03/04 and ui-element-29 pa
 
 - 2026-12-09 UTC، ChatGPT، parent d5c4bcb24f3e6329346a0821e7a8c993f46dfd65، target b405dd9107583929ea280e091a945f0ced4ccba8. طابقت 59 جدولًا و764 عمودًا من dump مع السجل، وراجعت 7 جداول و57 عمودًا و5 معالجات API وربطت الحواف بالأدلة القائمة. A12 PARTIAL؛ سجل الاستكمال A12-N02 للسوق.
 - فاحص Python: 8571 سجلًا و0 أخطاء و91 تحذيرًا قائمة. DB/HTTP/client NOT_RUN.
+
+### A12-N02 — جداول السوق وعقود العرض والمحادثة
+
+- 2026-12-09 UTC، ChatGPT، parent ab39edfec88f8afe5e0489037e14ec967903f34e، target b405dd9107583929ea280e091a945f0ced4ccba8. تحققت من 7 DB و86 COLUMN، وربطت 7 معالجات قائمة وعقد processing في A12-M01. سجل الاستكمال A12-N03 للطلبات والدفتر. A12 PARTIAL.
+- فاحص Python: 8571 سجلًا، 0 أخطاء و91 تحذيرًا قائمًا. فحوص DB/HTTP/عميل/دفع NOT_RUN.

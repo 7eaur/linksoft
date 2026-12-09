@@ -980,3 +980,8 @@ Reuse TEST:admin-menu-isolation-validation and TEST:admin-content-schema-localiz
 
 - أعد استعمال `TEST:security-support-ticket-ownership` و`TEST:customer-support-ticket-conversation-parity` لإثبات envelope/status لكل حارس، تسلسل paginator/رسائل/مرفقات، ونطاق الحقول المرسلة. أضف لمسار `TEST:security-notification-isolation` تسجيلًا وهميًا مكررًا عبر نوعي المالك وتبديل الحساب ورفض طلب غير مصادق. لا إرسال.
 - في بيئة DB معزولة قارن DDL بعد التثبيت من dump وبعد تسلسل الترحيلات، مع ترك A05-M53 ومراجع العلاقات غير المتكافئة مفتوحة. اختبر مرجعًا مفقودًا وتفرّد رقم التذكرة وهوية القالب ودورة ترقية/استعادة آمنة. NOT_RUN. [مطابقة المخطط](../03-database/TABLES.md)
+
+### A12-N02 — عقود السوق
+
+- توسعة `TEST:security-marketplace-ownership` و`TEST:marketplace-chat-lock-ui-parity`: اعزل الأدوار الاصطناعية والحالة ومطابقة الإعلان والعرض، تحقق من الإسقاط الأدنى للرسالة، واستخدم بثًا وطابورًا وهميين. توسعة `TEST:marketplace-offer-list-filter-action-parity` بمقارنة وسم processing مع الفلاتر حول حد الدقيقة واليوم.
+- توسعة `TEST:finance-market-checkout-contract`: قارن تثبيت dump وترحيلات نظيفة في DB معزولة، وافحص وجود جدول التسوية وعلاقات المرجع وأنواع المفاتيح، وفشل حفظ القفل بين الخطوتين واستعادة الحالة. NOT_RUN. [عقود السوق](../10-integrations/API-CONTRACTS.md#a12-n02)

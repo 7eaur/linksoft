@@ -4,25 +4,27 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A12-N01",
+  "last_batch": "A12-N02",
   "current_unit": "A12",
   "next_action": {
-    "id": "A12-N02",
-    "description": "صالح مخطط السوق المرتبط بالإعلانات والعروض والمحادثات مع dump والترحيلات وقيود المالك والرسائل. اربط مصدر API لعروض البيع والمحادثة وعقود الواجهة مع A05-M56/M57 وA07 وA08. استعمل مقام A12-N01، ولا تعد الجرد أو دورة الدعم.",
+    "id": "A12-N03",
+    "description": "صالح مخطط الطلبات والدفتر المالي وعقود القراءة والكتابة في API، وابدأ Order/OrderDetail/Deposit/Transaction/Payout من أدلة A04/A06. تحقق من القيود والهوية والتسوية والحقول المرجعية دون إعادة جرد A12-N01 أو تشغيل مدفوعات.",
     "source_paths": [
       "project/SQL/install.sql",
       "project/project/routes/api.php",
-      "project/project/app/Http/Controllers/Api/SellPostController.php",
-      "project/project/app/Http/Controllers/User/SellPostController.php",
-      "project/project/app/Models/SellPost.php",
-      "project/project/app/Models/SellPostOffer.php",
-      "project/project/app/Models/SellPostChat.php"
+      "project/project/app/Models/Order.php",
+      "project/project/app/Models/OrderDetail.php",
+      "project/project/app/Models/Deposit.php",
+      "project/project/app/Models/Transaction.php",
+      "project/project/app/Models/Payout.php",
+      "project/project/app/Traits/MakeOrder.php"
     ],
     "read_first": [
       "docs/03-database/TABLES.md",
       "docs/10-integrations/API-CONTRACTS.md",
-      "docs/04-modules/models/marketplace-support-transactions.md",
-      "docs/14-audit/API-ROW-RECONCILIATION.md"
+      "docs/04-modules/models/content-finance-settings-notifications.md",
+      "docs/07-scenarios/business/order-payment-confirmation.md",
+      "docs/07-scenarios/business/wallet-funding-ledger.md"
     ]
   },
   "blocked": [
@@ -76,7 +78,7 @@
     },
     {
       "id": "A12-RUNTIME",
-      "reason": "N01 STATIC_ONLY: dump 59 جدولًا و764 عمودًا لها IDs؛ مصالحة التذاكر والإشعارات 7 جداول و57 عمودًا و5 API. DDL حي/تثبيت/ترقية وPHP/HTTP/عميل API/معاينة NOT_RUN. بقية قيود الجداول والقراء والكتاب والعقود PARTIAL؛ التالي السوق N02."
+      "reason": "N01/N02 STATIC_ONLY: dump 59 جدولًا و764 عمودًا لها IDs؛ مصالحة الدعم والإشعارات 7/57 و5 API، السوق 7/86 و7 API. A12-M01 وA05-M56/M57/S25/S32 مفتوحة؛ DDL حي/تثبيت/ترقية وPHP/HTTP/عميل API/معاينة NOT_RUN. التالي الطلبات والدفتر N03؛ A12 PARTIAL."
     }
   ],
   "remaining_units": [

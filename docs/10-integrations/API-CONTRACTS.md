@@ -56,13 +56,13 @@
 | T4-API-L126 | GET | /api/sell-post/edit | SellPostController::sellPostEdit | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL (route only) |
 | T4-API-L127 | POST | /api/sell-post/update | SellPostController::sellPostUpdate | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL (route only) |
 | T4-API-L128 | DELETE | /api/sell-post/delete | SellPostController::sellPostDelete | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL (route only) |
-| T4-API-L130 | GET | /api/offer/list | SellPostController::offerList | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL (route only) |
-| T4-API-L131 | POST | /api/offer/accept | SellPostController::offerAccept | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL (route only) |
-| T4-API-L132 | POST | /api/offer/reject | SellPostController::offerReject | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL (route only) |
-| T4-API-L133 | POST | /api/offer/remove | SellPostController::offerRemove | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL (route only) |
-| T4-API-L134 | GET | /api/offer/conversation | SellPostController::offerConversation | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL (route only) |
-| T4-API-L135 | POST | /api/offer/new-message | SellPostController::offerNewMessage | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL (route only) |
-| T4-API-L137 | POST | /api/offer/payment-lock | SellPostController::paymentLock | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL (route only) |
+| T4-API-L130 | GET | /api/offer/list | SellPostController::offerList | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL ([معالج البيانات](#a12-n02)) |
+| T4-API-L131 | POST | /api/offer/accept | SellPostController::offerAccept | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL ([معالج البيانات](#a12-n02)) |
+| T4-API-L132 | POST | /api/offer/reject | SellPostController::offerReject | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL ([معالج البيانات](#a12-n02)) |
+| T4-API-L133 | POST | /api/offer/remove | SellPostController::offerRemove | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL ([معالج البيانات](#a12-n02)) |
+| T4-API-L134 | GET | /api/offer/conversation | SellPostController::offerConversation | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL ([معالج البيانات](#a12-n02)) |
+| T4-API-L135 | POST | /api/offer/new-message | SellPostController::offerNewMessage | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL ([معالج البيانات](#a12-n02)) |
+| T4-API-L137 | POST | /api/offer/payment-lock | SellPostController::paymentLock | Sanctum CheckStatusApi apiKYC ModuleApi:sell_post | PARTIAL ([معالج البيانات](#a12-n02)) |
 | T4-API-L143 | GET | /api/payout | PayoutController::payout | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
 | T4-API-L144 | POST | /api/payout/get-bank/list | PayoutController::payoutGetBankList | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
 | T4-API-L145 | POST | /api/payout/get-bank/from | PayoutController::payoutGetBankFrom | Sanctum CheckStatusApi apiKYC  | PARTIAL (route only) |
@@ -184,3 +184,18 @@ T4-API-L156..L159: PARTIAL/SOURCE_ONLY؛ [المدخلات والمخرجات و
 | T4-API-L70 | fcm_token مطلوب باختبار truthy محلي. firstOrCreate يبحث بالرمز أولًا ويكتب نوع User ومعرف الجلسة في فرع الإنشاء | status/message مع نص حفظ، أو failed عند غياب القيمة أو catch. نجاح طلب لرمز مسجل سابقًا لا يثبت نقل ملكيته أو إبطال تسجيله القديم. S34/S19. |
 
 المسارات الخمسة PARTIAL. أغلفة المعالج `status: success/failed` و`message`، وresponse()->json بلا رمز صريح في الفروع المغلفة. رموز HTTP التي تسبق المعالج أو تأتي من التحقق والاستثناءات غير المغلفة تحتاج fixtures لحراس Sanctum وCheckStatusApi وapiKYC. اعتمد التحقق من تسلسل الرسائل على سياسات الإسقاط واللغة والخصوصية، ومن التسجيل على تبديل حساب اصطناعي بنفس الجهاز. لا عميل تطبيق مثبت لهذا النطاق. [ApiValidation L25–32](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Traits/ApiValidation.php#L25-L32) · [التذاكر L19–257](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Controllers/Api/SupportTicketController.php#L19-L257) · [الأجهزة L244–265](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Controllers/Api/ProfileController.php#L244-L265) · [DDL](../03-database/TABLES.md)
+
+## A12-N02
+
+2026-12-09 UTC | ChatGPT | PARTIAL / STATIC_ONLY | `b405dd9107583929ea280e091a945f0ced4ccba8`. سبعة معالجات داخل Sanctum/CheckStatusApi/apiKYC/ModuleApi:sell_post. الأغلفة المصدرية status/message، وبعض أخطاء findOrFail تصل لإدارة الاستثناءات. [المسارات L116–138](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/routes/api.php#L116-L138)
+
+| تعريف | المدخلات والأثر | الاستجابة وحدود التحقق |
+|---|---|---|
+| T4-API-L130 | مرشحات datetrx/postId/remark/sortBy والصفحة، حقول العرض + عرض التصنيف والعلاقات المرتبطة بالمستخدم والإعلان. | sellPostAll للإعلانات النشطة للمالك وsellPostOffer paginator مع status نصية. نطاق العضوية وتداخل الفلاتر ضمن S25؛ فرع processing يقارن تاريخ القفل فيما يعرض المحوّل انتهاءه بدقة الوقت. A12-M01. |
+| T4-API-L131 | offer_id وdescription مطلوبان؛ القبول يكتب UUID وحالة 1 ووقت المحاولة ورسالة أولى ضمن المعاملة ثم ينادي الإشعار. | نص قبول أو فشل. بعض فروع الخروج المبكر تقع بعد بدء المعاملة وقبل الإنهاء المحلي، ولا يظهر شرط ملكية الكاتب في جلبه لهذا المعالج. S25؛ تحقق من الذرّية وحدود المعاملة. |
+| T4-API-L132/L133 | offer_id مطلوب. الرفض يكتب 2 ويرسل إشعارًا، والإزالة تحذف العرض. | أغلفة نجاح/فشل؛ تضييق القراءة والكتابة بحسب الطرف وقرار حذف المحادثة بعد العرض المفتوح يحتاج تحقق S25/S32. |
+| T4-API-L134 | uuid مطلوب. التاريخ يقرأ الرسائل المرتبطة بالإعلان والعرض، ويطبق المعالج عضوية طرفي العرض قبل رد النجاح. صفحة Web تقيد العضوية قبل قراءة الرسائل. | loginUserId/isAuthor/offerRequest/siteNotifications؛ إسقاط الإعلان وبيانات المرسل يحتاج مراجعة حقول لازمة فقط. S25/S32. |
+| T4-API-L135 | offer_id وsell_post_id وmessage مطلوبة. يطابق المعالج العرض بإعلانه ويحفظ الرسالة باسم المرسل ثم يطلب بثًا وإشعارات للطرفين. | نص الإرسال؛ التحقق من عضوية الكاتب وحالة المحادثة وتقليل بيانات الحدث ضمن S32/S35. |
+| T4-API-L137 | offer_id رقمي وamount رقمي لا يقل عن 1، ويتحقق المعالج من صاحب العرض في جهة الإعلان ومن سبق القفل أو وجود مرجع دفع. | يكتب مبلغ العرض ثم حالة قفل الإعلان ووقته والمشتري والمرجع بإجرائين، ثم الإشعار؛ اختبارات الفشل الجزئي والتزامن والتسوية تبقى في A06-F05. |
+
+[معالجات API L624–1034](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Controllers/Api/SellPostController.php#L624-L1034) · [Web L892–955](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/app/Http/Controllers/User/SellPostController.php#L892-L955) · [واجهة العروض](../05-pages/customer-marketplace-offers-ui-map.md) · [واجهة المحادثة](../05-pages/customer-marketplace-chat-ui-map.md). العميل المحمول واختبارات HTTP/DB والواجهات والبث والدفع غير متحققة.
