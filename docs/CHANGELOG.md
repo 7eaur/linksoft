@@ -2073,3 +2073,7 @@ Scoped JS: 133 PAGE, view-01, endpoint-03/08, file-01/03/04 and ui-element-29 pa
 ### A09-EXIT — تسليم المرحلة الجزئي
 - 2026-12-09 UTC؛ ChatGPT؛ parent 44fa39c1d69be6a0ebca94407b82d4891c99437d؛ docs/change-history؛ target b405dd9107583929ea280e091a945f0ced4ccba8. 15 new SETTING، 28 FILE edges restored، manual SMS DB links؛ تحديث سجل الإعدادات وعقد القوالب وA09-HANDOFF والحالة next_action=A10-N01. A09 PARTIAL لا قبول نهائي.
 - تحقق scoped JS: IDs across three setting parts, field schema, state, added FILE/DB targets checked from prior file/table records; no full validator or PHP/DB/HTTP/browser. لا تعديل التطبيق أو DB أو Railway أو نشر. التراجع بعكس commit بعد مراجعة الاستئناف.
+
+### A10-N01 — قواعد السعر والحملات والقسائم
+- 2026-12-09 UTC؛ ChatGPT؛ parent adc07a7b1477c90935ad6fdc06649e278ca39556؛ target b405dd9107583929ea280e091a945f0ced4ccba8؛ docs/change-history فقط. عقد marketing-price-lifecycle، A10-M01/M02، TEST-MATRIX/4 existing TEST evidence، setting-04 (25 new، 349 total)، سجل الإعدادات والحالة next_action=A10-N02 وهذا السجل. لا تعديل تطبيق أو DB أو Railway أو نشر.
+- تحقق JS محدود: uniqueness across 4 SETTING parts، required keys، source SHA/state، 4 existing TEST IDs retained، DB/FILE targets مثبتة سابقًا. حساب اصطناعي توضيحي وليس تشغيل PHP. لا full Python validator ولا اختبار functional/visual. PARTIAL؛ التراجع بعكس commit بعد مراجعة الاستئناف.

@@ -4,26 +4,27 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A09-EXIT",
+  "last_batch": "A10-N01",
   "current_unit": "A10",
   "next_action": {
-    "id": "A10-N01",
-    "description": "ابدأ التسويق بحزمة مترابطة Campaign/Coupon/discount/referral؛ اقرأ الأدلة A03/A04/A08 قبل المصدر، صالح القواعد والحقول والكتّاب/المستهلكين وprice/expiry/concurrency ومصفوفة الاختبارات؛ لا تعد الجرد المثبت، لا تفترض referral موجودًا دون دليل. A09 PARTIAL remains.",
+    "id": "A10-N02",
+    "description": "حزمة خروج A10: تحقق من users.referral_id schema/مصادر القراء والكتّاب المحتملة دون إثبات غياب عالمي؛ صالح subscribers/newsletter/reviews وAll Marketing مع A08/U29/S03/Q02؛ تحقق من تسليم الاختبارات والاعتماديات ومصفوفة القبول؛ وثق A10-HANDOFF ثم انتقل A11 مع إبقاء A10 PARTIAL. لا تكرر دورة السعر والقسيمة والحملة.",
     "source_paths": [
-      "project/project/routes/module/admin-module.php",
-      "project/project/app/Http/Controllers/Admin/Module/CampaignController.php",
-      "project/project/app/Http/Controllers/Admin/Module/CouponController.php",
-      "project/project/app/Models/Campaign.php",
-      "project/project/app/Models/Coupon.php",
-      "project/project/app/Traits/MakeOrder.php",
-      "project/project/app/Console/Commands"
+      "project/project/app/Models/User.php",
+      "project/project/app/Http/Controllers/Auth/RegisterController.php",
+      "project/project/app/Http/Controllers/Api/AuthController.php",
+      "project/project/app/Http/Controllers/Admin/SubscribeController.php",
+      "project/project/app/Http/Controllers/Admin/Module/ReviewController.php",
+      "project/project/app/Traits/Rating.php",
+      "project/project/app/Jobs/UpdateReviewAndRatingJob.php",
+      "project/SQL/install.sql"
     ],
     "read_first": [
-      "docs/09-settings/A09-HANDOFF.md",
-      "docs/04-modules/controllers/admin-marketing-contracts.md",
-      "docs/04-modules/controllers/campaign-lifecycle.md",
+      "docs/08-business-rules/marketing-price-lifecycle.md",
       "docs/05-pages/admin-module-marketing-map.md",
-      "docs/00-governance/ANALYSIS-PLAN.md"
+      "docs/04-modules/controllers/admin-marketing-contracts.md",
+      "docs/07-scenarios/admin-customer-ledger-review.md",
+      "docs/13-testing/TEST-MATRIX.md"
     ]
   },
   "blocked": [
@@ -66,6 +67,10 @@
     {
       "id": "A09-RUNTIME",
       "reason": "N01a 6 SETTING جديدة و1 توسعة؛ STATIC_ONLY، لا PHP/DB/HTTP/browser/Azure، defaults DDL/كل المستهلكين والقبول متبقٍ. لا full Python validator؛ تحقق JS محلي من الصفوف الجديدة والاعتماديات المختارة والمراجع والحالة. الرأس المرصود ثابت؛ لا إثبات نشر حي. N01b CMS/identity/SEO ثم catalog/عملة. N01b1: 19 new SETTING +2 reconciled; identity/SEO/page/menu STATIC_ONLY; content fields N01b2; no full Python validator/PHP/DB/HTTP/browser/storage. N01b2: 141 schema SETTING (26 sections/33 groups; 34 shared/107 per language), 2 no rule/1 orphan; A09-S01; exact consumers/runtime/DDL defaults remain; no full Python validator or PHP/DB/browser. N01c catalog/translation then currency. N01c-N02: 98 SETTING new, catalog/translation/currency/maintenance/plugins/channels source contracts; A09-S02; exact consumer/default/permissions/runtime incomplete, A09-EXIT next; no full validator/PHP/DB/browser/network. A09-EXIT: 15 additional preference/template schema SETTING; 28 FILE edges reconciled; A09-HANDOFF maps remaining exact consumers, payment configs, storage, channels, DDL and runtime to A08/A11/A12/A13/A14. A09 stays PARTIAL in remaining_units; next A10-N01. Scoped JS only; no full validator or functional/visual tests."
+    },
+    {
+      "id": "A10-RUNTIME",
+      "reason": "N01: source price/coupon/campaign lifecycle reconciled; 25 marketing SETTING, 4 existing TEST scenarios expanded, A10-M01/M02; referral_id field exists but implementation UNKNOWN, N02 referral/subscriber/review/handoff. No full validator or PHP/DB/HTTP/browser/queue/real payment. A10 PARTIAL."
     }
   ],
   "remaining_units": [

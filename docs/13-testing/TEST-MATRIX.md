@@ -952,3 +952,11 @@ Reuse TEST:admin-page-static-render-save and CMS publication/slug/locale tests. 
 
 ### A08-N10n23b — NOT_RUN
 Reuse TEST:admin-menu-isolation-validation and TEST:admin-content-schema-localization. Fixtures: same Page.name in two themes, locale missing/disabled/default, parent deletion vs leaf and empty/null menu, footer shape, URL create/update parity/type/locale validation; same section multiple rows then single save/read, wrong schema type/id, helper keys without branch, media-only and missing language, rollback/cleanup, cache TTL/save-refresh two sessions. 48 prior visual combinations reused VISUAL_NOT_TESTED. No live operations or test promotion. [الدليل](../05-pages/admin-support-website-map.md).
+
+## A10-N01 — توسيع قبول السعر والحملة والقسيمة
+[العقد](../08-business-rules/marketing-price-lifecycle.md). لا إعادة تنفيذ 23 وحدة Coupon من A01-R05 أو A03. حالات جديدة داخل TEST IDs القائمة (PENDING/NOT_RUN):
+- TEST:storefront-cart-state-parity: flat per-unit qty1/3، percent/rounding، سعر يتغير بين add/refresh/checkout، إفراغ آخر بند؛ fixture توضيحي 10/2/3 يبيّن فرق 28/24 لا اختبار التطبيق.
+- TEST:admin-coupon-validation-and-scope: حدود المساواة time label/WEB/API، exact all parents، net zero، تبديل/حذف/disable/expiry بعد apply أو quote، آخر استعمال متزامن، retry/rollback وsnapshot/settlement.
+- TEST:catalog-campaign: قبل البدء/حد مستنفد/disabled/end، تغيّر السعر بعد add/order، qty/lines، حملة جديدة بعد إنهاء، seed vs writer، worker absent/overlap، atomic counter.
+- TEST:api-docs-auth-category-campaign-contract: public topup مقابل getCampaign النوعين، flag/window/parent eligibility ومقارنة light/dark وأمثلة response، fake فقط.
+لا PHP/DB/HTTP/browser/queue/مال أو اختبار validator الكامل. لا ترقية PENDING أو إعادة عد التركيبات السابقة.

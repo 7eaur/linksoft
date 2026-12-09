@@ -89,3 +89,6 @@ T3-SET-AUTH-GOOGLE: google_recaptcha + google_recaptcha_admin_login + GOOGLE_REC
 
 ## A09-EXIT — تسليم الإعدادات
 [مصفوفة التسليم والفجوات](A09-HANDOFF.md)؛ 15 SETTING جديدة، الإجمالي 324 عبر ثلاثة أجزاء. تصنيف PARTIAL؛ لا مقام كامل للمشروع ولا نجاح تشغيل. انتقال المسار إلى A10 مع بقاء A09 في remaining_units.
+
+## A10-N01 — خيارات التسويق
+[عقد السعر والحملة والقسيمة](../08-business-rules/marketing-price-lifecycle.md) · [setting-04](../17-indexes/registry/setting-04.jsonl): 25 هوية جديدة (11 coupon +14 campaign)، لا total_use/offered_sell/old_data كخيارات إدارية؛ مشتقة من lifecycle. الإجمالي 349 عبر 4 أجزاء؛ PARTIAL.
