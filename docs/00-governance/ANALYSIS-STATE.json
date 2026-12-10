@@ -4,25 +4,26 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A14-L10N-07",
+  "last_batch": "A14-L10N-08",
   "current_unit": "A14",
   "next_action": {
-    "id": "L10N-05",
-    "description": "حدّد بالمرجع المثبت ترتيب انتقال المحتوى القديم إلى العربية كأساس والإنجليزية من DB. ابنِ مصفوفة المصدر والمستهلك ومعرّف السجل لكل مجال، وخطوات التشغيل الجاف وإثبات الحفاظ على الروابط والطلبات، ومعيار اكتمال الحزمة والرجوع. احصر الأدلة والفجوات دون تشغيل ترحيل أو تعديل التطبيق. بوابة A14 التشغيلية محفوظة في runtime_resume.",
+    "id": "L10N-06",
+    "description": "أقفل حزمة متطلبات صيانة التعريب ومصفوفة القبول، وطابق الدفعات السابقة مع أثر التنفيذ المقترح في تصميم القالبين، الإدارة، API والإشعارات والبيانات. حدّد تبعيات العمل وترتيب الإصلاحات وبوابات القبول ومعايير الإغلاق، وسلّم نطاق تنفيذ مستقل مع تقدير الفجوات المثبتة فقط. لا تعديل التطبيق ولا نشر، وبوابة A14 التشغيلية محفوظة.",
     "source_paths": [
-      "project/SQL/install.sql",
-      "project/project/database/migrations/2026_11_29_000000_create_language_catalog_overrides.php",
-      "project/project/database/migrations/2026_11_29_010000_add_arabic_store_content.php",
-      "project/project/database/seeders/ArabicDemoContentSeeder.php",
-      "project/project/database/seeders/ArabicDemoNotificationSeeder.php",
-      "project/project/app/Services/LocalizationService.php"
+      "project/project/app/Http/Middleware/Language.php",
+      "project/project/app/Services/LocalizationService.php",
+      "project/project/routes/web.php",
+      "project/project/routes/admin.php",
+      "project/project/routes/api.php",
+      "project/SQL/install.sql"
     ],
     "read_first": [
       "docs/09-settings/ARABIC-FIRST-LOCALIZATION-PLAN.md",
       "docs/09-settings/content-presentation-config-contracts.md",
-      "docs/14-audit/ORIGINAL-TO-PUBLICATION.md",
-      "docs/03-database/TABLES.md",
-      "docs/05-pages/storefront-cart-checkout-ui-map.md"
+      "docs/05-pages/storefront-catalog-ui-map.md",
+      "docs/05-pages/storefront-cart-checkout-ui-map.md",
+      "docs/13-testing/TEST-MATRIX.md",
+      "docs/14-audit/FINAL-ACCEPTANCE.md"
     ]
   },
   "blocked": [
