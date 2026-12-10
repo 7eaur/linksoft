@@ -4,12 +4,20 @@ namespace App\Services;
 
 use App\Models\Language;
 use Illuminate\Database\QueryException;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
+use JsonException;
+use RuntimeException;
 use Illuminate\Validation\ValidationException;
 
 class LocalizationService
 {
     public const CORE = ['ar', 'en'];
+
+    private const APPLICATION_GROUPS = ['auth', 'pagination', 'passwords', 'validation'];
+
+    private ?array $englishPublication = null;
 
     public function bundled(string $locale): array
     {
@@ -26,32 +34,166 @@ class LocalizationService
 
     public function applyOverrides(string $locale, array $base): array
     {
+        if ($locale === 'en') {
+            $publication = $this->englishPublication();
+
+            return $publication === []
+                ? $this->catalog('ar')
+                : $this->mergeForLocale('en', $publication['interface'], $this->localeOverrides('en'));
+        }
+
         if (!in_array($locale, self::CORE, true)) {
             $base = array_replace($this->bundled('en'), $base);
         }
 
-        try {
-            $entries = DB::table('language_catalog_overrides as catalog')
-                ->join('languages', 'languages.id', '=', 'catalog.language_id')
-                ->where('languages.short_name', $locale)->value('catalog.entries');
-        } catch (QueryException) {
-            // Laravel can still display bundled messages before migration or during a DB outage.
-            return $base;
-        }
-
-        return $this->merge($base, $this->decode($entries));
+        return $this->merge($base, $this->localeOverrides($locale));
     }
 
     public function catalog(string $locale): array
     {
-        return $this->applyOverrides($locale, $this->bundled($locale));
+        return $this->applyOverrides($locale, $locale === 'en' ? [] : $this->bundled($locale));
+    }
+
+    public function catalogForEditing(string $locale): array
+    {
+        return $locale === 'en'
+            ? $this->mergeForLocale('en', $this->editingBase('en'), $this->localeOverrides('en'))
+            : $this->catalog($locale);
+    }
+
+    public function englishIsAvailable(): bool
+    {
+        return $this->englishPublication() !== [];
+    }
+
+    public function interfaceLanguages(Collection $languages): Collection
+    {
+        return $this->englishIsAvailable() ? $languages : $languages->where('short_name', '!=', 'en')->values();
+    }
+
+    public function englishApplicationGroup(string $group): ?array
+    {
+        if (!in_array($group, self::APPLICATION_GROUPS, true)) {
+            return null;
+        }
+
+        return $this->englishPublication()['groups'][$group] ?? $this->applicationGroup('ar', $group);
+    }
+
+    public function publishBundledEnglish(): void
+    {
+        $publication = [
+            'interface' => $this->bundled('en'),
+            'groups' => [],
+        ];
+
+        foreach (self::APPLICATION_GROUPS as $group) {
+            $publication['groups'][$group] = $this->applicationGroup('en', $group);
+        }
+
+        if (!$this->coversArabicSource($publication)) {
+            throw new RuntimeException('The English catalog does not cover the Arabic application keys.');
+        }
+
+        DB::transaction(function () use ($publication) {
+            $language = Language::where('short_name', 'en')->lockForUpdate()->sole();
+            DB::table('language_catalog_publications')->updateOrInsert(
+                ['language_id' => $language->id],
+                ['catalog' => json_encode($publication, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE)]
+            );
+        });
+
+        $this->englishPublication = null;
+    }
+
+    private function englishPublication(): array
+    {
+        if ($this->englishPublication !== null) {
+            return $this->englishPublication;
+        }
+
+        try {
+            $json = DB::table('language_catalog_publications as publication')
+                ->join('languages', 'languages.id', '=', 'publication.language_id')
+                ->where('languages.short_name', 'en')->where('languages.status', 1)
+                ->value('publication.catalog');
+            $publication = $this->decode($json);
+        } catch (QueryException | JsonException) {
+            $publication = [];
+        }
+
+        return $this->englishPublication = $this->coversArabicSource($publication) ? $publication : [];
+    }
+
+    private function coversArabicSource(array $publication): bool
+    {
+        if (!$this->covers($this->bundled('ar'), $publication['interface'] ?? null)) {
+            return false;
+        }
+
+        foreach (self::APPLICATION_GROUPS as $group) {
+            $source = $this->applicationGroup('ar', $group);
+            if ($group === 'validation') {
+                // Display names for custom fields can legitimately differ by language.
+                unset($source['attributes']);
+            }
+
+            $target = $publication['groups'][$group] ?? null;
+            if (!is_array($target) || !$this->covers(Arr::dot($source), Arr::dot($target))) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private function covers(array $source, mixed $target): bool
+    {
+        if ($source === [] || !is_array($target)) {
+            return false;
+        }
+
+        foreach ($source as $key => $value) {
+            if (!is_string($target[$key] ?? null) || trim($target[$key]) === '') {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private function applicationGroup(string $locale, string $group): array
+    {
+        $path = lang_path("$locale/$group.php");
+
+        return is_file($path) ? require $path : [];
+    }
+
+    private function localeOverrides(string $locale): array
+    {
+        try {
+            $entries = DB::table('language_catalog_overrides as catalog')
+                ->join('languages', 'languages.id', '=', 'catalog.language_id')
+                ->where('languages.short_name', $locale)->value('catalog.entries');
+
+            return $this->decode($entries);
+        } catch (QueryException | JsonException) {
+            return [];
+        }
+    }
+
+    private function editingBase(string $locale): array
+    {
+        return $locale === 'en'
+            ? ($this->englishPublication()['interface'] ?? $this->bundled('en'))
+            : $this->bundled($locale);
     }
 
     public function createCatalog(Language $language, string $source): void
     {
         $english = $this->bundled('en');
         $entries = [];
-        foreach (array_keys($this->catalog($source)) as $key) {
+        foreach (array_keys($this->catalogForEditing($source)) as $key) {
             if (!array_key_exists($key, $english)) {
                 $entries[$key] = (string) $key;
             }
@@ -121,7 +263,7 @@ class LocalizationService
     {
         $language = Language::where('short_name', $locale)->firstOrFail();
         $entries = $this->entries($language);
-        return ['entries' => $entries, 'catalog' => $this->merge($this->bundled($locale), $entries)];
+        return ['entries' => $entries, 'catalog' => $this->mergeForLocale($locale, $this->editingBase($locale), $entries)];
     }
 
     public function translationCandidates(array $snapshot, bool $overwrite): array
@@ -182,9 +324,14 @@ class LocalizationService
         DB::transaction(function () use ($locale, $change) {
             $language = Language::where('short_name', $locale)->lockForUpdate()->firstOrFail();
             $entries = $this->entries($language);
-            $base = $this->bundled($locale);
-            $this->write($language, $change($entries, $this->merge($base, $entries), $base));
+            $base = $this->editingBase($locale);
+            $this->write($language, $change($entries, $this->mergeForLocale($locale, $base, $entries), $base));
         });
+    }
+
+    private function mergeForLocale(string $locale, array $base, array $entries): array
+    {
+        return $this->merge($base, $locale === 'en' ? array_filter($entries, 'is_string') : $entries);
     }
 
     private function merge(array $base, array $entries): array
@@ -207,7 +354,9 @@ class LocalizationService
 
     private function decode(?string $json): array
     {
-        return $json === null ? [] : json_decode($json, true, 512, JSON_THROW_ON_ERROR);
+        $decoded = $json === null ? [] : json_decode($json, true, 512, JSON_THROW_ON_ERROR);
+
+        return is_array($decoded) ? $decoded : [];
     }
 
     private function invalid(string $field, string $message): never

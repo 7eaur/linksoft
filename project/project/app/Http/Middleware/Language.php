@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Models\Language as LanguageModel;
+use App\Services\LocalizationService;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
@@ -36,11 +37,7 @@ class Language
             return self::DEFAULT_LOCALE;
         }
 
-        if (in_array($locale, ['ar', 'en'], true)) {
-            return $locale;
-        }
-
-        return $this->enabledLanguage($locale)?->short_name ?? self::DEFAULT_LOCALE;
+        return $this->canSelect($locale) ? $locale : self::DEFAULT_LOCALE;
     }
 
     public function getDirection(): int
@@ -62,7 +59,11 @@ class Language
 
     public function canSelect(string $locale): bool
     {
-        return in_array($locale, ['ar', 'en'], true) || $this->enabledLanguage($locale) !== null;
+        return match ($locale) {
+            'ar' => true,
+            'en' => app(LocalizationService::class)->englishIsAvailable(),
+            default => $this->enabledLanguage($locale) !== null,
+        };
     }
 
     private function enabledLanguage(string $locale): ?LanguageModel

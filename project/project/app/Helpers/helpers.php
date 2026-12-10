@@ -1221,6 +1221,7 @@ if (!function_exists('getSocialData')) {
             return collect($multipleContentData->description)->merge($multipleContentData->content->only('media'));
         });
         $languages = Language::orderBy('name')->where('status', 1)->get();
+        $languages = app(\App\Services\LocalizationService::class)->interfaceLanguages($languages);
         $currency = Currency::orderBy('sort_by', 'asc')->where('status', 1)->get();
         $activeCurrency = session('currency_code') ?? basicControl()->base_currency;
 
@@ -1306,6 +1307,8 @@ if (!function_exists('footerData')) {
             $languages = Language::all();
             \Cache::put('footer_language', $languages);
         }
+
+        $languages = app(\App\Services\LocalizationService::class)->interfaceLanguages($languages);
 
         $language = new App\Http\Middleware\Language();
         $code = $language->getCode();

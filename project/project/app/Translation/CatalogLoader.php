@@ -13,11 +13,20 @@ class CatalogLoader implements Loader
 
     public function load($locale, $group, $namespace = null)
     {
-        $lines = $this->files->load($locale, $group, $namespace);
+        if ($group === '*' && $namespace === '*') {
+            $lines = $locale === 'en' ? [] : $this->files->load($locale, $group, $namespace);
 
-        return $group === '*' && $namespace === '*'
-            ? $this->catalogs->applyOverrides($locale, $lines)
-            : $lines;
+            return $this->catalogs->applyOverrides($locale, $lines);
+        }
+
+        if ($locale === 'en' && ($namespace === null || $namespace === '*')) {
+            $published = $this->catalogs->englishApplicationGroup($group);
+            if ($published !== null) {
+                return $published;
+            }
+        }
+
+        return $this->files->load($locale, $group, $namespace);
     }
 
     public function addNamespace($namespace, $hint)

@@ -20,6 +20,7 @@ use App\Models\SupportTicket;
 use App\Models\TopUp;
 use App\Models\TopUpService;
 use App\Models\Transaction;
+use App\Services\LocalizationService;
 use App\Traits\ApiValidation;
 use App\Traits\MakeOrder;
 use App\Traits\Notify;
@@ -32,19 +33,20 @@ class HomeController extends Controller
 {
     use ApiValidation, Notify;
 
-    public function language(Request $request)
+    public function language(Request $request, LocalizationService $catalogs)
     {
         try {
             if (!$request->id) {
-                $data['languages'] = Language::select(['id', 'name', 'short_name'])->where('status', 1)->get();
+                $languages = Language::select(['id', 'name', 'short_name'])->where('status', 1)->get();
+                $data['languages'] = $catalogs->interfaceLanguages($languages);
                 return response()->json($this->withSuccess($data));
             }
             $lang = Language::where('status', 1)->find($request->id);
-            if (!$lang) {
+            if (!$lang || ($lang->short_name === 'en' && !$catalogs->englishIsAvailable())) {
                 return response()->json($this->withErrors('Record not found'));
             }
 
-            return response()->json($this->withSuccess((object) app(\App\Services\LocalizationService::class)->catalog($lang->short_name)));
+            return response()->json($this->withSuccess((object) $catalogs->catalog($lang->short_name)));
         } catch (\Exception $e) {
             return response()->json($this->withErrors($e->getMessage()));
         }

@@ -136,7 +136,7 @@ class LanguageController extends Controller
     public function keywords($shortName)
     {
         $language = Language::where('short_name', $shortName)->firstOrFail();
-        $keywords = $this->catalogs->catalog($shortName);
+        $keywords = $this->catalogs->catalogForEditing($shortName);
         $languages = Language::all();
         $pageTitle = __('Keywords for :language', ['language' => $language->name]);
         $canTranslate = $shortName !== 'en' && $this->translator->isConfigured();
@@ -186,7 +186,7 @@ class LanguageController extends Controller
         if ($target->short_name === 'en') {
             $this->invalid('my_lang', 'The English source catalog cannot be imported into.');
         }
-        $this->catalogs->import($target->short_name, $this->catalogs->catalog($source->short_name), $request->boolean('overwrite'));
+        $this->catalogs->import($target->short_name, $this->catalogs->catalogForEditing($source->short_name), $request->boolean('overwrite'));
 
         return back()->with('success', __('Keywords imported.'));
     }
@@ -194,7 +194,7 @@ class LanguageController extends Controller
     public function singleKeywordTranslate(Request $request)
     {
         $data = $request->validate(['shortName' => 'required|string|exists:languages,short_name', 'key' => 'required|string|max:1000']);
-        if (!array_key_exists($data['key'], $this->catalogs->catalog($data['shortName']))) {
+        if (!array_key_exists($data['key'], $this->catalogs->catalogForEditing($data['shortName']))) {
             $this->invalid('key', 'Keyword not found.');
         }
         $text = $this->translator->translate($data['shortName'], [$data['key'] => $data['key']]);

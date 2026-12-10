@@ -8,6 +8,7 @@ use App\Models\ContentDetails;
 use App\Models\Currency;
 use App\Models\Language;
 use App\Models\ManageMenu;
+use App\Services\LocalizationService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\View;
@@ -24,7 +25,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        $this->app->extend('translation.loader', fn ($loader, $app) => new \App\Translation\CatalogLoader($loader, $app->make(\App\Services\LocalizationService::class)));
+        $this->app->scoped(LocalizationService::class);
+        $this->app->extend('translation.loader', fn ($loader, $app) => new \App\Translation\CatalogLoader($loader, $app->make(LocalizationService::class)));
     }
 
     /**
@@ -51,6 +53,8 @@ class AppServiceProvider extends ServiceProvider
                     $languages = Language::where('status',1)->get();
                     \Cache::put('language', $languages);
                 }
+
+                $languages = app(LocalizationService::class)->interfaceLanguages($languages);
 
                 $currencies = \Cache::get("currency");
                 if(!$currencies || empty($currencies)){
