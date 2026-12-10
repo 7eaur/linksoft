@@ -154,7 +154,7 @@
                                                             <a class="dropdown-item" href="#">
                                                                 <img src="${item.image}" alt="dropdown-img">
                                                                 <div class="text">
-                                                                    <h6 class="title active">${item.name}</h6>
+                                                                    <h6 class="title active"></h6>
                                                                     <small class="price-quantity">${quantity} × ${actualPrice}</small>
                                                                 </div>
                                                                 <button class="close" type="button" data-id="${item.id}" onclick="remove(this)">
@@ -162,7 +162,9 @@
                                                                 </button>
                                                             </a>
                                                         </li>`;
-                                                        dropdownBox.append(cartItemHtml);
+                                                        const cartItem = $(cartItemHtml);
+                                                        cartItem.find('.title').text(item.name);
+                                                        dropdownBox.append(cartItem);
                                                     });
                                                     $('.menu-cart-top-count').text(res.data.cartCount);
                                                     const subtotal = res.data.subTotal;

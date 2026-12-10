@@ -31,10 +31,10 @@
                                             <div class="img-box">
                                                 <img
                                                     src="{{getFile($relatedCard->image->preview_driver,$relatedCard->image->preview)}}"
-                                                    alt="{{$relatedCard->name}}">
+                                                    alt="{{$relatedCard->localizedName()}}">
                                             </div>
                                             <div class="text-box">
-                                                <h6>{{$relatedCard->name}}</h6>
+                                                <h6>{{$relatedCard->localizedName()}}</h6>
                                                 <p class="mb-0">{{$relatedCard->region}}</p>
                                             </div>
                                         </a>
@@ -54,10 +54,10 @@
                                             <div class="img-box">
                                                 <img
                                                     src="{{getFile($otherCard->image->preview_driver,$otherCard->image->preview)}}"
-                                                    alt="{{$otherCard->name}}">
+                                                    alt="{{$otherCard->localizedName()}}">
                                             </div>
                                             <div class="text-box">
-                                                <h6>{{$otherCard->name}}</h6>
+                                                <h6>{{$otherCard->localizedName()}}</h6>
                                                 <p class="mb-0">{{$otherCard->region}}</p>
                                             </div>
                                         </a>

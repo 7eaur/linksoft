@@ -156,29 +156,38 @@ class FrontendController extends Controller
     public function navSearch(Request $request)
     {
         $query = $request->input('query');
+        if (!is_string($query) || trim($query) === '') {
+            return response()->json([]);
+        }
 
-        $topUpResult = TopUp::where('name', 'LIKE', '%' . $query . '%')->where('status', 1)->get();
+        $query = trim($query);
+
+        $topUpResult = TopUp::matchingCatalogName($query)->where('status', 1)->get();
         foreach ($topUpResult as $topUp) {
+            $topUp->name = $topUp->localizedName();
             $topUp->typeOf = 'topUp';
             $topUp->details_route = $topUp->top_up_detail_route;
             $topUp->preview = $topUp->preview_image;
         }
 
-        $topUpServiceResult = TopUpService::with('topUp')->where('name', 'LIKE', '%' . $query . '%')->where('status', 1)->get();
+        $topUpServiceResult = TopUpService::with('topUp')->matchingCatalogName($query)->where('status', 1)->get();
         foreach ($topUpServiceResult as $topUpSerVice) {
+            $topUpSerVice->name = $topUpSerVice->localizedName();
             $topUpSerVice->typeOf = 'topUp Service';
             $topUpSerVice->details_route = optional($topUpSerVice->topUp)->top_up_detail_route;
             $topUpSerVice->preview = $topUpSerVice->image_path;
         }
 
-        $cardResult = Card::where('name', 'LIKE', '%' . $query . '%')->where('status', 1)->get();
+        $cardResult = Card::matchingCatalogName($query)->where('status', 1)->get();
         foreach ($cardResult as $card) {
+            $card->name = $card->localizedName();
             $card->typeOf = 'card';
             $card->details_route = $card->card_detail_route;
             $card->preview = $card->preview_image;
         }
-        $cardServiceResult = CardService::with('card')->where('name', 'LIKE', '%' . $query . '%')->where('status', 1)->get();
+        $cardServiceResult = CardService::with('card')->matchingCatalogName($query)->where('status', 1)->get();
         foreach ($cardServiceResult as $cardService) {
+            $cardService->name = $cardService->localizedName();
             $cardService->typeOf = 'card Service';
             $cardService->details_route = optional($cardService->card)->card_detail_route;
             $cardService->preview = $cardService->image_path;

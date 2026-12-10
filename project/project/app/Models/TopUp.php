@@ -3,12 +3,13 @@
 namespace App\Models;
 
 use App\Scopes\EnsureCategoryIdScope;
+use App\Traits\HasLocalizedCatalogName;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class TopUp extends Model
 {
-    use HasFactory;
+    use HasFactory, HasLocalizedCatalogName;
 
     protected $guarded = ['id'];
     protected $casts = [
@@ -22,7 +23,7 @@ class TopUp extends Model
     protected static function booted()
     {
         static::saving(function ($model) {
-            if (isset($model->name)) {
+            if (isset($model->name) && (!$model->exists || blank($model->getRawOriginal('slug')))) {
                 $model->slug = slug($model->name);
             }
         });

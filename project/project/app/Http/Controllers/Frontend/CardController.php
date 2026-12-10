@@ -24,11 +24,14 @@ class CardController extends Controller
     public function cardList(Request $request)
     {
         $data['categories'] = Category::withLiveCounts(Category::type('card')->active()->sort()
-            ->get(['id', 'name', 'icon', 'type', 'active_children', 'status', 'sort_by']));
+            ->get(['id', 'name', 'name_ar', 'name_en', 'icon', 'type', 'active_children', 'status', 'sort_by']));
 
         $data['cards'] = Card::select(['id', 'category_id', 'region', 'status',
-            'name', 'slug', 'image', 'total_review', 'avg_rating', 'sell_count'])
+            'name', 'name_ar', 'name_en', 'slug', 'image', 'total_review', 'avg_rating', 'sell_count'])
             ->where('status', 1)
+            ->when(is_string($request->search) && trim($request->search) !== '', function ($query) use ($request) {
+                $query->matchingCatalogName(trim($request->search));
+            })
             ->when(isset($request->category) && !empty($request->category), function ($query) use ($request) {
                 $query->where('category_id', $request->category);
             })
@@ -79,10 +82,10 @@ class CardController extends Controller
     {
         $data['card'] = Card::with(['activeServices', 'activeServices.activeCodes'])->where(['status' => 1, 'slug' => $slug])->firstOrFail();
 
-        $data['relatedCards'] = Card::select(['id', 'name', 'status', 'image', 'region', 'slug'])->where('id', '!=', $data['card']->id)
+        $data['relatedCards'] = Card::select(['id', 'name', 'name_ar', 'name_en', 'status', 'image', 'region', 'slug'])->where('id', '!=', $data['card']->id)
             ->where('status', 1)->where('name', 'LIKE', '%' . $data['card']->name . '%')->take(6)->get();
 
-        $data['otherCards'] = Card::select(['id', 'name', 'status', 'image', 'region', 'slug'])
+        $data['otherCards'] = Card::select(['id', 'name', 'name_ar', 'name_en', 'status', 'image', 'region', 'slug'])
             ->where('id', '!=', $data['card']->id)->where('status', 1)->take(6)->get();
 
         $data['reviewStatic'] = $this->getTopReview(Card::class, $data['card']->id);

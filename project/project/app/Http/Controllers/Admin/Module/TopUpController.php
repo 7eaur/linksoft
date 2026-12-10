@@ -189,7 +189,7 @@ class TopUpController extends Controller
         } elseif ($request->method() == 'POST') {
             try {
                 $topUp = new TopUp();
-                $fillData = $request->except('_token');
+                $fillData = $request->except('_token', 'slug');
                 $orderFields = [
                     'field_value', 'field_placeholder', 'field_note',
                     'field_type', 'field_option_name', 'field_option_value'
@@ -258,7 +258,7 @@ class TopUpController extends Controller
             return view('admin.topUp.edit', compact('topUp', 'categories'));
         } elseif ($request->method() == 'POST') {
             try {
-                $fillData = $request->except('_token');
+                $fillData = $request->except('_token', 'slug');
                 $orderFields = [
                     'field_value', 'field_placeholder', 'field_note',
                     'field_type', 'field_option_name', 'field_option_value'

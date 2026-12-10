@@ -15,12 +15,12 @@
                     <div class="col-xl-2 col-lg-3 col-md-4 col-6" data-aos="fade-up" data-aos-duration="500">
                         <a href="{{ $item->top_up_detail_route }}" class="product-box">
                             <div class="img-box">
-                                <img src="{{ $item->preview_image }}" alt="{{ $item->name ?? ' ' }}" />
+                                <img src="{{ $item->preview_image }}" alt="{{ $item->localizedName() ?? ' ' }}" />
                             </div>
                             <div class="text-box">
                                 <div class="top-info">
                                     <div class="title">
-                                        {{ $item->name ?? ' ' }}
+                                        {{ $item->localizedName() ?? ' ' }}
                                     </div>
                                 </div>
                             </div>

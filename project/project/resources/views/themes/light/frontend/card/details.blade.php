@@ -7,10 +7,10 @@
                 <div class="col-lg-8">
                     <div class="product-details-header mb-50">
                         <div class="img-box">
-                            <img src="{{ getFile($card->image->image_driver ?? null, $card->image->image ?? null) }}" alt="{{$card->name}}">
+                            <img src="{{ getFile($card->image->image_driver ?? null, $card->image->image ?? null) }}" alt="{{$card->localizedName()}}">
                         </div>
                         <div class="text-box">
-                            <h4 class="mb-10">{{ $card->name }}</h4>
+                            <h4 class="mb-10">{{ $card->localizedName() }}</h4>
                             @if($card->instant_delivery)
                                 <div class="region mt-2"><i class="fa-regular fa-timer"></i>@lang('Instant Delivery')</div>
                             @endif
@@ -35,10 +35,10 @@
                                                data-discount="{{userCurrencyPosition($service->getDiscount())}}">
                                                 <div class="left-side">
                                                     <div class="img-box">
-                                                        <img src="{{$service->imagePath()}}" alt="{{$service->name}}">
+                                                        <img src="{{$service->imagePath()}}" alt="{{$service->localizedName()}}">
                                                     </div>
                                                     <div class="text-box">
-                                                        <div class="title"> {{ $service->name }}</div>
+                                                        <div class="title"> {{ $service->localizedName() }}</div>
                                                         @if(count($service->activeCodes) < 1)
                                                             <small class="text-danger">@lang('stock short')</small>
                                                         @endif

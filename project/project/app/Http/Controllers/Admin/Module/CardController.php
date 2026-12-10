@@ -223,7 +223,7 @@ class CardController extends Controller
         } elseif ($request->method() == 'POST') {
             try {
                 $card = new Card();
-                $fillData = $request->except('_token');
+                $fillData = $request->except('_token', 'slug');
                 $fillData['image'] = $this->processImages($fillData);
 
                 $card->fill($fillData)->save();
@@ -303,7 +303,7 @@ class CardController extends Controller
             return view('admin.card.edit', compact('card', 'categories'));
         } elseif ($request->method() == 'POST') {
             try {
-                $fillData = $request->except('_token');
+                $fillData = $request->except('_token', 'slug');
                 $fillData['image'] = $this->processImages($fillData, $card);
 
                 $card->fill($fillData)->save();

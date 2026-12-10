@@ -17,6 +17,7 @@
                             @error("name")
                             <span class="invalid-feedback d-block">{{ $message }}</span>
                             @enderror
+                            @include('admin.partials.catalog-name-translations')
                         </div>
                     </div>
                     <div class="row mt-2">
@@ -60,6 +61,7 @@
                             @error("name")
                             <span class="invalid-feedback d-block">{{ $message }}</span>
                             @enderror
+                            @include('admin.partials.catalog-name-translations')
                         </div>
                     </div>
                     <div class="row mt-2">

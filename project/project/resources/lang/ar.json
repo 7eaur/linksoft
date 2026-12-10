@@ -2366,5 +2366,7 @@
     "Choose a currency to pay with.": "اختر عملة الدفع.",
     "Payment must be between :minimum and :maximum.": "يجب أن يكون مبلغ الدفع بين :minimum و:maximum.",
     "The payment amount could not be processed.": "تعذّرت معالجة مبلغ الدفع.",
-    "Amount: :amount": "المبلغ: :amount"
+    "Amount: :amount": "المبلغ: :amount",
+    "Arabic display name": "اسم العرض بالعربية",
+    "English display name": "اسم العرض بالإنجليزية"
 }

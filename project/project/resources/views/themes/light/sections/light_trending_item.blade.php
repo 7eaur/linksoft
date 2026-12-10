@@ -15,12 +15,12 @@
                             <div class="item">
                                 <a href="{{ $item->card_detail_route ?? '#' }}" class="product-box">
                                     <div class="img-box">
-                                        <img src="{{ $item->preview_image }}" alt="{{ $item->name ?? ' ' }}">
+                                        <img src="{{ $item->preview_image }}" alt="{{ $item->localizedName() ?? ' ' }}">
                                     </div>
                                     <div class="text-box">
                                         <div class="top-info">
                                             <div class="title">
-                                                {{ $item->name ?? ' ' }}
+                                                {{ $item->localizedName() ?? ' ' }}
                                             </div>
                                         </div>
                                         <div class="bottom-info">

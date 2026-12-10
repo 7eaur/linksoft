@@ -972,7 +972,7 @@ if (!function_exists('renderHeaderMenu')) {
                     echo '<li>';
                     echo '<a href="' . $category['search_url'] . '" class="nav-link">';
                     echo '<div class="icon-box"><i class="' . $category['icon'] . '"></i></div>';
-                    echo '<div class="text-box">' . $category['name'] . '<span>(' . $category['active_children'] . ')</span></div>';
+                    echo '<div class="text-box">' . e($category->localizedName()) . '<span>(' . $category['active_children'] . ')</span></div>';
                     echo '</a>';
                     echo '</li>';
                 }

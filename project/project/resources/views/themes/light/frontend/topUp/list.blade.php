@@ -25,7 +25,7 @@
                                                 <a href="{{ route('top-up', ['category' => $cat->id]) }}" class="category-link">
                                                     <div class="d-flex align-items-center gap-2">
                                                         <i class="{{ $cat->icon ?? ' ' }}"></i>
-                                                        {{ $cat->name ?? ' ' }}
+                                                        {{ $cat->localizedName() ?? ' ' }}
                                                     </div>
                                                     <span>{{ $cat->active_children ?? '0' }}</span>
                                                 </a>
@@ -71,12 +71,12 @@
                                 <div class="col-xl-3 col-md-4 col-6">
                                     <a href="{{ $item->top_up_detail_route ?? '#' }}" class="product-box">
                                         <div class="img-box">
-                                            <img src="{{ $item->preview_image ?? ' ' }}" alt="{{ $item->name ?? ' ' }}" />
+                                            <img src="{{ $item->preview_image ?? ' ' }}" alt="{{ $item->localizedName() ?? ' ' }}" />
                                         </div>
                                         <div class="text-box">
                                             <div class="top-info">
                                                 <div class="title">
-                                                    {{ $item->name ?? ' ' }}
+                                                    {{ $item->localizedName() ?? ' ' }}
                                                 </div>
                                             </div>
                                         </div>

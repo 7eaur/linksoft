@@ -135,7 +135,7 @@ class TopUpServiceController extends Controller
                 $image = getFile($item->image_driver ?? null, $item->image ?? null);
                 $html = '<div class="btn-group sortable" role="group" data-id ="' . $item->id . '">
                       <a href="javascript:void(0)" class="btn btn-white btn-sm edit_btn" data-bs-target="#editModal" data-bs-toggle="modal"
-                      data-route="' . $edit . '" data-name="' . $item->name . '" data-price="' . $item->price . '" data-discount="' . $item->discount . '"
+                      data-route="' . $edit . '" data-name="' . e($item->name) . '" data-name-ar="' . e($item->name_ar) . '" data-name-en="' . e($item->name_en) . '" data-price="' . $item->price . '" data-discount="' . $item->discount . '"
                       data-discount_type="' . $item->discount_type . '" data-image="' . $image . '">
                         <i class="fal fa-edit me-1"></i> ' . trans("Edit") . '
                       </a>';

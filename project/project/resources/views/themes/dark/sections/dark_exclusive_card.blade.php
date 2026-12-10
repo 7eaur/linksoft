@@ -19,7 +19,7 @@
                     <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-duration="500">
                         <a href="{{ $item['card_detail_route'] ?? '#' }}" class="product-box">
                             <div class="img-box">
-                                <img src="{{ $item['preview_image'] ?? ' ' }}" alt="{{ @$item['name'] ?? ' ' }}" />
+                                <img src="{{ $item['preview_image'] ?? ' ' }}" alt="{{ $item->localizedName() ?? ' ' }}" />
                             </div>
                             <div class="text-box">
                                 <div class="top-info">
@@ -32,7 +32,7 @@
                                         </div>
                                     </div>
                                     <div class="title mt-10">
-                                        {{ @$item['name'] }}
+                                        {{ $item->localizedName() }}
                                     </div>
                                     <p class="name mt-1">{{ @$item['region'] }}</p>
                                 </div>

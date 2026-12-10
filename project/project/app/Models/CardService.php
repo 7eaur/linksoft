@@ -4,12 +4,13 @@ namespace App\Models;
 
 use App\Scopes\EnsureCardIdScope;
 use App\Traits\Upload;
+use App\Traits\HasLocalizedCatalogName;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class CardService extends Model
 {
-    use HasFactory, Upload;
+    use HasFactory, HasLocalizedCatalogName, Upload;
 
     protected $guarded = ['id'];
     protected $appends = ['image_path'];

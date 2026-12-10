@@ -58,7 +58,7 @@
                                                        class="product-box">
                                                         <div class="img-box">
                                                             <img src="{{ optional($service->topUp)->preview_image }}"
-                                                                 alt="{{ $service->name }}"/>
+                                                                 alt="{{ $service->localizedName() }}"/>
                                                         </div>
                                                         <div class="text-box">
                                                             <div class="top-info">
@@ -71,7 +71,7 @@
                                                                         <span>{{ number_format($service->topUp->total_review ?? 0) }} (@lang('reviews'))</span>
                                                                     </div>
                                                                 </div>
-                                                                <div class="title mt-10">{{ $service->name }}</div>
+                                                                <div class="title mt-10">{{ $service->localizedName() }}</div>
                                                             </div>
                                                             <div class="bottom-info">
                                                                 <div class="price">
@@ -102,7 +102,7 @@
                                                        class="product-box">
                                                         <div class="img-box">
                                                             <img src="{{ optional($service->card)->preview_image }}"
-                                                                 alt="{{ $service->name }}"/>
+                                                                 alt="{{ $service->localizedName() }}"/>
                                                         </div>
                                                         <div class="text-box">
                                                             <div class="top-info">
@@ -115,7 +115,7 @@
                                                                         <span>{{ number_format($service->card->total_review ?? 0) }} (@lang('reviews'))</span>
                                                                     </div>
                                                                 </div>
-                                                                <div class="title mt-10">{{ $service->name }}</div>
+                                                                <div class="title mt-10">{{ $service->localizedName() }}</div>
                                                             </div>
                                                             <div class="bottom-info">
                                                                 <div class="price">

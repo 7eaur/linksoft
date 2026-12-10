@@ -328,6 +328,9 @@
         $(document).on('click', '.edit_btn', function () {
             $('.editRoute').attr('action', $(this).data('route'));
             $('.editName').val($(this).data('name'));
+            const form = $('.editName').closest('form');
+            form.find('[name="name_ar"]').val(this.dataset.nameAr ?? '');
+            form.find('[name="name_en"]').val(this.dataset.nameEn ?? '');
             $('.editIcon').val($(this).data('icon'));
         });
 

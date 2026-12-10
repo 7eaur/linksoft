@@ -23,6 +23,8 @@ class CardServiceRequest extends FormRequest
     {
         return [
             'name' => 'required|min:1|max:255',
+            'name_ar' => 'nullable|string|max:255',
+            'name_en' => 'nullable|string|max:255',
             'image' => 'nullable|mimes:jpg,png,jpeg,webp',
             'price' => 'required|numeric|min:0',
             'discount' => 'numeric|min:0',

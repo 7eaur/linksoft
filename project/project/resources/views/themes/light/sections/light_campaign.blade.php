@@ -34,7 +34,7 @@
                                 </a>
                                 <div class="text-box mt-30">
                                     <a href="{{ $light_campaign['trendingFirstItem']['topUp']['top_up_detail_route'] ?? '#' }}"
-                                       class="title">{{ $light_campaign['trendingFirstItem']['name'] }}</a>
+                                       class="title">{{ $light_campaign['trendingFirstItem']?->localizedName() }}</a>
                                     <div class="mt-10 d-flex justify-content-between align-items-center gap-2">
                                         <div>
                                             <div
@@ -68,12 +68,12 @@
                                     <a href="{{ $item->topUp->top_up_detail_route ?? '#' }}" class="product-box">
                                         <div class="img-box">
                                             <img src="{{ optional($item->topUp)->preview_image }}"
-                                                 alt="{{ $item->name }}"/>
+                                                 alt="{{ $item->localizedName() }}"/>
                                         </div>
                                         <div class="text-box">
                                             <div class="top-info">
                                                 <div class="title">
-                                                    {{ $item->name }}
+                                                    {{ $item->localizedName() }}
                                                 </div>
                                             </div>
                                             <div class="bottom-info">
@@ -100,12 +100,12 @@
                                     <a href="{{ $item->card->card_detail_route ?? '#' }}" class="product-box">
                                         <div class="img-box">
                                             <img src="{{ optional($item->card)->preview_image }}"
-                                                 alt="{{ $item->name }}"/>
+                                                 alt="{{ $item->localizedName() }}"/>
                                         </div>
                                         <div class="text-box">
                                             <div class="top-info">
                                                 <div class="title">
-                                                    {{ $item->name }}
+                                                    {{ $item->localizedName() }}
                                                 </div>
                                             </div>
                                             <div class="bottom-info">

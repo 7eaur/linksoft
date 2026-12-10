@@ -2366,5 +2366,7 @@
     "Choose a currency to pay with.": "Choose a currency to pay with.",
     "Payment must be between :minimum and :maximum.": "Payment must be between :minimum and :maximum.",
     "The payment amount could not be processed.": "The payment amount could not be processed.",
-    "Amount: :amount": "Amount: :amount"
+    "Amount: :amount": "Amount: :amount",
+    "Arabic display name": "Arabic display name",
+    "English display name": "English display name"
 }

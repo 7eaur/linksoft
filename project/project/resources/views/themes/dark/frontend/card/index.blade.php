@@ -14,7 +14,7 @@
                                         <a href="{{ route('cards', ['category' => $cat->id]) }}" class="category-link">
                                             <div class="d-flex align-items-center gap-2">
                                                 <i class="{{ $cat->icon }}"></i>
-                                                {{ $cat->name }}
+                                                {{ $cat->localizedName() }}
                                             </div>
                                             <span>{{ $cat->active_children }}</span>
                                         </a>
@@ -52,7 +52,7 @@
                                 <div class="col-md-6">
                                     <a href="{{ $item->card_detail_route }}" class="product-box">
                                         <div class="img-box">
-                                            <img src="{{ $item->preview_image }}" alt="{{ $item->name ?? ' ' }}" />
+                                            <img src="{{ $item->preview_image }}" alt="{{ $item->localizedName() ?? ' ' }}" />
                                         </div>
                                         <div class="text-box">
                                             <div class="top-info">
@@ -65,7 +65,7 @@
                                                     </div>
                                                 </div>
                                                 <div class="title mt-10">
-                                                    {{ $item->name ?? ' ' }}
+                                                    {{ $item->localizedName() ?? ' ' }}
                                                 </div>
                                                 <p class="name mt-1">{{ $item->region }}</p>
                                             </div>

@@ -22,7 +22,7 @@
                                 <img src="{{ $item->preview_image }}" alt="product-img" />
                             </a>
                             <div class="text-box">
-                                <a href="{{ $item->top_up_detail_route }}" class="title">{{ $item->name ?? null }}</a>
+                                <a href="{{ $item->top_up_detail_route }}" class="title">{{ $item->localizedName() ?? null }}</a>
                             </div>
                         </div>
                     </div>

@@ -34,6 +34,8 @@ class TopUpStoreRequest extends FormRequest
                 }),
             ],
             'name' => 'required|min:1',
+            'name_ar' => 'nullable|string|max:255',
+            'name_en' => 'nullable|string|max:255',
             'region' => 'required|min:1',
         ];
     }

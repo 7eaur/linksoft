@@ -119,7 +119,7 @@ class CategoryController extends Controller
                 }
                 $html = '<div class="btn-group sortable" role="group" data-id ="' . $item->id . '">
                       <a href="javascript:void(0)" class="btn btn-white btn-sm edit_btn" data-bs-target="#editModal" data-bs-toggle="modal"
-                       data-name="' . $item->name . '" data-icon="' . $item->icon . '"
+                       data-name="' . e($item->name) . '" data-name-ar="' . e($item->name_ar) . '" data-name-en="' . e($item->name_en) . '" data-icon="' . $item->icon . '"
                        data-route="' . route('admin.categoryEdit', $item->id) . '">
                         <i class="fal fa-edit me-1"></i> ' . trans("Edit") . '
                       </a>';

@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Models\CardService;
-use App\Models\TopUpService;
 use Illuminate\Http\Request;
 
 class CartController extends Controller
@@ -23,7 +22,7 @@ class CartController extends Controller
         $totalDiscount = 0;
         $totalPrice = 0;
         $totalSubtotal = 0;
-        $cartItems = session()->get('cart');
+        $cartItems = $this->localizedCartItems();
         if (!empty($cartItems)) {
             $reversedCartItems = array_reverse($cartItems);
             foreach ($reversedCartItems as $cart) {
@@ -117,7 +116,7 @@ class CartController extends Controller
                 $cartCount = $cartCount;
             }
         }
-        $cartData = session()->get('cart', []);
+        $cartData = $this->localizedCartItems();
 
         $totalDiscountAmount = 0;
         $totalAmount = 0;
@@ -148,4 +147,22 @@ class CartController extends Controller
         ]);
     }
 
+    private function localizedCartItems(): array
+    {
+        $items = session()->get('cart', []) ?? [];
+        if ($items === []) {
+            return [];
+        }
+
+        $services = CardService::whereIn('id', array_column($items, 'id'))
+            ->get(['id', 'name', 'name_ar', 'name_en'])
+            ->keyBy('id');
+
+        foreach ($items as &$item) {
+            $item['name'] = $services->get($item['id'])?->localizedName() ?? $item['name'];
+        }
+        unset($item);
+
+        return $items;
+    }
 }

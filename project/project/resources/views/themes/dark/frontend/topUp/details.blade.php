@@ -11,12 +11,12 @@
             <div class="row g-4 g-xxl-5">
                 <div class="col-lg-3 col-md-4">
                     <div class="img-box">
-                        <img src="{{ $topUp->preview_image }}" alt="{{ $topUp->name }}">
+                        <img src="{{ $topUp->preview_image }}" alt="{{ $topUp->localizedName() }}">
                     </div>
                 </div>
                 <div class="col-lg-9 col-md-8">
                     <div class="text-box">
-                        <h4 class="title">{{ $topUp->name }}</h4>
+                        <h4 class="title">{{ $topUp->localizedName() }}</h4>
                         @if($topUp->instant_delivery)
                             <div class="region mt-2"><i class="fa-regular fa-timer"></i>@lang('Instant Delivery')</div>
                         @endif
@@ -53,10 +53,10 @@
                                        data-discount="{{userCurrencyPosition($service->getDiscount())}}">
                                         <div class="left-side">
                                             <div class="img-box">
-                                                <img src="{{$service->imagePath()}}" alt="{{$service->name}}">
+                                                <img src="{{$service->imagePath()}}" alt="{{$service->localizedName()}}">
                                             </div>
                                             <div class="text-box">
-                                                <div class="title">{{ $service->name }}</div>
+                                                <div class="title">{{ $service->localizedName() }}</div>
                                             </div>
                                         </div>
                                         <div class="right-side">

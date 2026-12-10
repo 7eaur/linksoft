@@ -44,8 +44,8 @@ class TopUpController extends Controller
 
         $data['topUp'] = TopUp::where('status', 1)
             ->whereHas('activeServices')
-            ->when(isset($request->search) && !empty($request->search), function ($query) use ($request) {
-                $query->where('name', 'LIKE', "%{$request->search}%");
+            ->when(is_string($request->search) && trim($request->search) !== '', function ($query) use ($request) {
+                $query->matchingCatalogName(trim($request->search));
             })
             ->when(isset($request->category) && !empty($request->category), function ($query) use ($request) {
                 $query->where('category_id', $request->category);
