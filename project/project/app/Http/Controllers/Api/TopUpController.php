@@ -233,7 +233,7 @@ class TopUpController extends Controller
             $payByWallet = $this->payByWallet($order, $user);
             if (!$payByWallet['status']) {
                 DB::rollBack();
-                return response()->json($this->withErrors($payByWallet['message']));
+                return response()->json($this->withErrors(__($payByWallet['message'])));
             }
             DB::commit();
             return response()->json($this->withSuccess('Order has been placed successfully'));

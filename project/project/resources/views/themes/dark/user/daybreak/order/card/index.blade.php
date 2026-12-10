@@ -171,7 +171,7 @@
             let showLists = "";
             let message = "";
             if (stock_short) {
-                message = `You have ${stock_short} more code in wait sending list`;
+                message = {{ Js::from(__('Codes awaiting delivery: :count')) }}.replace(':count', () => stock_short);
             }
 
             $('#message').text(message);
@@ -181,7 +181,7 @@
                 let type = "password";
                 if (!codes[i]) {
                     codes[i] = "";
-                    placeholder = "Wait Sending";
+                    placeholder = {{ Js::from(__('Wait Sending')) }};
                     type = "text";
                 }
 
@@ -221,7 +221,7 @@
             copyText.select();
             copyText.setSelectionRange(0, 99999);
             document.execCommand("copy");
-            Notiflix.Notify.success(`Copied: ${copyText.value}`);
+            Notiflix.Notify.success({{ Js::from(__('Copied Successfully')) }});
         }
     </script>
 @endpush

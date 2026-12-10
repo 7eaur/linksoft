@@ -2354,5 +2354,17 @@
     "Add Balance to wallet": "إضافة رصيد إلى المحفظة",
     "Deduction Balance from wallet": "خصم رصيد من المحفظة",
     "You have sufficient balance to order": "رصيد المحفظة غير كافٍ لإتمام الطلب.",
-    "Order Refund For TopUp": "استرداد مبلغ طلب الشحن"
+    "Order Refund For TopUp": "استرداد مبلغ طلب الشحن",
+    "Card service": "خدمة بطاقة",
+    "Top-up service": "خدمة شحن",
+    "Note: :message": "ملاحظة: :message",
+    "Codes awaiting delivery: :count": "الأكواد بانتظار التسليم: :count",
+    "This coupon has already been applied.": "تم تطبيق هذه القسيمة مسبقًا.",
+    "You are not eligible to apply this coupon.": "لا يمكنك استخدام هذه القسيمة لهذا الطلب.",
+    "You received a discount of :amount.": "حصلت على خصم بقيمة :amount.",
+    "Payment method not available for this transaction.": "طريقة الدفع غير متاحة لهذه المعاملة.",
+    "Choose a currency to pay with.": "اختر عملة الدفع.",
+    "Payment must be between :minimum and :maximum.": "يجب أن يكون مبلغ الدفع بين :minimum و:maximum.",
+    "The payment amount could not be processed.": "تعذّرت معالجة مبلغ الدفع.",
+    "Amount: :amount": "المبلغ: :amount"
 }

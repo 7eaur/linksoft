@@ -318,7 +318,7 @@ class ShopController extends Controller
                     $payByWallet = $this->payByWallet($order);
 
                     if (!$payByWallet['status']) {
-                        return response()->json($this->withErrors($payByWallet['message']));
+                        return response()->json($this->withErrors(__($payByWallet['message'])));
                     }
                     DB::commit();
                     return response()->json($this->withSuccess(['Order has been placed successfully']));
@@ -410,7 +410,7 @@ class ShopController extends Controller
                 if (isset($request->gateway_id) && $request->gateway_id == '-1') {
                     $payByWallet = $this->payByWallet($order);
                     if (!$payByWallet['status']) {
-                        return response()->json($this->withErrors($payByWallet['message']));
+                        return response()->json($this->withErrors(__($payByWallet['message'])));
                     }
 
                     DB::commit();

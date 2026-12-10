@@ -2354,5 +2354,17 @@
     "Add Balance to wallet": "Wallet balance added",
     "Deduction Balance from wallet": "Wallet balance deducted",
     "You have sufficient balance to order": "Your wallet balance is insufficient to place this order.",
-    "Order Refund For TopUp": "Top-up order refund"
+    "Order Refund For TopUp": "Top-up order refund",
+    "Card service": "Card service",
+    "Top-up service": "Top-up service",
+    "Note: :message": "Note: :message",
+    "Codes awaiting delivery: :count": "Codes awaiting delivery: :count",
+    "This coupon has already been applied.": "This coupon has already been applied.",
+    "You are not eligible to apply this coupon.": "You are not eligible to apply this coupon.",
+    "You received a discount of :amount.": "You received a discount of :amount.",
+    "Payment method not available for this transaction.": "Payment method not available for this transaction.",
+    "Choose a currency to pay with.": "Choose a currency to pay with.",
+    "Payment must be between :minimum and :maximum.": "Payment must be between :minimum and :maximum.",
+    "The payment amount could not be processed.": "The payment amount could not be processed.",
+    "Amount: :amount": "Amount: :amount"
 }

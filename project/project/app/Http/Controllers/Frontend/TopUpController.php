@@ -270,7 +270,7 @@ class TopUpController extends Controller
         if ($order && $order->coupon_code == $request->couponCode) {
             return response()->json([
                 'status' => 'error',
-                'message' => 'Already Applied',
+                'message' => __('This coupon has already been applied.'),
             ]);
         }
 
@@ -283,7 +283,7 @@ class TopUpController extends Controller
                 if (!$coupon->appliesTo($order)) {
                     return response()->json([
                         'status' => 'error',
-                        'message' => 'You are not eligible to apply this coupon',
+                        'message' => __('You are not eligible to apply this coupon.'),
                     ]);
                 }
 
@@ -301,7 +301,7 @@ class TopUpController extends Controller
                         'discount' => getAmount($discount, 2),
                         'amount' => getAmount($order->amount, 2),
                         'total_amount' => userCurrencyPosition($order->amount),
-                        'message' => "You get " . userCurrencyPosition($discount) . " discount",
+                        'message' => __('You received a discount of :amount.', ['amount' => userCurrencyPosition($discount)]),
                     ]);
                 }
             }
@@ -309,7 +309,7 @@ class TopUpController extends Controller
 
         return response()->json([
             'status' => 'error',
-            'message' => 'You are not eligible to apply this coupon',
+            'message' => __('You are not eligible to apply this coupon.'),
         ]);
     }
 

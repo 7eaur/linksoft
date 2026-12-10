@@ -281,7 +281,7 @@
                     } else {
                         amountStatus = false;
                         $(amountField).addClass('is-invalid');
-                        $(amountField).closest('div').find(".invalid-feedback").html(response.message);
+                        $(amountField).closest('div').find(".invalid-feedback").text(response.message);
                     }
                     submitBtn(response.message);
                 });
@@ -293,7 +293,7 @@
                     $('#note').text('');
                 } else {
                     $('#submitBtn').attr('disabled', true);
-                    $('#note').text(`Note: ${message}`);
+                    $('#note').text({{ Js::from(__('Note: :message')) }}.replace(':message', () => message));
                 }
             }
 

@@ -83,63 +83,7 @@
                             </div>
 
                             @push('script')
-                                <script>
-                                    'use strict';
-                                    const searchInput = document.getElementById('search-input');
-                                    const resultsContainer = document.getElementById('search-result');
-
-                                    searchInput.addEventListener('input', function () {
-                                        const searchTerm = searchInput.value.trim();
-                                        if (searchTerm.length > 0) {
-                                            axios.get('{{ route('navSearch') }}', {
-                                                params: {query: searchTerm}
-                                            })
-                                                .then(response => {
-                                                    resultsContainer.innerHTML = '';
-                                                    if (Array.isArray(response.data)) {
-                                                        response.data.forEach(item => {
-                                                            const resultItem = document.createElement('a');
-                                                            resultItem.href = item.details_route;
-                                                            resultItem.classList.add('search-item');
-
-                                                            resultItem.innerHTML = `
-                                                            <div class="img-area">
-                                                                <img src="${item.preview}" alt="${item.name}">
-                                                            </div>
-                                                            <div class="text-area">
-                                                                <div class="title">${item.name}</div>
-                                                                <div class="sub-title">${item.typeOf}</div>
-                                                            </div>
-                                                        `;
-
-                                                            resultsContainer.appendChild(resultItem);
-                                                        });
-                                                    } else {
-                                                        console.error('Expected an array but got:', response.data);
-                                                        resultsContainer.innerHTML = '<div class="text-area p-3"><p class="mb-0">@lang('No results found.')</p></div>';
-                                                    }
-                                                })
-                                                .catch(error => {
-                                                    console.error('Error fetching search results:', error);
-                                                    resultsContainer.innerHTML = '<p>@lang('Error occurred while searching.')</p>';
-                                                });
-                                        } else {
-                                            resultsContainer.innerHTML = '<div class="text-area p-3"><p class="mb-0">@lang('No results found.')</p></div>';
-                                        }
-                                    });
-
-                                    searchInput.addEventListener('focus', function () {
-                                        if (searchInput.value.trim().length === 0) {
-                                            resultsContainer.innerHTML = '<div class="text-area p-3"><p class="mb-0">@lang('Start typing to search...')</p></div>';
-                                        }
-                                    });
-
-                                    searchInput.addEventListener('blur', function () {
-                                        if (searchInput.value.trim().length === 0) {
-                                            resultsContainer.innerHTML = '';
-                                        }
-                                    });
-                                </script>
+                                @include('partials.catalog-search')
                             @endpush
                         </div>
                     </li>

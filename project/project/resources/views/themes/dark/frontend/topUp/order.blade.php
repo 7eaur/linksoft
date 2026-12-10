@@ -161,7 +161,7 @@
                                     <span>@lang('Select Currency') :</span>
                                     <div class="nice-select-section">
                                         <select class="nice-select right" id="supported_currency">
-                                            <option data-display="Select">@lang('Select')</option>
+                                            <option>@lang('Select')</option>
                                         </select>
                                     </div>
                                     <input type="hidden" name="supported_currency" value="">
@@ -227,7 +227,7 @@
                 data: {gateway: selectedGateway},
                 type: "GET",
                 success: function (data) {
-                    $('#supported_currency').html('<option data-display="Select" selected>@lang("Select")</option>');
+                    $('#supported_currency').html('<option selected>@lang("Select")</option>');
 
                     if (data === "" || !data.data || !Array.isArray(data.data)) {
                         $('#supported_currency').append('<option value="USD" selected>USD</option>');
@@ -294,7 +294,7 @@
                 $('#note').text('');
             } else {
                 $('#submitBtn').attr('disabled', true);
-                $('#note').text(`Note: ${message}`);
+                $('#note').text({{ Js::from(__('Note: :message')) }}.replace(':message', () => message));
             }
         }
 

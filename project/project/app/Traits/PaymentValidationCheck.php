@@ -12,14 +12,14 @@ trait PaymentValidationCheck
         try {
             $selectGateway = Gateway::where('id', $gateway)->where('status', 1)->first();
             if (!$selectGateway) {
-                return ['status' => false, 'message' => "Payment method not available for this transaction"];
+                return ['status' => false, 'message' => __('Payment method not available for this transaction.')];
             }
 
             $selectedCurrency = array_search($currency, $selectGateway->supported_currency);
             if ($selectedCurrency !== false) {
                 $selectedPayCurrency = $selectGateway->supported_currency[$selectedCurrency];
             } else {
-                return ['status' => false, 'message' => "Please choose the currency you'd like to use for payment"];
+                return ['status' => false, 'message' => __('Choose a currency to pay with.')];
             }
 
             if ($selectGateway) {
@@ -61,16 +61,16 @@ trait PaymentValidationCheck
             $payable_amount = getAmount($payable_amount + $charge, $limit);
 
             if ($payable_amount < $min_limit || $payable_amount > $max_limit) {
-                if ($selectGateway->currency_type) {
-                    $message = "Minimum payment $min_limit {$currencyInfo->currency_symbol} and maximum payment limit $max_limit {$currencyInfo->currency_symbol}";
-                } else {
-                    $message = "Minimum payment $min_limit USD and maximum payment limit $max_limit USD";
-                }
+                $currencyLabel = $selectGateway->currency_type ? $currencyInfo->currency_symbol : 'USD';
+                $message = __('Payment must be between :minimum and :maximum.', [
+                    'minimum' => "$min_limit $currencyLabel",
+                    'maximum' => "$max_limit $currencyLabel",
+                ]);
             } elseif ($payable_amount < 0) {
-                $message = "Unprocessable Amount";
+                $message = __('The payment amount could not be processed.');
             } else {
                 $status = true;
-                $message = "Amount : $payable_amount_baseCurrency" . " " . $basicControl->base_currency;
+                $message = __('Amount: :amount', ['amount' => "$payable_amount_baseCurrency {$basicControl->base_currency}"]);
             }
 
             $data['status'] = $status;
