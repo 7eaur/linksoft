@@ -4,7 +4,7 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A14-L10N-02",
+  "last_batch": "A14-L10N-03",
   "current_unit": "A14",
   "next_action": {
     "id": "A14-RUNTIME-ACCEPTANCE",
@@ -20,6 +20,7 @@
     "read_first": [
       "docs/14-audit/FINAL-ACCEPTANCE.md",
       "docs/LOCALIZATION-SYSTEM.md",
+      "docs/09-settings/ARABIC-FIRST-LOCALIZATION-PLAN.md",
       "docs/14-audit/ORIGINAL-TO-PUBLICATION.md",
       "docs/13-testing/TEST-MATRIX.md",
       "docs/17-indexes/machine/manual/A14-N02-isolated-verification.json",
