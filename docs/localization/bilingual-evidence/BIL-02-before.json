@@ -1,0 +1,128 @@
+{
+    "language_rows": {
+        "en": 1,
+        "ar": 1
+    },
+    "content": {
+        "pages": {
+            "parents": 21,
+            "without_either_locale": 0,
+            "with_both_locales": 0,
+            "missing_ar": 21,
+            "missing_en": 0,
+            "duplicates_ar": 0,
+            "duplicates_en": 0,
+            "empty_fields": {
+                "ar": {
+                    "name": 0,
+                    "content": 0
+                },
+                "en": {
+                    "name": 0,
+                    "content": 8
+                }
+            }
+        },
+        "contents": {
+            "parents": 66,
+            "without_either_locale": 0,
+            "with_both_locales": 53,
+            "missing_ar": 13,
+            "missing_en": 0,
+            "duplicates_ar": 0,
+            "duplicates_en": 0,
+            "empty_fields": {
+                "ar": {
+                    "description": 0
+                },
+                "en": {
+                    "description": 0
+                }
+            }
+        },
+        "blogs": {
+            "parents": 6,
+            "without_either_locale": 0,
+            "with_both_locales": 6,
+            "missing_ar": 0,
+            "missing_en": 0,
+            "duplicates_ar": 0,
+            "duplicates_en": 0,
+            "empty_fields": {
+                "ar": {
+                    "title": 0,
+                    "description": 0
+                },
+                "en": {
+                    "title": 0,
+                    "description": 0
+                }
+            }
+        }
+    },
+    "catalog_names": {
+        "categories": {
+            "rows": 0,
+            "both_names": 0,
+            "missing_ar": 0,
+            "missing_en": 0
+        },
+        "cards": {
+            "rows": 0,
+            "both_names": 0,
+            "missing_ar": 0,
+            "missing_en": 0
+        },
+        "card_services": {
+            "rows": 0,
+            "both_names": 0,
+            "missing_ar": 0,
+            "missing_en": 0
+        },
+        "top_ups": {
+            "rows": 0,
+            "both_names": 0,
+            "missing_ar": 0,
+            "missing_en": 0
+        },
+        "top_up_services": {
+            "rows": 0,
+            "both_names": 0,
+            "missing_ar": 0,
+            "missing_en": 0
+        }
+    },
+    "known_shared_schema": {
+        "pages": [
+            "page_title",
+            "meta_title",
+            "meta_description",
+            "meta_keywords",
+            "og_description"
+        ],
+        "blogs": [
+            "page_title",
+            "meta_title",
+            "meta_description",
+            "meta_keywords"
+        ],
+        "cards": [
+            "description",
+            "guide",
+            "note",
+            "meta_title",
+            "meta_description"
+        ],
+        "top_ups": [
+            "description",
+            "guide",
+            "note",
+            "order_information",
+            "meta_title",
+            "meta_description"
+        ],
+        "campaigns": [
+            "name"
+        ]
+    }
+}
