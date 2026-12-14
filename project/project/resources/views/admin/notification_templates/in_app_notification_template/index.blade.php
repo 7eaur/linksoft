@@ -82,10 +82,10 @@
                                 @forelse($templates as $template)
                                     <tr>
                                         <td data-label="Name">{{ __($loop->index + 1) }} </td>
-                                        <td data-label="Name">{{ __($template->name) }} </td>
+                                        <td data-label="Name">{{ __($template->name) }} <small class="text-muted">{{ $template->notify_for ? __('Admin') : __('User') }}</small></td>
                                         <td data-label="Name">
-                                                <span class="badge bg-soft-{{ $template->status['in_app'] == 1 ? "success" :  "danger"  }} text-{{ $template->status['in_app'] == 1 ? "success" :  "danger" }}">
-                                                <span class="legend-indicator bg-{{ $template->status['in_app'] == 1 ? "success" :  "danger" }}"></span> {{ __($template->status['in_app'] == 1 ? "Active" :  "Inactive") }}
+                                                <span class="badge bg-soft-{{ ($template->status['in_app'] ?? 0) == 1 ? "success" :  "danger"  }} text-{{ ($template->status['in_app'] ?? 0) == 1 ? "success" :  "danger" }}">
+                                                <span class="legend-indicator bg-{{ ($template->status['in_app'] ?? 0) == 1 ? "success" :  "danger" }}"></span> {{ __(($template->status['in_app'] ?? 0) == 1 ? "Active" :  "Inactive") }}
                                             </span>
                                         </td>
                                         <td data-label="Action">

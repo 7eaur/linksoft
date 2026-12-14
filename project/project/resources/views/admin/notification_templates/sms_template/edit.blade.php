@@ -43,7 +43,7 @@
                                 </thead>
 
                                 <tbody>
-                                @foreach($template->short_keys as $key=> $value)
+                                @foreach(($template->short_keys ?? []) as $key=> $value)
                                     <tr>
                                         <td>
                                             <pre>[[@lang($key)]]</pre>
@@ -83,9 +83,10 @@
                                               class="base-form">
                                             @csrf
                                             @method('put')
+                                            <input type="hidden" name="language_id" value="{{ $value->id }}">
                                             <div
                                                 class="my-3 section-title">{{trans('SMS in')}}  {{ __($value->name) }}
-                                                : {{ __(isset($templates[$key]) ? $templates[$key]->name : '') }}</div>
+                                                : {{ __(isset($templates[$value->id]) ? $templates[$value->id]->name : '') }}</div>
                                             <div class="row mb-4 d-flex align-items-center">
                                                 <div class="col-md-6">
                                                     <label class="form-label" for="nameLabel">@lang('Name')</label>
@@ -93,7 +94,7 @@
                                                         class="form-control @error('name.'.$value->id) is-invalid @enderror"
                                                         id="nameLabel"
                                                         type="text" name="name[{{ $value->id }}]"
-                                                        value="{{ old('name.'.$value->id, isset($templates[$key]) ? $templates[$key]->name : '') }}">
+                                                        value="{{ old('name.'.$value->id, isset($templates[$value->id]) ? $templates[$value->id]->name : '') }}">
                                                     @error('name.'.$value->id)
                                                     <span class="invalid-feedback" role="alert">
                                                         <strong>{{ __($message) }}</strong>
@@ -116,7 +117,7 @@
                                                                     class="form-check-input @error('sms_status') is-invalid @enderror"
                                                                     type="checkbox" name="sms_status"
                                                                     id="status[{{ $value->id }}]"
-                                                                    value="1" {{ old('sms_status.'.$value->id, $templates[$key]->status['sms'] ?? 0) == 1 ? 'checked' : ''}}>
+                                                                    value="1" {{ old('sms_status.'.$value->id, $templates[$value->id]->status['sms'] ?? 0) == 1 ? 'checked' : ''}}>
 
                                                             </span>
                                                         @error('sms_status.'.$value->id)
@@ -136,7 +137,7 @@
                                                     <textarea
                                                         class="form-control summernote @error('sms_template.'.$value->id) is-invalid @enderror"
                                                         id="messageLabel"
-                                                        name="sms_template[{{ $value->id }}]">{{ old('sms_template.'.$value->id, isset($templates[$key]) ? $templates[$key]->sms : '') }}</textarea>
+                                                        name="sms_template[{{ $value->id }}]">{{ old('sms_template.'.$value->id, isset($templates[$value->id]) ? $templates[$value->id]->sms : '') }}</textarea>
                                                     @error('sms_template.'.$value->id)
                                                     <span class="invalid-feedback">
                                                             <strong>{{ __($message) }}</strong>

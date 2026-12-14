@@ -42,7 +42,7 @@
                                 </tr>
                                 </thead>
                                 <tbody>
-                                @foreach($template->short_keys as $key=> $value)
+                                @foreach(($template->short_keys ?? []) as $key=> $value)
                                     <tr>
                                         <td>
                                             <pre>[[@lang($key)]]</pre>
@@ -83,15 +83,16 @@
                                               class="base-form">
                                             @csrf
                                             @method('put')
+                                            <input type="hidden" name="language_id" value="{{ $value->id }}">
                                             <div class="my-4 section-title">{{trans('Mail in')}}  {{ __($value->name) }}
-                                                : {{ __(isset($templates[$key]) ? $templates[$key]->name : '') }}</div>
+                                                : {{ __(isset($templates[$value->id]) ? $templates[$value->id]->name : '') }}</div>
                                             <div class="row mb-4 d-flex align-items-center">
                                                 <div class="col-md-6">
                                                     <label class="form-label">@lang('Subject')</label>
                                                     <input
                                                         class="form-control @error('subject.'.$value->id) is-invalid @enderror"
                                                         type="text" name="subject[{{ $value->id }}]"
-                                                        value="{{ old('subject.'.$value->id, isset($templates[$key]) ? $templates[$key]->subject : '') }}"
+                                                        value="{{ old('subject.'.$value->id, isset($templates[$value->id]) ? $templates[$value->id]->subject : '') }}"
                                                         autocomplete="off">
                                                     @error('subject.'.$value->id)
                                                     <span class="invalid-feedback">
@@ -105,7 +106,7 @@
                                                     <input
                                                         class="form-control @error('email_from.'.$value->id) is-invalid @enderror"
                                                         type="text" name="email_from[{{ $value->id }}]"
-                                                        value="{{ old('email_from.'.$value->id, isset($templates[$key]) ? $templates[$key]->email_from : '') }}"
+                                                        value="{{ old('email_from.'.$value->id, isset($templates[$value->id]) ? $templates[$value->id]->email_from : '') }}"
                                                         autocomplete="off">
                                                     @error('email_from.'.$value->id)
                                                     <span class="invalid-feedback">
@@ -119,7 +120,7 @@
                                                     <input
                                                         class="form-control @error('name.'.$value->id) is-invalid @enderror"
                                                         type="text" name="name[{{ $value->id }}]"
-                                                        value="{{ old('name.'.$value->id, isset($templates[$key]) ? $templates[$key]->name : '') }}"
+                                                        value="{{ old('name.'.$value->id, isset($templates[$value->id]) ? $templates[$value->id]->name : '') }}"
                                                         autocomplete="off">
                                                     @error('name.'.$value->id)
                                                     <span class="invalid-feedback">
@@ -142,7 +143,7 @@
                                                                     class="form-check-input @error('mail_status') is-invalid @enderror"
                                                                     type="checkbox" name="mail_status"
                                                                     id="mail_status[{{ $value->id }}]"
-                                                                    value="1" {{ old('mail_status.'.$value->id, $templates[$key]->status['mail'] ?? 0 ) == 1 ? 'checked' : ''}}>
+                                                                    value="1" {{ old('mail_status.'.$value->id, $templates[$value->id]->status['mail'] ?? 0 ) == 1 ? 'checked' : ''}}>
 
                                                             </span>
                                                         @error('mail_status.'.$value->id)
@@ -158,7 +159,7 @@
                                                 <div class="form-group col-md-12">
                                                     <label>@lang('Message')</label>
                                                     <textarea class="form-control summernote @error('email_template.'.$value->id) is-invalid @enderror"
-                                                        name="email_template[{{ $value->id }}]">{{ old('email_template.'.$value->id, $templates[$key]->email ?? '') }}</textarea>
+                                                        name="email_template[{{ $value->id }}]">{{ old('email_template.'.$value->id, $templates[$value->id]->email ?? '') }}</textarea>
                                                     @error('email_template.'.$value->id)
                                                     <span class="invalid-feedback">
                                                         {{ __($message) }}
