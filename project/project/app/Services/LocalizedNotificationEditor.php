@@ -47,7 +47,7 @@ class LocalizedNotificationEditor
                 ->lockForUpdate()->get();
             if ($rows->count() > 1) {
                 throw ValidationException::withMessages([
-                    "$bodyInput.$languageId" => __('Something went wrong, Please try again later.'),
+                    "$bodyInput.$languageId" => __('Something went wrong'),
                 ]);
             }
 

@@ -276,7 +276,7 @@ class TopUpController extends Controller
                     );
                     $topUp->saveOrFail();
 
-                    return back()->with('success', __('Updated Successfully.'));
+                    return back()->with('success', __('Updated Successfully'));
                 }
 
                 $fillData = $request->except('_token', 'slug', 'localized_copy');

@@ -2380,5 +2380,16 @@
     "Sell Post Offer data not found": "لم يُعثر على عرض الشراء.",
     "Sell Post data not found": "لم يُعثر على إعلان البيع.",
     "This post already sold or not available to sell": "بيع هذا المنتج بالفعل أو لم يعد متاحًا للبيع.",
-    "The given data was invalid.": "البيانات المدخلة غير صالحة."
+    "The given data was invalid.": "البيانات المدخلة غير صالحة.",
+    "Unable to load users. Please refresh the page and try again.": "تعذر تحميل المستخدمين. حدّث الصفحة وحاول مرة أخرى.",
+    "Google Authenticator Has Been Enabled.": "تم تفعيل المصادقة عبر Google Authenticator.",
+    "Wrong Verification Code.": "رمز التحقق غير صحيح.",
+    "Incorrect password. Please try again.": "كلمة المرور غير صحيحة. حاول مرة أخرى.",
+    "Two-step authentication disabled successfully.": "تم إيقاف المصادقة بخطوتين.",
+    "Mail has been sent": "تم إرسال الرسالة.",
+    "Subscribed successfully": "تم الاشتراك بنجاح.",
+    "Invalid Request": "الطلب غير صالح.",
+    "This is DEMO version. You can just explore all the features but can't take any action.": "هذه نسخة تجريبية للمعاينة فقط. لا يمكن حفظ التغييرات من خلالها.",
+    "Please submit KYC information to access all the resource": "قدّم معلومات التحقق من الهوية للوصول إلى جميع الخدمات.",
+    "Your KYC is not approved yet": "لم تُعتمد معلومات التحقق من هويتك بعد."
 }

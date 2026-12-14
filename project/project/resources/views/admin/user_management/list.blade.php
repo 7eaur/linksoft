@@ -218,7 +218,7 @@
 
 
             <div id="usersTableError" class="alert alert-danger d-none mx-3 mt-3" role="alert">
-                {{ app()->getLocale() === 'ar' ? 'تعذر تحميل المستخدمين. يرجى تحديث الصفحة والمحاولة مرة أخرى.' : __('Unable to load users. Please refresh the page and try again.') }}
+                {{ __('Unable to load users. Please refresh the page and try again.') }}
             </div>
             <div class=" table-responsive datatable-custom  ">
                 <table id="datatable"

@@ -321,7 +321,7 @@ class CardController extends Controller
                     );
                     $card->saveOrFail();
 
-                    return back()->with('success', __('Updated Successfully.'));
+                    return back()->with('success', __('Updated Successfully'));
                 }
 
                 $fillData = $request->except('_token', 'slug', 'localized_copy');

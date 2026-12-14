@@ -71,11 +71,11 @@
                                                 <option value="" selected>@lang("Select a method")</option>
                                                 <option
                                                     value="GET" {{ (old('actionMethod',$manualSMSMethod->action_method) == 'GET') ? 'selected' : '' }}>
-                                                    @lang("GET")
+                                                    GET
                                                 </option>
                                                 <option
                                                     value="POST" {{ (old('actionMethod',$manualSMSMethod->action_method) == 'POST') ? 'selected' : '' }}>
-                                                    @lang("POST")
+                                                    POST
                                                 </option>
                                             </select>
                                             <span class="invalid-feedback d-block">

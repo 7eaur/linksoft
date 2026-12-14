@@ -2380,5 +2380,16 @@
     "Sell Post Offer data not found": "Sell Post Offer data not found",
     "Sell Post data not found": "Sell Post data not found",
     "This post already sold or not available to sell": "This post already sold or not available to sell",
-    "The given data was invalid.": "The given data was invalid."
+    "The given data was invalid.": "The given data was invalid.",
+    "Unable to load users. Please refresh the page and try again.": "Unable to load users. Please refresh the page and try again.",
+    "Google Authenticator Has Been Enabled.": "Google Authenticator Has Been Enabled.",
+    "Wrong Verification Code.": "Wrong Verification Code.",
+    "Incorrect password. Please try again.": "Incorrect password. Please try again.",
+    "Two-step authentication disabled successfully.": "Two-step authentication disabled successfully.",
+    "Mail has been sent": "Mail has been sent",
+    "Subscribed successfully": "Subscribed successfully",
+    "Invalid Request": "Invalid Request",
+    "This is DEMO version. You can just explore all the features but can't take any action.": "This is DEMO version. You can just explore all the features but can't take any action.",
+    "Please submit KYC information to access all the resource": "Please submit KYC information to access all the resource",
+    "Your KYC is not approved yet": "Your KYC is not approved yet"
 }
