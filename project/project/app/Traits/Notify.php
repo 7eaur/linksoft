@@ -12,6 +12,7 @@ use App\Models\ManualSmsConfig;
 use App\Models\NotificationSettings;
 use App\Models\NotificationTemplate;
 use App\Models\SmsControl;
+use App\Services\FirebaseNotificationTransport;
 use Google\Auth\CredentialsLoader;
 use Google\Auth\Middleware\AuthTokenMiddleware;
 use GuzzleHttp\Client;
@@ -33,6 +34,17 @@ trait Notify
         }
 
         return strtr($text ?? '', $replacements);
+    }
+
+    private function localizedDeliveryBody(?NotificationTemplate $template, string $channel, array $params): ?string
+    {
+        if (!$template || empty($template->status[$channel])) {
+            return null;
+        }
+
+        $body = $this->renderNotificationText($template->{$channel}, $params);
+
+        return trim($body) === '' ? null : $body;
     }
 
     private function renderNotificationSubject(?string $subject, array $params): string
@@ -127,23 +139,9 @@ trait Notify
         $smsControl = ManualSmsConfig::firstOrCreate();
 
         $templateObj = NotificationTemplate::forRecipient($templateKey, 0, $user->language_id);
-        if (!$templateObj) {
-            return 0;
-        }
-
-        if (!$templateObj->status['sms']) {
+        $template = $this->localizedDeliveryBody($templateObj, 'sms', $params);
+        if ($template === null) {
             return false;
-        }
-
-        if (!$templateObj && $requestMessage == null) {
-            return false;
-        } else {
-            if ($templateObj) {
-                $template = $templateObj->sms;
-                $template = $this->renderNotificationText($template, $params);
-            } else {
-                $template = $requestMessage;
-            }
         }
 
         if (config('SMSConfig.default') == 'manual') {
@@ -295,79 +293,36 @@ trait Notify
     {
         try {
             $basic = basicControl();
-            $notify = config('firebase');
-
-            $notificationPermission = NotificationSettings::where('notifyable_id',$user->id)->first();
-            if ($notificationPermission && $notificationPermission->template_push_key){
-                if (!in_array($templateKey, $notificationPermission->template_push_key)) {
-                    return false;
-                }
-            }
-
-
-
-            if (!$basic->push_notification) {
+            $notify = config('firebase', []);
+            $permission = NotificationSettings::where('notifyable_id', $user->id)->first();
+            if ($permission && $permission->template_push_key && !in_array($templateKey, $permission->template_push_key)) {
                 return false;
             }
-            if ($notify['user_foreground'] == 0 && $notify['user_background'] == 0) {
+            if (!$basic->push_notification || empty($notify['projectId'])
+                || (empty($notify['user_foreground']) && empty($notify['user_background']))) {
                 return false;
             }
 
-
-
-
-            $templateObj = NotificationTemplate::forRecipient($templateKey, 0, $user->language_id);
-            if (!$templateObj || !$templateObj->status['push']) {
+            $template = NotificationTemplate::forRecipient($templateKey, 0, $user->language_id);
+            $body = $this->localizedDeliveryBody($template, 'push', $params);
+            if ($body === null) {
                 return false;
             }
 
-            $template = $this->renderNotificationText($templateObj->push, $params);
-            $users = FireBaseToken::where('tokenable_id', $user->id)->latest()->get();
-
-
-            $auth = CredentialsLoader::makeCredentials(
-                ['https://www.googleapis.com/auth/cloud-platform'],
-                json_decode(file_get_contents(base_path(getFirebaseFileName())), true)
-            );
-            $stack = HandlerStack::create();
-            $middleware = new AuthTokenMiddleware($auth);
-            $stack->push($middleware);
-            $client = new Client(['handler' => $stack]);
-
-            foreach ($users as $user) {
-                try {
-                    $data = [
-                        'message' => [
-                            'token' => $user->token,
-                            'notification' => [
-                                'title' => $templateObj->name . ' from ' . $basic->site_title,
-                                'body' => $template,
-                            ],
-                            "data" => [
-                                'foreground' => (string)$notify['user_foreground'],
-                                'background' => (string)$notify['user_background'],
-                                "click_action" => $action,
-                                'redirect' => 'notification',
-                            ],
-                        ],
-                    ];
-
-                    $url = 'https://fcm.googleapis.com/v1/projects/' . $notify['projectId'] . '/messages:send';
-
-                    $response = $client->post($url, [
-                        'headers' => [
-                            'Authorization' => 'Bearer ' . $auth->fetchAuthToken()['access_token'],
-                            'Content-Type' => 'application/json',
-                        ],
-                        'json' => $data,
-                    ]);
-
-
-                } catch (\Exception $e) {
-                    continue;
-                }
+            $tokens = $user->fireBaseToken()->latest()->pluck('token')->filter()->unique();
+            $payloads = $tokens->map(fn ($token) => ['message' => [
+                'token' => $token,
+                'notification' => ['title' => $template->name . ' · ' . $basic->site_title, 'body' => $body],
+                'data' => [
+                    'foreground' => (string) ($notify['user_foreground'] ?? 0),
+                    'background' => (string) ($notify['user_background'] ?? 0),
+                    'click_action' => (string) $action,
+                    'redirect' => 'notification',
+                ],
+            ]])->values()->all();
+            if ($payloads !== []) {
+                app(FirebaseNotificationTransport::class)->send((string) $notify['projectId'], $payloads);
             }
-
         } catch (\Exception $e) {
             return 0;
         }
@@ -396,11 +351,12 @@ trait Notify
 
             $templateObj = NotificationTemplate::forRecipient($templateKey, 0, $user->language_id);
 
-            if (!$templateObj || !$templateObj->status['in_app']) {
+            $body = $this->localizedDeliveryBody($templateObj, 'in_app', $params);
+            if ($body === null) {
                 return false;
             }
 
-            $action['text'] = $this->renderNotificationText($templateObj->in_app, $params);
+            $action['text'] = $body;
 
             $inAppNotification = new InAppNotification();
             $inAppNotification->description = $action;
@@ -417,73 +373,30 @@ trait Notify
     {
         try {
             $basic = basicControl();
-            $notify = config('firebase');
-            if (!$notify) {
+            $notify = config('firebase', []);
+            if (!$basic->push_notification || empty($notify['projectId'])) {
                 return false;
             }
 
-            if (!$basic->push_notification) {
+            $template = NotificationTemplate::forRecipient($templateKey, 1);
+            $body = $this->localizedDeliveryBody($template, 'push', $params);
+            if ($body === null) {
                 return false;
             }
 
-            $templateObj = NotificationTemplate::forRecipient($templateKey, 1);
-            if ($templateObj && !$templateObj->status['push']) {
-                return false;
-            }
-
-            if (!$templateObj) {
-                return false;
-            }
-
-            $template = '';
-            if ($templateObj) {
-                $template = $templateObj->push;
-                $template = $this->renderNotificationText($template, $params);
-            }
-            $admins = FireBaseToken::where('tokenable_type', Admin::class)->get();
-
-            $auth = CredentialsLoader::makeCredentials(
-                ['https://www.googleapis.com/auth/cloud-platform'],
-                json_decode(file_get_contents(base_path(getFirebaseFileName())), true)
-            );
-            $stack = HandlerStack::create();
-            $middleware = new AuthTokenMiddleware($auth);
-            $stack->push($middleware);
-            $client = new Client(['handler' => $stack]);
-
-            foreach ($admins as $admin) {
-
-                try {
-                    $data = [
-                        'message' => [
-                            'token' => $admin->token,
-                            'notification' => [
-                                'title' => $templateObj->name . ' from ' . $basic->site_title,
-                                'body' => $template,
-                                "icon" => getFile(basicControl()->favicon_driver, basicControl()->favicon),
-                                "content_available" => true,
-                                "mutable_content" => true
-                            ],
-                            "data" => [
-                                "foreground" => (string) $notify['admin_foreground'],
-                                "background" => (string) $notify['admin_background'],
-                                "click_action" => $action,
-                                'redirect' => 'notification',
-                            ],
-                        ],
-                    ];
-
-                    $url = 'https://fcm.googleapis.com/v1/projects/' . $notify['projectId'] . '/messages:send';
-                    $response = $client->post($url, [
-                        'headers' => [
-                            'Authorization' => 'Bearer ' . $auth->fetchAuthToken()['access_token'],
-                            'Content-Type' => 'application/json',
-                        ],
-                        'json' => $data,
-                    ]);
-                }catch (\Exception $exception){
-                    continue;
-                }
+            $tokens = FireBaseToken::where('tokenable_type', (new Admin())->getMorphClass())->pluck('token')->filter()->unique();
+            $payloads = $tokens->map(fn ($token) => ['message' => [
+                'token' => $token,
+                'notification' => ['title' => $template->name . ' · ' . $basic->site_title, 'body' => $body],
+                'data' => [
+                    'foreground' => (string) ($notify['admin_foreground'] ?? 0),
+                    'background' => (string) ($notify['admin_background'] ?? 0),
+                    'click_action' => (string) $action,
+                    'redirect' => 'notification',
+                ],
+            ]])->values()->all();
+            if ($payloads !== []) {
+                app(FirebaseNotificationTransport::class)->send((string) $notify['projectId'], $payloads);
             }
         } catch (\Exception $e) {
             return 0;
@@ -502,18 +415,11 @@ trait Notify
 
             $templateObj = NotificationTemplate::forRecipient($templateKey, 1);
 
-            if (!$templateObj){
+            $body = $this->localizedDeliveryBody($templateObj, 'in_app', $params);
+            if ($body === null) {
                 return false;
             }
-            if (!$templateObj->status['in_app']) {
-                return false;
-            }
-
-            if ($templateObj) {
-                $template = $templateObj->in_app;
-                $template = $this->renderNotificationText($template, $params);
-                $action['text'] = $template;
-            }
+            $action['text'] = $body;
 
             $admins = Admin::all();
             foreach ($admins as $admin) {
@@ -568,7 +474,7 @@ trait Notify
     public function sendRealTimeMessageThrowFirebase($user, $message, $chatUId): void
     {
         $notify = config('firebase');
-        $users = FireBaseToken::where('tokenable_id', $user->id)->get();
+        $users = $user->fireBaseToken()->get();
 
         try {
             $auth = CredentialsLoader::makeCredentials(
