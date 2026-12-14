@@ -246,6 +246,31 @@ class EnglishCatalogPublicationTest extends TestCase
         $this->assertNull(NotificationTemplate::forRecipient('ORDER', 1));
     }
 
+    public function test_api_catalog_upgrade_preserves_editor_values_and_restores_additive_coverage(): void
+    {
+        $this->publishCatalog();
+        $publication = json_decode(DB::table('language_catalog_publications')->value('catalog'), true, flags: JSON_THROW_ON_ERROR);
+        $publication['interface']['Wallet'] = 'Owner published wallet';
+        $publication['interface']['Top-up not found.'] = 'Owner published missing top-up';
+        unset($publication['interface']['Order not found.']);
+        DB::table('language_catalog_publications')->update(['catalog' => json_encode($publication, JSON_THROW_ON_ERROR)]);
+        $catalogs = app(LocalizationService::class);
+        $this->assertFalse($catalogs->englishIsAvailable());
+        $migration = require database_path('migrations/2026_12_14_040000_extend_published_api_messages.php');
+        $migration->up();
+        $this->assertTrue($catalogs->englishIsAvailable());
+        $this->assertSame('Order not found.', $catalogs->catalog('en')['Order not found.']);
+        $this->assertSame('Owner published wallet', $catalogs->catalog('en')['Wallet']);
+        $this->assertSame('Owner published missing top-up', $catalogs->catalog('en')['Top-up not found.']);
+        $raw = DB::table('language_catalog_publications')->value('catalog');
+        $migration->up();
+        $this->assertSame($raw, DB::table('language_catalog_publications')->value('catalog'));
+        DB::table('language_catalog_publications')->delete();
+        $migration->up();
+        $this->assertSame(0, DB::table('language_catalog_publications')->count());
+        $this->assertFalse($catalogs->englishIsAvailable());
+    }
+
     private function webRequest(string $uri, array $session, array $cookies = [], ?User $user = null): Request
     {
         $request = Request::create($uri, 'GET', [], $cookies);

@@ -122,6 +122,13 @@ class LocalizedCatalogCopyTest extends TestCase
                 ->assertJsonPath('message.topUp.order_information.1.field_name', 'server')
                 ->assertJsonPath('message.topUp.order_information.1.option.na_01', $optionLabel)
                 ->assertJsonMissingPath('message.topUp.localized_copy');
+            $this->getJson('/api/top-up/details', $headers)->assertOk()
+                ->assertJsonPath('status', 'failed')
+                ->assertJsonPath('message', $locale === 'ar' ? 'رابط المنتج مطلوب.' : 'Slug is required.');
+            $this->getJson('/api/card/details?card_id=900000', $headers)->assertOk()
+                ->assertJsonPath('status', 'failed')
+                ->assertJsonPath('message', $locale === 'ar' ? 'لم يُعثر على البطاقة.' : 'Card not found');
+
         }
 
     }

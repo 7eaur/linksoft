@@ -96,11 +96,11 @@ class BuyController extends Controller
         $auth = auth()->user();
         $sellPost = SellPost::where('status', 1)->find($request->sell_post_id);
         if (!$sellPost) {
-            return response()->json($this->withErrors('Sell Post data not found'));
+            return response()->json($this->withErrors(__('Sell Post data not found')));
         }
 
         if ($sellPost->payment_status == 1) {
-            return response()->json($this->withErrors('You can not offer already someone purchases'));
+            return response()->json($this->withErrors(__('You can not offer already someone purchases')));
         }
 
         $sellPostOffer = SellPostOffer::whereUser_id($auth->id)->whereSell_post_id($sellPost->id)->count();
@@ -141,7 +141,7 @@ class BuyController extends Controller
             $this->sendMailSms($user, 'SELL_OFFER', $msg);
         }
 
-        return response()->json($this->withSuccess('Offer Send'));
+        return response()->json($this->withSuccess(__('Offer Send')));
     }
 
     public function isReOffer($sellPost, $user, $request)
@@ -173,7 +173,7 @@ class BuyController extends Controller
                 ->first();
             $data['sellPostOffer'] = SellPostOffer::where('sell_post_id', $id)->orderBy('amount', 'desc')->take(3)->get();
             if ($data['sellPostOffer']->isEmpty()) {
-                return response()->json($this->withErrors('Sell Post Offer data not found'));
+                return response()->json($this->withErrors(__('Sell Post Offer data not found')));
             }
             $data['sellpostStatus'] = [];
             $sellpostPaymentStatus = null;
@@ -245,7 +245,7 @@ class BuyController extends Controller
             ->first();
 
         if (!$sellPost) {
-            return response()->json($this->withErrors('This post already sold or not available to sell'));
+            return response()->json($this->withErrors(__('This post already sold or not available to sell')));
         }
 
         $price = $sellPost->price;
@@ -326,9 +326,9 @@ class BuyController extends Controller
                 BasicService::makeTransaction($user->id, $reqAmount, 0, '-',
                     $sellPostPayment->transaction, $remark, $sellPostPayment->id, SellPostPayment::class);
 
-                return response()->json($this->withSuccess('Your order has been processed'));
+                return response()->json($this->withSuccess(__('Your order has been processed')));
             } else {
-                return response()->json($this->withSuccess('Insufficient Balance'));
+                return response()->json($this->withSuccess(__('Insufficient Balance')));
             }
         } else {
             $deposit = Deposit::create([

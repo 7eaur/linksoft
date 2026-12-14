@@ -19,7 +19,7 @@ trait ApiValidation
 
     public function validationErrors($error)
     {
-        return ['message' => 'The given data was invalid.', 'error' => $error];
+        return ['message' => __('The given data was invalid.'), 'error' => $error];
     }
 
     public function withErrors($error)

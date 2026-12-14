@@ -52,7 +52,7 @@ class CardController extends Controller
 
             return response()->json($this->withSuccess($data));
         } catch (\Exception $e) {
-            return response()->json($this->withErrors('Something went wrong'));
+            return response()->json($this->withErrors(__('Something went wrong')));
         }
     }
     public function cardCategories(Request $request)
@@ -77,7 +77,7 @@ class CardController extends Controller
         try {
             $details = Card::with('services')->where('status', 1)->find($request->card_id);
             if (!$details) {
-                return response()->json($this->withErrors('Card not found'));
+                return response()->json($this->withErrors(__('Card not found')));
             }
 
 
@@ -109,7 +109,7 @@ class CardController extends Controller
 
             return response()->json($this->withSuccess($data));
         } catch (\Exception $e) {
-            return response()->json($this->withErrors('Something went wrong'));
+            return response()->json($this->withErrors(__('Something went wrong')));
         }
     }
 
@@ -127,7 +127,7 @@ class CardController extends Controller
 
             return response()->json($this->withSuccess($data));
         } catch (\Exception $e) {
-            return response()->json($this->withErrors('Something went wrong'));
+            return response()->json($this->withErrors(__('Something went wrong')));
         }
     }
 
@@ -166,7 +166,7 @@ class CardController extends Controller
                 ],
             ]));
         } catch (\Exception $e) {
-            return response()->json($this->withErrors('Something went wrong'));
+            return response()->json($this->withErrors(__('Something went wrong')));
         }
     }
 
@@ -188,7 +188,7 @@ class CardController extends Controller
             $card = Card::select(['id', 'status', 'name'])->where('status', 1)->find($cardId);
 
             if (!$card) {
-                return response()->json($this->withErrors('Data not found'));
+                return response()->json($this->withErrors(__('Data not found')));
             }
 
             $isHasOrder = OrderDetail::with(["detailable" => function ($query) use ($cardId) {
@@ -214,12 +214,12 @@ class CardController extends Controller
                 ]);
 
                 $this->reviewNotifyToAdmin($user, $card->name, $request->rating);
-                return response()->json($this->withSuccess('Review Added Successfully'));
+                return response()->json($this->withSuccess(__('Review Added Successfully')));
             }
 
-            return response()->json($this->withErrors('You are not eligible for review'));
+            return response()->json($this->withErrors(__('You are not eligible for review')));
         } catch (\Exception $e) {
-            return response()->json($this->withErrors('Something went wrong'));
+            return response()->json($this->withErrors(__('Something went wrong')));
         }
     }
 }

@@ -36,7 +36,7 @@ class TopUpController extends Controller
 
             return response()->json($this->withSuccess($data));
         } catch (\Exception $e) {
-            return response()->json($this->withErrors('Something went wrong'));
+            return response()->json($this->withErrors(__('Something went wrong')));
         }
     }
 
@@ -52,7 +52,7 @@ class TopUpController extends Controller
         try {
             $details = TopUp::where('status', 1)->find($request->top_up_id);
             if (!$details) {
-                return response()->json($this->withErrors('Top Up not found'));
+                return response()->json($this->withErrors(__('Top Up not found')));
             }
 
             $details->product_image = getFile($details->image->image_driver, $details->image->image);
@@ -60,7 +60,7 @@ class TopUpController extends Controller
             $data['details'] = $details->makeHidden(['top_up_detail_route', 'image']);
             return response()->json($this->withSuccess($data));
         } catch (\Exception $e) {
-            return response()->json($this->withErrors('Something went wrong'));
+            return response()->json($this->withErrors(__('Something went wrong')));
         }
     }
 
@@ -76,7 +76,7 @@ class TopUpController extends Controller
 
             return response()->json($this->withSuccess($data));
         } catch (\Exception $e) {
-            return response()->json($this->withErrors('Something went wrong'));
+            return response()->json($this->withErrors(__('Something went wrong')));
         }
     }
 
@@ -116,7 +116,7 @@ class TopUpController extends Controller
                 ],
             ]));
         } catch (\Exception $e) {
-            return response()->json($this->withErrors('Something went wrong'));
+            return response()->json($this->withErrors(__('Something went wrong')));
         }
     }
 
@@ -138,7 +138,7 @@ class TopUpController extends Controller
             $topUp = TopUp::select(['id', 'status', 'name'])->where('status', 1)->find($topUpId);
 
             if (!$topUp) {
-                return response()->json($this->withErrors('Data not found'));
+                return response()->json($this->withErrors(__('Data not found')));
             }
 
             $isHasOrder = OrderDetail::with(["detailable" => function ($query) use ($topUpId) {
@@ -166,12 +166,12 @@ class TopUpController extends Controller
                 UpdateReviewAndRatingJob::dispatch($review->id, TopUp::class, $topUpId);
 
                 $this->reviewNotifyToAdmin($user, $topUp->name, $request->rating);
-                return response()->json($this->withSuccess('Review Added Successfully'));
+                return response()->json($this->withSuccess(__('Review Added Successfully')));
             }
 
-            return response()->json($this->withErrors('You are not eligible for review'));
+            return response()->json($this->withErrors(__('You are not eligible for review')));
         } catch (\Exception $e) {
-            return response()->json($this->withErrors('Something went wrong'));
+            return response()->json($this->withErrors(__('Something went wrong')));
         }
     }
 
@@ -192,7 +192,7 @@ class TopUpController extends Controller
             })->where('status', 1)->find($request->serviceId);
 
             if (!$service) {
-                return response()->json($this->withErrors('Data not found'));
+                return response()->json($this->withErrors(__('Data not found')));
             }
 
             $topUp = $service->topUp;
@@ -236,10 +236,10 @@ class TopUpController extends Controller
                 return response()->json($this->withErrors(__($payByWallet['message'])));
             }
             DB::commit();
-            return response()->json($this->withSuccess('Order has been placed successfully'));
+            return response()->json($this->withSuccess(__('Order has been placed successfully')));
         } catch (\Exception $e) {
             DB::rollBack();
-            return response()->json($this->withErrors('Something went wrong'));
+            return response()->json($this->withErrors(__('Something went wrong')));
         }
     }
 
@@ -282,7 +282,7 @@ class TopUpController extends Controller
 
             return response()->json($this->withSuccess($data));
         }catch (\Exception $e){
-            return response()->json($this->withErrors('Something went wrong'));
+            return response()->json($this->withErrors(__('Something went wrong')));
         }
     }
 }

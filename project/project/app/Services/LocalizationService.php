@@ -110,6 +110,33 @@ class LocalizationService
         $this->englishPublication = null;
     }
 
+    public function extendPublishedEnglishInterface(array $keys): void
+    {
+        $newEntries = Arr::only($this->bundled('en'), $keys);
+
+        DB::transaction(function () use ($newEntries) {
+            $language = Language::where('short_name', 'en')->lockForUpdate()->first();
+            if (!$language) {
+                return;
+            }
+
+            $query = DB::table('language_catalog_publications')->where('language_id', $language->id);
+            $publication = $this->decode($query->value('catalog'));
+            if (!is_array($publication['interface'] ?? null) || $publication['interface'] === []) {
+                // An additive upgrade must not publish an absent/unpublished language package.
+                return;
+            }
+
+            $extended = $publication['interface'] + $newEntries;
+            if ($extended !== $publication['interface']) {
+                $publication['interface'] = $extended;
+                $query->update(['catalog' => json_encode($publication, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE)]);
+            }
+        });
+
+        $this->englishPublication = null;
+    }
+
     private function englishPublication(): array
     {
         if ($this->englishPublication !== null) {

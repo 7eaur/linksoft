@@ -2368,5 +2368,17 @@
     "The payment amount could not be processed.": "تعذّرت معالجة مبلغ الدفع.",
     "Amount: :amount": "المبلغ: :amount",
     "Arabic display name": "اسم العرض بالعربية",
-    "English display name": "اسم العرض بالإنجليزية"
+    "English display name": "اسم العرض بالإنجليزية",
+    "Card not found": "لم يُعثر على البطاقة.",
+    "Data not found": "لم يُعثر على البيانات المطلوبة.",
+    "Gateway not found.": "لم يُعثر على بوابة الدفع.",
+    "Order not found.": "لم يُعثر على الطلب.",
+    "Slug is required.": "رابط المنتج مطلوب.",
+    "Top-up not found.": "لم يُعثر على منتج الشحن.",
+    "Top Up not found": "لم يُعثر على منتج الشحن.",
+    "Insufficient Balance": "الرصيد غير كافٍ.",
+    "Sell Post Offer data not found": "لم يُعثر على عرض الشراء.",
+    "Sell Post data not found": "لم يُعثر على إعلان البيع.",
+    "This post already sold or not available to sell": "بيع هذا المنتج بالفعل أو لم يعد متاحًا للبيع.",
+    "The given data was invalid.": "البيانات المدخلة غير صالحة."
 }

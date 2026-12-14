@@ -172,7 +172,7 @@ class ShopController extends Controller
             $slug = $request->query('slug');
 
             if (!$slug) {
-                return response()->json($this->withErrors('Slug is required.'));
+                return response()->json($this->withErrors(__('Slug is required.')));
             }
 
             $topUp = TopUp::with('activeServices')
@@ -216,7 +216,7 @@ class ShopController extends Controller
                 'gateways' => $gateways,
             ]));
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
-            return response()->json($this->withErrors('Top-up not found.'), 404);
+            return response()->json($this->withErrors(__('Top-up not found.')), 404);
         } catch (\Exception $e) {
             return response()->json($this->withErrors($e->getMessage()), 500);
         }
@@ -280,7 +280,7 @@ class ShopController extends Controller
 
             return response()->json($this->withSuccess(['utr' => $order->utr]));
         } catch (\Exception $e) {
-            return response()->json($this->withErrors('Something went wrong'));
+            return response()->json($this->withErrors(__('Something went wrong')));
         }
     }
 
@@ -305,7 +305,7 @@ class ShopController extends Controller
         try {
             $order = Order::where('utr', $request->utr)->first();
             if (!$order) {
-                return response()->json($this->withErrors('Order not found.'));
+                return response()->json($this->withErrors(__('Order not found.')));
             }
 
             if ($order->amount > 0) {
@@ -322,7 +322,7 @@ class ShopController extends Controller
 
                 $gateway = Gateway::select(['id', 'status'])->where('status', 1)->find($request->gateway_id);
                 if (!$gateway) {
-                    return response()->json($this->withErrors('Gateway not found.'));
+                    return response()->json($this->withErrors(__('Gateway not found.')));
                 }
                 $checkAmountValidate = $this->validationCheck($order->amount, $gateway->id, $request->supported_currency, null, 'yes');
 
@@ -334,12 +334,12 @@ class ShopController extends Controller
                 DB::commit();
                 return response()->json($this->withSuccess(['id' => $deposit->id]));
             } else {
-                return response()->json($this->withErrors('Unable to processed order'));
+                return response()->json($this->withErrors(__('Unable to processed order')));
             }
 
         } catch (\Exception $e) {
             DB::rollBack();
-            return response()->json($this->withErrors('Something went wrong'));
+            return response()->json($this->withErrors(__('Something went wrong')));
         }
     }
 
@@ -376,7 +376,7 @@ class ShopController extends Controller
 
         } catch (\Exception $e) {
             DB::rollBack();
-            return response()->json($this->withErrors('Something went wrong'));
+            return response()->json($this->withErrors(__('Something went wrong')));
         }
     }
 
@@ -399,7 +399,7 @@ class ShopController extends Controller
 
             $order = Order::where('utr', $request->utr)->first();
             if (!$order) {
-                return response()->json($this->withErrors('Order not found.'));
+                return response()->json($this->withErrors(__('Order not found.')));
             }
 
             if ($order->amount > 0) {
@@ -415,7 +415,7 @@ class ShopController extends Controller
 
                 $gateway = Gateway::select(['id', 'status'])->where('status', 1)->findOrFail($request->gateway_id);
                 if (!$gateway) {
-                    return response()->json($this->withErrors('Gateway not found.'));
+                    return response()->json($this->withErrors(__('Gateway not found.')));
                 }
 
                 $checkAmountValidate = $this->validationCheck($order->amount, $gateway->id, $request->supported_currency, null, 'yes');
@@ -428,12 +428,12 @@ class ShopController extends Controller
                 DB::commit();
                 return response()->json($this->withSuccess(['id' => $deposit->id]));
             } else {
-                return response()->json($this->withErrors('Unable to processed order'));
+                return response()->json($this->withErrors(__('Unable to processed order')));
             }
 
         } catch (\Exception $e) {
             DB::rollBack();
-            return response()->json($this->withErrors('Something went wrong'));
+            return response()->json($this->withErrors(__('Something went wrong')));
         }
     }
 

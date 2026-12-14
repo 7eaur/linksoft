@@ -91,7 +91,7 @@ class MyOrderController extends Controller
             if ($topUpOrders) {
                 return response()->json($this->withSuccess($topUpOrders));
             } else {
-                return response()->json($this->withErrors('No data found'));
+                return response()->json($this->withErrors(__('No data found')));
             }
         } catch (\Exception $e) {
             return response()->json($this->withErrors($e->getMessage()));
@@ -180,7 +180,7 @@ class MyOrderController extends Controller
             if ($topUpOrders) {
                 return response()->json($this->withSuccess($topUpOrders));
             } else {
-                return response()->json($this->withErrors('No data found'));
+                return response()->json($this->withErrors(__('No data found')));
             }
         } catch (\Exception $e) {
             return response()->json($this->withErrors($e->getMessage()));
@@ -220,7 +220,7 @@ class MyOrderController extends Controller
             if ($idPurchases) {
                 return response()->json($this->withSuccess($idPurchases));
             } else {
-                return response()->json($this->withErrors('No data found'));
+                return response()->json($this->withErrors(__('No data found')));
             }
         } catch (\Exception $e) {
             return response()->json($this->withErrors($e->getMessage()));
@@ -275,7 +275,7 @@ class MyOrderController extends Controller
             if ($myOffers) {
                 return response()->json($this->withSuccess($myOffers));
             } else {
-                return response()->json($this->withErrors('No data found'));
+                return response()->json($this->withErrors(__('No data found')));
             }
         } catch (\Exception $e) {
             return response()->json($this->withErrors($e->getMessage()));
