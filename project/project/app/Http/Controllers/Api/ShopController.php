@@ -181,16 +181,12 @@ class ShopController extends Controller
                 ->firstOrFail();
 
             if (!empty($topUp->order_information)) {
-                $topUp->order_information = array_values((array)$topUp->order_information);
+                $topUp->order_information = $topUp->orderInformationForApi();
             }
 
-            if (!empty($topUp->description)) {
-                $topUp->description = strip_tags($topUp->description);
-            }
 
-            if (!empty($topUp->guide)) {
-                $topUp->guide = strip_tags($topUp->guide);
-            }
+
+            $topUp->forceFill($topUp->copyForApi());
 
             foreach ($topUp->activeServices as $service) {
                 $service->currency = basicControl()->base_currency;

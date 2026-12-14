@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin\Module;
 
 use App\Http\Controllers\Controller;
+use App\Services\LocalizedCatalogCopy;
 use App\Http\Requests\TopUpStoreRequest;
 use App\Models\Category;
 use App\Models\TopUp;
@@ -189,7 +190,7 @@ class TopUpController extends Controller
         } elseif ($request->method() == 'POST') {
             try {
                 $topUp = new TopUp();
-                $fillData = $request->except('_token', 'slug');
+                $fillData = $request->except('_token', 'slug', 'localized_copy');
                 $orderFields = [
                     'field_value', 'field_placeholder', 'field_note',
                     'field_type', 'field_option_name', 'field_option_value'
@@ -197,6 +198,14 @@ class TopUpController extends Controller
 
                 $fillData = $this->processOrderFields($fillData, $orderFields);
                 $fillData['image'] = $this->processImages($fillData);
+
+                if ($request->exists('localized_copy')) {
+                    $topUp->localized_copy = LocalizedCatalogCopy::merge(
+                        $topUp->localized_copy,
+                        $request->validated('localized_copy', []),
+                        $fillData['order_information'] ?? $topUp->order_information
+                    );
+                }
 
                 $topUp->fill($fillData)->save();
 
@@ -258,7 +267,18 @@ class TopUpController extends Controller
             return view('admin.topUp.edit', compact('topUp', 'categories'));
         } elseif ($request->method() == 'POST') {
             try {
-                $fillData = $request->except('_token', 'slug');
+                if ($request->input('save_scope') === 'localized_copy') {
+                    $topUp->localized_copy = LocalizedCatalogCopy::merge(
+                        $topUp->localized_copy,
+                        $request->validated('localized_copy', []),
+                        $topUp->order_information
+                    );
+                    $topUp->saveOrFail();
+
+                    return back()->with('success', __('Updated Successfully.'));
+                }
+
+                $fillData = $request->except('_token', 'slug', 'localized_copy');
                 $orderFields = [
                     'field_value', 'field_placeholder', 'field_note',
                     'field_type', 'field_option_name', 'field_option_value'
@@ -266,6 +286,14 @@ class TopUpController extends Controller
 
                 $fillData = $this->processOrderFields($fillData, $orderFields);
                 $fillData['image'] = $this->processImages($fillData, $topUp);
+
+                if ($request->exists('localized_copy')) {
+                    $topUp->localized_copy = LocalizedCatalogCopy::merge(
+                        $topUp->localized_copy,
+                        $request->validated('localized_copy', []),
+                        $fillData['order_information'] ?? $topUp->order_information
+                    );
+                }
 
                 $topUp->fill($fillData)->save();
 

@@ -11,6 +11,9 @@
                         </div>
                         <div class="text-box">
                             <h4 class="mb-10">{{ $card->localizedName() }}</h4>
+                            @if($card->displayCopy('note'))
+                                <p>{{ $card->displayCopy('note') }}</p>
+                            @endif
                             @if($card->instant_delivery)
                                 <div class="region mt-2"><i class="fa-regular fa-timer"></i>@lang('Instant Delivery')</div>
                             @endif

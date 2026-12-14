@@ -34,7 +34,7 @@
                         <div class="card">
                             <div class="card-body">
                                 <h5>@lang('Description')</h5>
-                                {!! $card->description !!}
+                                {{ $card->richDisplayCopy('description') }}
                             </div>
                         </div>
                     </div>
@@ -43,7 +43,7 @@
                         <div class="card">
                             <div class="card-body">
                                 <h5>@lang('Guide')</h5>
-                                {!! $card->guide !!}
+                                {{ $card->richDisplayCopy('guide') }}
                             </div>
                         </div>
                     </div>

@@ -79,13 +79,9 @@ class CardController extends Controller
             if (!$details) {
                 return response()->json($this->withErrors('Card not found'));
             }
-            if (!empty($details->description)) {
-                $details->description = strip_tags($details->description);
-            }
 
-            if (!empty($details->guide)) {
-                $details->guide = strip_tags($details->guide);
-            }
+
+            $details->forceFill($details->copyForApi());
 
             foreach ($details->services as $service) {
                 $service->currency = basicControl()->base_currency;
@@ -99,7 +95,7 @@ class CardController extends Controller
                 }
             }
 
-            $details->product_image = getFile($details->image->image_driver, $details->image->image);
+            $details->product_image = getFile($details->image->image_driver ?? null, $details->image->image ?? null);
 
             $data['reviewStatic'] = $this->getTopReview(Card::class, $details->id);
             $data['details'] = $details->makeHidden(['card_detail_route', 'image']);

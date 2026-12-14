@@ -4,13 +4,14 @@ namespace App\Models;
 
 use App\Scopes\EnsureCategoryIdScope;
 use App\Traits\HasLocalizedCatalogName;
+use App\Traits\HasLocalizedCatalogCopy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Card extends Model
 {
-    use HasFactory, HasLocalizedCatalogName, SoftDeletes;
+    use HasFactory, HasLocalizedCatalogCopy, HasLocalizedCatalogName, SoftDeletes;
 
     protected $guarded = ['id'];
     protected $casts = [

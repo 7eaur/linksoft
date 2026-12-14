@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Services\LocalizedCatalogCopy;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -25,7 +26,12 @@ class TopUpStoreRequest extends FormRequest
         if ($this->method() == 'GET') {
             return [];
         }
+        if ($this->routeIs('admin.topUpEdit') && $this->input('save_scope') === 'localized_copy') {
+            return LocalizedCatalogCopy::rules(true);
+        }
+
         return [
+            ...LocalizedCatalogCopy::rules(true),
             'category_id' => [
                 'required',
                 'numeric',

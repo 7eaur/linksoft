@@ -4,12 +4,13 @@ namespace App\Models;
 
 use App\Scopes\EnsureCategoryIdScope;
 use App\Traits\HasLocalizedCatalogName;
+use App\Traits\HasLocalizedCatalogCopy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class TopUp extends Model
 {
-    use HasFactory, HasLocalizedCatalogName;
+    use HasFactory, HasLocalizedCatalogCopy, HasLocalizedCatalogName;
 
     protected $guarded = ['id'];
     protected $casts = [

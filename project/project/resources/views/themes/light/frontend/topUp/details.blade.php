@@ -15,6 +15,9 @@
                         </div>
                         <div class="text-box">
                             <h4 class="title">{{$topUp->localizedName()}}</h4>
+                            @if($topUp->displayCopy('note'))
+                                <p>{{ $topUp->displayCopy('note') }}</p>
+                            @endif
                             @if($topUp->instant_delivery)
                                 <div class="region mt-2"><i class="fa-regular fa-timer"></i>@lang('Instant Delivery')</div>
                             @endif
@@ -76,17 +79,17 @@
                                     @foreach($topUp->order_information as $info)
                                         @if($info->field_type == 'text')
                                             <div class="item">
-                                                <div class="list-label">{{$info->field_value}}</div>
+                                                <div class="list-label">{{ $topUp->orderFieldCopy($info, 'label') }}</div>
                                                 <div class="d-flex align-items-center gap-1">
                                                     <input class="form-control" type="text" name="{{$info->field_name}}"
-                                                           placeholder="{{$info->field_placeholder}}" required>
-                                                    @if($info->field_note)
+                                                           placeholder="{{ $topUp->orderFieldCopy($info, 'placeholder') }}" required>
+                                                    @if($topUp->orderFieldCopy($info, 'note'))
                                                         <div class="info-box">
                                                             <div class="info-icon">
                                                                 <i class="fa-regular fa-info-circle"></i>
                                                             </div>
                                                             <div class="info-text">
-                                                                {{$info->field_note}}
+                                                                {{ $topUp->orderFieldCopy($info, 'note') }}
                                                             </div>
                                                         </div>
                                                     @endif
@@ -94,26 +97,26 @@
                                             </div>
                                         @elseif($info->field_type == 'select')
                                             <div class="item">
-                                                <div class="list-label">{{$info->field_value}}</div>
+                                                <div class="list-label">{{ $topUp->orderFieldCopy($info, 'label') }}</div>
                                                 <div class="d-flex align-items-center gap-1">
                                                     <div class="nice-select-section">
                                                         <select class="nice-select right" name="{{$info->field_name}}"
                                                                 required>
                                                             @if($info->option)
                                                                 @foreach($info->option as $key => $option)
-                                                                    <option value="{{$key}}">{{$option}}</option>
+                                                                    <option value="{{$key}}">{{ $topUp->orderFieldCopy($info, 'option', (string) $key) }}</option>
                                                                 @endforeach
                                                             @endif
                                                         </select>
                                                     </div>
 
-                                                    @if($info->field_note)
+                                                    @if($topUp->orderFieldCopy($info, 'note'))
                                                         <div class="info-box">
                                                             <div class="info-icon">
                                                                 <i class="fa-regular fa-info-circle"></i>
                                                             </div>
                                                             <div class="info-text">
-                                                                {{$info->field_note}}
+                                                                {{ $topUp->orderFieldCopy($info, 'note') }}
                                                             </div>
                                                         </div>
                                                     @endif

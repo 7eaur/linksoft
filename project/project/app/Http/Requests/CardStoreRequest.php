@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Services\LocalizedCatalogCopy;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -25,7 +26,12 @@ class CardStoreRequest extends FormRequest
         if ($this->method() == 'GET') {
             return [];
         }
+        if ($this->routeIs('admin.card.edit') && $this->input('save_scope') === 'localized_copy') {
+            return LocalizedCatalogCopy::rules(false);
+        }
+
         return [
+            ...LocalizedCatalogCopy::rules(false),
             'category_id' => [
                 'required',
                 'numeric',

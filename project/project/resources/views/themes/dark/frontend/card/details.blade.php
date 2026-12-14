@@ -24,7 +24,7 @@
                             <div class="icon-box"><i class="fa-solid fa-notes"></i></div>
                             <div class="text-box">
                                 <h6 class="mb-1">@lang('Important Note:')</h6>
-                                <p>@lang($card->note)</p>
+                                <p>{{ $card->displayCopy('note') }}</p>
                             </div>
                         </div>
                     </div>

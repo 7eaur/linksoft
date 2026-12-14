@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin\Module;
 
 use App\Http\Controllers\Controller;
+use App\Services\LocalizedCatalogCopy;
 use App\Http\Requests\CardStoreRequest;
 use App\Models\Card;
 use App\Models\Category;
@@ -223,8 +224,16 @@ class CardController extends Controller
         } elseif ($request->method() == 'POST') {
             try {
                 $card = new Card();
-                $fillData = $request->except('_token', 'slug');
+                $fillData = $request->except('_token', 'slug', 'localized_copy');
                 $fillData['image'] = $this->processImages($fillData);
+
+                if ($request->exists('localized_copy')) {
+                    $card->localized_copy = LocalizedCatalogCopy::merge(
+                        $card->localized_copy,
+                        $request->validated('localized_copy', []),
+                        null
+                    );
+                }
 
                 $card->fill($fillData)->save();
 
@@ -303,8 +312,27 @@ class CardController extends Controller
             return view('admin.card.edit', compact('card', 'categories'));
         } elseif ($request->method() == 'POST') {
             try {
-                $fillData = $request->except('_token', 'slug');
+                if ($request->input('save_scope') === 'localized_copy') {
+                    $card->localized_copy = LocalizedCatalogCopy::merge(
+                        $card->localized_copy,
+                        $request->validated('localized_copy', []),
+                        null
+                    );
+                    $card->saveOrFail();
+
+                    return back()->with('success', __('Updated Successfully.'));
+                }
+
+                $fillData = $request->except('_token', 'slug', 'localized_copy');
                 $fillData['image'] = $this->processImages($fillData, $card);
+
+                if ($request->exists('localized_copy')) {
+                    $card->localized_copy = LocalizedCatalogCopy::merge(
+                        $card->localized_copy,
+                        $request->validated('localized_copy', []),
+                        null
+                    );
+                }
 
                 $card->fill($fillData)->save();
 

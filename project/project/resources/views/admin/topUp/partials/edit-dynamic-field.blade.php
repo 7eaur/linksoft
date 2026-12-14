@@ -22,14 +22,14 @@
                     </div>
                     <div class="col-md-6">
                         <label class="form-label">@lang('Placeholder (optional)')</label>
-                        <input type="text" name="field_placeholder[{{$key}}][]" value="{{$info->field_placeholder}}"
+                        <input type="text" name="field_placeholder[{{$key}}][]" value="{{$info->field_placeholder ?? ''}}"
                                class="form-control placeholderClass">
                     </div>
                 </div>
                 <div class="row mb-2">
                     <div class="col-md-6">
                         <label class="form-label">@lang('Note (optional)')</label>
-                        <input type="text" name="field_note[{{$key}}][]" value="{{$info->field_note}}"
+                        <input type="text" name="field_note[{{$key}}][]" value="{{$info->field_note ?? ''}}"
                                class="form-control noteClass">
                     </div>
                     <div class="col-md-6">

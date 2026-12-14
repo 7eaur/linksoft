@@ -64,6 +64,7 @@
                                                 <span class="invalid-feedback d-block">{{ $message }}</span>
                                                 @enderror
                                                 @include('admin.partials.catalog-name-translations', ['catalogItem' => $card])
+                                                @include('admin.partials.localized-catalog-copy', ['catalogItem' => $card])
                                             </div>
                                             <div class="mb-3">
                                                 <label class="form-label"
