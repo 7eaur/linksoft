@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\ContentDetails;
-use App\Models\Language;
+use App\Models\NotificationTemplate;
 use App\Models\User;
 use App\Traits\Notify;
 use Carbon\Carbon;
@@ -56,7 +56,7 @@ class ForgotPasswordController extends Controller
             $userEmail = $request->email;
             $user = User::where('email', $userEmail)->first();
 
-            $locale = Language::whereKey($user->language_id)->value('short_name') ?? config('app.fallback_locale');
+            $locale = NotificationTemplate::forRecipient('PASSWORD_RESET', 0, $user->language_id)?->deliveryLocale() ?? 'ar';
             $link = url('password/reset', $token) . '?' . http_build_query(['email' => $userEmail]);
             $params = [
                 'message' => '<a href="' . e($link) . '" target="_blank">' . e(__('Click To Reset Password', [], $locale)) . '</a>',

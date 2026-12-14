@@ -35,9 +35,14 @@ trait Notify
         return strtr($text ?? '', $replacements);
     }
 
+    private function renderNotificationSubject(?string $subject, array $params): string
+    {
+        return preg_replace('/[\r\n]+/', ' ', $this->renderNotificationText($subject, $params));
+    }
+
     private function localizedEmailLayout(?string $html, ?NotificationTemplate $template): string
     {
-        if ($template?->lang_code !== 'ar') {
+        if (($template?->deliveryLocale() ?? 'ar') !== 'ar') {
             return $html ?? '';
         }
 
@@ -92,10 +97,10 @@ trait Notify
                 }
             }
 
-            $subject = ($subject == null) ? $templateObj->subject : $subject;
+            $subject = $this->renderNotificationSubject($subject ?? $templateObj?->subject, $params);
             $email_from = $basic->sender_email;
 
-            Mail::to($user)->queue((new SendMail($email_from, $subject, $message))->locale($templateObj?->lang_code ?: config('app.fallback_locale')));
+            Mail::to($user)->queue((new SendMail($email_from, $subject, $message))->locale($templateObj?->deliveryLocale() ?? 'ar'));
         } catch (\Exception $exception) {
             return true;
         }
@@ -214,10 +219,10 @@ trait Notify
             }
         }
 
-        $subject = ($subject == null) ? $templateObj->subject : $subject;
+        $subject = $this->renderNotificationSubject($subject ?? $templateObj?->subject, $params);
         $email_from = ($templateObj) ? $templateObj->email_from : $basic->sender_email;
 
-        Mail::to($user)->send((new SendMail($email_from, $subject, $message))->locale($templateObj?->lang_code ?: config('app.fallback_locale')));
+        Mail::to($user)->send((new SendMail($email_from, $subject, $message))->locale($templateObj?->deliveryLocale() ?? 'ar'));
     }
 
     public function verifyToSms($user, $templateKey, $params = [], $requestMessage = null)
@@ -552,12 +557,12 @@ trait Notify
             $message = str_replace("[[message]]", $requestMessage, $message);
         }
 
-        $subject = ($subject == null) ? $templateObj->subject : $subject;
+        $subject = $this->renderNotificationSubject($subject ?? $templateObj?->subject, $params);
         $email_from = $basic->sender_email;
         $admins = Admin::all();
         foreach ($admins as $admin) {
             $recipientMessage = str_replace("[[name]]", $admin->username, $message);
-            Mail::to($admin)->queue((new SendMail($email_from, $subject, $recipientMessage))->locale($templateObj?->lang_code ?: config('app.fallback_locale')));
+            Mail::to($admin)->queue((new SendMail($email_from, $subject, $recipientMessage))->locale($templateObj?->deliveryLocale() ?? 'ar'));
         }
     }
     public function sendRealTimeMessageThrowFirebase($user, $message, $chatUId): void

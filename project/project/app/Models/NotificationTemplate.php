@@ -30,21 +30,39 @@ class NotificationTemplate extends Model
         'status' => 'array',
     ];
 
+    public function language()
+    {
+        return $this->belongsTo(Language::class);
+    }
+
+    public function deliveryLocale(): string
+    {
+        $locale = $this->language?->short_name;
+
+        return $locale === 'en' ? 'en' : 'ar';
+    }
+
     public static function forRecipient(?string $key, int $audience, ?int $languageId = null): ?self
     {
-        $languages = Language::query()->where('status', 1);
-        $preferred = (clone $languages)->whereKey($languageId ?? Language::preferredId())->value('id');
-        $english = (clone $languages)->where('short_name', 'en')->value('id');
-        $default = (clone $languages)->where('default_status', 1)->value('id');
-        $ids = array_values(array_unique(array_filter([$preferred, $english, $default])));
+        $languages = Language::query()->where('status', 1)->whereIn('short_name', ['ar', 'en']);
+        $preferred = $languageId === null ? null : (clone $languages)->whereKey($languageId)->value('id');
+        $arabic = (clone $languages)->where('short_name', 'ar')->orderBy('id')->value('id');
+        $english = (clone $languages)->where('short_name', 'en')->orderBy('id')->value('id');
+        $ids = array_values(array_unique(array_filter([$preferred, $arabic, $english])));
 
         if ($ids === []) {
             return null;
         }
 
-        return static::query()->where('template_key', $key)->where('notify_for', $audience)
+        $order = 'CASE language_id ';
+        foreach ($ids as $rank => $unused) {
+            $order .= 'WHEN ? THEN ' . $rank . ' ';
+        }
+        $order .= 'ELSE ' . count($ids) . ' END';
+
+        return static::query()->with('language:id,short_name')->where('template_key', $key)->where('notify_for', $audience)
             ->whereIn('language_id', $ids)
-            ->orderByRaw('FIELD(language_id, ' . implode(', ', array_fill(0, count($ids), '?')) . ')', $ids)
+            ->orderByRaw($order, $ids)
             ->orderBy('id')
             ->first();
     }

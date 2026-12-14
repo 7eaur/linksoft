@@ -4,6 +4,7 @@ namespace Tests\Unit;
 
 use App\Http\Middleware\ApiLanguage;
 use App\Http\Middleware\Language;
+use App\Models\NotificationTemplate;
 use App\Models\User;
 use App\Services\LocalizationService;
 use App\Translation\CatalogLoader;
@@ -216,6 +217,33 @@ class EnglishCatalogPublicationTest extends TestCase
         DB::table('language_catalog_publications')->delete();
         app()->forgetInstance(LocalizationService::class);
         $this->assertSame('ar', $run('en'));
+    }
+
+    public function test_notification_language_comes_from_recipient_not_actor_or_legacy_code(): void
+    {
+        Schema::create('notification_templates', function (Blueprint $table) {
+            $table->id();
+            $table->unsignedBigInteger('language_id');
+            $table->string('template_key');
+            $table->unsignedInteger('notify_for');
+            $table->string('lang_code');
+        });
+        DB::table('notification_templates')->insert([
+            ['id' => 10, 'language_id' => 1, 'template_key' => 'ORDER', 'notify_for' => 0, 'lang_code' => 'en'],
+            ['id' => 11, 'language_id' => 2, 'template_key' => 'ORDER', 'notify_for' => 0, 'lang_code' => 'en'],
+            ['id' => 12, 'language_id' => 3, 'template_key' => 'ORDER', 'notify_for' => 0, 'lang_code' => 'fr'],
+            ['id' => 13, 'language_id' => 2, 'template_key' => 'ORDER', 'notify_for' => 1, 'lang_code' => 'en'],
+        ]);
+        app()->setLocale('en');
+        $this->assertSame(10, NotificationTemplate::forRecipient('ORDER', 0)->id);
+        $this->assertSame('ar', NotificationTemplate::forRecipient('ORDER', 0)->deliveryLocale());
+        $this->assertSame(10, NotificationTemplate::forRecipient('ORDER', 0, 3)->id);
+        $this->assertSame(11, NotificationTemplate::forRecipient('ORDER', 0, 2)->id);
+        $this->assertSame(13, NotificationTemplate::forRecipient('ORDER', 1)->id);
+        $this->assertNull(NotificationTemplate::forRecipient('UNKNOWN', 1));
+        DB::table('languages')->where('short_name', 'en')->update(['status' => false]);
+        $this->assertSame(10, NotificationTemplate::forRecipient('ORDER', 0, 2)->id);
+        $this->assertNull(NotificationTemplate::forRecipient('ORDER', 1));
     }
 
     private function webRequest(string $uri, array $session, array $cookies = [], ?User $user = null): Request
