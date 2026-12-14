@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Services\LocalizedSeo;
 use App\Models\Blog;
 use App\Models\BlogCategory;
 use App\Models\BlogDetails;
@@ -225,12 +226,13 @@ class BlogController extends Controller
 
     public function blogSeoUpdate(Request $request, $id)
     {
-        $request->validate([
-            'page_title' => 'required|string|min:3|max:100',
-            'meta_title' => 'required|string|min:3|max:100',
-            'meta_keywords' => 'required|array',
+        $validated = $request->validate([
+            ...LocalizedSeo::rules(),
+            'page_title' => 'required_without:localized_seo|nullable|string|min:3|max:100',
+            'meta_title' => 'required_without:localized_seo|nullable|string|min:3|max:100',
+            'meta_keywords' => 'required_without:localized_seo|nullable|array',
             'meta_keywords.*' => 'required|string|min:1|max:300',
-            'meta_description' => 'required|string|min:1|max:300',
+            'meta_description' => 'required_without:localized_seo|nullable|string|min:1|max:300',
             'seo_meta_image' => 'sometimes|required|mimes:jpeg,png,jpeg|max:10240'
         ]);
 
@@ -253,10 +255,12 @@ class BlogController extends Controller
             }
 
             $blog->update([
-                'page_title' => $request->page_title,
-                'meta_title' => $request->meta_title,
-                'meta_keywords' => $request->meta_keywords,
-                'meta_description' => $request->meta_description,
+                'localized_seo' => array_key_exists('localized_seo', $validated)
+                    ? LocalizedSeo::merge($blog->localized_seo, $validated['localized_seo']) : $blog->localized_seo,
+                'page_title' => $request->exists('page_title') ? $request->page_title : $blog->page_title,
+                'meta_title' => $request->exists('meta_title') ? $request->meta_title : $blog->meta_title,
+                'meta_keywords' => $request->exists('meta_keywords') ? $request->meta_keywords : $blog->meta_keywords,
+                'meta_description' => $request->exists('meta_description') ? $request->meta_description : $blog->meta_description,
                 'meta_image' => $pageSEOImage ?? $blog->meta_image,
                 'meta_image_driver' => $pageSEODriver ?? $blog->meta_image_driver,
             ]);

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Services\LocalizedSeo;
 use App\Models\Language;
 use App\Models\ManageMenu;
 use App\Models\Page;
@@ -333,7 +334,7 @@ class PageController extends Controller
     {;
         try {
             $data['page'] = Page::where('id', $id)
-                ->select('id', 'name', 'page_title', 'meta_title', 'meta_keywords', 'meta_description', 'og_description', 'meta_robots', 'meta_image', 'meta_image_driver')
+                ->select('id', 'name', 'page_title', 'meta_title', 'meta_keywords', 'meta_description', 'og_description', 'meta_robots', 'meta_image', 'meta_image_driver', 'localized_seo')
                 ->firstOr(function () {
                     throw new \Exception('Page is not available.');
                 });
@@ -345,8 +346,9 @@ class PageController extends Controller
 
     public function pageSeoUpdate(Request $request, $id)
     {
-        $request->validate([
-            'page_title' => 'required|string|min:3|max:100',
+        $validated = $request->validate([
+            ...LocalizedSeo::rules(),
+            'page_title' => 'required_without:localized_seo|nullable|string|min:3|max:100',
             'meta_title' => 'nullable|string|min:3|max:191',
             'meta_keywords' => 'nullable|array',
             'meta_keywords.*' => 'nullable|string|min:1|max:255',
@@ -359,7 +361,7 @@ class PageController extends Controller
 
         try {
             $page = Page::where('id', $id)
-                ->select('id', 'name', 'page_title', 'meta_title', 'meta_keywords', 'meta_description', 'og_description', 'meta_robots', 'meta_image', 'meta_image_driver')
+                ->select('id', 'name', 'page_title', 'meta_title', 'meta_keywords', 'meta_description', 'og_description', 'meta_robots', 'meta_image', 'meta_image_driver', 'localized_seo')
                 ->firstOr(function () {
                     throw new \Exception('Page is not available.');
                 });
@@ -373,12 +375,14 @@ class PageController extends Controller
                 $meta_robots = implode(",", $request->meta_robots);
             }
             $response = $page->update([
-                'page_title' => $request->page_title,
-                'meta_title' => $request->meta_title,
-                'meta_keywords' => $request->meta_keywords,
-                'meta_description' => $request->meta_description,
-                'og_description' => $request->og_description,
-                'meta_robots' => $meta_robots ?? null,
+                'localized_seo' => array_key_exists('localized_seo', $validated)
+                    ? LocalizedSeo::merge($page->localized_seo, $validated['localized_seo']) : $page->localized_seo,
+                'page_title' => $request->exists('page_title') ? $request->page_title : $page->page_title,
+                'meta_title' => $request->exists('meta_title') ? $request->meta_title : $page->meta_title,
+                'meta_keywords' => $request->exists('meta_keywords') ? $request->meta_keywords : $page->meta_keywords,
+                'meta_description' => $request->exists('meta_description') ? $request->meta_description : $page->meta_description,
+                'og_description' => $request->exists('og_description') ? $request->og_description : $page->og_description,
+                'meta_robots' => $request->exists('meta_robots') ? ($meta_robots ?? null) : $page->meta_robots,
                 'meta_image' => $metaImage['path'] ?? $page->meta_image,
                 'meta_image_driver' => $metaImage['driver'] ?? $page->meta_image_driver,
             ]);

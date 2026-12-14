@@ -10,25 +10,21 @@ use App\Models\Content;
 use App\Models\Page;
 use App\Models\PageDetail;
 use Illuminate\Http\Request;
+use App\Services\LocalizedSeo;
 
 class BlogController extends Controller
 {
 
     public function blog(Request $request, $slug = null)
     {
-        $page = Page::where('name', 'blog')->where('template_name', getTheme())->first();
-
-        $data['pageSeo'] = [
-            'page_title' => $page->page_title,
-            'meta_title' => $page->meta_title,
-            'meta_keywords' => implode(',', $page->meta_keywords ?? []),
-            'meta_description' => $page->meta_description,
-            'og_description' => $page->og_description,
-            'meta_robots' => $page->meta_robots,
+        $page = Page::where('slug', 'blog')->where('template_name', getTheme())->firstOrFail();
+        $detail = PageDetail::with('language')->where('page_id', $page->id)->first();
+        $locale = app()->getLocale();
+        $name = $detail?->language?->short_name === $locale ? $detail->name : __('Blog');
+        $data['pageSeo'] = LocalizedSeo::forView($page, $name, $locale, [
             'meta_image' => getFile($page->meta_image_driver, $page->meta_image),
-            'breadcrumb_image' => $page->breadcrumb_status ?
-                getFile($page->breadcrumb_image_driver, $page->breadcrumb_image) : null,
-        ];
+            'breadcrumb_image' => $page->breadcrumb_status ? getFile($page->breadcrumb_image_driver, $page->breadcrumb_image) : null,
+        ]);
 
         $data['blogs'] = Blog::with('category', 'details')
             ->when($slug != null, function ($query) use ($slug) {
@@ -51,8 +47,7 @@ class BlogController extends Controller
     public function blogDetails(Request $request, $slug = null)
     {
         abort_if(!$slug, 404);
-        $data['pageSeo']['page_title'] = 'Blog Details';
-        $data['blogDetails'] = BlogDetails::with('blog')
+        $data['blogDetails'] = BlogDetails::with('blog', 'language')
             ->whereHas('blog', function ($query) use($slug) {
                 $query->where('slug', $slug);
             })->firstOrFail();
@@ -68,17 +63,13 @@ class BlogController extends Controller
         $data['categories'] = BlogCategory::withCount(['blogs'])->get();
 
         $blogDetails = $data['blogDetails'];
-        $data['pageSeo'] = [
-            'page_title' => optional($blogDetails->blog)->page_title,
-            'meta_title' => optional($blogDetails->blog)->meta_title,
-            'meta_keywords' => implode(',', optional($blogDetails->blog)->meta_keywords ?? []),
-            'meta_description' => optional($blogDetails->blog)->meta_description,
-            'og_description' => optional($blogDetails->blog)->og_description,
-            'meta_robots' => optional($blogDetails->blog)->meta_robots,
-            'meta_image' => getFile(optional($blogDetails->page)->meta_image_driver, optional($blogDetails->blog)->meta_image),
-            'breadcrumb_image' => optional($blogDetails->blog)->breadcrumb_status ?
-                getFile(optional($blogDetails->page)->breadcrumb_image_driver, optional($blogDetails->blog)->breadcrumb_image) : null,
-        ];
+        $blog = $blogDetails->blog;
+        $locale = app()->getLocale();
+        $name = $blogDetails->language?->short_name === $locale ? $blogDetails->title : __('Blog Details');
+        $data['pageSeo'] = LocalizedSeo::forView($blog, $name, $locale, [
+            'meta_image' => getFile($blog->meta_image_driver, $blog->meta_image),
+            'breadcrumb_image' => $blog->breadcrumb_status ? getFile($blog->breadcrumb_image_driver, $blog->breadcrumb_image) : null,
+        ]);
 
         return view(template() . 'blog_details', $data);
     }

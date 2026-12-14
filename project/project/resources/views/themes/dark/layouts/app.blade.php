@@ -10,7 +10,7 @@
 
     <link href="{{ getFile($basicControl->favicon_driver, $basicControl->favicon) }}" rel="icon">
     <title>@lang(basicControl()->site_title) | @if (isset($pageSeo['page_title']))
-            @lang($pageSeo['page_title'])
+            {{ !empty($pageSeo['uses_localized_seo']) ? $pageSeo['page_title'] : __($pageSeo['page_title']) }}
         @else
             @yield('title')
         @endif

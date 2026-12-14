@@ -12,7 +12,9 @@ class Blog extends Model
 
     protected $guarded = ['id'];
 
-    protected $casts = ['meta_keywords' => 'array'];
+    protected $casts = ['meta_keywords' => 'array', 'localized_seo' => 'array'];
+
+    protected $hidden = ['localized_seo'];
 
     public function details()
     {

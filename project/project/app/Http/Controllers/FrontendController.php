@@ -9,6 +9,7 @@ use App\Models\Currency;
 use App\Models\Gateway;
 use App\Http\Middleware\Language;
 use App\Models\PageDetail;
+use App\Services\LocalizedSeo;
 use App\Models\SellPost;
 use App\Models\SellPostCategory;
 use App\Models\SellPostOffer;
@@ -46,17 +47,13 @@ class FrontendController extends Controller
                     $query->where(['slug' => $slug, 'template_name' => $selectedTheme]);
                 })->first();
 
-            $pageSeo = [
-                'page_title' => optional($pageDetails->page)->page_title ?? $pageDetails->name,
-                'meta_title' => optional($pageDetails->page)->meta_title,
-                'meta_keywords' => implode(',', optional($pageDetails->page)->meta_keywords ?? []),
-                'meta_description' => optional($pageDetails->page)->meta_description,
-                'og_description' => optional($pageDetails->page)->og_description,
-                'meta_robots' => optional($pageDetails->page)->meta_robots,
-                'meta_image' => getFile(optional($pageDetails->page)->meta_image_driver, optional($pageDetails->page)->meta_image),
-                'breadcrumb_image' => optional($pageDetails->page)->breadcrumb_status ?
-                    getFile(optional($pageDetails->page)->breadcrumb_image_driver, optional($pageDetails->page)->breadcrumb_image) : null,
-            ];
+            $page = $pageDetails->page;
+            $locale = app()->getLocale();
+            $name = $pageDetails->language?->short_name === $locale ? $pageDetails->name : __($page->name);
+            $pageSeo = LocalizedSeo::forView($page, $name, $locale, [
+                'meta_image' => getFile($page->meta_image_driver, $page->meta_image),
+                'breadcrumb_image' => $page->breadcrumb_status ? getFile($page->breadcrumb_image_driver, $page->breadcrumb_image) : null,
+            ]);
 
             $sectionsData = $this->getSectionsData($pageDetails->sections, $pageDetails->content, $selectedTheme, $pageDetails->language);
             return view("themes.{$selectedTheme}.page", compact('sectionsData', 'pageSeo'));

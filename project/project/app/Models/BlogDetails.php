@@ -14,6 +14,11 @@ class BlogDetails extends Model
 
     protected $guarded = ['id'];
 
+    public function language()
+    {
+        return $this->belongsTo(Language::class);
+    }
+
     public function blog(){
         return $this->belongsTo(Blog::class, 'blog_id');
     }
