@@ -26,7 +26,7 @@
                                     </div>
                                     <h1 class="title">{{ $item['sub_title'] ?? ' ' }}</h1>
                                     <p class="description">{{ $item['description'] ?? ' ' }}</p>
-                                    <a href="{{ $item['media']->button_link }}" class="cmn-btn mt-20">{{ $item['button'] }}<i
+                                    <a href="{{ !empty($item['review_cards_link']) ? route('cards') : $item['media']->button_link }}" class="cmn-btn mt-20">{{ $item['button'] }}<i
                                             class="fa-regular fa-arrow-right-long"></i></a>
                                 </div>
                             </div>

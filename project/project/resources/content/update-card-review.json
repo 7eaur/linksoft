@@ -1,0 +1,383 @@
+{
+  "pages": {
+    "privacy-and-policy": {
+      "ar": {
+        "title": "سياسة الخصوصية",
+        "intro": "توضح هذه المسودة كيف تُستخدم بياناتك عند تصفح أبديت كارد أو إنشاء حساب أو طلب خدمة رقمية.",
+        "sections": [
+          [
+            "البيانات التي تقدمها",
+            "قد تشمل بيانات الحساب والتواصل مثل الاسم والبريد الإلكتروني، وبيانات الطلب مثل الخدمة والمنطقة ومعرّف اللاعب عند الحاجة، والمعلومات التي ترسلها عند طلب الدعم. لا تُرسل كلمة المرور أو رمز التحقق أو بيانات البطاقة البنكية في تذكرة دعم."
+          ],
+          [
+            "كيف نستخدم البيانات",
+            "نستخدم البيانات اللازمة لإدارة الحساب، والتحقق من الطلب وتقديم الخدمة، ومتابعة الدفع والطلبات، والرد على الاستفسارات، وحماية المتجر من إساءة الاستخدام."
+          ],
+          [
+            "مشاركة المعلومات",
+            "قد يلزم إرسال الحد اللازم من بيانات الطلب إلى جهة الدفع أو مزوّد الخدمة الرقمية أو جهة تشغيل تساعد على تنفيذ طلبك. راجع سياسة جهة الدفع عند الانتقال إلى صفحتها."
+          ],
+          [
+            "الاحتفاظ بالبيانات",
+            "تختلف مدة الاحتفاظ باختلاف الغرض، مثل متابعة الطلبات أو حل النزاعات أو الوفاء بالمتطلبات النظامية المنطبقة. تراجع إدارة المتجر مدد الاحتفاظ وآلية الحذف قبل اعتماد السياسة."
+          ],
+          [
+            "الاستفسارات والطلبات",
+            "للاستفسار عن بياناتك أو طلب تصحيحها أو حذفها، استخدم صفحة التواصل واذكر سبب الطلب دون إرسال معلومات حساسة. قد نطلب التحقق من هويتك قبل الرد على طلب يمس حسابك."
+          ]
+        ]
+      },
+      "en": {
+        "title": "Privacy Policy",
+        "intro": "This draft explains how your information is used when you browse Update Card, create an account, or order a digital service.",
+        "sections": [
+          [
+            "Information you provide",
+            "This may include account and contact details such as your name and email address, order details such as the service, region, and player ID where needed, and information you share with support. Do not include passwords, verification codes, or bank card details in a support request."
+          ],
+          [
+            "How we use information",
+            "We use the information needed to manage accounts, verify and fulfill orders, track payments and orders, respond to requests, and protect the store against misuse."
+          ],
+          [
+            "Sharing information",
+            "We may need to share the minimum order information needed by a payment service, digital service provider, or operator that helps fulfill your request. Check the payment provider’s policy when redirected to its page."
+          ],
+          [
+            "Retention",
+            "Retention periods depend on the purpose, such as order follow-up, dispute resolution, or applicable legal requirements. The store operator will review retention periods and deletion procedures before approving this policy."
+          ],
+          [
+            "Questions and requests",
+            "Use the Contact page to ask about your information or request a correction or deletion. Explain the request without including sensitive data. We may need to verify your identity before handling a request about your account."
+          ]
+        ]
+      }
+    },
+    "terms-and-conditions": {
+      "ar": {
+        "title": "الشروط والأحكام",
+        "intro": "توضح هذه المسودة ما ينبغي معرفته عند طلب شحن أو بطاقة أو خدمة رقمية من أبديت كارد.",
+        "sections": [
+          [
+            "قبل تأكيد الطلب",
+            "راجع اسم الخدمة، والفئة، والمنصة، والمنطقة، ومعرّف الحساب إن طُلب. راجع المبلغ وطريقة الدفع المعروضة قبل التأكيد. إدراج خدمة للتعريف لا يعني أنها متوفرة للشراء."
+          ],
+          [
+            "التنفيذ والتسليم",
+            "بحسب نوع الطلب، تُنفذ الخدمة على الحساب المحدد أو يُسلّم رمز رقمي. راجع حالة الطلب قبل إعادة المحاولة لتجنب تكرار العملية. قد تؤثر مراجعة الدفع أو شروط المزوّد في وقت التنفيذ."
+          ],
+          [
+            "الخطأ أو التأخير أو طلب الإلغاء",
+            "إذا لاحظت تأخرًا أو مشكلة في التسليم، تواصل مع الدعم وأرفق رقم الطلب. تُراجع إمكانية الإلغاء أو الاسترداد حسب حالة الطلب ونوع الخدمة، مع مراعاة حقوق المستهلك الإلزامية؛ لا تفترض إمكانية عكس شحن مكتمل أو رمز سبق استخدامه."
+          ],
+          [
+            "الحساب والخدمات الخارجية",
+            "استخدم بيانات صحيحة، واحمِ حسابك، ولا تستخدم الخدمة لطلبات غير مصرح بها. قد تخضع بعض المنتجات لشروط مستقلة للمنصة أو الناشر؛ تأكد من توافق بلد الحساب والجهاز مع المنتج قبل الشراء."
+          ],
+          [
+            "التواصل",
+            "للاستفسار عن طلب أو مشكلة في الشحن، استخدم صفحة التواصل أو الدعم داخل الحساب إن كان متاحًا."
+          ]
+        ]
+      },
+      "en": {
+        "title": "Terms and Conditions",
+        "intro": "This draft explains what to check when ordering a top-up, card, or digital service from Update Card.",
+        "sections": [
+          [
+            "Before placing an order",
+            "Check the service, denomination, platform, region, and account ID if requested. Review the price and available payment method before confirming. A service listed for reference is not necessarily available for purchase."
+          ],
+          [
+            "Fulfillment and delivery",
+            "Depending on the order, we apply the service to the selected account or deliver a digital code. Check the order status before trying again to avoid duplicate orders. Payment review or provider rules may affect fulfillment time."
+          ],
+          [
+            "Errors, delays, and cancellation requests",
+            "If delivery is delayed or incorrect, contact support with your order number. Cancellation or refund requests are reviewed based on the order status and service type, subject to mandatory consumer rights. Do not assume a completed top-up or redeemed code can be reversed."
+          ],
+          [
+            "Accounts and third-party services",
+            "Use accurate information, protect your account, and do not place unauthorized orders. Some products are subject to separate platform or publisher terms. Check regional and device compatibility before buying."
+          ],
+          [
+            "Contact",
+            "Use the Contact page or in-account support, where available, for help with an order or top-up."
+          ]
+        ]
+      }
+    },
+    "cookie-policy": {
+      "ar": {
+        "title": "سياسة ملفات تعريف الارتباط",
+        "intro": "توضح هذه المسودة استخدام ملفات تعريف الارتباط والتخزين المحلي في متجر أبديت كارد.",
+        "sections": [
+          [
+            "تشغيل الموقع",
+            "قد تُستخدم ملفات تعريف الارتباط لحفظ جلسة تسجيل الدخول وتأمين الطلبات والنماذج، ولتذكر اختيار اللغة. قد تُحفظ بعض التفضيلات في التخزين المحلي للمتصفح."
+          ],
+          [
+            "إدارة التفضيلات",
+            "يمكنك استخدام إعدادات المتصفح لحذف ملفات تعريف الارتباط أو حظرها. قد يؤدي ذلك إلى تسجيل خروجك أو فقد تفضيل اللغة أو تعطّل بعض وظائف الحساب."
+          ],
+          [
+            "الخدمات غير الأساسية",
+            "تُراجع الأدوات غير الأساسية، مثل القياس أو الإعلانات عند استخدامها، قبل اعتماد السياسة. لا تُعد هذه المسودة قائمة نهائية بالأدوات أو مدة عملها."
+          ],
+          [
+            "الاستفسارات",
+            "إذا واجهت مشكلة في تسجيل الدخول أو حفظ اللغة، تواصل مع الدعم من صفحة التواصل."
+          ]
+        ]
+      },
+      "en": {
+        "title": "Cookie Policy",
+        "intro": "This draft explains the use of cookies and local storage in the Update Card store.",
+        "sections": [
+          [
+            "How the site works",
+            "Cookies may keep you signed in, protect requests and forms, and remember your language. Some preferences may be stored locally in your browser."
+          ],
+          [
+            "Managing preferences",
+            "You can delete or block cookies in your browser settings. This may sign you out, clear your language preference, or affect account features."
+          ],
+          [
+            "Non-essential services",
+            "Non-essential tools, such as analytics or advertising if used, will be reviewed before this policy is approved. This draft is not a final inventory of tools or retention periods."
+          ],
+          [
+            "Questions",
+            "If you have trouble signing in or keeping your language preference, reach out through the Contact page."
+          ]
+        ]
+      }
+    }
+  },
+  "marketing": {
+    "hero": {
+      "ar": {
+        "title": "شحن ألعاب وبطاقات رقمية مع أبديت كارد",
+        "body": "اختر لعبتك أو بطاقتك، وتأكد من المنطقة والفئة قبل تأكيد الطلب.",
+        "cta": "تصفح البطاقات",
+        "kicker": "أبديت كارد"
+      },
+      "en": {
+        "title": "Game top-ups and digital cards with Update Card",
+        "body": "Find your game or card, then check the region and denomination before placing an order.",
+        "cta": "Browse cards",
+        "kicker": "Update Card"
+      }
+    },
+    "about": {
+      "ar": {
+        "title": "من نحن",
+        "body": "أبديت كارد علامة يمنية للخدمات الرقمية. نجمع شحن الألعاب والبطاقات والاشتراكات في مكان واحد، ونوضح لك البيانات المطلوبة قبل تنفيذ الطلب. للاستفسار عن خدمة غير مدرجة، تواصل معنا لنتحقق من إمكانية توفيرها."
+      },
+      "en": {
+        "title": "About Update Card",
+        "body": "Update Card is a Yemeni digital services brand. Find game top-ups, digital cards, and subscriptions in one place, with clear instructions on the details needed to place an order. If a service is not listed, contact us to check availability."
+      }
+    },
+    "campaign": {
+      "ar": {
+        "title": "عروض الشحن والبطاقات",
+        "body": "شاهد الباقات المشمولة وتحقق من المنطقة والسعر قبل الطلب.",
+        "heading": "عروض أبديت كارد"
+      },
+      "en": {
+        "title": "Top-up and digital card offers",
+        "body": "See which packages are included, then check the region and price before ordering.",
+        "heading": "Update Card offers"
+      }
+    },
+    "contact": {
+      "ar": {
+        "title": "كيف نساعدك؟",
+        "body": "أرسل اسم الخدمة ورقم الطلب إن وجد. لا ترسل كلمة المرور أو رمز التحقق أو بيانات بطاقتك البنكية.",
+        "form": "أرسل استفسارك",
+        "button": "إرسال",
+        "location": "اليمن"
+      },
+      "en": {
+        "title": "How can we help?",
+        "body": "Tell us which service you need and include your order number if you have one. Do not send passwords, verification codes, or card details.",
+        "form": "Send us your question",
+        "button": "Send",
+        "location": "Yemen"
+      }
+    },
+    "footer": {
+      "ar": {
+        "body": "أبديت كارد لخدمات شحن الألعاب والبطاقات والاشتراكات الرقمية في اليمن.",
+        "news": "جديد أبديت كارد",
+        "subscribe": "اشترك"
+      },
+      "en": {
+        "body": "Update Card offers game top-ups, digital cards, and subscriptions in Yemen.",
+        "news": "Update Card news",
+        "subscribe": "Subscribe"
+      }
+    },
+    "how": {
+      "ar": {
+        "title": "كيف تطلب؟",
+        "steps": [
+          "اختر الخدمة والفئة التي تناسب حسابك.",
+          "راجع المنطقة وأدخل المعرّف المطلوب وتحقق منه قبل التأكيد.",
+          "تابع حالة الطلب من حسابك، واحتفظ برقم الطلب إذا احتجت للمساعدة."
+        ]
+      },
+      "en": {
+        "title": "How to order",
+        "steps": [
+          "Choose a service and denomination that match your account.",
+          "Check the region and verify the required account ID before confirming.",
+          "Track the order in your account and keep the order number in case you need help."
+        ]
+      }
+    }
+  },
+  "catalog": [
+    {
+      "key": "game-topups",
+      "ar": {
+        "title": "شحن الألعاب",
+        "body": "شحن رصيد أو عناصر داخل الألعاب المدعومة. اختر المنصة والمنطقة، وأدخل معرّف اللاعب إذا طلبه المنتج."
+      },
+      "en": {
+        "title": "Game top-ups",
+        "body": "Top up credit or in-game items for supported titles. Select the platform and region, and enter your player ID if the product requires it."
+      }
+    },
+    {
+      "key": "gift-cards",
+      "ar": {
+        "title": "البطاقات الرقمية",
+        "body": "بطاقات للمتاجر والمنصات الرقمية حسب التوفر. طابق بلد حسابك مع منطقة البطاقة قبل الشراء."
+      },
+      "en": {
+        "title": "Digital gift cards",
+        "body": "Digital cards for supported stores and platforms, subject to availability. Match the card region to your account country before buying."
+      }
+    },
+    {
+      "key": "subscriptions",
+      "ar": {
+        "title": "الاشتراكات الرقمية",
+        "body": "اشتراكات حسب الخدمة والخطة المتاحة. راجع المدة والبلد وطريقة التفعيل قبل الطلب."
+      },
+      "en": {
+        "title": "Digital subscriptions",
+        "body": "Subscriptions are available by service and plan. Check the duration, region, and activation method before ordering."
+      }
+    },
+    {
+      "key": "social-entertainment",
+      "ar": {
+        "title": "التطبيقات الاجتماعية والترفيهية",
+        "body": "استفسر عن رصيد التطبيقات أو الخطط التي تحتاجها. نراجع اسم التطبيق وبلد الحساب وطريقة التفعيل قبل تأكيد التوفر."
+      },
+      "en": {
+        "title": "Social and entertainment apps",
+        "body": "Ask about app credit or plans. We check the app, account country, and activation method before confirming availability."
+      }
+    },
+    {
+      "key": "software-licenses",
+      "ar": {
+        "title": "البرمجيات والتراخيص",
+        "body": "للاستفسار عن برنامج أو ترخيص، حدّد الإصدار والجهاز وبلد الحساب. نراجع خيارات الشراء والتفعيل قبل تأكيد الطلب."
+      },
+      "en": {
+        "title": "Software and licenses",
+        "body": "For software or license requests, tell us the version, device, and account country. We review purchase and activation options before confirming the order."
+      }
+    },
+    {
+      "key": "online-purchases",
+      "ar": {
+        "title": "الدفع والشراء من المواقع العالمية",
+        "body": "أرسل اسم الموقع أو رابط المنتج والبلد المطلوب. نراجع إمكانية تنفيذ الطلب وتكلفته قبل التأكيد. لا تشارك بيانات بطاقتك البنكية."
+      },
+      "en": {
+        "title": "Payments and purchases on international sites",
+        "body": "Send the site name or product link and the destination country. We check whether the request can be fulfilled and confirm the cost before proceeding. Do not share your bank card details."
+      }
+    },
+    {
+      "key": "custom-request",
+      "ar": {
+        "title": "خدمة رقمية حسب الطلب",
+        "body": "إذا لم تجد الخدمة في المتجر، أرسل اسمها أو رابطها والبلد المطلوب لنراجع التوفر وطريقة التنفيذ."
+      },
+      "en": {
+        "title": "Custom digital requests",
+        "body": "If a service is not listed, send us its name or link and the country you need so we can check availability and fulfillment options."
+      }
+    }
+  ],
+  "faq": [
+    {
+      "ar": {
+        "title": "أين أجد معرّف اللاعب؟",
+        "body": "ابحث عنه في ملف اللاعب داخل اللعبة. انسخه كما يظهر وتأكد من المنطقة والخادم إذا طُلب منك ذلك."
+      },
+      "en": {
+        "title": "Where can I find my player ID?",
+        "body": "Look in your in-game player profile. Copy the ID exactly and check the region or server if requested."
+      }
+    },
+    {
+      "ar": {
+        "title": "هل تعمل بطاقة أي بلد مع حسابي؟",
+        "body": "ليس دائمًا. راجع منطقة البطاقة وبلد حسابك قبل الطلب، واسأل الدعم إذا لم تكن متأكدًا."
+      },
+      "en": {
+        "title": "Will a card from any country work with my account?",
+        "body": "Not always. Check the card region against your account country and ask support if you are unsure."
+      }
+    },
+    {
+      "ar": {
+        "title": "ماذا أفعل إذا لم يتغيّر وضع طلبي؟",
+        "body": "راجع حالة الطلب في حسابك. إذا استمرت المشكلة أرسل رقم الطلب للدعم ولا تعِد الشراء قبل التحقق."
+      },
+      "en": {
+        "title": "What if my order status has not changed?",
+        "body": "Check the order status in your account. If the issue continues, send support your order number and avoid buying again until it has been checked."
+      }
+    },
+    {
+      "ar": {
+        "title": "هل أقدر أغيّر طلبًا بعد تأكيده؟",
+        "body": "يعتمد على نوع الطلب وحالته. تواصل مع الدعم سريعًا مع رقم الطلب، ولا تفترض إمكانية عكس التنفيذ المكتمل."
+      },
+      "en": {
+        "title": "Can I change an order after placing it?",
+        "body": "It depends on the order type and status. Contact support promptly with the order number, and do not assume completed fulfillment can be reversed."
+      }
+    }
+  ],
+  "faqTitle": {
+    "ar": "الأسئلة الشائعة",
+    "en": "Frequently asked questions"
+  },
+  "servicesTitle": {
+    "ar": "دليل الخدمات الرقمية",
+    "en": "Digital services guide"
+  },
+  "aboutTitle": {
+    "ar": "عن أبديت كارد",
+    "en": "About Update Card"
+  },
+  "contactReference": {
+    "phone": "+967770498884",
+    "email": "updatecardye@gmail.com",
+    "location": {
+      "ar": "صنعاء، اليمن",
+      "en": "Sana’a, Yemen"
+    }
+  }
+}
