@@ -2404,5 +2404,6 @@
     "Are you sure you want to proceed with the deletion of this image?": "هل أنت متأكد من حذف هذه الصورة؟",
     "Are you sure you want to proceed with the deletion of this top up?": "هل أنت متأكد من حذف خدمة الشحن هذه؟",
     "Do you want to reject this identity verification?": "هل تريد رفض طلب التحقق من الهوية؟",
-    "Add keywords": "أضف كلمات مفتاحية"
+    "Add keywords": "أضف كلمات مفتاحية",
+    "No payment methods are currently available.": "لا تتوفر طرق دفع حاليًا."
 }

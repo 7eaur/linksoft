@@ -106,9 +106,16 @@ async function cart(page) {
                     const funding = target('/user/add-fund');
                     assert.equal((await page.goto(funding, {waitUntil:'domcontentloaded'})).status(), 200);
                     const expectedCurrency = locale === 'ar' ? 'اختر العملة' : 'Select currency';
-                    await page.waitForFunction(() => Boolean(window.jQuery?.('#supported_currency').data('select2')));
-                    assert.equal(await page.evaluate(() =>
-                        window.jQuery('#supported_currency').data('select2').options.get('placeholder')), expectedCurrency);
+                    if (await page.locator('.methodId').count()) {
+                        await page.waitForFunction(() => Boolean(window.jQuery?.('#supported_currency').data('select2')));
+                        assert.equal(await page.evaluate(() =>
+                            window.jQuery('#supported_currency').data('select2').options.get('placeholder')), expectedCurrency);
+                    } else {
+                        const unavailable = locale === 'ar' ? 'لا تتوفر طرق دفع حاليًا.' : 'No payment methods are currently available.';
+                        await page.getByRole('status').filter({hasText:unavailable}).waitFor({state:'visible'});
+                        assert.equal(await page.locator('#staticBackdrop, #paymentForm').count(), 0);
+                    }
+                    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
                     await page.screenshot({path:path.join(output,'fund-'+dashboard+'-'+width+'-'+locale+'.png')});
                 }
                 await page.goto(profile, {waitUntil:'domcontentloaded'});

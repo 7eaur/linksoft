@@ -16,6 +16,9 @@
                 <div class="card">
                     <div class="card-body">
                         <h4 class="mb-15">@lang('How would you like to pay?')</h4>
+                        @if($gateways->isEmpty())
+                            <p class="mb-0" role="status">@lang('No payment methods are currently available.')</p>
+                        @else
                         <form action="{{route('payment.request')}}" method="POST" id="paymentForm">
                             @csrf
                             <input type="hidden" name="supported_currency" value="">
@@ -43,9 +46,11 @@
                                 </ul>
                             </div>
                         </form>
+                        @endif
                     </div>
                 </div>
             </div>
+            @if($gateways->isNotEmpty())
             <div class="col-lg-5 col-md-6">
                 <div class="side-bar">
 
@@ -70,10 +75,12 @@
                     </div>
                 </div>
             </div>
+            @endif
         </div>
     </div>
 @endsection
 
+@if($gateways->isNotEmpty())
 @push('script')
     <script>
         'use strict';
@@ -307,9 +314,4 @@
         });
     </script>
 @endpush
-
-
-
-
-
-
+@endif
