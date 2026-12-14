@@ -83,6 +83,36 @@ async function cart(page) {
                 assert.equal(Number(en.items[0].quantity),2);
                 assert.deepEqual([en.totalPrice,en.totalSubtotal,en.totalDiscount],[ar.totalPrice,ar.totalSubtotal,ar.totalDiscount]);
                 await page.screenshot({path:path.join(output,`${dashboard}-${width}-en.png`)});
+                // Verify the actual JavaScript callback in both locales; never screenshot a key page.
+                for (const [locale, expected] of [['en', 'Copied Successfully'], ['ar', 'تم النسخ.']]) {
+                    const api = target('/user/api-key');
+                    assert.equal((await page.goto(api, {waitUntil:'domcontentloaded'})).status(), 200);
+                    if (locale === 'ar') await switchTo(page, 'ar');
+                    assert.equal(await page.locator('html').getAttribute('lang'), locale);
+                    const observed = await page.evaluate(async () => {
+                        const copy = window.copySecret;
+                        if (typeof copy !== 'function') throw new Error('Missing copy handler');
+                        let copied, notified;
+                        Object.defineProperty(navigator, 'clipboard', {
+                            configurable:true, value:{writeText:async value => { copied = value; }},
+                        });
+                        Notiflix.Notify.success = message => { notified = message; };
+                        copy();
+                        await new Promise(resolve => setTimeout(resolve, 0));
+                        return {notified, copied: Boolean(copied), noValueInNotice:!notified?.includes(copied),
+                            masked:document.getElementById('secret').type==='password'};
+                    });
+                    assert.deepEqual(observed,{notified:expected,copied:true,noValueInNotice:true,masked:true});
+                    const funding = target('/user/add-fund');
+                    assert.equal((await page.goto(funding, {waitUntil:'domcontentloaded'})).status(), 200);
+                    const expectedCurrency = locale === 'ar' ? 'اختر العملة' : 'Select currency';
+                    await page.waitForFunction(() => Boolean(window.jQuery?.('#supported_currency').data('select2')));
+                    assert.equal(await page.evaluate(() =>
+                        window.jQuery('#supported_currency').data('select2').options.get('placeholder')), expectedCurrency);
+                    await page.screenshot({path:path.join(output,'fund-'+dashboard+'-'+width+'-'+locale+'.png')});
+                }
+                await page.goto(profile, {waitUntil:'domcontentloaded'});
+                await switchTo(page,'en');
                 const logout=page.locator('form#logout-form, form[action$="/logout"]').first();
                 await logout.evaluate(form => form.requestSubmit());
                 await page.waitForURL(url=>!url.pathname.startsWith('/user/'));
@@ -99,7 +129,7 @@ async function cart(page) {
                 await second.close();
                 rows.push({dashboard,width,login:true,logoutKeepsBrowserChoice:true,
                     nextBrowserRestoresAccountChoice:true,cartQuantity:2,currencyAndTotalsUnchanged:true,
-                    profileUrlPreserved:true,errors});
+                    profileUrlPreserved:true,localizedCopyWithoutCredential:true,localizedFund:true,errors});
             }
         }
     } finally {

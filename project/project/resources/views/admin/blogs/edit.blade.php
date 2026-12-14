@@ -387,7 +387,7 @@
             });
 
             $('#summernote').summernote({
-                placeholder: 'Describe how to make a manual payment.',
+                placeholder: {{ Js::from(__('Describe your blog details.')) }},
                 height: 160,
                 callbacks: {
                     onBlurCodeview: function () {

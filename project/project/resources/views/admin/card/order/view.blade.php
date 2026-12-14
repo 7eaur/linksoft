@@ -297,11 +297,11 @@
         $(document).on("click", ".actionBtn", function () {
             if ($(this).data('type') === 'complete') {
                 $('#ModalHeader').html(`<i class="fas fa-check"></i> Complete Confirmation`);
-                $('#ModalBody').text('Are you certain you want to proceed with the completion?');
+                $('#ModalBody').text({{ Js::from(__('Are you certain you want to proceed with the completion?')) }});
                 $('#yesBtn').addClass('btn btn-soft-success');
             } else {
                 $('#ModalHeader').html(`<i class="fas fa-close"></i> Cancel Confirmation`);
-                $('#ModalBody').text('Are you certain you want to proceed with the cancellation?');
+                $('#ModalBody').text({{ Js::from(__('Are you certain you want to proceed with the cancellation?')) }});
                 $('#yesBtn').addClass('btn btn-soft-danger');
             }
             $('input[name="orderId"]').val($(this).data('id'));
@@ -313,7 +313,7 @@
             copyText.select();
             copyText.setSelectionRange(0, 99999);
             document.execCommand("copy");
-            Notiflix.Notify.success(`Copied: ${copyText.value}`);
+            Notiflix.Notify.success({{ Js::from(__('Copied Successfully')) }});
         }
 
         $(document).on("click", ".seeCode", function () {

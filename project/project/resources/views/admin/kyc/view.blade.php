@@ -200,7 +200,7 @@
             document.onreadystatechange = function () {
                 kycStatusChangeModal.show();
             };
-            $(".message").text("Do you want to rejected this kyc information?");
+            $(".message").text({{ Js::from(__('Do you want to reject this identity verification?')) }});
             @enderror
 
             $('.approve-btn, .rejected-btn').on('click', function () {

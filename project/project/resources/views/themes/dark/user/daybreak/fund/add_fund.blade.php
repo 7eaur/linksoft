@@ -80,7 +80,7 @@
         $(document).ready(function () {
 
             $('.cmn-select2').select2({
-                placeholder: "Select currency"
+                placeholder: {{ Js::from(__('Select currency')) }}
             });
 
             let amountField = $('#amount');
@@ -174,7 +174,7 @@
                 }
 
                 $('.cmn-select2').select2({
-                    placeholder: "Select currency"
+                    placeholder: {{ Js::from(__('Select currency')) }}
                 });
 
                 supportCurrency(selectedGateway);

@@ -276,7 +276,7 @@
             });
 
             $('#summernote').summernote({
-                placeholder: 'Describe your blog details.',
+                placeholder: {{ Js::from(__('Describe your blog details.')) }},
                 height: 160,
                 callbacks: {
                     onBlurCodeview: function () {

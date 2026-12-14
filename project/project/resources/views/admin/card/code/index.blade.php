@@ -399,7 +399,7 @@
             copyText.select();
             copyText.setSelectionRange(0, 99999);
             document.execCommand("copy");
-            Notiflix.Notify.success(`Copied: ${copyText.value}`);
+            Notiflix.Notify.success({{ Js::from(__('Copied Successfully')) }});
         }
 
 

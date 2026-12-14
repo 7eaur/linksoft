@@ -276,11 +276,11 @@
         $(document).on("click", ".actionBtn", function () {
             if ($(this).data('type') === 'complete') {
                 $('#ModalHeader').html(`<i class="fas fa-check"></i> Complete Confirmation`);
-                $('#ModalBody').text('Are you certain you want to proceed with the completion?');
+                $('#ModalBody').text({{ Js::from(__('Are you certain you want to proceed with the completion?')) }});
                 $('#yesBtn').addClass('btn btn-soft-success');
             } else {
                 $('#ModalHeader').html(`<i class="fas fa-close"></i> Cancel Confirmation`);
-                $('#ModalBody').text('Are you certain you want to proceed with the cancellation?');
+                $('#ModalBody').text({{ Js::from(__('Are you certain you want to proceed with the cancellation?')) }});
                 $('#yesBtn').addClass('btn btn-soft-danger');
             }
             $('input[name="orderId"]').val($(this).data('id'));

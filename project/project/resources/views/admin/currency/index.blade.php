@@ -280,7 +280,7 @@
         'use strict';
         $(document).on('click', '.delete_btn', function () {
             let route = $(this).data('route');
-            $('#deleteModalBody').text('Are you sure you want to proceed with the deletion of this currency?');
+            $('#deleteModalBody').text({{ Js::from(__('Are you sure you want to proceed with the deletion of this currency?')) }});
             $('.deleteModalRoute').attr('action', route);
         });
 

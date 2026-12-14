@@ -2391,5 +2391,18 @@
     "Invalid Request": "الطلب غير صالح.",
     "This is DEMO version. You can just explore all the features but can't take any action.": "هذه نسخة تجريبية للمعاينة فقط. لا يمكن حفظ التغييرات من خلالها.",
     "Please submit KYC information to access all the resource": "قدّم معلومات التحقق من الهوية للوصول إلى جميع الخدمات.",
-    "Your KYC is not approved yet": "لم تُعتمد معلومات التحقق من هويتك بعد."
+    "Your KYC is not approved yet": "لم تُعتمد معلومات التحقق من هويتك بعد.",
+    "Describe your blog details.": "اكتب تفاصيل المقال.",
+    "Describe how to make a manual payment.": "اشرح طريقة الدفع اليدوي.",
+    "Are you sure you want to proceed with the deletion of this card?": "هل أنت متأكد من حذف هذه البطاقة؟",
+    "Are you certain you want to proceed with the completion?": "هل أنت متأكد من إكمال هذا الطلب؟",
+    "Are you certain you want to proceed with the cancellation?": "هل أنت متأكد من إلغاء هذا الطلب؟",
+    "Are you sure you want to proceed with the deletion of this service?": "هل أنت متأكد من حذف هذه الخدمة؟",
+    "Are you sure you want to proceed with the deletion of this category?": "هل أنت متأكد من حذف هذا القسم؟",
+    "Are you sure you want to proceed with the deletion of this coupon?": "هل أنت متأكد من حذف هذه القسيمة؟",
+    "Are you sure you want to proceed with the deletion of this currency?": "هل أنت متأكد من حذف هذه العملة؟",
+    "Are you sure you want to proceed with the deletion of this image?": "هل أنت متأكد من حذف هذه الصورة؟",
+    "Are you sure you want to proceed with the deletion of this top up?": "هل أنت متأكد من حذف خدمة الشحن هذه؟",
+    "Do you want to reject this identity verification?": "هل تريد رفض طلب التحقق من الهوية؟",
+    "Add keywords": "أضف كلمات مفتاحية"
 }

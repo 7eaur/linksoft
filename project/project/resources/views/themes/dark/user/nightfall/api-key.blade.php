@@ -78,7 +78,7 @@
 
             navigator.clipboard.writeText(copyText.value)
                 .then(() => {
-                    Notiflix.Notify.success(`Copied: ${copyText.value}`);
+                    Notiflix.Notify.success({{ Js::from(__('Copied Successfully')) }});
                 })
                 .catch(err => {
                     Notiflix.Notify.failure({{ Js::from(__('Failed to copy text')) }});
@@ -92,7 +92,7 @@
             copyText.type = "text";
             navigator.clipboard.writeText(copyText.value)
                 .then(() => {
-                    Notiflix.Notify.success(`Copied: ${copyText.value}`);
+                    Notiflix.Notify.success({{ Js::from(__('Copied Successfully')) }});
                 })
                 .catch(err => {
                     Notiflix.Notify.failure({{ Js::from(__('Failed to copy text')) }});

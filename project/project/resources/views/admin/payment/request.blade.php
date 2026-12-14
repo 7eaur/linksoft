@@ -374,7 +374,7 @@
 
                 var feedbackValue = $.trim($('.feedback').val());
                 if (!feedbackValue) {
-                    $('.message').text("This field is required");
+                    $('.message').text({{ Js::from(__('This field is required.')) }});
                 }
 
                 $('.get-feedback').html(feedbackField)

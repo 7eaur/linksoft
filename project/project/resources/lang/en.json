@@ -2391,5 +2391,18 @@
     "Invalid Request": "Invalid Request",
     "This is DEMO version. You can just explore all the features but can't take any action.": "This is DEMO version. You can just explore all the features but can't take any action.",
     "Please submit KYC information to access all the resource": "Please submit KYC information to access all the resource",
-    "Your KYC is not approved yet": "Your KYC is not approved yet"
+    "Your KYC is not approved yet": "Your KYC is not approved yet",
+    "Describe your blog details.": "Describe your blog details.",
+    "Describe how to make a manual payment.": "Describe how to make a manual payment.",
+    "Are you sure you want to proceed with the deletion of this card?": "Are you sure you want to proceed with the deletion of this card?",
+    "Are you certain you want to proceed with the completion?": "Are you certain you want to proceed with the completion?",
+    "Are you certain you want to proceed with the cancellation?": "Are you certain you want to proceed with the cancellation?",
+    "Are you sure you want to proceed with the deletion of this service?": "Are you sure you want to proceed with the deletion of this service?",
+    "Are you sure you want to proceed with the deletion of this category?": "Are you sure you want to proceed with the deletion of this category?",
+    "Are you sure you want to proceed with the deletion of this coupon?": "Are you sure you want to proceed with the deletion of this coupon?",
+    "Are you sure you want to proceed with the deletion of this currency?": "Are you sure you want to proceed with the deletion of this currency?",
+    "Are you sure you want to proceed with the deletion of this image?": "Are you sure you want to proceed with the deletion of this image?",
+    "Are you sure you want to proceed with the deletion of this top up?": "Are you sure you want to proceed with the deletion of this top up?",
+    "Do you want to reject this identity verification?": "Do you want to reject this identity verification?",
+    "Add keywords": "Add keywords"
 }

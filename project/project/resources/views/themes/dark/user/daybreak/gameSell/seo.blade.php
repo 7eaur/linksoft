@@ -134,7 +134,7 @@
             $('.select2-tags').select2({
                 tags: true,                // allow new tags
                 tokenSeparators: [','],    // separate by comma
-                placeholder: "Add keywords",
+                placeholder: {{ Js::from(__('Add keywords')) }},
                 width: '100%'
             });
         });

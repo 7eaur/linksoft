@@ -322,7 +322,7 @@
                 copyText.select();
                 document.execCommand("copy");
                 $(copyText).prop('disabled', true);
-                $(this).text('Coppied');
+                $(this).text({{ Js::from(__('Copied Successfully')) }});
                 setTimeout(function () {
                     $(_this).text('');
                     $(_this).html('<i class="fas fa-copy"></i>');

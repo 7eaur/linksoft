@@ -223,7 +223,7 @@
             }
 
             $('.cmn-select2').select2({
-                placeholder: "Select currency"
+                placeholder: {{ Js::from(__('Select currency')) }}
             });
 
             if (gatewayId != 0) {

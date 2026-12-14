@@ -522,7 +522,7 @@
         'use strict';
         $(document).ready(function () {
             $('#summernote').summernote({
-                placeholder: 'Describe how to make a manual payment.',
+                placeholder: {{ Js::from(__('Describe how to make a manual payment.')) }},
                 height: 160,
                 callbacks: {
                     onBlurCodeview: function () {
