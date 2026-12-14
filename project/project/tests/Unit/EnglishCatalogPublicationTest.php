@@ -2,20 +2,29 @@
 
 namespace Tests\Unit;
 
+use App\Http\Middleware\ApiLanguage;
 use App\Http\Middleware\Language;
+use App\Models\User;
 use App\Services\LocalizationService;
 use App\Translation\CatalogLoader;
+use Illuminate\Config\Repository;
 use Illuminate\Container\Container;
+use Illuminate\Cookie\CookieJar;
 use Illuminate\Database\Capsule\Manager;
 use Illuminate\Database\ConnectionResolverInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Events\Dispatcher;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Foundation\Application;
+use Illuminate\Http\Request;
+use Illuminate\Session\ArraySessionHandler;
+use Illuminate\Session\Store;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Facade;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Translation\FileLoader;
+use Illuminate\Translation\Translator;
 use PHPUnit\Framework\TestCase;
 
 class EnglishCatalogPublicationTest extends TestCase
@@ -37,12 +46,16 @@ class EnglishCatalogPublicationTest extends TestCase
         $this->previousResolver = Model::getConnectionResolver();
         $app = new Application(dirname(__DIR__, 2));
         $app->useLangPath($app->resourcePath('lang'));
+        $app->instance('config', new Repository(['app' => ['locale' => 'ar'], 'session' => ['lifetime' => 120]]));
         $manager = new Manager($app);
         $manager->addConnection(['driver' => 'sqlite', 'database' => ':memory:', 'foreign_key_constraints' => true]);
         $manager->bootEloquent();
         $app->instance('db', $manager->getDatabaseManager());
         $app->instance('db.schema', $manager->getDatabaseManager()->connection()->getSchemaBuilder());
         $app->scoped(LocalizationService::class);
+        $app->instance('events', new Dispatcher($app));
+        $app->instance('translator', new Translator(new FileLoader(new Filesystem(), lang_path()), 'ar'));
+        $app->instance('cookie', new CookieJar());
         Facade::clearResolvedInstances();
         Facade::setFacadeApplication($app);
 
@@ -55,6 +68,7 @@ class EnglishCatalogPublicationTest extends TestCase
         DB::table('languages')->insert([
             ['id' => 1, 'short_name' => 'ar', 'status' => true],
             ['id' => 2, 'short_name' => 'en', 'status' => true],
+            ['id' => 3, 'short_name' => 'fr', 'status' => true],
         ]);
 
         $overrides = require database_path('migrations/2026_11_29_000000_create_language_catalog_overrides.php');
@@ -127,4 +141,100 @@ class EnglishCatalogPublicationTest extends TestCase
         $catalogs->publishBundledEnglish();
         $this->assertTrue((new Language())->canSelect('en'));
     }
+    public function test_web_precedence_and_legacy_locale_fallback(): void
+    {
+        $this->publishCatalog();
+        $language = new Language();
+        $customer = new User(['language_id' => 2]);
+
+        $request = $this->webRequest('/cards', ['lang' => 'ar'], [], $customer);
+        $language->handle($request, static fn () => null);
+        $this->assertSame('en', app()->getLocale());
+        $this->assertSame(0, $request->session()->get('rtl'));
+
+        $request = $this->webRequest('/cards', ['lang' => 'en'], ['site_locale' => 'ar'], $customer);
+        $language->handle($request, static fn () => null);
+        $this->assertSame('ar', app()->getLocale());
+        $this->assertSame(1, $request->session()->get('rtl'));
+
+        $request = $this->webRequest('/cards', ['lang' => 'fr']);
+        $this->assertSame('ar', $language->getCode());
+        $request = $this->webRequest('/admin/dashboard', [], [], $customer);
+        $this->assertSame('ar', $language->getCode());
+        $this->assertFalse($language->canSelect('fr'));
+        $this->assertSame(['ar', 'en'], app(LocalizationService::class)
+            ->interfaceLanguages(collect([['short_name' => 'ar'], ['short_name' => 'en'], ['short_name' => 'fr']]))
+            ->pluck('short_name')->all());
+    }
+
+    public function test_explicit_customer_preference_persists_and_guest_can_read_the_cookie_after_logout(): void
+    {
+        $this->publishCatalog();
+        Schema::create('users', function (Blueprint $table) {
+            $table->id();
+            $table->unsignedBigInteger('language_id')->nullable();
+            $table->timestamps();
+        });
+        $customer = User::create(['language_id' => 1]);
+        $request = $this->webRequest('/setting-change', ['lang' => 'ar'], [], $customer);
+        $language = new Language();
+        $language->saveCustomerPreference('en', $customer);
+        $this->assertSame(2, (int) $customer->fresh()->language_id);
+        $this->assertSame('en', $request->session()->get('lang'));
+        $this->assertSame(0, $request->session()->get('rtl'));
+        $this->assertSame('en', app('cookie')->queued('site_locale')->getValue());
+        app('cookie')->unqueue('site_locale');
+        $this->webRequest('/cards', [], ['site_locale' => 'en']);
+        $this->assertSame('en', $language->getCode());
+        $language->saveCustomerPreference('fr', $customer);
+        $this->assertSame(2, (int) $customer->fresh()->language_id);
+    }
+
+    public function test_api_negotiation_is_stateless_and_honors_the_published_catalog(): void
+    {
+        $this->publishCatalog();
+        $middleware = new ApiLanguage(new Language());
+        $user = new User(['language_id' => 2]);
+        $run = function (?string $header, bool $authenticated = false) use ($middleware, $user) {
+            $request = Request::create('/api/cards');
+            $request->headers->remove('Accept-Language');
+            if ($header !== null) {
+                $request->headers->set('Accept-Language', $header);
+            }
+            if ($authenticated) {
+                $request->headers->set('Authorization', 'Bearer fixture-token');
+                $request->setUserResolver(static fn ($guard) => $guard === 'sanctum' ? $user : null);
+            }
+
+            return $middleware->handle($request, static fn () => app()->getLocale());
+        };
+        $this->assertSame('en', $run('fr-FR, en-US;q=0.8, ar;q=0.5'));
+        $this->assertSame('ar', $run('en;q=0, ar;q=0.5'));
+        $this->assertSame('ar', $run('ar-YE, en;q=0.8', true));
+        $this->assertSame('en', $run(null, true));
+        $this->assertSame('ar', $run(null));
+        DB::table('language_catalog_publications')->delete();
+        app()->forgetInstance(LocalizationService::class);
+        $this->assertSame('ar', $run('en'));
+    }
+
+    private function webRequest(string $uri, array $session, array $cookies = [], ?User $user = null): Request
+    {
+        $request = Request::create($uri, 'GET', [], $cookies);
+        $store = new Store('fixture', new ArraySessionHandler(120));
+        $store->put($session);
+        $request->setLaravelSession($store);
+        $request->setUserResolver(static fn () => $user);
+        app()->instance('request', $request);
+        app()->instance('session', $store);
+
+        return $request;
+    }
+
+    private function publishCatalog(): void
+    {
+        $migration = require database_path('migrations/2026_12_11_000000_create_language_catalog_publications.php');
+        $migration->up();
+    }
+
 }

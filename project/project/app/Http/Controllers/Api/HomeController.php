@@ -42,8 +42,8 @@ class HomeController extends Controller
                 return response()->json($this->withSuccess($data));
             }
             $lang = Language::where('status', 1)->find($request->id);
-            if (!$lang || ($lang->short_name === 'en' && !$catalogs->englishIsAvailable())) {
-                return response()->json($this->withErrors('Record not found'));
+            if (!$lang || !app(\App\Http\Middleware\Language::class)->canSelect($lang->short_name)) {
+                return response()->json($this->withErrors(__('validation.exists', ['attribute' => __('Language')])));
             }
 
             return response()->json($this->withSuccess((object) $catalogs->catalog($lang->short_name)));

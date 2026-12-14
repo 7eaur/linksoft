@@ -22,7 +22,7 @@ class Language extends Model
     public static function preferredId(): ?int
     {
         return static::query()->where('status', 1)->where('short_name', app()->getLocale())->value('id')
-            ?? static::query()->where('default_status', 1)->value('id');
+            ?? static::query()->where('status', 1)->where('short_name', 'ar')->value('id');
     }
 
     public function setNameAttribute($value)

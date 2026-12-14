@@ -178,7 +178,40 @@ html[dir="rtl"].admin-locale #header .navbar-nav-wrap-content-end {
     min-inline-size: 0;
 }
 
+.locale-switch-form {
+    margin: 0;
+}
+.storefront-locale-quick .locale-switch-button {
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+    display: inline-grid;
+    place-items: center;
+    white-space: nowrap;
+}
+.locale-switch-button {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    font: inherit;
+}
+
 @media (max-width: 575.98px) {
+    .desktop-view-wrapper.storefront-bilingual-header {
+        column-gap: .375rem;
+    }
+
+    .desktop-view-wrapper .storefront-bilingual-nav {
+        column-gap: .375rem;
+    }
+
+    .storefront-locale-quick .locale-switch-button {
+        inline-size: 2.75rem;
+    }
+
+    .storefront-locale-quick .locale-switch-compact-label {
+        display: none !important;
+    }
+
     .dashboard-locale .header .search-bar {
         min-inline-size: 0;
     }
@@ -187,6 +220,7 @@ html[dir="rtl"].admin-locale #header .navbar-nav-wrap-content-end {
         max-inline-size: calc(100vw - 2rem);
     }
 
+    .dashboard-locale .header-nav .locale-switch-button,
     .dashboard-locale .header-nav .locale-switch-item > a,
     .admin-locale #header .locale-switch-item > a {
         display: inline-grid;

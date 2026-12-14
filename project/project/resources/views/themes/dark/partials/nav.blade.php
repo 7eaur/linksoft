@@ -62,7 +62,7 @@
     </div>
     <div class="desktop-view">
         <div class="container">
-            <div class="desktop-view-wrapper">
+            <div class="desktop-view-wrapper storefront-bilingual-header">
                 <a href="{{ route('page', '/') }}" class="logo"><img
                         src="{{ getFile(basicControl()->logo_driver, basicControl()->logo) }}" alt="logo"></a>
                 <div class="main-menu d-none d-lg-block">
@@ -72,7 +72,12 @@
                         </ul>
                     </nav>
                 </div>
-                <ul class="custom-nav">
+                <ul class="custom-nav storefront-bilingual-nav">
+                    @if(app(\App\Services\LocalizationService::class)->englishIsAvailable())
+                        <li class="nav-item locale-switch-item storefront-locale-quick">
+                            @include('components.locale-switch', ['compactOnMobile' => true, 'iconClass' => 'fa-solid fa-language', 'persistCustomer' => true])
+                        </li>
+                    @endif
                     <li class="nav-item">
                         <div class="search-box2 headerSearch" id="search-box2">
                             <input type="text" id="search-input" class="form-control"

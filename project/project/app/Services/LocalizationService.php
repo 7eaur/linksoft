@@ -68,7 +68,11 @@ class LocalizationService
 
     public function interfaceLanguages(Collection $languages): Collection
     {
-        return $this->englishIsAvailable() ? $languages : $languages->where('short_name', '!=', 'en')->values();
+        $supported = $languages->whereIn('short_name', self::CORE)->sortBy('short_name');
+
+        return ($supported->contains('short_name', 'en') && !$this->englishIsAvailable()
+            ? $supported->where('short_name', '!=', 'en')
+            : $supported)->values();
     }
 
     public function englishApplicationGroup(string $group): ?array

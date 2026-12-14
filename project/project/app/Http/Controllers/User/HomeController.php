@@ -90,7 +90,7 @@ class HomeController extends Controller
 
     public function profile()
     {
-        $data['languages'] = Language::all();
+        $data['languages'] = app(\App\Services\LocalizationService::class)->interfaceLanguages(Language::where('status', 1)->get());
         $data['userProfile'] = $this->user;
         return view(template() . "user." . getDash() . ".profile.my_profile", $data);
     }
@@ -124,7 +124,9 @@ class HomeController extends Controller
             'lastname' => 'required|min:3|max:100|string',
             'username' => 'sometimes|required|min:5|max:50|unique:users,username,' . $userProfile->id,
             'email' => 'sometimes|required|min:5|max:50|unique:users,email,' . $userProfile->id,
-            'language' => 'required|integer|not_in:0|exists:languages,id',
+            'language' => ['required', 'integer', \Illuminate\Validation\Rule::in(
+                app(\App\Services\LocalizationService::class)->interfaceLanguages(Language::where('status', 1)->get())->pluck('id')
+            )],
             'timezone' => 'required',
             'address' => 'nullable|max:2500',
             'phone' => ['required', 'string', "unique:users,phone, $userProfile->id", new PhoneLength($request->input('phone_code'))],
@@ -155,6 +157,8 @@ class HomeController extends Controller
             $userProfile->country = $purifiedData->country;
 
             $userProfile->save();
+            $locale = app(\App\Http\Middleware\Language::class)->accountLocale((int) $userProfile->language_id);
+            app(\App\Http\Middleware\Language::class)->setPreference($locale);
 
             $remark = 'Update profile information';
             UserTrackingJob::dispatch($userProfile->id, request()->ip(), $remark);

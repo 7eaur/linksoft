@@ -38,7 +38,7 @@ class ProfileController extends Controller
             $data['userAddress'] = $user->address_one ?? null;
             $data['timezone'] = $user->timezone ?? null;
 
-            $data['languages'] = Language::all()->map(function ($query) {
+            $data['languages'] = app(\App\Services\LocalizationService::class)->interfaceLanguages(Language::where('status', 1)->get())->map(function ($query) {
                 $query->flag = getFile($query->flag_driver, $query->flag);
                 return $query;
             });
@@ -89,9 +89,8 @@ class ProfileController extends Controller
     public function profileInfoUpdate(Request $request)
     {
         try {
-            $languages = Language::all()->map(function ($item) {
-                return $item->id;
-            });
+            $languages = app(\App\Services\LocalizationService::class)
+                ->interfaceLanguages(Language::where('status', 1)->get())->pluck('id');
             $user = auth()->user();
             $validateUser = Validator::make($request->all(),
                 [
@@ -99,14 +98,16 @@ class ProfileController extends Controller
                     'lastname' => 'required',
                     'username' => "sometimes|required|alpha_dash|min:5|unique:users,username," . $user->id,
                     'address' => 'required',
-                    'language_id' => Rule::in($languages),
+                    'language_id' => ['sometimes', 'required', 'integer', Rule::in($languages)],
                 ]);
 
             if ($validateUser->fails()) {
                 return response()->json($this->withErrors(collect($validateUser->errors())->collapse()));
             }
 
-            $user->language_id = $request['language_id'];
+            if ($request->has('language_id')) {
+                $user->language_id = $request->input('language_id');
+            }
             $user->firstname = $request['firstname'];
             $user->lastname = $request['lastname'];
             $user->username = $request['username'];

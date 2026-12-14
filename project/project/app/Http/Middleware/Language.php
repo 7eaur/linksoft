@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Models\Language as LanguageModel;
+use App\Models\User;
 use App\Services\LocalizationService;
 use Closure;
 use Illuminate\Http\Request;
@@ -19,42 +20,74 @@ class Language
         $locale = $this->getCode();
         app()->setLocale($locale);
         $request->session()->put('lang', $locale);
-        $request->session()->put('rtl', $this->getDirection());
+        $request->session()->put('rtl', $locale === 'ar' ? 1 : 0);
 
         return $next($request);
     }
 
     public function getCode(): string
     {
-        // A request already in flight can save an older session after a language switch.
-        $preference = Cookie::queued(self::PREFERENCE_COOKIE)?->getValue() ?? request()->cookie(self::PREFERENCE_COOKIE);
-        $locale = is_string($preference) && $this->canSelect($preference) ? $preference : session('lang');
-        if ($locale === null && LanguageModel::where('short_name', self::DEFAULT_LOCALE)->exists()) {
-            $locale = LanguageModel::where('status', 1)->where('default_status', 1)->value('short_name');
+        $request = request();
+        if (!$request->hasSession()) {
+            $locale = app()->getLocale();
+
+            return $this->canSelect($locale) ? $locale : self::DEFAULT_LOCALE;
         }
 
-        if (!is_string($locale)) {
-            return self::DEFAULT_LOCALE;
+        // An older in-flight request may overwrite the session, but not a new choice cookie.
+        $preference = Cookie::queued(self::PREFERENCE_COOKIE)?->getValue() ?? $request->cookie(self::PREFERENCE_COOKIE);
+        if (is_string($preference)) {
+            return $this->canSelect($preference) ? $preference : self::DEFAULT_LOCALE;
         }
 
-        return $this->canSelect($locale) ? $locale : self::DEFAULT_LOCALE;
+        if (!$request->is('admin', 'admin/*') && ($user = $request->user()) instanceof User && $user->language_id) {
+            return $this->accountLocale((int) $user->language_id);
+        }
+
+        $legacy = $request->session()->get('lang');
+
+        return is_string($legacy) && $this->canSelect($legacy) ? $legacy : self::DEFAULT_LOCALE;
+    }
+
+    public function accountLocale(int $languageId): string
+    {
+        $locale = LanguageModel::query()->whereKey($languageId)->where('status', 1)->value('short_name');
+
+        return is_string($locale) && $this->canSelect($locale) ? $locale : self::DEFAULT_LOCALE;
     }
 
     public function getDirection(): int
     {
-        return match ($locale = $this->getCode()) {
-            'ar' => 1,
-            'en' => 0,
-            default => (int) $this->enabledLanguage($locale)?->rtl,
-        };
+        return $this->getCode() === 'ar' ? 1 : 0;
     }
 
     public function setPreference(string $locale): void
     {
+        if (!$this->canSelect($locale)) {
+            return;
+        }
+
         Cookie::queue(self::PREFERENCE_COOKIE, $locale, config('session.expire_on_close') ? 0 : (int) config('session.lifetime'));
         session()->put('lang', $locale);
-        session()->put('rtl', $this->getDirection());
+        session()->put('rtl', $locale === 'ar' ? 1 : 0);
         app()->setLocale($locale);
+    }
+
+    public function saveCustomerPreference(string $locale, ?User $user): void
+    {
+        if (!$this->canSelect($locale)) {
+            return;
+        }
+
+        if ($user !== null) {
+            $id = LanguageModel::query()->where('status', 1)->where('short_name', $locale)->value('id');
+            if ($id !== null && (int) $user->language_id !== (int) $id) {
+                $user->language_id = $id;
+                $user->save();
+            }
+        }
+
+        $this->setPreference($locale);
     }
 
     public function canSelect(string $locale): bool
@@ -62,16 +95,7 @@ class Language
         return match ($locale) {
             'ar' => true,
             'en' => app(LocalizationService::class)->englishIsAvailable(),
-            default => $this->enabledLanguage($locale) !== null,
+            default => false,
         };
-    }
-
-    private function enabledLanguage(string $locale): ?LanguageModel
-    {
-        if (!preg_match('/^[a-z]{2,3}$/D', $locale)) {
-            return null;
-        }
-
-        return LanguageModel::where('status', 1)->where('short_name', $locale)->first();
     }
 }

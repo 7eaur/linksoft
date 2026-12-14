@@ -400,9 +400,9 @@ class FrontendController extends Controller
             'currency' => 'sometimes|exists:currencies,id',
         ]);
 
-        $language->setPreference($request->language);
+        $language->saveCustomerPreference($request->language, $request->user());
 
-        $currency = Currency::where('status', 1)->find($request->currency);
+        $currency = $request->filled('currency') ? Currency::where('status', 1)->find($request->currency) : null;
         if ($currency) {
             session()->forget(['currency_code', 'currency_symbol', 'currency_rate']);
             session()->put('currency_code', $currency->code ?? basicControl()->base_currency);
