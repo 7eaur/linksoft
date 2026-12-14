@@ -78,7 +78,7 @@
                                 @if($topUp->order_information)
                                     @foreach($topUp->order_information as $info)
                                         @if($info->field_type == 'text')
-                                            <div class="item">
+                                            <div class="item localized-order-field">
                                                 <div class="list-label">{{ $topUp->orderFieldCopy($info, 'label') }}</div>
                                                 <div class="d-flex align-items-center gap-1">
                                                     <input class="form-control" type="text" name="{{$info->field_name}}"
@@ -96,7 +96,7 @@
                                                 </div>
                                             </div>
                                         @elseif($info->field_type == 'select')
-                                            <div class="item">
+                                            <div class="item localized-order-field">
                                                 <div class="list-label">{{ $topUp->orderFieldCopy($info, 'label') }}</div>
                                                 <div class="d-flex align-items-center gap-1">
                                                     <div class="nice-select-section">

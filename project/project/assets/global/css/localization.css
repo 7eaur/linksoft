@@ -274,3 +274,36 @@ html[dir="rtl"].admin-locale #header .navbar-nav-wrap-content-end {
     max-inline-size: 100%;
     overflow-x: auto;
 }
+
+/* Top-up labels/options can be longer after translation. Keep both control and menu in the viewport. */
+@media (max-width: 575.98px) {
+    .localized-order-field {
+        align-items: stretch !important;
+        flex-direction: column;
+        gap: .5rem;
+    }
+    .localized-order-field .nice-select-section {
+        flex: 1;
+        min-inline-size: 0;
+        max-inline-size: 100%;
+    }
+    .localized-order-field .nice-select {
+        inline-size: 100%;
+        min-inline-size: 0;
+        max-inline-size: 100%;
+        min-block-size: 2.75rem;
+        height: auto;
+        white-space: normal;
+    }
+    .localized-order-field .nice-select .list {
+        left: auto;
+        right: auto;
+        inset-inline: 0;
+        max-inline-size: 100%;
+        overflow-wrap: anywhere;
+    }
+    .localized-order-field .nice-select :is(.current, .option) {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+}

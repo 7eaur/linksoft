@@ -107,7 +107,7 @@
                         </div>
                         <button type="button" onclick="buyNow()" class="cmn-btn w-100 mt-20"><span
                                 class="btn-ring2"></span> @lang('Buy Now')</button>
-                        <button type="button" onclick="addToCart()"
+                        <button type="button" onclick="addToCart()" @disabled($card->activeServices->isEmpty())
                                 class="cmn-btn2 w-100  mt-20"><span
                                 class="btn-ring"></span> @lang('Add to Cart')</button>
                     </div>
@@ -129,11 +129,15 @@
 @push('extra_scripts')
     <script>
         'use strict';
+        function readCardAmount(value) {
+            const parsed = Number.parseFloat(String(value ?? '').replace(/[^\d.]/g, ''));
+            return Number.isFinite(parsed) ? parsed : 0;
+        }
         var activeGiftCard = $('.product-box2.active');
-        var initialPrice = activeGiftCard.data('price').replace(/[^\d.]/g, "");
-        var price = activeGiftCard.data('price').replace(/[^\d.]/g, "");
-        var initialDiscount =  parseFloat(activeGiftCard.data('discount').replace(/[^\d.]/g, ""));
-        var discount = parseFloat(activeGiftCard.data('discount').replace(/[^\d.]/g, ""));
+        var initialPrice = readCardAmount(activeGiftCard.data('price'));
+        var price = readCardAmount(activeGiftCard.data('price'));
+        var initialDiscount =  readCardAmount(activeGiftCard.data('discount'));
+        var discount = readCardAmount(activeGiftCard.data('discount'));
         var serviceId = activeGiftCard.data('id');
         var newValue = 1;
         var currencySymbol = '{{ session()->get('currency_symbol', basicControl()->currency_symbol) }}';
@@ -142,10 +146,10 @@
         showOrderInfo();
 
         $(document).on("click", ".product-box2", function () {
-            initialPrice = $(this).data('price').replace(/[^\d.]/g, "");
-            price = $(this).data('price').replace(/[^\d.]/g, "");
-            initialDiscount = $(this).data('discount').replace(/[^\d.]/g, "");
-            discount = $(this).data('discount').replace(/[^\d.]/g, "");
+            initialPrice = readCardAmount($(this).data('price'));
+            price = readCardAmount($(this).data('price'));
+            initialDiscount = readCardAmount($(this).data('discount'));
+            discount = readCardAmount($(this).data('discount'));
             serviceId = $(this).data('id');
             quantityBtn(0);
         });
@@ -170,12 +174,13 @@
 
         function showOrderInfo() {
 
-            $('#showPrice').text(`${currencySymbol}${price}`);
-            $('#showDiscount').text(`${currencySymbol}${discount}`);
+            $('#showPrice').text(serviceId ? `${currencySymbol}${price}` : '—');
+            $('#showDiscount').text(serviceId ? `${currencySymbol}${discount}` : '—');
             $('input[name="serviceId"]').val(serviceId);
         }
 
         function addToCart() {
+            if (!serviceId) return;
             if (isLogin == false) {
                 Notiflix.Notify.failure({{ Js::from(__('Please Login before add to cart')) }});
                 return 0;
