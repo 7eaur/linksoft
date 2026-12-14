@@ -27,6 +27,13 @@ fs.mkdirSync(out, {recursive: true});
                 assert.equal(await page.locator('html').getAttribute('dir'), 'ltr');
                 const pending = page.locator('[data-cms-translation-pending]');
                 assert.match(await pending.innerText(), /This page is not available in English yet/);
+                const palette = await pending.evaluate(el => ({
+                    text: getComputedStyle(el.querySelector('h1')).color,
+                    background: getComputedStyle(el).backgroundColor,
+                }));
+                assert.deepEqual(palette, theme === 'dark'
+                    ? {text:'rgb(248, 250, 252)', background:'rgb(24, 28, 45)'}
+                    : {text:'rgb(24, 28, 45)', background:'rgb(245, 246, 252)'});
                 assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
                 await page.screenshot({path:path.join(out, theme+'-'+width+'-en-pending.png'),animations:'disabled'});
                 await pending.getByRole('button', {name: /العربية/}).click();

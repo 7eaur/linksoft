@@ -307,3 +307,39 @@ html[dir="rtl"].admin-locale #header .navbar-nav-wrap-content-end {
         overflow-wrap: anywhere;
     }
 }
+
+/* The storefront themes set heading colors independently of the page background. */
+.cms-translation-pending {
+    --cms-panel-bg: #f5f6fc;
+    --cms-panel-text: #181c2d;
+    --cms-panel-action-bg: #5030ba;
+    --cms-panel-action-text: #ffffff;
+    background-color: var(--cms-panel-bg);
+    color: var(--cms-panel-text);
+    padding-block: clamp(1rem, 4vw, 3rem);
+}
+
+.cms-translation-pending--dark {
+    --cms-panel-bg: #181c2d;
+    --cms-panel-text: #f8fafc;
+    --cms-panel-action-bg: #e2dbff;
+    --cms-panel-action-text: #24134f;
+}
+
+.cms-translation-pending :is(h1, p) {
+    color: var(--cms-panel-text);
+}
+
+.cms-translation-pending .cms-translation-action {
+    background: var(--cms-panel-action-bg);
+    color: var(--cms-panel-action-text);
+    border: 0;
+    border-radius: .65rem;
+    min-block-size: 44px;
+    padding: .55rem 1.25rem;
+}
+
+.cms-translation-pending .cms-translation-action:focus-visible {
+    outline: 2px solid var(--cms-panel-text);
+    outline-offset: 3px;
+}

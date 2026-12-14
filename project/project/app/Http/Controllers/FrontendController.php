@@ -54,7 +54,7 @@ class FrontendController extends Controller
                 'meta_robots' => 'noindex,follow',
             ];
 
-            return response()->view('components.cms-translation-pending', compact('pageSeo'))
+            return response()->view('components.cms-translation-pending', compact('pageSeo', 'selectedTheme'))
                 ->header('X-Robots-Tag', 'noindex, follow');
         }
 
