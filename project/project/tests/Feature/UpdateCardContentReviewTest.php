@@ -50,6 +50,8 @@ class UpdateCardContentReviewTest extends TestCase
                     ->assertSee($locale === 'ar' ? 'شحن ألعاب وبطاقات رقمية مع أبديت كارد' : 'Game top-ups and digital cards with Update Card');
                 $this->get('/update-card-review-faq')->assertOk()
                     ->assertSee($locale === 'ar' ? 'أين أجد معرّف اللاعب؟' : 'Where can I find my player ID?')
+                    ->assertSee('mailto:updatecardye@gmail.com', false)
+                    ->assertDontSee('example@gmail.com')
                     ->assertSee('noindex', false);
                 $this->get('/update-card-review-services')->assertOk()
                     ->assertSee($locale === 'ar' ? 'الاشتراكات الرقمية' : 'Digital subscriptions')

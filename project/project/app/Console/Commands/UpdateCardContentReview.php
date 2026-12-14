@@ -81,6 +81,9 @@ class UpdateCardContentReview extends Command
                 }
 
                 $footer = $copy['marketing']['footer'][$locale];
+                $this->section('social', 'single', $ids[$locale], fn () => [
+                    'footer_phone' => $reference['phone'], 'footer_email' => $reference['email'],
+                ]);
                 $this->section('footer', 'single', $ids[$locale], fn () => [
                     'newsletter_text' => $footer['news'], 'newsletter_button' => $footer['subscribe'],
                     'copyright_text_two' => $footer['body'], 'message' => $footer['body'],

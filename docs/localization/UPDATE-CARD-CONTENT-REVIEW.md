@@ -13,9 +13,9 @@
 
 ## المعاينة المحلية
 
-الأمر \`php artisan localization:update-card-review\` يصف الخطة دون كتابة. أضف \`--apply\` فقط على قاعدة الاختبار المؤقتة \`linksoft_bilingual_lab\` المحلية بعد ترحيلات الصيانة. يرفض الأمر التطبيق خارجها أو خارج وضع \`testing\`. لا تربط الأمر بمسار النشر أو تستخدم نسخة تحتوي على تعديلات مطلوب حفظها؛ إعادة التطبيق تعكس ملف المسودة في قاعدة المختبر.
+الأمر `php artisan localization:update-card-review` يصف الخطة دون كتابة. أضف `--apply` فقط على قاعدة الاختبار المؤقتة `linksoft_bilingual_lab` المحلية بعد ترحيلات الصيانة. يرفض الأمر التطبيق خارجها أو خارج وضع `testing`. لا تربط الأمر بمسار النشر أو تستخدم نسخة تحتوي على تعديلات مطلوب حفظها؛ إعادة التطبيق تعكس ملف المسودة في قاعدة المختبر.
 
-جرّب \`/?theme=light\` و\`/?theme=dark\`، وروابط \`/privacy-and-policy\` و\`/terms-and-conditions\` و\`/cookie-policy\` و\`/update-card-review-faq\` و\`/update-card-review-services\`. بدّل اللغة من الواجهة. لا تُفعّل أي وسيلة دفع لمراجعة النص.
+جرّب `/?theme=light` و`/?theme=dark`، وروابط `/privacy-and-policy` و`/terms-and-conditions` و`/cookie-policy` و`/update-card-review-faq` و`/update-card-review-services`. بدّل اللغة من الواجهة. لا تُفعّل أي وسيلة دفع لمراجعة النص.
 
 ## قبل الاعتماد
 
