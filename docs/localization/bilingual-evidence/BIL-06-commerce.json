@@ -1,0 +1,46 @@
+[
+  {
+    "dashboard": "daybreak",
+    "width": 390,
+    "login": true,
+    "logoutKeepsBrowserChoice": true,
+    "nextBrowserRestoresAccountChoice": true,
+    "cartQuantity": 2,
+    "currencyAndTotalsUnchanged": true,
+    "profileUrlPreserved": true,
+    "errors": []
+  },
+  {
+    "dashboard": "daybreak",
+    "width": 1440,
+    "login": true,
+    "logoutKeepsBrowserChoice": true,
+    "nextBrowserRestoresAccountChoice": true,
+    "cartQuantity": 2,
+    "currencyAndTotalsUnchanged": true,
+    "profileUrlPreserved": true,
+    "errors": []
+  },
+  {
+    "dashboard": "nightfall",
+    "width": 390,
+    "login": true,
+    "logoutKeepsBrowserChoice": true,
+    "nextBrowserRestoresAccountChoice": true,
+    "cartQuantity": 2,
+    "currencyAndTotalsUnchanged": true,
+    "profileUrlPreserved": true,
+    "errors": []
+  },
+  {
+    "dashboard": "nightfall",
+    "width": 1440,
+    "login": true,
+    "logoutKeepsBrowserChoice": true,
+    "nextBrowserRestoresAccountChoice": true,
+    "cartQuantity": 2,
+    "currencyAndTotalsUnchanged": true,
+    "profileUrlPreserved": true,
+    "errors": []
+  }
+]
