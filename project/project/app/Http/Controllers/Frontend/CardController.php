@@ -14,6 +14,7 @@ use App\Traits\MakeOrder;
 use App\Traits\PaymentValidationCheck;
 use App\Traits\Rating;
 use Illuminate\Http\Request;
+use App\Services\LocalizedSeo;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
@@ -90,14 +91,10 @@ class CardController extends Controller
 
         $data['reviewStatic'] = $this->getTopReview(Card::class, $data['card']->id);
 
-        $data['pageSeo'] = [
-            'meta_title' => $data['card']->meta_title,
-            'meta_keywords' => implode(',', $data['card']->meta_keywords ?? []),
-            'meta_description' => $data['card']->meta_description,
-            'og_description' => $data['card']->og_description,
-            'meta_robots' => $data['card']->meta_robots,
-            'meta_image' => getFile($data['card']->meta_image_driver, $data['card']->meta_image),
-        ];
+        $card = $data['card'];
+        $data['pageSeo'] = LocalizedSeo::forView($card, $card->localizedName(), app()->getLocale(), [
+            'meta_image' => getFile($card->meta_image_driver, $card->meta_image),
+        ]);
 
         return view(template() . 'frontend.card.details', $data);
     }

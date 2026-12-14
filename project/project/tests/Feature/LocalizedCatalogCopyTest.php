@@ -125,4 +125,37 @@ class LocalizedCatalogCopyTest extends TestCase
         }
 
     }
+    public function test_product_metadata_is_localized_without_changing_its_slug_or_shared_robots(): void
+    {
+        $cardCat = Category::create(['name' => 'Fixture card metadata', 'type' => 'card']);
+        $topCat = Category::create(['name' => 'Fixture topup metadata', 'type' => 'top_up']);
+        $card = Card::create(['name' => 'Fixture product SEO card', 'category_id' => $cardCat->id, 'region' => 'US', 'status' => 1]);
+        $top = TopUp::create(['name' => 'Fixture product SEO topup', 'category_id' => $topCat->id, 'region' => 'US', 'status' => 1]);
+        DB::table('cards')->where('id', $card->id)->update(['meta_robots' => 'noindex,nofollow']);
+        DB::table('top_ups')->where('id', $top->id)->update(['meta_robots' => 'noindex,nofollow']);
+
+        $this->actingAs(Admin::orderBy('id')->firstOrFail(), 'admin');
+        $rows = [
+            [$card, route('admin.card.seo', $card->id), route('card.details', $card->slug)],
+            [$top, route('admin.topUpSeo', $top->id), route('topUp.details', $top->slug)],
+        ];
+        foreach ($rows as [$entity, $edit, $details]) {
+            $this->get($edit)->assertOk()->assertSee('localized_seo[ar][page_title]');
+            $this->post($edit, ['localized_seo' => [
+                'ar' => ['page_title' => 'منتج اختبار في البحث', 'meta_description' => 'وصف المنتج للظهور التجريبي'],
+                'en' => ['page_title' => 'Product SEO Test', 'meta_description' => 'Product metadata fixture.'],
+            ]])->assertRedirect()->assertSessionHasNoErrors()->assertSessionMissing('error');
+            $this->assertSame($entity->slug, $entity->fresh()->slug);
+            $this->assertSame('noindex,nofollow', $entity->fresh()->meta_robots);
+        }
+        Auth::guard('admin')->logout();
+        Auth::shouldUse('web');
+        foreach ($rows as [$entity, $edit, $details]) {
+            $this->withCookie('site_locale', 'ar')->get($details)->assertOk()
+                ->assertSee('منتج اختبار في البحث')->assertSee('وصف المنتج للظهور التجريبي')->assertDontSee('Product metadata fixture.');
+            $this->withCookie('site_locale', 'en')->get($details)->assertOk()
+                ->assertSee('Product SEO Test')->assertSee('Product metadata fixture.')->assertDontSee('وصف المنتج للظهور التجريبي');
+        }
+    }
+
 }

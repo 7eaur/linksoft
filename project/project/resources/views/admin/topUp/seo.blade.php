@@ -28,6 +28,8 @@
                             <form action="{{ route('admin.topUpSeo', $topUp->id) }}" method="post"
                                   enctype="multipart/form-data">
                                 @csrf
+                                @include('admin.partials.localized-seo', ['record' => $topUp])
+                                <h3 class="h5 mt-3">{{ __('Default') }}</h3>
 
                                 <div class="row">
                                     <div class="col-sm-12 mb-3">

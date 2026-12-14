@@ -18,6 +18,7 @@ use App\Traits\PaymentValidationCheck;
 use App\Traits\Rating;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use App\Services\LocalizedSeo;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
@@ -98,14 +99,10 @@ class TopUpController extends Controller
         $data['topUp'] = TopUp::with(['activeServices'])->where(['status' => 1, 'slug' => $slug])->firstOrFail();
         $data['reviewStatic'] = $this->getTopReview(TopUp::class, $data['topUp']->id);
 
-        $data['pageSeo'] = [
-            'meta_title' => $data['topUp']->meta_title,
-            'meta_keywords' => implode(',', $data['topUp']->meta_keywords ?? []),
-            'meta_description' => $data['topUp']->meta_description,
-            'og_description' => $data['topUp']->og_description,
-            'meta_robots' => $data['topUp']->meta_robots,
-            'meta_image' => getFile($data['topUp']->meta_image_driver, $data['topUp']->meta_image),
-        ];
+        $topUp = $data['topUp'];
+        $data['pageSeo'] = LocalizedSeo::forView($topUp, $topUp->localizedName(), app()->getLocale(), [
+            'meta_image' => getFile($topUp->meta_image_driver, $topUp->meta_image),
+        ]);
 
         return view(template() . 'frontend.topUp.details', $data);
     }

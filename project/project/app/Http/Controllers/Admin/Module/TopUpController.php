@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin\Module;
 
 use App\Http\Controllers\Controller;
 use App\Services\LocalizedCatalogCopy;
+use App\Services\LocalizedSeo;
 use App\Http\Requests\TopUpStoreRequest;
 use App\Models\Category;
 use App\Models\TopUp;
@@ -437,7 +438,8 @@ class TopUpController extends Controller
         if ($request->method() == 'GET') {
             return view('admin.topUp.seo', compact('topUp'));
         } elseif ($request->method() == 'POST') {
-            $request->validate([
+            $validated = $request->validate([
+                ...LocalizedSeo::rules(),
                 'meta_title' => 'nullable|string|min:3|max:255',
                 'meta_keywords' => 'nullable|array',
                 'meta_keywords.*' => 'nullable|string|min:1|max:255',
@@ -457,12 +459,16 @@ class TopUpController extends Controller
                 if ($request->meta_robots) {
                     $meta_robots = implode(",", $request->meta_robots);
                 }
+                if (array_key_exists('localized_seo', $validated)) {
+                    $topUp->localized_seo = LocalizedSeo::merge($topUp->localized_seo, $validated['localized_seo']);
+                }
+
                 $response = $topUp->update([
-                    'meta_title' => $request->meta_title,
-                    'meta_keywords' => $request->meta_keywords,
-                    'meta_description' => $request->meta_description,
-                    'og_description' => $request->og_description,
-                    'meta_robots' => $meta_robots ?? null,
+                    'meta_title' => $request->exists('meta_title') ? $request->meta_title : $topUp->meta_title,
+                    'meta_keywords' => $request->exists('meta_keywords') ? $request->meta_keywords : $topUp->meta_keywords,
+                    'meta_description' => $request->exists('meta_description') ? $request->meta_description : $topUp->meta_description,
+                    'og_description' => $request->exists('og_description') ? $request->og_description : $topUp->og_description,
+                    'meta_robots' => $request->exists('meta_robots') ? ($meta_robots ?? null) : $topUp->meta_robots,
                     'meta_image' => $metaImage['path'] ?? $topUp->meta_image,
                     'meta_image_driver' => $metaImage['driver'] ?? $topUp->meta_image_driver,
                 ]);

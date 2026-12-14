@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin\Module;
 
 use App\Http\Controllers\Controller;
 use App\Services\LocalizedCatalogCopy;
+use App\Services\LocalizedSeo;
 use App\Http\Requests\CardStoreRequest;
 use App\Models\Card;
 use App\Models\Category;
@@ -451,7 +452,8 @@ class CardController extends Controller
         if ($request->method() == 'GET') {
             return view('admin.card.seo', compact('card'));
         } elseif ($request->method() == 'POST') {
-            $request->validate([
+            $validated = $request->validate([
+                ...LocalizedSeo::rules(),
                 'meta_title' => 'nullable|string|min:3|max:255',
                 'meta_keywords' => 'nullable|array',
                 'meta_keywords.*' => 'nullable|string|min:1|max:255',
@@ -471,12 +473,16 @@ class CardController extends Controller
                 if ($request->meta_robots) {
                     $meta_robots = implode(",", $request->meta_robots);
                 }
+                if (array_key_exists('localized_seo', $validated)) {
+                    $card->localized_seo = LocalizedSeo::merge($card->localized_seo, $validated['localized_seo']);
+                }
+
                 $response = $card->update([
-                    'meta_title' => $request->meta_title,
-                    'meta_keywords' => $request->meta_keywords,
-                    'meta_description' => $request->meta_description,
-                    'og_description' => $request->og_description,
-                    'meta_robots' => $meta_robots ?? null,
+                    'meta_title' => $request->exists('meta_title') ? $request->meta_title : $card->meta_title,
+                    'meta_keywords' => $request->exists('meta_keywords') ? $request->meta_keywords : $card->meta_keywords,
+                    'meta_description' => $request->exists('meta_description') ? $request->meta_description : $card->meta_description,
+                    'og_description' => $request->exists('og_description') ? $request->og_description : $card->og_description,
+                    'meta_robots' => $request->exists('meta_robots') ? ($meta_robots ?? null) : $card->meta_robots,
                     'meta_image' => $metaImage['path'] ?? $card->meta_image,
                     'meta_image_driver' => $metaImage['driver'] ?? $card->meta_image_driver,
                 ]);

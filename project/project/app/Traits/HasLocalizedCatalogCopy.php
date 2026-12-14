@@ -9,8 +9,8 @@ trait HasLocalizedCatalogCopy
 {
     public function initializeHasLocalizedCatalogCopy(): void
     {
-        $this->mergeCasts(['localized_copy' => 'array']);
-        $this->makeHidden(['localized_copy']);
+        $this->mergeCasts(['localized_copy' => 'array', 'localized_seo' => 'array']);
+        $this->makeHidden(['localized_copy', 'localized_seo']);
     }
 
     public function displayCopy(string $field): ?string
