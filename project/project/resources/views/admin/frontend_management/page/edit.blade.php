@@ -74,9 +74,11 @@
                                             <span class="default-slug">{{ url('/') }}/
                                                 <span id="editable-post-name">{{ $page->slug }}</span>
                                             </span>
+                                                @unless($translationOnly)
                                                 <span id="edit-slug-buttons">
                                                <button class="btn btn-white btn-sm ms-1" id="change_slug" type="button">{{ __('Edit') }}</button>
                                            </span>
+                                                @endunless
                                             </div>
                                             @error("slug")
                                             <span class="invalid-feedback d-block">{{ $message }}</span>
@@ -84,6 +86,7 @@
 
                                         </div>
 
+                                        @unless($translationOnly)
                                         <div class="laterShowSlug d-none">
                                             <label for="permalinkLabel" class="form-label">@lang("Permalink")</label>
                                             <div class="d-inline-flex">
@@ -106,6 +109,7 @@
                                         <span class="invalid-feedback d-block">{{ $message }}</span>
                                         @enderror
                                         <span class="newSlug"></span>
+                                        @endunless
                                     </div>
                                 </div>
 
@@ -135,11 +139,18 @@
                                 <h2 class="card-title h4">@lang("Publish")</h2>
                             </div>
                             <div class="card-body">
+                                @if($translationOnly)
+                                    <p class="text-muted">{{ __('cms.shared_settings') }}</p>
+                                @endif
                                 <div class="d-flex justify-content-start gap-2">
+                                    @if($translationOnly)
+                                        <button type="submit" class="btn btn-primary">{{ __('Save Changes') }}</button>
+                                    @else
                                     <button type="submit" class="btn btn-primary" name="status"
                                             value="1">@lang("Save & Publish")</button>
                                     <button type="submit" class="btn btn-info" name="status"
                                             value="0">@lang("Save & Draft")</button>
+                                    @endif
                                 </div>
                             </div>
                         </div>
@@ -180,6 +191,7 @@
                         </div>
 
 
+                        @unless($translationOnly)
                         <div class="card d-none">
                             <div class="card-header">
                                 <h2 class="card-title h4">@lang("Breadcrumb")</h2>
@@ -238,6 +250,7 @@
                             </div>
                         </div>
 
+                        @endunless
                     </div>
                 </div>
             </div>

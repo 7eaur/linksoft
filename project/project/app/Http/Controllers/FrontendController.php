@@ -8,6 +8,7 @@ use App\Models\CardService;
 use App\Models\Currency;
 use App\Models\Gateway;
 use App\Http\Middleware\Language;
+use App\Models\Page;
 use App\Models\PageDetail;
 use App\Services\LocalizedSeo;
 use App\Models\SellPost;
@@ -37,7 +38,27 @@ class FrontendController extends Controller
         $pageDetails = PageDetail::with(['page', 'language'])
             ->whereHas('page', fn ($query) => $query->where(['slug' => $slug, 'template_name' => $selectedTheme]))
             ->first();
-        abort_if($pageDetails === null, 404);
+        if ($pageDetails === null) {
+            $page = Page::query()->where([
+                'slug' => $slug, 'template_name' => $selectedTheme, 'type' => 0, 'status' => 1,
+            ])->whereNull('custom_link')->firstOrFail();
+            abort_unless($page->details()->withoutGlobalScope('language')
+                ->whereHas('language', fn ($query) => $query->where('status', 1)
+                    ->where('short_name', app()->getLocale() === 'en' ? 'ar' : 'en'))->exists(), 404);
+
+            $title = __('cms.translation_pending');
+            $pageSeo = [
+                'uses_localized_seo' => true,
+                'page_title' => $title,
+                'meta_title' => $title,
+                'meta_robots' => 'noindex,follow',
+            ];
+
+            return response()->view('components.cms-translation-pending', compact('pageSeo'))
+                ->header('X-Robots-Tag', 'noindex, follow');
+        }
+
+        abort_if((int) $pageDetails->page->type === 0 && (int) $pageDetails->page->status !== 1, 404);
 
         $page = $pageDetails->page;
         $locale = app()->getLocale();

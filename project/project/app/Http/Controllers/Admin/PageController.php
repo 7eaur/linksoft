@@ -107,38 +107,44 @@ class PageController extends Controller
     public function edit($id, $theme, $language = null)
     {
         abort_if(!in_array($theme, getThemesNames()), 404);
+        $editableLanguage = $language === null
+            ? Language::where('default_status', 1)->where('status', 1)->firstOrFail()
+            : Language::where('status', 1)->findOrFail($language);
+        $language = $editableLanguage->id;
         $page = Page::with(['details' => function ($query) use ($language) {
             $query->where('language_id', $language);
-        }])->where('template_name', $theme)->where('id', $id)->first();
+        }])->where('template_name', $theme)->findOrFail($id);
 
         $data["sections"] = getPageSections();
-        $data['pageEditableLanguage'] = Language::where('id', $language)->select('id', 'name', 'short_name')->first();
+        $data['pageEditableLanguage'] = $editableLanguage;
+        $data['translationOnly'] = !(bool) $editableLanguage->default_status;
         $data['allLanguage'] = Language::select('id', 'name', 'short_name', 'flag', 'flag_driver')->where('status', 1)->get();
         return view("admin.frontend_management.page.edit", $data, compact('page', 'language', 'theme'));
     }
 
     public function update(Request $request, $id, $theme)
     {
-        if ($request->status == 0) {
-            $menu = $request->name;
-            $menuHeader = ManageMenu::where('menu_section', 'header')->first();
-            $nestedArr = $menuHeader->menu_items;
-            removeValue($nestedArr, strtolower($menu));
-            $menuHeader->menu_items = $nestedArr;
-            $menuHeader->save();
-
-
-            $menuFooter = ManageMenu::where('menu_section', 'footer')->first();
-
-            $nestedArr2 = $menuFooter->menu_items;
-            removeValue($nestedArr2, strtolower($menu));
-            $menuHeader->menu_items = $nestedArr2;
-            $menuHeader->save();
-        }
+        abort_unless(in_array($theme, getThemesNames(), true), 404);
+        $page = Page::where('template_name', $theme)->findOrFail($id);
         $request->validate([
-            'name' => ['required', 'string', 'min:1', 'max:100',
-                Rule::unique('page_details', 'page_id')->ignore($id),
-            ],
+            'language_id' => ['required', 'integer', Rule::exists('languages', 'id')->where('status', 1)],
+            'name' => ['required', 'string', 'min:1', 'max:100'],
+            'page_content' => 'required|string|min:3',
+        ]);
+        $language = Language::findOrFail($request->language_id);
+        $sections = preg_match_all('/\[\[([^\]]+)\]\]/', strtolower($request->page_content), $matches) ? $matches[1] : null;
+        $translation = [
+            'name' => $request->name,
+            'content' => $request->page_content,
+            'sections' => $sections,
+        ];
+        if (!$language->default_status) {
+            $page->details()->updateOrCreate(['language_id' => $language->id], $translation);
+
+            return redirect()->route('admin.page.index', $theme)->with('success', 'Page Updated Successfully');
+        }
+
+        $request->validate([
             'slug' => [
                 'required',
                 'min:1',
@@ -151,16 +157,12 @@ class PageController extends Controller
                     }),
                 Rule::notIn(['login', 'register', 'signin', 'signup', 'sign-in', 'sign-up']),
             ],
-            'page_content' => 'required|string|min:3',
             'breadcrumb_status' => 'nullable|integer|in:0,1',
             'breadcrumb_image' => ($request->input('breadcrumb_status') == 1) ? 'sometimes|required|mimes:jpg,png,jpeg|max:10240' : 'nullable|mimes:jpg,png,jpeg|max:10240',
             'status' => 'nullable|integer|in:0,1',
         ]);
 
         try {
-            $page = Page::findOrFail($id);
-            $sections = preg_match_all('/\[\[([^\]]+)\]\]/', strtolower($request->page_content), $matches) ? $matches[1] : null;
-
             if ($request->hasFile('breadcrumb_image')) {
                 $image = $this->fileUpload($request->breadcrumb_image, config('filelocation.pagesImage.path'), null, null, 'webp', 80, $page->breadcrumb_image, $page->breadcrumb_image_driver);
                 throw_if(empty($image['path']), 'Image could not be uploaded.');
@@ -181,15 +183,7 @@ class PageController extends Controller
                 throw new \Exception("Something went wrong, Please Try again");
             }
 
-            $page->details()->updateOrCreate([
-                'language_id' => $request->language_id,
-            ],
-                [
-                    "name" => $request->name,
-                    'content' => $request->page_content,
-                    'sections' => $sections,
-                ]
-            );
+            $page->details()->updateOrCreate(['language_id' => $language->id], $translation);
 
             return redirect()->route('admin.page.index', $theme)->with('success', 'Page Updated Successfully');
 
