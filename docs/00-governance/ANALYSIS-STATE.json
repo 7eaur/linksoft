@@ -4,7 +4,7 @@
   "documentation_branch": "docs/change-history",
   "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
   "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
-  "last_batch": "A14-L10N-09",
+  "last_batch": "A14-L10N-10",
   "current_unit": "A14",
   "next_action": {
     "id": "A14-RUNTIME-ACCEPTANCE",
@@ -25,7 +25,8 @@
       "docs/13-testing/TEST-MATRIX.md",
       "docs/17-indexes/machine/manual/A14-N02-isolated-verification.json",
       "docs/12-infrastructure/foundation/A13-HANDOFF.md",
-      "docs/16-proposals/arabic-first-localization-handoff.md"
+      "docs/16-proposals/arabic-first-localization-handoff.md",
+      "docs/16-proposals/DOT-LINKSOFT-BILINGUAL-HANDOFF-AR.md"
     ]
   },
   "blocked": [
