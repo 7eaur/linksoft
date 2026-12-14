@@ -5,7 +5,7 @@
             <div class="row g-4 gx-xl-4 gy-xl-5 align-items-center justify-content-between">
                 <div class="col-lg-4">
                     <div class="left-side" data-aos="fade-up" data-aos-duration="500">
-                        <h3 class="text-center">{{ $light_campaign['single']['heading'] ?? '' }}</h3>
+                        <h3 class="text-center">{{ $light_campaign['campaign']->translatedName() ?? $light_campaign['single']['heading'] ?? '' }}</h3>
                         <div class="countdown mt-20"></div>
                         <script>
                             document.addEventListener('DOMContentLoaded', function () {

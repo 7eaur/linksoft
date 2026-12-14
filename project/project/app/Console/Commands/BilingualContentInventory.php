@@ -31,7 +31,6 @@ class BilingualContentInventory extends Command
                 'blogs' => ['page_title', 'meta_title', 'meta_description', 'meta_keywords'],
                 'cards' => ['description', 'guide', 'note', 'meta_title', 'meta_description'],
                 'top_ups' => ['description', 'guide', 'note', 'order_information', 'meta_title', 'meta_description'],
-                'campaigns' => ['name'],
             ],
         ];
 
@@ -43,7 +42,7 @@ class BilingualContentInventory extends Command
             $report['content'][$parent] = $this->auditTranslations($parent, $details, $foreignKey, $fields, $localeById);
         }
 
-        foreach (['categories', 'cards', 'card_services', 'top_ups', 'top_up_services'] as $table) {
+        foreach (['categories', 'cards', 'card_services', 'top_ups', 'top_up_services', 'campaigns'] as $table) {
             if (!Schema::hasColumns($table, ['id', 'name_ar', 'name_en'])) {
                 $report['catalog_names'][$table] = ['status' => 'schema_unavailable'];
                 continue;

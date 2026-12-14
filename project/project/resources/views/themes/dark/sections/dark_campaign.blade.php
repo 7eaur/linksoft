@@ -14,7 +14,7 @@
                                     alt="flash-img"/>
                             </div>
                             <div class="text-box">
-                                <h3>{{ $dark_campaign['single']['heading'] ?? '' }}</h3>
+                                <h3>{{ $dark_campaign['campaign']->translatedName() ?? $dark_campaign['single']['heading'] ?? '' }}</h3>
                                 <div class="countdown mt-20"></div>
                                 <script>
                                     document.addEventListener('DOMContentLoaded', function () {

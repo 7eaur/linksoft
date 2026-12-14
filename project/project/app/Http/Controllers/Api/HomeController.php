@@ -121,7 +121,7 @@ class HomeController extends Controller
 
     public function campaign()
     {
-        $data['campaign'] = Campaign::firstOrNew();
+        $data['campaign'] = Campaign::firstOrNew()->forPublicApi();
         $data['trendingTopUpServices'] = TopUpService::has('topUp')->with(['topUp:id,slug,avg_rating,total_review'])
             ->where('status', 1)
             ->where('is_offered', 1)->orderBy('sort_by', 'ASC')->get();
@@ -490,7 +490,7 @@ class HomeController extends Controller
 
     public function getCampaign()
     {
-        $data['campaign'] = Campaign::firstOrNew();
+        $data['campaign'] = Campaign::firstOrNew()->forPublicApi();
 
         $data['campaign']['topups'] = TopUpService::where('status',1)->where('is_offered',1)
             ->get()->makeHidden(['image','image_driver','is_offered','sort_by']);

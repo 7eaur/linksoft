@@ -39,6 +39,18 @@
                                     <span class="text-danger">{{$message}}</span>
                                     @enderror
                                 </div>
+                                @foreach(['ar' => 'Arabic', 'en' => 'English'] as $code => $label)
+                                    @php($field = 'name_' . $code)
+                                    <div class="col-md-6 mb-4">
+                                        <label for="campaign-{{ $field }}" class="form-label">@lang('Name') · {{ __($label) }}</label>
+                                        <input id="campaign-{{ $field }}" type="text" class="form-control" name="{{ $field }}"
+                                               maxlength="255" lang="{{ $code }}" dir="{{ $code === 'ar' ? 'rtl' : 'ltr' }}"
+                                               value="{{ old($field, $campaign->{$field}) }}">
+                                        @error($field)
+                                            <span class="text-danger">{{ $message }}</span>
+                                        @enderror
+                                    </div>
+                                @endforeach
                                 <div class="col-md-6 mb-4">
                                     <label for="Date" class="form-label">@lang('Date')</label>
                                     <div class="input-group mb-3 custom">
@@ -65,17 +77,13 @@
                                         <select class="js-select form-select" name="topups[]" id="topUpSelect"
                                                 autocomplete="off"
                                                 multiple
-                                                data-hs-tom-select-options='{
-                                        "singleMultiple": true,
-                                        "hideSelected": false,
-                                        "placeholder": "Select Top Up"
-                                      }'>
+                                                data-hs-tom-select-options="{{ json_encode(['singleMultiple' => true, 'hideSelected' => false, 'placeholder' => __('Top Up')]) }}">
                                             @if(!empty($topUpServices))
                                                 @foreach($topUpServices as $service)
                                                     <option value="{{$service->id}}"
                                                             {{$service->is_offered ? 'selected':''}}
-                                                            data-option-template='<span class="d-flex align-items-center"><img class="avatar avatar-xss avatar-circle me-2" src="{{$service->image_path}}" alt="{{$service->name}}" /><span class="text-truncate">{{$service->name}}</span></span>'>
-                                                        {{$service->name}}
+                                                            data-option-template='<span class="d-flex align-items-center"><img class="avatar avatar-xss avatar-circle me-2" src="{{$service->image_path}}" alt="{{$service->localizedName()}}" /><span class="text-truncate">{{$service->localizedName()}}</span></span>'>
+                                                        {{$service->localizedName()}}
                                                     </option>
                                                 @endforeach
                                             @endif
@@ -90,17 +98,13 @@
                                         <select class="js-select form-select" name="cards[]" id="cardSelect"
                                                 autocomplete="off"
                                                 multiple
-                                                data-hs-tom-select-options='{
-                                        "singleMultiple": true,
-                                        "hideSelected": false,
-                                        "placeholder": "Select Card"
-                                      }'>
+                                                data-hs-tom-select-options="{{ json_encode(['singleMultiple' => true, 'hideSelected' => false, 'placeholder' => __('Card')]) }}">
                                             @if(!empty($cardServices))
                                                 @foreach($cardServices as $service)
                                                     <option value="{{$service->id}}"
                                                             {{$service->is_offered ? 'selected':''}}
-                                                            data-option-template='<span class="d-flex align-items-center"><img class="avatar avatar-xss avatar-circle me-2" src="{{$service->image_path}}" alt="{{$service->name}}" /><span class="text-truncate">{{$service->name}}</span></span>'>
-                                                        {{$service->name}}
+                                                            data-option-template='<span class="d-flex align-items-center"><img class="avatar avatar-xss avatar-circle me-2" src="{{$service->image_path}}" alt="{{$service->localizedName()}}" /><span class="text-truncate">{{$service->localizedName()}}</span></span>'>
+                                                        {{$service->localizedName()}}
                                                     </option>
                                                 @endforeach
                                             @endif

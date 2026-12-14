@@ -15,10 +15,10 @@ class CampaignController extends Controller
     {
         $data['campaign'] = Campaign::firstOrNew();
 
-        $data['topUpServices'] = TopUpService::select(['id', 'name', 'image', 'image_driver', 'status', 'sort_by', 'is_offered'])
+        $data['topUpServices'] = TopUpService::select(['id', 'name', 'name_ar', 'name_en', 'image', 'image_driver', 'status', 'sort_by', 'is_offered'])
             ->where('status', 1)->orderBy('sort_by', 'ASC')->get();
 
-        $data['cardServices'] = CardService::select(['id', 'name', 'image', 'image_driver', 'status', 'sort_by', 'is_offered'])
+        $data['cardServices'] = CardService::select(['id', 'name', 'name_ar', 'name_en', 'image', 'image_driver', 'status', 'sort_by', 'is_offered'])
             ->where('status', 1)->orderBy('sort_by', 'ASC')->get();
 
         return view('admin.campaign.view', $data);
@@ -28,6 +28,7 @@ class CampaignController extends Controller
     {
         $offeredTopUpServices = TopUpService::whereIn('id', $request->selectedIds)->where('status', 1)
             ->orderBy('sort_by', 'ASC')->get()->map(function ($query) {
+                $query->name = $query->localizedName();
                 $query->price = $query->campaign_data->price ?? $query->price;
                 $query->discount = $query->campaign_data->discount ?? $query->discount;
                 $query->discount_type = $query->campaign_data->discount_type ?? $query->discount_type;
@@ -42,6 +43,7 @@ class CampaignController extends Controller
     {
         $offeredCardServices = CardService::whereIn('id', $request->selectedIds)->where('status', 1)
             ->orderBy('sort_by', 'ASC')->get()->map(function ($query) {
+                $query->name = $query->localizedName();
                 $query->price = $query->campaign_data->price ?? $query->price;
                 $query->discount = $query->campaign_data->discount ?? $query->discount;
                 $query->discount_type = $query->campaign_data->discount_type ?? $query->discount_type;
@@ -55,7 +57,9 @@ class CampaignController extends Controller
     public function store(Request $request)
     {
         $this->validate($request, [
-            'name' => 'required',
+            'name' => ['required', 'string', 'max:255'],
+            'name_ar' => ['sometimes', 'nullable', 'string', 'max:255'],
+            'name_en' => ['sometimes', 'nullable', 'string', 'max:255'],
             'date' => 'required',
         ]);
 
@@ -65,6 +69,7 @@ class CampaignController extends Controller
 
         $campaign = Campaign::firstOrNew();
         $campaign->name = $request->name;
+        $campaign->fill($request->only(['name_ar', 'name_en']));
         $campaign->start_date = Carbon::parse($startDate);
         $campaign->end_date = Carbon::parse($endDate);
         $campaign->status = $request->status;
