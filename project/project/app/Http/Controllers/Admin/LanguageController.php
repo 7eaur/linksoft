@@ -234,7 +234,11 @@ class LanguageController extends Controller
             'default_lang' => 'nullable|boolean',
             'flag' => 'sometimes|image|mimes:jpg,png,jpeg,webp|max:10240',
         ]);
-        $default = $request->boolean('default_lang');
+        if ($request->boolean('default_lang') && $data['short_name'] !== 'ar') {
+            throw ValidationException::withMessages(['default_lang' => __('validation.in', ['attribute' => __('Default Language')])]);
+        }
+
+        $default = $data['short_name'] === 'ar';
         if ($default && !$request->boolean('status')) {
             $this->invalid('status', 'The default language must be enabled.');
         }

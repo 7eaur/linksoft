@@ -31,6 +31,7 @@ use PHPUnit\Framework\TestCase;
 class EnglishCatalogPublicationTest extends TestCase
 {
     private ?Container $previousContainer = null;
+    private array $previousGuardableColumns = [];
     private ?Container $previousFacadeApplication = null;
     private ?ConnectionResolverInterface $previousResolver = null;
 
@@ -43,6 +44,10 @@ class EnglishCatalogPublicationTest extends TestCase
         }
 
         $this->previousContainer = Container::getInstance();
+        $columns = new \ReflectionProperty(Model::class, 'guardableColumns');
+        $this->previousGuardableColumns = $columns->getValue();
+        $columns->setValue(null, []);
+
         $this->previousFacadeApplication = Facade::getFacadeApplication();
         $this->previousResolver = Model::getConnectionResolver();
         $app = new Application(dirname(__DIR__, 2));
@@ -79,6 +84,7 @@ class EnglishCatalogPublicationTest extends TestCase
     protected function tearDown(): void
     {
         if ($this->previousContainer !== null) {
+            (new \ReflectionProperty(Model::class, 'guardableColumns'))->setValue(null, $this->previousGuardableColumns);
             Facade::clearResolvedInstances();
             Facade::setFacadeApplication($this->previousFacadeApplication);
             if ($this->previousResolver === null) {

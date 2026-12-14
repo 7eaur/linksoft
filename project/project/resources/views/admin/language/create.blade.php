@@ -168,15 +168,8 @@
                                                             </div>
                                                             <div class="col-auto">
                                                                 <div class="form-check form-switch">
-                                                                    <input type='hidden' value='0' name='default_lang'>
-                                                                    <input
-                                                                        class="form-check-input @error('default_lang') is-invalid @enderror"
-                                                                        type="checkbox"
-                                                                        name="default_lang"
-                                                                        id="default_lang"
-                                                                        value="1">
-                                                                    <label class="form-check-label"
-                                                                           for="default_lang"></label>
+                                                                    <input type="hidden" name="default_lang" value="0">
+                                                                    <span class="badge bg-soft-primary text-primary">{{ __('Arabic') }}</span>
                                                                     @error("default_lang")
                                                                     <span class="invalid-feedback">{{ $message }}</span>
                                                                     @enderror

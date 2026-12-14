@@ -25,15 +25,15 @@ class LanguageManagementTest extends TestCase
         $locale = $this->createLanguage();
         $this->assertCount(count($englishBefore), $this->catalogs()->catalog('es'));
 
+        $arabic = Language::where('short_name', 'ar')->sole();
         $this->put(route('admin.language.update', $locale), [
             'name' => 'Spanish QA', 'short_name' => 'es', 'status' => 1, 'default_lang' => 1,
-        ])->assertRedirect();
-        $this->assertSame($locale->id, Language::where('default_status', 1)->sole()->id);
-        $this->withSession(['lang' => null])->get('/')->assertOk()->assertSee('lang="es"', false);
-        $this->put(route('admin.change.language.status', $locale))->assertSessionHasErrors('language');
-        $this->delete(route('admin.language.delete', $locale))->assertSessionHasErrors('language');
+        ])->assertSessionHasErrors('default_lang');
+        $this->assertSame($arabic->id, Language::where('default_status', 1)->sole()->id);
+        $this->withSession(['lang' => 'es'])->get('/')->assertOk()->assertSee('lang="ar" dir="rtl"', false);
+        $this->put(route('admin.change.language.status', $arabic))->assertSessionHasErrors('language');
+        $this->delete(route('admin.language.delete', $arabic))->assertSessionHasErrors('language');
 
-        $arabic = Language::where('short_name', 'ar')->sole();
         $this->put(route('admin.language.update', $arabic), [
             'name' => $arabic->name, 'short_name' => 'ar', 'status' => 1, 'rtl' => 1, 'default_lang' => 1,
         ])->assertRedirect();
@@ -91,7 +91,9 @@ class LanguageManagementTest extends TestCase
         $this->assertSame('Texto \ con :name', $this->catalogs()->catalog('es')[$key]);
         $this->post(route('admin.language.import.json'), ['my_lang' => $locale->id, 'lang_id' => $arabic->id, 'overwrite' => 1])->assertRedirect();
         $this->assertSame('مثال :name', $this->catalogs()->catalog('es')[$key]);
-        $this->getJson('/api/language/' . $locale->id)->assertOk()->assertJsonFragment([$key => 'مثال :name']);
+        $this->getJson('/api/language/' . $locale->id)->assertOk()->assertJsonPath('status', 'failed')
+            ->assertJsonMissing([$key => 'مثال :name']);
+        $this->getJson('/api/language/' . $arabic->id)->assertOk()->assertJsonFragment([$key => 'مثال :name']);
 
         $this->delete(route('admin.delete.language.keyword', ['es', $routeKey]))->assertRedirect();
         $this->assertArrayNotHasKey($key, $this->catalogs()->catalog('es'));

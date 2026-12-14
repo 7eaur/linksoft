@@ -102,6 +102,10 @@ class LocalizedCatalogNameTest extends TestCase
         $previousFacade = Facade::getFacadeApplication();
         $previousResolver = Model::getConnectionResolver();
         $previousDispatcher = Model::getEventDispatcher();
+        $guardable = new \ReflectionProperty(Model::class, 'guardableColumns');
+        $previousGuardable = $guardable->getValue();
+        $guardable->setValue(null, []);
+
 
         try {
             $app = new Application(dirname(__DIR__, 2));
@@ -139,6 +143,7 @@ class LocalizedCatalogNameTest extends TestCase
 
             $test();
         } finally {
+            $guardable->setValue(null, $previousGuardable);
             Facade::clearResolvedInstances();
             Facade::setFacadeApplication($previousFacade);
             Container::setInstance($previousContainer);
