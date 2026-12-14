@@ -20,7 +20,7 @@ class ManageMenuController extends Controller
             $query->where('language_id', $defaultLanguage->id);
         }])->where('template_name', $theme)->get();
 
-        $data['languages'] = Language::orderBy('default_status', 'desc')->get();
+        $data['languages'] = Language::whereIn('short_name', ['ar', 'en'])->orderBy('default_status', 'desc')->get();
         $data['headerMenus'] = ManageMenu::where('menu_section', 'header')->where('theme', $theme)->firstOrFail();
         $data['footerMenus'] = ManageMenu::where('menu_section', 'footer')->where('theme', $theme)->firstOrFail();
         return view('admin.frontend_management.manage-menu', $data);
@@ -73,7 +73,7 @@ class ManageMenuController extends Controller
     {
         $rules = [
             'link_text' => 'required|string|min:2|max:100',
-            'link' => 'required|url',
+            'link' => 'required|url:http,https|max:2048',
         ];
 
         $validator = Validator::make($request->all(), $rules);
@@ -114,47 +114,26 @@ class ManageMenuController extends Controller
     public function updateCustomLink(Request $request, $id)
     {
 
-        $rules = [
-            'language_id' => 'required',
-            'link_text.*' => 'required|max:100',
-            'link.*' => 'required|max:100',
-        ];
+        $language = Language::whereIn('short_name', ['ar', 'en'])->findOrFail($request->integer('language_id'));
+        $languageId = $language->id;
+        $validator = Validator::make($request->all(), [
+            "link_text.$languageId" => 'required|string|min:2|max:100',
+            "link.$languageId" => 'required|url:http,https|max:2048',
+        ]);
 
-        $message = [
-            'link_text.*.required' => 'This link text field is required.',
-            'link.*.required' => 'This link field is required.',
-        ];
+        if ($validator->fails()) {
+            $validator->errors()->add('errActive', $languageId);
 
-        $language = $request->language_id;
-        $inputData = $request->except('_token', '_method');
-        $validate = Validator::make($inputData, $rules, $message);
-
-        if ($validate->fails()) {
-            $validate->errors()->add('errActive', $language);
-            return back()->withInput()->withErrors($validate);
+            return back()->withInput()->withErrors($validator);
         }
 
-        try {
-            $customPage = Page::where('template_name', basicControl()->theme)->findOrFail($id);
-            $response = $customPage->update([
-                'custom_link' => $request->link[$language]
-            ]);
+        $page = Page::where('template_name', basicControl()->theme)->where('type', 3)->findOrFail($id);
+        PageDetail::updateOrCreate(
+            ['page_id' => $page->id, 'language_id' => $languageId],
+            ['name' => $request->input("link_text.$languageId"), 'custom_link' => $request->input("link.$languageId")]
+        );
 
-            throw_if(!$response, 'Something went wrong while updating custom menu data.');
-
-            if ($language != 0) {
-                $pageDetails = PageDetail::updateOrCreate(
-                    ['page_id' => $id, 'language_id' => $language],
-                    ['page_id' => $id, 'language_id' => $language, 'name' => $request->link_text[$language]]
-                );
-            }
-            throw_if(!$pageDetails, 'Something went wrong while updating custom menu data.');
-
-            return back()->with('success', 'Custom menu updated successfully.');
-
-        } catch (\Exception $e) {
-            return back()->with('error', $e->getMessage());
-        }
+        return back()->with('success', 'Custom menu updated successfully.');
     }
 
     public function deleteCustomLink(Request $request, $pageId)
@@ -180,17 +159,14 @@ class ManageMenuController extends Controller
 
     public function getCustomLinkData(Request $request)
     {
-        $pageId = $request->pageId;
-        $languageId = $request->languageId;
-
-        $customPage = PageDetail::with('page:id,name,custom_link')
-            ->where('page_id', $pageId)
-            ->where('language_id', $languageId)
-            ->first();
+        $page = Page::where('template_name', basicControl()->theme)->where('type', 3)->findOrFail($request->integer('pageId'));
+        $language = Language::whereIn('short_name', ['ar', 'en'])->findOrFail($request->integer('languageId'));
+        $detail = PageDetail::withoutGlobalScope('language')->where('page_id', $page->id)
+            ->where('language_id', $language->id)->orderBy('id')->first();
 
         return response()->json([
-            'name' => $customPage ? $customPage->name : '',
-            'custom_link' => $customPage ? optional($customPage->page)->custom_link : ''
+            'name' => $detail?->name ?? '',
+            'custom_link' => $detail?->custom_link ?? $page->custom_link,
         ]);
     }
 }

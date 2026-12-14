@@ -314,8 +314,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title" id="editCustomLinkModalLabel"><i class="bi bi-box-arrow-up-right"></i>
-                        Custom
-                        Links</h4>
+                        @lang('Edit Custom Link')</h4>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('Close') }}"></button>
                 </div>
 
@@ -436,43 +435,42 @@
         document.onreadystatechange = function () {
             editCustomLinkModal.show();
         };
-        let pageId = sessionStorage.getItem("pageid");
-        $('.edit-nav-item').attr('data-pageid', pageId);
+        let pageId = Number(sessionStorage.getItem("pageid"));
+        if (pageId > 0) {
+            $('.edit-nav-item').attr('data-pageid', pageId);
+            $('.editSetRoute').attr('action', {{ Js::from(route('admin.update.custom.link', '__PAGE__')) }}.replace('__PAGE__', pageId));
+        }
         @enderror
 
-        $(document).on('click', '.edit_custom_btn', function () {
-            let url = $(this).data('route');
-            $('.editSetRoute').attr('action', url);
-        })
+        function loadCustomLinkVariant(tab, pageId) {
+            const languageId = $(tab).data('language');
+            const form = $('.editSetRoute').filter(function () {
+                return String($(this).find('[name=language_id]').val()) === String(languageId);
+            });
+            const submit = form.find('[type=submit]');
+            form.data('requestedPage', pageId);
+            submit.prop('disabled', true);
+            $.get('{{ route('admin.get.custom.link') }}', {pageId, languageId}).done(response => {
+                if (form.data('requestedPage') !== pageId) return;
+                form.find('.editLinkText').val(response.name);
+                form.find('.editLink').val(response.custom_link);
+                submit.prop('disabled', false);
+            });
+        }
 
         $(document).on('click', '.edit_custom_btn', function () {
-            let pageId = $(this).data('pageid');
+            const pageId = $(this).data('pageid');
+            $('.editSetRoute').attr('action', $(this).data('route')).data('requestedPage', null);
+            $('.editSetRoute [type=submit]').prop('disabled', true);
+            $('.editLinkText, .editLink').val('');
             sessionStorage.setItem("pageid", pageId);
             $('.edit-nav-item').attr('data-pageid', pageId);
-            $('.editLinkText').val($(this).data('name'));
-            $('.editLink').val($(this).data('link'));
-        })
+            loadCustomLinkVariant($('.edit-nav-item:has(.active)').get(0), pageId);
+        });
 
         $(document).on('click', '.edit-nav-item', function () {
-            const languageId = $(this).data('language');
-            const pageId = $(this).data('pageid');
-
-            $.ajax({
-                url: '{{ route('admin.get.custom.link') }}',
-                type: 'GET',
-                data: {
-                    pageId: pageId,
-                    languageId: languageId
-                },
-                success: function (response) {
-                    $('.editLinkText').val(response.name);
-                    $('.editLink').val(response.custom_link);
-                },
-                error: function (xhr, status, error) {
-                    // Handle errors
-                }
-            });
-        })
+            loadCustomLinkVariant(this, Number($(this).attr('data-pageid')));
+        });
 
         $(document).on('click', '.deleteBtn', function () {
             let url = $(this).data('route');

@@ -835,17 +835,15 @@ if (!function_exists('recursive_array_replace')) {
 if (!function_exists('getHeaderMenuData')) {
     function getHeaderMenuData()
     {
-        $menu = \Cache::get('headerMenu');
-        if (!$menu) {
-            $menu = ManageMenu::where('menu_section', 'header')->where('theme', basicControl()->theme)->first();
-            \Cache::put('headerMenu', $menu);
-        }
+        $theme = getTheme() ?? 'light';
+        $menu = \Cache::remember(ManageMenu::cacheKey($theme, 'header'), now()->addMinutes(30),
+            fn () => ManageMenu::where('menu_section', 'header')->where('theme', $theme)->first());
         $menuData = [];
 
         foreach ($menu->menu_items ?? [] as $key => $menuItem) {
-            $pageDetails = getPageDetails($menuItem);
+            $pageDetails = getPageDetails(is_numeric($key) ? $menuItem : $key);
 
-            if ($pageDetails->type == 1 && $pageDetails->name != 'Blog' && is_numeric($key)) {
+            if ($pageDetails?->type == 1 && $pageDetails->name != 'Blog' && is_numeric($key)) {
 
                 $cat_type = strtolower(str_replace(' ', '_', $pageDetails->name));
 
@@ -878,6 +876,8 @@ if (!function_exists('getHeaderMenuData')) {
                     'route' => isset($pageDetails->slug) ? route('page', $pageDetails->slug) : ($pageDetails->custom_link ?? staticPagesAndRoutes($key)),
                     'child' => $child
                 ];
+            } else {
+                continue;
             }
             $menuData[] = $menuIDetails;
         }
@@ -931,24 +931,38 @@ if (!function_exists('getHeaderChildMenu')) {
 if (!function_exists('getPageDetails')) {
     function getPageDetails($name)
     {
+        if (!is_string($name)) {
+            return null;
+        }
+
         try {
-            DB::connection()->getPdo();
-
             $locale = app()->getLocale();
+            $theme = getTheme() ?? 'light';
+            $key = "localized-page-menu:$theme:$locale:$name";
+            $memo = request()->attributes;
+            if ($memo->has($key)) {
+                return $memo->get($key);
+            }
 
-            return \Cache::remember("page_details_{$locale}_{$name}", now()->addMinutes(30), function () use ($name) {
-                return Page::select('id', 'name', 'slug', 'custom_link', 'type', 'slug')
-                    ->where('name', $name)
-                    ->addSelect([
-                        'page_name' => PageDetail::select('name')
-                            ->whereColumn('page_id', 'pages.id')
-                            ->limit(1)
-                    ])
-                    ->first();
-            });
+            $enabled = DB::table('languages')->where('status', 1);
+            $names = DB::table('page_details')->select('name')->whereColumn('page_id', 'pages.id')
+                ->whereIn('language_id', (clone $enabled)->whereIn('short_name', [$locale, 'en'])->select('id'))
+                ->orderByRaw('CASE WHEN language_id IN (SELECT id FROM languages WHERE short_name = ?) THEN 0 ELSE 1 END', [$locale])
+                ->orderBy('id')->limit(1);
+            $urls = DB::table('page_details')->select('custom_link')->whereColumn('page_id', 'pages.id')
+                ->whereIn('language_id', (clone $enabled)->where('short_name', $locale)->select('id'))
+                ->whereNotNull('custom_link')->orderBy('id')->limit(1);
+            $page = Page::select('id', 'name', 'slug', 'custom_link', 'type')
+                ->where('name', $name)->where('template_name', $theme)
+                ->addSelect(['page_name' => $names, 'translated_menu_url' => $urls])->first();
+            if ($page?->type == 3 && $page->translated_menu_url) {
+                $page->custom_link = $page->translated_menu_url;
+            }
+            $memo->set($key, $page);
 
+            return $page;
         } catch (\Exception $e) {
-            \Log::error("Error fetching page details: " . $e->getMessage());
+            \Log::error("Error fetching menu page details: " . $e->getMessage());
             return null;
         }
     }
@@ -962,7 +976,7 @@ if (!function_exists('renderHeaderMenu')) {
 
             if (isset($menuItem['categories']) && count($menuItem['categories']) > 0) {
                 echo '<li class="nav-item with-mega-menu">';
-                echo '<a href="' . $menuItem['route'] . '" class="nav-link ' . ($isActive ? 'active' : '') . '">';
+                echo '<a href="' . e($menuItem['route']) . '" class="nav-link ' . ($isActive ? 'active' : '') . '">';
                 echo e(__($menuItem['name']));
                 echo ' <i class="fa-solid fa-chevron-down headerIconCheev"></i>';
                 echo '</a>';
@@ -989,7 +1003,7 @@ if (!function_exists('renderHeaderMenu')) {
                 echo '</ul>';
             } else {
                 echo '<li class="nav-item">';
-                echo '<a class="nav-link ' . ($isActive ? 'active' : '') . '" href="' . $menuItem['route'] . '">' . e(__($menuItem['name'])) . '</a>';
+                echo '<a class="nav-link ' . ($isActive ? 'active' : '') . '" href="' . e($menuItem['route']) . '">' . e(__($menuItem['name'])) . '</a>';
             }
             echo '</li>';
         }
@@ -1007,11 +1021,9 @@ function getLastSegment()
 if (!function_exists('getFooterMenuData')) {
     function getFooterMenuData($type)
     {
-        $menu = \Cache::get('footerMenu');
-        if (!$menu) {
-            $menu = ManageMenu::where('menu_section', 'footer')->where('theme', basicControl()->theme)->first();
-            \Cache::put('footerMenu', $menu);
-        }
+        $theme = getTheme() ?? 'light';
+        $menu = \Cache::remember(ManageMenu::cacheKey($theme, 'footer'), now()->addMinutes(30),
+            fn () => ManageMenu::where('menu_section', 'footer')->where('theme', $theme)->first());
         $menuData = [];
 
         if (isset($menu->menu_items[$type])) {
@@ -1028,7 +1040,7 @@ if (!function_exists('getFooterMenuData')) {
             foreach ($menuData as $item) {
 
                 $isActive = request()->url() == $item['route'] ? 'active ' : '';
-                $che = '<li><a class="widget-link ' . $isActive . '" href="' . $item['route'] . '">' . e(__($item['name'])) . '</a></li>';
+                $che = '<li><a class="widget-link ' . $isActive . '" href="' . e($item['route']) . '">' . e(__($item['name'])) . '</a></li>';
                 $flattenedMenuData[] = $che;
             }
 
@@ -1041,20 +1053,9 @@ if (!function_exists('getFooterMenuData')) {
 
 function getPageName($name)
 {
-    try {
-        DB::connection()->getPdo();
-        $pageDetails = PageDetail::select('id', 'page_id', 'name')
-            ->with('page:id,name,slug')
-            ->whereHas('language', fn($query) => $query->whereIn('short_name', [app()->getLocale(), 'en']))
-            ->orderByRaw('CASE WHEN language_id IN (SELECT id FROM languages WHERE short_name = ?) THEN 0 ELSE 1 END', [app()->getLocale()])
-            ->whereHas('page', function ($query) use ($name) {
-                $query->where('name', $name);
-            })
-            ->first();
-        return $pageDetails->name ?? $pageDetails->page->name ?? $name;
-    } catch (\Exception $e) {
+    $page = getPageDetails($name);
 
-    }
+    return $page->page_name ?? $page->name ?? $name;
 }
 
 

@@ -15,9 +15,12 @@ class ManageMenu extends Model
     protected static function boot()
     {
         parent::boot();
-        static::saved(function () {
-            \Cache::forget('headerMenu');
-            \Cache::forget('footerMenu');
-        });
+        static::saved(fn (self $menu) => \Cache::forget(self::cacheKey($menu->theme, $menu->menu_section)));
+        static::deleted(fn (self $menu) => \Cache::forget(self::cacheKey($menu->theme, $menu->menu_section)));
+    }
+
+    public static function cacheKey(string $theme, string $section): string
+    {
+        return "store-menu:$theme:$section";
     }
 }

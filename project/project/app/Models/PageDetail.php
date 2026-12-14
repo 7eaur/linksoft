@@ -13,7 +13,9 @@ class PageDetail extends Model
 
     protected string $translationParentKey = 'page_id';
 
-    protected $fillable = ['page_id', 'language_id', 'name', 'content', 'sections'];
+    protected $fillable = ['page_id', 'language_id', 'name', 'content', 'sections', 'custom_link'];
+
+    protected $hidden = ['custom_link'];
 
     protected $casts = ['sections' => 'array'];
 
