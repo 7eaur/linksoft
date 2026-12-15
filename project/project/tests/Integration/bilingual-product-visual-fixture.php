@@ -34,6 +34,27 @@ DB::transaction(function () {
         'name_en' => 'Digital card fixture for long product titles', 'status' => 1,
         'category_id' => $cardGroup->id, 'region' => 'US', 'localized_copy' => $copy,
     ]);
+    $soldCard = Card::updateOrCreate(['name' => 'All unavailable visual card fixture'], [
+        'name_ar' => 'بطاقة تجريبية غير متوفرة', 'name_en' => 'Unavailable card fixture', 'status' => 1,
+        'category_id' => $cardGroup->id, 'region' => 'US', 'localized_copy' => $copy,
+    ]);
+    $packageIds = [];
+    foreach ([
+        [$card, 'First fixture package', 'الباقة التجريبية الأولى', 7, 0, 0, 0],
+        [$card, 'Second fixture package', 'الباقة التجريبية الثانية', 11, 2, 2, 1],
+        [$card, 'Third fixture package', 'الباقة التجريبية الثالثة', 17, 0, 1, 2],
+        [$soldCard, 'Unavailable fixture package', 'باقة تجريبية غير متوفرة', 19, 0, 0, 0],
+    ] as [$product, $en, $ar, $price, $discount, $stock, $sort]) {
+        $service = $product->services()->updateOrCreate(['name' => $en], [
+            'name_ar' => $ar, 'name_en' => $en, 'status' => 1, 'price' => $price,
+            'discount' => $discount, 'discount_type' => 'flat', 'sort_by' => $sort,
+        ]);
+        $packageIds[] = $service->id;
+        for ($number = 0; $number < $stock; $number++) {
+            $service->codes()->updateOrCreate(['passcode' => "BIL23-NONREDEEMABLE-FIXTURE-{$service->id}-{$number}"], ['status' => 1]);
+        }
+    }
+
     $copy['ar']['fields'][$field] = ['label' => 'اختر منطقة خادم اللعبة', 'options' => [$option => 'المنطقة التجريبية الأولى']];
     $copy['en']['fields'][$field] = ['label' => 'Select the game server region', 'options' => [$option => 'First fixture region']];
     $top = TopUp::updateOrCreate(['name' => 'Bilingual visual top-up fixture'], [
@@ -45,5 +66,6 @@ DB::transaction(function () {
     ]);
 
     echo json_encode(['card' => route('card.details', $card->slug, false),
+        'allUnavailable' => route('card.details', $soldCard->slug, false), 'packageIds' => $packageIds,
         'topup' => route('topUp.details', $top->slug, false)], JSON_THROW_ON_ERROR);
 });

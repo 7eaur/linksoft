@@ -25,7 +25,7 @@
                                 <a href="{{route('card.details',$relatedCard->slug)}}" class="related-card">
                                     <div class="img-box">
                                         <img
-                                            src="{{getFile($relatedCard->image->preview_driver,$relatedCard->image->preview)}}"
+                                            src="{{getFile($relatedCard->image?->preview_driver,$relatedCard->image?->preview)}}"
                                             alt="{{$relatedCard->localizedName()}}">
                                     </div>
                                     <div class="text-box">
@@ -47,7 +47,7 @@
                                 <a href="{{route('card.details',$otherCard->slug)}}" class="related-card">
                                     <div class="img-box">
                                         <img
-                                            src="{{getFile($otherCard->image->preview_driver,$otherCard->image->preview)}}"
+                                            src="{{getFile($otherCard->image?->preview_driver,$otherCard->image?->preview)}}"
                                             alt="{{$otherCard->localizedName()}}">
                                     </div>
                                     <div class="text-box">

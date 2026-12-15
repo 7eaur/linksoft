@@ -81,7 +81,9 @@ class CardController extends Controller
 
     public function cardDetails($slug = null)
     {
-        $data['card'] = Card::with(['activeServices', 'activeServices.activeCodes'])->where(['status' => 1, 'slug' => $slug])->firstOrFail();
+        $data['card'] = Card::with(['activeServices' => fn ($query) => $query->withCount('activeCodes')])
+            ->where(['status' => 1, 'slug' => $slug])->firstOrFail();
+        $data['initialPackage'] = $data['card']->activeServices->first(fn ($service) => $service->active_codes_count > 0);
 
         $data['relatedCards'] = Card::select(['id', 'name', 'name_ar', 'name_en', 'status', 'image', 'region', 'slug'])->where('id', '!=', $data['card']->id)
             ->where('status', 1)->where('name', 'LIKE', '%' . $data['card']->name . '%')->take(6)->get();

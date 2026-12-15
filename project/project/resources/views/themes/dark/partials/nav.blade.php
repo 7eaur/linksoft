@@ -62,7 +62,7 @@
     </div>
     <div class="desktop-view">
         <div class="container">
-            <div class="desktop-view-wrapper storefront-bilingual-header">
+            <div class="desktop-view-wrapper storefront-bilingual-header storefront-bilingual-header--dark">
                 <a href="{{ route('page', '/') }}" class="logo"><img
                         src="{{ getFile(basicControl()->logo_driver, basicControl()->logo) }}" alt="logo"></a>
                 <div class="main-menu d-none d-lg-block">
