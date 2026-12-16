@@ -1,8 +1,5 @@
 @extends(template() . 'layouts.app')
 @section('title',trans('Top Up Details'))
-@push('css-lib')
-    <link rel="stylesheet" href="{{ asset(template(true) . 'css/nice-select.css')}}"/>
-@endpush
 @section('content')
 
     <!-- Banner section start -->
@@ -43,7 +40,7 @@
         <div class="container">
             <div class="row g-4 g-xl-5">
                 <div class="col-lg-8">
-                    @if(!empty($topUp->activeServices))
+                    @if($topUp->activeServices->isNotEmpty())
                         <div class="row g-3">
                             @foreach($topUp->activeServices as $key => $service)
                                 <div class="col-lg-6">
@@ -77,115 +74,28 @@
 
                 </div>
                 <div class="col-lg-4">
-                    <form action="{{route('topUp.user.buy')}}" method="POST">
-                        @csrf
-                        <input type="hidden" name="topUpId" value="{{$topUp->id}}">
-                        <input type="hidden" name="serviceId" value="">
-                        <div class="sidebar-widget-area">
-                            <div class="cmn-list2">
-                                @if($topUp->order_information)
-                                    @foreach($topUp->order_information as $info)
-                                        @if($info->field_type == 'text')
-                                            <div class="item localized-order-field">
-                                                <div class="list-label">{{ $topUp->orderFieldCopy($info, 'label') }}</div>
-                                                <div class="d-flex align-items-center gap-1">
-                                                    <input class="form-control" type="text" name="{{$info->field_name}}"
-                                                           placeholder="{{ $topUp->orderFieldCopy($info, 'placeholder') }}" required>
-                                                    @if($topUp->orderFieldCopy($info, 'note'))
-                                                        <div class="info-box">
-                                                            <div class="info-icon">
-                                                                <i class="fa-regular fa-info-circle"></i>
-                                                            </div>
-                                                            <div class="info-text">
-                                                                {{ $topUp->orderFieldCopy($info, 'note') }}
-                                                            </div>
-                                                        </div>
-                                                    @endif
-                                                </div>
-                                            </div>
-                                        @elseif($info->field_type == 'select')
-                                            <div class="item localized-order-field">
-                                                <div class="list-label">{{ $topUp->orderFieldCopy($info, 'label') }}</div>
-                                                <div class="d-flex align-items-center gap-1">
-                                                    <div class="nice-select-section">
-                                                        <select class="nice-select right" name="{{$info->field_name}}"
-                                                                required>
-                                                            @if($info->option)
-                                                                @foreach($info->option as $key => $option)
-                                                                    <option value="{{$key}}">{{ $topUp->orderFieldCopy($info, 'option', (string) $key) }}</option>
-                                                                @endforeach
-                                                            @endif
-                                                        </select>
-                                                    </div>
-
-                                                    @if($topUp->orderFieldCopy($info, 'note'))
-                                                        <div class="info-box">
-                                                            <div class="info-icon">
-                                                                <i class="fa-regular fa-info-circle"></i>
-                                                            </div>
-                                                            <div class="info-text">
-                                                                {{ $topUp->orderFieldCopy($info, 'note') }}
-                                                            </div>
-                                                        </div>
-                                                    @endif
-                                                </div>
-                                            </div>
-                                        @endif
-                                    @endforeach
-                                @endif
-                                <div class="item">
-                                    <h5 class="mb-0">@lang('Total price')</h5>
-                                    <h5 class="mb-0 showPrice" id="showPrice">0</h5>
-                                </div>
-                                <hr class="cmn-hr3 m-0">
-                                <div class="item">
-                                    <div class="list-label">@lang('Discount')</div>
-                                    <div class="showDiscount" id="showDiscount">0</div>
-                                </div>
-                            </div>
-                            <button type="submit" class="cmn-btn w-100 mt-20">@lang('Buy Now')</button>
-                        </div>
-                    </form>
+                    @include('components.topup-order-form')
                 </div>
             </div>
-        @include(template().'frontend.topUp.review')
+            @include(template().'frontend.topUp.review')
+        </div>
     </section>
 @endsection
-@push('js-lib')
-    <script src="{{ asset(template(true) . 'js/jquery.nice-select.min.js')}}"></script>
-@endpush
 @push('extra_scripts')
     <script>
         'use strict';
-        var activeGiftCard = $('.product-box2.active');
-        var price = activeGiftCard.data('price');
-        var discount = activeGiftCard.data('discount');
-        var serviceId = activeGiftCard.data('id');
 
-        showOrderInfo();
-
-        $(document).on("click", ".product-box2", function () {
-            price = $(this).data('price');
-            discount = $(this).data('discount');
-            serviceId = $(this).data('id');
-            showOrderInfo();
-        });
-
-        function showOrderInfo() {
-            $('#showPrice').text(price);
-            $('#showDiscount').text(discount);
-            $('input[name="serviceId"]').val(serviceId);
+        const topupOrder = document.querySelector('[data-topup-order]');
+        if (topupOrder) {
+            const packages = document.querySelectorAll('.product-details-section .product-box2[data-id]');
+            packages.forEach(option => {
+                option.addEventListener('click', () => {
+                    packages.forEach(entry => entry.classList.toggle('active', entry === option));
+                    topupOrder.elements.serviceId.value = option.dataset.id;
+                    topupOrder.querySelector('#showPrice').textContent = option.dataset.price;
+                    topupOrder.querySelector('#showDiscount').textContent = option.dataset.discount;
+                });
+            });
         }
-
-
-
-        const productBoxs = document.querySelectorAll('.product-box2');
-        productBoxs.forEach(productBox => {
-            productBox.addEventListener('click', () => {
-                productBoxs.forEach(productBox => productBox.classList.remove('active'));
-                productBox.classList.add('active');
-            })
-        })
-
     </script>
 @endpush

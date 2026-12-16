@@ -52,8 +52,10 @@ class LocalizedCatalogCopyTest extends TestCase
             ],
         ]);
         $before = $top->getRawOriginal('order_information');
+        $top->services()->create(['name' => 'Test-only top-up package', 'status' => 1, 'price' => 12]);
         $field = LocalizedCatalogCopy::key('server');
         $option = LocalizedCatalogCopy::key('na_01');
+        $playerField = LocalizedCatalogCopy::key('player_id');
         $fake = LocalizedCatalogCopy::key('not_a_checkout_field');
 
         $this->actingAs(Admin::orderBy('id')->firstOrFail(), 'admin');
@@ -75,10 +77,12 @@ class LocalizedCatalogCopyTest extends TestCase
             'localized_copy' => [
                 'ar' => ['description' => 'وصف شحن للاختبار', 'fields' => [
                     $field => ['label' => 'المخدّم', 'options' => [$option => 'أمريكا الشمالية']],
+                    $playerField => ['label' => 'معرّف اللاعب', 'note' => 'المعرّف من الملف التجريبي'],
                     $fake => ['label' => 'must not persist'],
                 ]],
                 'en' => ['description' => 'Top-up description fixture', 'fields' => [
                     $field => ['label' => 'Game server', 'options' => [$option => 'North America']],
+                    $playerField => ['note' => 'See the fixture profile'],
                 ]],
             ],
         ])->assertRedirect()->assertSessionHasNoErrors()->assertSessionMissing('error')->assertSessionHas('success');
@@ -88,7 +92,12 @@ class LocalizedCatalogCopyTest extends TestCase
         $this->assertSame($top->name, $top->fresh()->name);
         $this->assertSame('US', $top->fresh()->region);
         $this->assertSame($top->slug, $top->fresh()->slug);
+        $this->post($topUrl, [
+            'save_scope' => 'localized_copy',
+            'localized_copy' => ['ar' => ['fields' => [$playerField => ['note' => 'المعرّف من إعدادات الملف التجريبي']]]],
+        ])->assertRedirect()->assertSessionHasNoErrors()->assertSessionMissing('error')->assertSessionHas('success');
         $this->assertSame($before, $top->fresh()->getRawOriginal('order_information'));
+        $this->assertSame('See the fixture profile', $top->fresh()->localized_copy['en']['fields'][$playerField]['note']);
         $this->assertArrayNotHasKey($fake, $top->fresh()->localized_copy['ar']['fields']);
         $this->assertArrayNotHasKey('localized_copy', $top->fresh()->toArray());
 
@@ -102,10 +111,10 @@ class LocalizedCatalogCopyTest extends TestCase
             $this->withCookie('site_locale', 'en')->get(route('card.details', $card->slug))->assertOk()
                 ->assertSee('Card description fixture &lt;b&gt;literal&lt;/b&gt;.', false)->assertDontSee('وصف بطاقة للاختبار');
             $this->withCookie('site_locale', 'ar')->get(route('topUp.details', $top->slug))->assertOk()
-                ->assertSee('وصف شحن للاختبار')->assertSee('المخدّم')->assertSee('أمريكا الشمالية')
+                ->assertSee('وصف شحن للاختبار')->assertSee('المعرّف من إعدادات الملف التجريبي')->assertSee('المخدّم')->assertSee('أمريكا الشمالية')
                 ->assertSee('name="server"', false)->assertSee('value="na_01"', false);
             $this->withCookie('site_locale', 'en')->get(route('topUp.details', $top->slug))->assertOk()
-                ->assertSee('Top-up description fixture')->assertSee('Game server')->assertSee('North America')
+                ->assertSee('Top-up description fixture')->assertSee('See the fixture profile')->assertDontSee('المعرّف من إعدادات الملف التجريبي')->assertSee('Game server')->assertSee('North America')
                 ->assertSee('name="server"', false)->assertSee('value="na_01"', false);
         }
         $customer = User::create([

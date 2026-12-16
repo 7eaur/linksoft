@@ -427,3 +427,36 @@ html[dir="rtl"].admin-locale #header .navbar-nav-wrap-content-end {
         padding-inline: .4rem !important;
     }
 }
+
+/* Native direct top-up controls work with keyboard, touch and both directions. */
+.topup-order-field {
+    display: grid;
+    gap: .375rem;
+    margin-block-end: 1rem;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+}
+.topup-select { position: relative; }
+.topup-select .form-select {
+    background-image: none;
+    padding-inline: .85rem 2.1rem;
+    text-align: start;
+}
+.topup-select::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: 1rem;
+    inset-block-start: calc(50% - .25rem);
+    inline-size: .5rem;
+    block-size: .5rem;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+    pointer-events: none;
+}
+.topup-order-field :is(input, select):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+.topup-order-help { font-size: .875rem; line-height: 1.5; }
+.topup-unavailable { overflow-wrap: anywhere; }

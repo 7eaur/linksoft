@@ -19,6 +19,8 @@ Queue::fake();
 DB::transaction(function () {
     $field = LocalizedCatalogCopy::key('server');
     $option = LocalizedCatalogCopy::key('qa_region_1');
+    $secondOption = LocalizedCatalogCopy::key('qa_region_2');
+    $player = LocalizedCatalogCopy::key('player_id');
     $descriptionAr = 'هذه بيانات عرض اصطناعية لاختبار تجانس الوصف باللغة العربية على شاشات الهاتف والكمبيوتر. '
         . 'يظل رمز الخدمة والسعر والقيمة التقنية للخيار ثابتة عند تبديل لغة العرض.';
     $descriptionEn = 'Synthetic content for verifying line wrapping and language switching on mobile and desktop. '
@@ -55,17 +57,41 @@ DB::transaction(function () {
         }
     }
 
-    $copy['ar']['fields'][$field] = ['label' => 'اختر منطقة خادم اللعبة', 'options' => [$option => 'المنطقة التجريبية الأولى']];
-    $copy['en']['fields'][$field] = ['label' => 'Select the game server region', 'options' => [$option => 'First fixture region']];
+    $copy['ar']['fields'][$field] = ['label' => 'اختر منطقة خادم اللعبة', 'options' => [$option => 'المنطقة التجريبية الأولى', $secondOption => 'المنطقة التجريبية الثانية']];
+    $copy['en']['fields'][$field] = ['label' => 'Select the game server region', 'options' => [$option => 'First fixture region', $secondOption => 'Second fixture region']];
+    $copy['ar']['fields'][$player] = ['label' => 'معرّف اللاعب', 'note' => 'انسخ المعرّف التجريبي من الملف الشخصي.'];
+    $copy['en']['fields'][$player] = ['label' => 'Player ID', 'note' => 'Copy the fixture ID from your profile.'];
+    $suffix = LocalizedCatalogCopy::key('account_suffix');
+    $copy['ar']['fields'][$suffix] = ['label' => 'لاحقة الحساب'];
+    $copy['en']['fields'][$suffix] = ['label' => 'Account suffix'];
     $top = TopUp::updateOrCreate(['name' => 'Bilingual visual top-up fixture'], [
         'name_ar' => 'شحن تجريبي مباشر لاختبار معلومات المنتج وخياراته',
         'name_en' => 'Direct top-up fixture with translated checkout options', 'status' => 1,
         'category_id' => $topGroup->id, 'region' => 'US', 'localized_copy' => $copy,
         'order_information' => [['field_name' => 'server', 'field_value' => 'Server region', 'field_type' => 'select',
-            'option' => ['qa_region_1' => 'Fixture region']]],
+            'option' => ['qa_region_1' => 'Fixture region', 'qa_region_2' => 'Another fixture region']],
+            ['field_name' => 'player_id', 'field_value' => 'Player ID', 'field_type' => 'text'],
+            ['field_name' => 'account_suffix', 'field_value' => 'Account suffix', 'field_type' => 'text']],
     ]);
 
+    $topupPackage = $top->services()->updateOrCreate(['name' => 'Fixture top-up package'], [
+        'name_ar' => 'باقة شحن تجريبية', 'name_en' => 'Fixture top-up package',
+        'status' => 1, 'sort_by' => 0, 'price' => 12,
+    ]);
+    $nextPackage = $top->services()->updateOrCreate(['name' => 'Second fixture top-up package'], [
+        'name_ar' => 'باقة الشحن التجريبية الثانية', 'name_en' => 'Second fixture top-up package',
+        'status' => 1, 'sort_by' => 1, 'price' => 22, 'discount' => 2, 'discount_type' => 'flat',
+    ]);
+    $emptyTop = TopUp::updateOrCreate(['name' => 'Unavailable top-up fixture'], [
+        'name_ar' => 'شحن تجريبي غير متاح', 'name_en' => 'Unavailable top-up fixture', 'status' => 1,
+        'category_id' => $topGroup->id,
+    ]);
+    $emptyTop->services()->updateOrCreate(['name' => 'Inactive fixture package'], [
+        'status' => 0, 'sort_by' => 0, 'price' => 15,
+    ]);
     echo json_encode(['card' => route('card.details', $card->slug, false),
         'allUnavailable' => route('card.details', $soldCard->slug, false), 'packageIds' => $packageIds,
+        'topupPackage' => (string) $topupPackage->id, 'topupNextPackage' => (string) $nextPackage->id,
+        'topupUnavailable' => route('topUp.details', $emptyTop->slug, false),
         'topup' => route('topUp.details', $top->slug, false)], JSON_THROW_ON_ERROR);
 });
