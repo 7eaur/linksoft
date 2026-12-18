@@ -124,6 +124,15 @@ async function submit(page, form, button) {
         }
         await submit(page,form,form.locator('button[name=save_scope]'));
         assert.deepEqual(snapshot().fields,saved.fields);
+        // A base caption edit is independent of the request key and existing translations.
+        await form.locator('.copyField').first().locator('.nameClass').fill('Updated region caption');
+        await submit(page,form,form.locator('button[type=submit]').last());
+        const renamed=snapshot();
+        assert.equal(renamed.fields[0].field_value,'Updated region caption');
+        assert.deepEqual(renamed.fields.map(f=>f.field_name),saved.fields.map(f=>f.field_name));
+        assert.deepEqual(renamed.fields[0].option,saved.fields[0].option);
+        await form.locator('.copyField').first().screenshot({path:path.join(output,'admin-renamed-field.png')});
+
 
         const token=await form.locator('input[name=_token]').inputValue();
         for (const n of [1,2]) {

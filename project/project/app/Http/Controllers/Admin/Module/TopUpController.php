@@ -285,7 +285,7 @@ class TopUpController extends Controller
                     'field_type', 'field_option_name', 'field_option_value'
                 ];
 
-                $fillData = $this->processOrderFields($fillData, $orderFields);
+                $fillData = $this->processOrderFields($fillData, $orderFields, (array) $topUp->order_information);
                 $fillData['image'] = $this->processImages($fillData, $topUp);
 
                 if ($request->exists('localized_copy')) {
@@ -348,7 +348,7 @@ class TopUpController extends Controller
         }
     }
 
-    private function processOrderFields($fillData, $orderFields)
+    private function processOrderFields(array $fillData, array $orderFields, array $savedFields = []): array
     {
         foreach ($orderFields as $field) {
             if (!empty($fillData[$field])) {
@@ -359,12 +359,20 @@ class TopUpController extends Controller
                         foreach ($fieldNames as $fieldValue) {
                             $fillData['order_information'][$key][$field] = $fieldValue;
                             if ($field == 'field_value') {
-                                $fillData['order_information'][$key]['field_name'] = title2snake($fieldValue);
+                                // Edit submits existing rows under their persisted indexes; copies get a fresh index.
+                                $savedKey = $savedFields[$key]->field_name ?? null;
+                                $fillData['order_information'][$key]['field_name'] =
+                                    filled($savedKey) ? $savedKey : title2snake($fieldValue);
                             }
                         }
                     }
                 }
             }
+        }
+
+        $keys = array_column($fillData['order_information'] ?? [], 'field_name');
+        if (count($keys) !== count(array_unique($keys))) {
+            throw new \DomainException(__('topup-order.duplicate_field'));
         }
 
         return $fillData;

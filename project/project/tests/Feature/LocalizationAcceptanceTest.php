@@ -3,6 +3,9 @@
 namespace Tests\Feature;
 
 use App\Models\Admin;
+use App\Models\Category;
+use App\Models\TopUp;
+use App\Jobs\UserTrackingJob;
 use App\Models\Order;
 use App\Models\Role;
 use App\Models\Transaction;
@@ -125,4 +128,75 @@ class LocalizationAcceptanceTest extends TestCase
         app()->setLocale('en');
         $this->assertSame('Card order refund', $refund->localizedRemarks());
     }
+    public function test_topup_checkout_keeps_field_key_from_admin_edit_through_wallet_payment(): void
+    {
+        Bus::fake();
+        Mail::fake();
+        Http::preventStrayRequests();
+        DB::table('basic_controls')->update([
+            'email_notification' => 0, 'sms_notification' => 0, 'in_app_notification' => 0, 'push_notification' => 0,
+        ]);
+        Cache::forget('ConfigureSetting');
+
+        $category = Category::create(['name' => 'Synthetic wallet checkout', 'type' => 'top_up', 'status' => 1]);
+        $topUp = TopUp::create([
+            'name' => 'Synthetic topup for wallet checkout', 'category_id' => $category->id, 'status' => 1,
+            'region' => 'US', 'order_information' => [4 => [
+                'field_name' => 'Region_Code', 'field_value' => 'Original region caption',
+                'field_type' => 'select', 'option' => ['fixture_east' => 'East'],
+            ]],
+        ]);
+        $package = $topUp->services()->create(['name' => 'Synthetic package', 'status' => 1, 'price' => 7]);
+        $edit = route('admin.topUpEdit', $topUp->id);
+        $base = [
+            'name' => $topUp->name, 'category_id' => $category->id, 'region' => 'US',
+            'field_value' => [4 => ['Updated region caption']],
+            'field_type' => [4 => ['select']],
+            'field_option_name' => [4 => ['fixture_east']],
+            'field_option_value' => [4 => ['East']],
+        ];
+        $this->actingAs(Admin::query()->firstOrFail(), 'admin')->from($edit)
+            ->post($edit, $base)->assertRedirect($edit)->assertSessionMissing('error')->assertSessionHas('success');
+        $fields = (array) $topUp->fresh()->order_information;
+        $this->assertSame('Updated region caption', $fields[4]->field_value);
+        $this->assertSame('Region_Code', $fields[4]->field_name);
+
+        $copy = array_replace($base, [
+            'field_value' => $base['field_value'] + [5 => ['Region Code']],
+            'field_type' => $base['field_type'] + [5 => ['text']],
+        ]);
+        $original = $topUp->fresh()->getRawOriginal('order_information');
+        $this->post($edit, $copy)->assertRedirect($edit)->assertSessionHas('error');
+        $this->assertSame($original, $topUp->fresh()->getRawOriginal('order_information'));
+
+        $customer = User::findOrFail(DB::table('users')->insertGetId([
+            'firstname' => 'Wallet', 'lastname' => 'Fixture', 'username' => 'qa_topup_wallet_checkout',
+            'email' => 'qa-topup-wallet@example.test', 'balance' => 30, 'status' => 1,
+            'email_verification' => 1, 'sms_verification' => 1, 'two_fa_verify' => 1,
+            'active_dashboard' => 'nightfall',
+        ]));
+        $this->actingAs($customer, 'web');
+        foreach (['ar' => 'دفع طلب الشحن المباشر عبر المحفظة', 'en' => 'Payment for Direct Top Up via Wallet'] as $locale => $message) {
+            $this->withCookie('site_locale', $locale);
+            $this->post(route('topUp.user.buy'), [
+                'topUpId' => $topUp->id, 'serviceId' => $package->id, 'Region_Code' => 'fixture_east',
+            ])->assertRedirect()->assertSessionMissing('error');
+
+            $order = Order::where('user_id', $customer->id)->orderByDesc('id')->firstOrFail();
+            $this->assertSame('fixture_east', $order->info->Region_Code->value);
+            $this->assertSame('Updated region caption', $order->info->Region_Code->field);
+            $this->assertEquals($package->id, $order->orderDetails->sole()->detailable_id);
+            $checkout = route('topUp.user.order', ['utr' => $order->utr]);
+            $this->get($checkout)->assertOk()->assertSee('lang="'.$locale.'"', false);
+            $this->from($checkout)->post($checkout, ['gateway_id' => '-1'])->assertRedirect()
+                ->assertSessionHas('success', 'Order has been placed successfully');
+            $this->assertEquals(1, $order->fresh()->payment_status);
+            $payment = Transaction::where(['transactional_id' => $order->id, 'transactional_type' => Order::class])->sole();
+            $this->assertSame($message, $payment->localizedRemarks());
+        }
+        $this->assertEquals(16, $customer->fresh()->balance);
+        Bus::assertDispatchedTimes(UserTrackingJob::class, 2);
+        Mail::assertNothingSent();
+    }
+
 }
