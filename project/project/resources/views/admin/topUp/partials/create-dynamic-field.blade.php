@@ -1,4 +1,4 @@
-<div class="col-md-6 mb-2 copyField">
+<div class="col-md-6 mb-2 copyField" data-field-index="1">
     <div class="card">
         <div class="card-header">
             <div class="d-flex justify-content-between">
@@ -10,7 +10,6 @@
 
         <div class="card-body">
             <div class="row mb-2">
-                <input type="hidden" class="copyFieldLength" value="1">
                 <div class="col-md-6">
                     <label class="form-label">@lang('Field Name')</label>
                     <input type="text" name="field_value[1][]" class="form-control nameClass"

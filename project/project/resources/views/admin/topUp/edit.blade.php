@@ -210,66 +210,6 @@
             toolbar: 'undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media',
         });
 
-        $(document).on('change', '.typeClass', function () {
-            if ($(this).val() === 'select') {
-                $(this).closest('.row').next('.option-generator').removeClass('d-none');
-            } else {
-                $(this).closest('.row').next('.option-generator').addClass('d-none');
-            }
-        });
-
-        $(document).on('click', '.addOptionData', function () {
-            let copyFieldLength = $(this).closest('.card-body').find('.copyFieldLength').val();
-            let optionDataHtml = `<div class="row align-items-center mb-2">
-                    <div class="col-md-5">
-                        <label class="form-label">@lang('Option Name')</label>
-                        <input type="text" name="field_option_name[${copyFieldLength}][]" placeholder="@lang('Enter Option Name')"
-                               class="form-control optionNameClass">
-                    </div>
-                    <div class="col-md-5">
-                        <label class="form-label">@lang('Option Value')</label>
-                        <input type="text" name="field_option_value[${copyFieldLength}][]" placeholder="@lang('Enter Option Value')"
-                               class="form-control optionValueClass">
-                    </div>
-                    <div class="col-md-2 mt-4">
-                        <button type="button" class="btn btn-sm btn-danger removeOptionData"><i class="fas fa-minus"></i>
-                        </button>
-                    </div>
-                </div>`;
-            let optionDataWrapper = $(this).closest('.option-generator');
-            $(optionDataWrapper).append(optionDataHtml);
-        });
-
-        $(document).on("click", '.removeOptionData', function () {
-            $(this).closest('.row').remove();
-        });
-
-        $(document).on('click', '.copyFormData', function () {
-            let addFieldForm = $(this).closest('.copyField').clone();
-            addFieldForm.find('.removeContentDiv').removeClass('d-none');
-            if (!addFieldForm.find('.option-generator').hasClass('d-none')) {
-                addFieldForm.find('.typeClass').val('select').trigger('change');
-            }
-
-            $('.showField').append(addFieldForm);
-            let previousLength = $(this).closest('.card-body').find('.copyFieldLength').val();
-            let newLength = parseInt(previousLength) + 1;
-            $(this).closest('.card-body').find('.copyFieldLength').val(newLength);
-
-
-            $(addFieldForm).find('.nameClass').attr('name', 'field_value[' + newLength + '][]');
-            $(addFieldForm).find('.placeholderClass').attr('name', 'field_placeholder[' + newLength + '][]');
-            $(addFieldForm).find('.noteClass').attr('name', 'field_note[' + newLength + '][]');
-            $(addFieldForm).find('.typeClass').attr('name', 'field_type[' + newLength + '][]');
-            $(addFieldForm).find('.optionNameClass').attr('name', 'field_option_name[' + newLength + '][]');
-            $(addFieldForm).find('.optionValueClass').attr('name', 'field_option_value[' + newLength + '][]');
-        });
-
-        $(document).on('click', '.removeContentDiv', function () {
-            $(this).closest('.copyField').remove();
-        });
-
-
         $(document).ready(function () {
             new HSFileAttach('.js-file-attach')
             HSCore.components.HSTomSelect.init('.js-select', {
@@ -278,4 +218,5 @@
         });
 
     </script>
+    <script src="{{ asset('assets/admin/js/topup-order-fields.js') }}"></script>
 @endpush
