@@ -1,6 +1,6 @@
 #!/bin/sh
 # Sourced by start.sh after the normal migrations. mysql_cmd and MYSQL_PWD are available.
-if [ -n "${DEMO_SETUP_RELEASE:-}" ]; then
+if [ "${LINKSOFT_RUNTIME_PROFILE:-standard}" = "demo" ] && [ -n "${DEMO_SETUP_RELEASE:-}" ]; then
   case "$DEMO_SETUP_RELEASE" in *[!a-zA-Z0-9._-]*) echo "Invalid demo release identifier"; exit 1;; esac
   demo_data=${LINKSOFT_DATA_DIR:-/data}
   [ -d "$demo_data" ] || { echo "Demo setup requires persistent storage"; exit 1; }

@@ -1,7 +1,12 @@
 #!/bin/sh
 set -eu
 cd /app
-: "${DB_HOST:?}" "${DB_DATABASE:?}" "${DB_USERNAME:?}" "${DB_PASSWORD:?}" "${APP_KEY:?}" "${INITIAL_ADMIN_PASSWORD:?}"
+LINKSOFT_RUNTIME_PROFILE=${LINKSOFT_RUNTIME_PROFILE:-standard}
+case "$LINKSOFT_RUNTIME_PROFILE" in
+  standard|staging|demo) ;;
+  *) echo "Unknown Linksoft runtime profile" >&2; exit 1 ;;
+esac
+: "${DB_HOST:?}" "${DB_DATABASE:?}" "${DB_USERNAME:?}" "${DB_PASSWORD:?}" "${APP_KEY:?}"
 export MYSQL_PWD="$DB_PASSWORD"
 mysql_cmd() { mysql --protocol=TCP -h "$DB_HOST" -P "${DB_PORT:-3306}" -u "$DB_USERNAME" "$DB_DATABASE" "$@"; }
 i=0
@@ -9,7 +14,12 @@ until mysql_cmd -N -e 'SELECT 1' >/dev/null 2>&1; do
   i=$((i+1)); [ "$i" -lt 60 ] || { echo "Database connection timeout"; exit 1; }; sleep 2
 done
 tables=$(mysql_cmd -N -e 'SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE()')
-if [ "$tables" = "0" ]; then
+if [ "$LINKSOFT_RUNTIME_PROFILE" = "staging" ]; then
+  [ -d /data ] || { echo "Staging requires a persistent app volume" >&2; exit 1; }
+  . /usr/local/bin/linksoft-staging-db-check
+  linksoft_verify_staging_db /opt/linksoft/staging-migrations.txt "$tables" || exit 1
+elif [ "$tables" = "0" ]; then
+  : "${INITIAL_ADMIN_PASSWORD:?}"
   mysql_cmd < /opt/linksoft/install.sql
   php -r '$pdo=new PDO("mysql:host=".getenv("DB_HOST").";port=".getenv("DB_PORT").";dbname=".getenv("DB_DATABASE"),getenv("DB_USERNAME"),getenv("DB_PASSWORD"),[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]); $pdo->prepare("UPDATE admins SET password=?, remember_token=NULL")->execute([password_hash(getenv("INITIAL_ADMIN_PASSWORD"), PASSWORD_BCRYPT)]); $pdo->exec("UPDATE gateways SET status=0"); $pdo->exec("UPDATE payout_methods SET is_active=0"); $pdo->exec("UPDATE basic_controls SET registration=0,push_notification=0,email_notification=0,sms_notification=0");'
   echo "Initial database imported; demo admin passwords reset and external payments disabled."
@@ -47,7 +57,7 @@ migration_table=$(mysql_cmd -N -e "SELECT COUNT(*) FROM information_schema.table
 if [ "$migration_table" = "1" ]; then
   applied=$(mysql_cmd -N -e "SELECT COUNT(DISTINCT migration) FROM migrations WHERE migration IN ('$locale_migration', '$catalog_migration', '$content_migration', '$identity_migration')")
 fi
-if [ "$applied" != "4" ]; then
+if [ "$LINKSOFT_RUNTIME_PROFILE" != "staging" ] && [ "$applied" != "4" ]; then
   [ -d /data ] || { echo "Localization requires a persistent database backup location"; exit 1; }
   backup_dir=/data/backups/localization
   mkdir -p "$backup_dir"
@@ -80,7 +90,7 @@ rm -f /etc/apache2/mods-enabled/mpm_event.* /etc/apache2/mods-enabled/mpm_worker
 echo "Apache MPMs enabled: $(ls /etc/apache2/mods-enabled | grep '^mpm_.*load' | tr '\n' ' ')"
 grep -rIl 'LoadModule mpm_' /etc/apache2 2>/dev/null | tr '\n' ' '; echo
 apache2ctl -t
-if [ "${CAMPAIGN_WORKER_ENABLED:-0}" = "1" ]; then
+if [ "$LINKSOFT_RUNTIME_PROFILE" != "staging" ] && [ "${CAMPAIGN_WORKER_ENABLED:-0}" = "1" ]; then
   /usr/local/bin/linksoft-campaign-worker &
 fi
 exec apache2-foreground

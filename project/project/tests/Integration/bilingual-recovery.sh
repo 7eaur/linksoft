@@ -8,8 +8,9 @@ umask 077
 work=$(mktemp -d)
 source_pid=
 restore_pid=
+web_pid=
 cleanup() {
-    for pid in "$source_pid" "$restore_pid"; do
+    for pid in "$web_pid" "$source_pid" "$restore_pid"; do
         if [[ -n "$pid" ]]; then kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; fi
     done
     rm -rf -- "$work"
@@ -63,6 +64,19 @@ mysql 33327 bil27_baseline < "$work/baseline.sql"
 dump 33327 bil27_baseline > "$work/baseline-restored.sql"
 cmp "$work/baseline.sql" "$work/baseline-restored.sql"
 echo 'Pre-upgrade logical backup restored with byte-identical re-export.'
+if [[ -n \${LINKSOFT_RAILWAY_DIR:-} ]]; then
+    . "$LINKSOFT_RAILWAY_DIR/staging-db-check.sh"
+    mysql_cmd() { mysql 33327 bil27_baseline "$@"; }
+    if linksoft_verify_staging_db "$LINKSOFT_RAILWAY_DIR/staging-migrations.txt" 0 >"$work/empty-check.log" 2>&1; then
+        echo 'Staging incorrectly accepted an empty schema.' >&2; exit 1
+    fi
+    grep -q 'empty or incomplete' "$work/empty-check.log"
+    if linksoft_verify_staging_db "$LINKSOFT_RAILWAY_DIR/staging-migrations.txt" 59 >"$work/missing-check.log" 2>&1; then
+        echo 'Staging incorrectly accepted the pre-upgrade schema.' >&2; exit 1
+    fi
+    grep -q 'Staging migration missing:' "$work/missing-check.log"
+    echo 'Staging rejected empty and pre-upgrade schemas.'
+fi
 
 args=()
 for file in database/migrations/2026_*.php; do args+=("--path=$file"); done
@@ -73,6 +87,36 @@ mysql 33327 "$DB_DATABASE" < "$work/after.sql"
 dump 33327 "$DB_DATABASE" > "$work/after-restored.sql"
 cmp "$work/after.sql" "$work/after-restored.sql"
 echo 'Post-upgrade backup restored with byte-identical re-export.'
+if [[ -n \${LINKSOFT_RAILWAY_DIR:-} ]]; then
+    mysql_cmd() { mysql 33327 "$DB_DATABASE" "$@"; }
+    table_count=$(mysql_cmd -N -e 'SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE()')
+    linksoft_verify_staging_db "$LINKSOFT_RAILWAY_DIR/staging-migrations.txt" "$table_count"
+    linksoft_verify_staging_db "$LINKSOFT_RAILWAY_DIR/staging-migrations.txt" "$table_count"
+    dump 33327 "$DB_DATABASE" > "$work/after-guards.sql"
+    cmp "$work/after.sql" "$work/after-guards.sql"
+    echo 'Repeated staging preflight left the restored database unchanged.'
+
+    mkdir -p "$work/source-volume/uploads" "$work/restored-volume" "$work/web"
+    printf %s 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACklEQVR4nGNgAAIAAAUAAXpeqz8AAAAASUVORK5CYII=' \
+        | base64 -d > "$work/source-volume/uploads/sample.png"
+    tar -C "$work/source-volume" -cf "$work/volume.tar" uploads
+    tar -C "$work/restored-volume" -xf "$work/volume.tar"
+    ln -s "$work/restored-volume/uploads" "$work/web/uploads"
+    printf '<?php require "%s/index.php";\n' "$PWD" > "$work/web/index.php"
+    DB_PORT=33327 APP_URL=http://127.0.0.1:38083 "$LINKSOFT_LAB_PHP" -d allow_url_fopen=0 \
+        -S 127.0.0.1:38083 -t "$work/web" >"$work/web.log" 2>&1 &
+    web_pid=$!
+    for attempt in {1..30}; do
+        if curl --noproxy '*' -fsS http://127.0.0.1:38083/ -o "$work/ar.html"; then break; fi
+        sleep .25
+    done
+    grep -q 'lang="ar".*dir="rtl"' "$work/ar.html"
+    curl --noproxy '*' -fsSL -e http://127.0.0.1:38083/ http://127.0.0.1:38083/language/en -o "$work/en.html"
+    grep -q 'lang="en".*dir="ltr"' "$work/en.html"
+    curl --noproxy '*' -fsS http://127.0.0.1:38083/uploads/sample.png -o "$work/restored.png"
+    cmp "$work/restored.png" "$work/source-volume/uploads/sample.png"
+    echo 'Restored database served Arabic RTL and English LTR routes; restored upload matched over HTTP.'
+fi
 
 # Point the real worker at the restored database, never an external mail transport.
 log=storage/logs/laravel.log
