@@ -7,6 +7,10 @@ case "$LINKSOFT_RUNTIME_PROFILE" in
   *) echo "Unknown Linksoft runtime profile" >&2; exit 1 ;;
 esac
 : "${DB_HOST:?}" "${DB_DATABASE:?}" "${DB_USERNAME:?}" "${DB_PASSWORD:?}" "${APP_KEY:?}"
+if [ "$LINKSOFT_RUNTIME_PROFILE" = "staging" ]; then
+  . /usr/local/bin/linksoft-staging-volume
+  linksoft_require_staging_mount /data || exit 1
+fi
 export MYSQL_PWD="$DB_PASSWORD"
 mysql_cmd() { mysql --protocol=TCP -h "$DB_HOST" -P "${DB_PORT:-3306}" -u "$DB_USERNAME" "$DB_DATABASE" "$@"; }
 i=0
@@ -15,7 +19,6 @@ until mysql_cmd -N -e 'SELECT 1' >/dev/null 2>&1; do
 done
 tables=$(mysql_cmd -N -e 'SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE()')
 if [ "$LINKSOFT_RUNTIME_PROFILE" = "staging" ]; then
-  [ -d /data ] || { echo "Staging requires a persistent app volume" >&2; exit 1; }
   . /usr/local/bin/linksoft-staging-db-check
   linksoft_verify_staging_db /opt/linksoft/staging-migrations.txt "$tables" || exit 1
 elif [ "$tables" = "0" ]; then
@@ -27,7 +30,9 @@ fi
 tables=$(mysql_cmd -N -e 'SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE()')
 [ "$tables" -ge 59 ] || { echo "Database incomplete; refusing to serve"; exit 1; }
 echo "Database tables: $tables"
-if [ -d /data ]; then
+if [ "$LINKSOFT_RUNTIME_PROFILE" = "staging" ]; then
+  linksoft_prepare_staging_volume /data
+elif [ -d /data ]; then
   mkdir -p /data/uploads /data/storage
   if [ ! -e /data/.seeded ]; then
     cp -an /opt/linksoft/upload-seed/. /data/uploads/
@@ -40,10 +45,14 @@ if [ -d /data ]; then
     rm -f /data/storage/framework/sessions/6DjncjDLNEPx7ocpUIMONIqpWCSvMF3YZbYPAnoJ /data/storage/framework/sessions/PwLIGEWZqs00ZvA3rHJSKXRu1DSbRnNy0D7sqdbL /data/storage/framework/sessions/Qe0FXQ4nHYhCL0wlkvVuRyg64FCGOD1biaLlGPmx
     touch /data/.demo-cache-purged
   fi
+fi
+if [ -d /data ]; then
   rm -rf /app/assets/upload /app/storage
   ln -s /data/uploads /app/assets/upload
   ln -s /data/storage /app/storage
-  chown -R www-data:www-data /data/uploads /data/storage
+  if [ "$LINKSOFT_RUNTIME_PROFILE" != "staging" ]; then
+    chown -R www-data:www-data /data/uploads /data/storage
+  fi
 fi
 mkdir -p /app/storage/framework/cache/data /app/storage/framework/sessions /app/storage/framework/views /app/storage/logs
 chown -R www-data:www-data /app/storage/ /app/bootstrap/cache
@@ -82,7 +91,9 @@ if [ "$LINKSOFT_RUNTIME_PROFILE" != "staging" ] && [ "$applied" != "4" ]; then
   mysql_cmd -N -e "SELECT CONCAT('Catalog source: ', (SELECT COUNT(*) FROM cards WHERE deleted_at IS NULL), ' cards, ', (SELECT COUNT(*) FROM top_ups WHERE deleted_at IS NULL), ' top-ups, ', (SELECT COUNT(*) FROM campaigns), ' campaigns.');" 2>/dev/null || true
 fi
 . /usr/local/bin/linksoft-demo-setup
-chown -R www-data:www-data /app/assets/upload/identity
+if [ "$LINKSOFT_RUNTIME_PROFILE" != "staging" ]; then
+  chown -R www-data:www-data /app/assets/upload/identity
+fi
 unset MYSQL_PWD
 sed -i 's/^Listen 80$/Listen 8080/' /etc/apache2/ports.conf
 rm -f /etc/apache2/mods-enabled/mpm_event.* /etc/apache2/mods-enabled/mpm_worker.*

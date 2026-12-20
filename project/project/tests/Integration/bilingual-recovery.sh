@@ -96,26 +96,38 @@ if [[ -n \${LINKSOFT_RAILWAY_DIR:-} ]]; then
     cmp "$work/after.sql" "$work/after-guards.sql"
     echo 'Repeated staging preflight left the restored database unchanged.'
 
-    mkdir -p "$work/source-volume/uploads" "$work/restored-volume" "$work/web"
+
+    mkdir -p "$work/source-volume/uploads" "$work/restored-volume"
     printf %s 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACklEQVR4nGNgAAIAAAUAAXpeqz8AAAAASUVORK5CYII=' \
         | base64 -d > "$work/source-volume/uploads/sample.png"
     tar -C "$work/source-volume" -cf "$work/volume.tar" uploads
     tar -C "$work/restored-volume" -xf "$work/volume.tar"
-    ln -s "$work/restored-volume/uploads" "$work/web/uploads"
-    printf '<?php require "%s/index.php";\n' "$PWD" > "$work/web/index.php"
-    DB_PORT=33327 APP_URL=http://127.0.0.1:38083 "$LINKSOFT_LAB_PHP" -d allow_url_fopen=0 \
-        -S 127.0.0.1:38083 -t "$work/web" >"$work/web.log" 2>&1 &
-    web_pid=$!
-    for attempt in {1..30}; do
-        if curl --noproxy '*' -fsS http://127.0.0.1:38083/ -o "$work/ar.html"; then break; fi
-        sleep .25
+    . "$LINKSOFT_RAILWAY_DIR/staging-volume.sh"
+    for boot in initial replacement; do
+        linksoft_prepare_staging_volume "$work/restored-volume"
+        public="$work/web-$boot"
+        mkdir -p "$public/assets"
+        ln -s "$work/restored-volume/uploads" "$public/assets/upload"
+        printf '<?php require "%s/index.php";\n' "$PWD" > "$public/index.php"
+        DB_PORT=33327 APP_URL=http://127.0.0.1:38083 "$LINKSOFT_LAB_PHP" -d allow_url_fopen=0 \
+            -S 127.0.0.1:38083 -t "$public" >"$work/web-$boot.log" 2>&1 &
+        web_pid=$!
+        for attempt in {1..30}; do
+            if curl --noproxy '*' -fsS http://127.0.0.1:38083/ -o "$work/$boot-ar.html" 2>/dev/null; then break; fi
+            sleep .25
+        done
+        grep -q 'lang="ar".*dir="rtl"' "$work/$boot-ar.html"
+        curl --noproxy '*' -fsSL -e http://127.0.0.1:38083/ http://127.0.0.1:38083/language/en -o "$work/$boot-en.html"
+        grep -q 'lang="en".*dir="ltr"' "$work/$boot-en.html"
+        curl --noproxy '*' -fsS http://127.0.0.1:38083/assets/upload/sample.png -o "$work/$boot.png"
+        test "$(curl --noproxy '*' -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:38083/assets/upload/missing.png)" = 404
+        cmp "$work/$boot.png" "$work/source-volume/uploads/sample.png"
+        diff -r "$work/source-volume/uploads" "$work/restored-volume/uploads"
+        kill "$web_pid"
+        wait "$web_pid" || true
+        web_pid=
     done
-    grep -q 'lang="ar".*dir="rtl"' "$work/ar.html"
-    curl --noproxy '*' -fsSL -e http://127.0.0.1:38083/ http://127.0.0.1:38083/language/en -o "$work/en.html"
-    grep -q 'lang="en".*dir="ltr"' "$work/en.html"
-    curl --noproxy '*' -fsS http://127.0.0.1:38083/uploads/sample.png -o "$work/restored.png"
-    cmp "$work/restored.png" "$work/source-volume/uploads/sample.png"
-    echo 'Restored database served Arabic RTL and English LTR routes; restored upload matched over HTTP.'
+    echo 'Both PHP processes served AR/EN and identical restored uploads; missing upload remained absent.'
 fi
 
 # Point the real worker at the restored database, never an external mail transport.
