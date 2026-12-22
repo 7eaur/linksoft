@@ -1,0 +1,21 @@
+name: Synthetic bilingual image acceptance
+on:
+  push:
+    branches: [work/arabic-first-maintenance]
+    paths:
+      - '.github/workflows/bilingual-image-acceptance.yml'
+      - 'railway/tests/staging-image*'
+permissions: {}
+jobs:
+  image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Fetch public source at this commit (no credentials)
+        run: |
+          git init -q .
+          git fetch -q --depth=1 https://github.com/7eaur/linksoft.git "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Build and test without publishing
+        run: bash railway/tests/staging-image.sh
