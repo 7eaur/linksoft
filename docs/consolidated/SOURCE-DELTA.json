@@ -1,0 +1,4720 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-29",
+  "head": "480730bc174006b72a2cb9e69cd0d343ff932a3b",
+  "comparison_source": "GitHub compare_commits",
+  "comparisons": [
+    {
+      "base": "55e286591ac09b60129153c364212d4d5f1067aa",
+      "base_label": "railway-deployment",
+      "ahead_by": 35,
+      "behind_by": 0,
+      "files": [
+        {
+          "filename": ".github/workflows/bilingual-image-acceptance.yml",
+          "status": "added",
+          "additions": 21,
+          "deletions": 0,
+          "changes": 21,
+          "previous_filename": null
+        },
+        {
+          "filename": "Dockerfile",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 0,
+          "changes": 3,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/BILINGUAL-RELEASE-CHECKLIST.md",
+          "status": "added",
+          "additions": 62,
+          "deletions": 0,
+          "changes": 62,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/BILINGUAL-RESUME.md",
+          "status": "added",
+          "additions": 96,
+          "deletions": 0,
+          "changes": 96,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/UPDATE-CARD-CONTENT-REVIEW.md",
+          "status": "added",
+          "additions": 24,
+          "deletions": 0,
+          "changes": 24,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-01-browser.json",
+          "status": "added",
+          "additions": 226,
+          "deletions": 0,
+          "changes": 226,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-01-login-390.webp",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-01.md",
+          "status": "added",
+          "additions": 16,
+          "deletions": 0,
+          "changes": 16,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-02-after.json",
+          "status": "added",
+          "additions": 128,
+          "deletions": 0,
+          "changes": 128,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-02-before.json",
+          "status": "added",
+          "additions": 128,
+          "deletions": 0,
+          "changes": 128,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-02.md",
+          "status": "added",
+          "additions": 23,
+          "deletions": 0,
+          "changes": 23,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-03.md",
+          "status": "added",
+          "additions": 18,
+          "deletions": 0,
+          "changes": 18,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-04.md",
+          "status": "added",
+          "additions": 11,
+          "deletions": 0,
+          "changes": 11,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-05.md",
+          "status": "added",
+          "additions": 13,
+          "deletions": 0,
+          "changes": 13,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-06-commerce.json",
+          "status": "added",
+          "additions": 46,
+          "deletions": 0,
+          "changes": 46,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-06.md",
+          "status": "added",
+          "additions": 9,
+          "deletions": 0,
+          "changes": 9,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-07.md",
+          "status": "added",
+          "additions": 8,
+          "deletions": 0,
+          "changes": 8,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-08.md",
+          "status": "added",
+          "additions": 5,
+          "deletions": 0,
+          "changes": 5,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-09.md",
+          "status": "added",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-10.md",
+          "status": "added",
+          "additions": 5,
+          "deletions": 0,
+          "changes": 5,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-11-admin.json",
+          "status": "added",
+          "additions": 58,
+          "deletions": 0,
+          "changes": 58,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-11.md",
+          "status": "added",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-12-dictionary.json",
+          "status": "added",
+          "additions": 26,
+          "deletions": 0,
+          "changes": 26,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-12.md",
+          "status": "added",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-13-products.json",
+          "status": "added",
+          "additions": 354,
+          "deletions": 0,
+          "changes": 354,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-13.md",
+          "status": "added",
+          "additions": 9,
+          "deletions": 0,
+          "changes": 9,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-14.md",
+          "status": "added",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-15.md",
+          "status": "added",
+          "additions": 6,
+          "deletions": 0,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-16.md",
+          "status": "added",
+          "additions": 5,
+          "deletions": 0,
+          "changes": 5,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-17.md",
+          "status": "added",
+          "additions": 6,
+          "deletions": 0,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-18.md",
+          "status": "added",
+          "additions": 6,
+          "deletions": 0,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-19.md",
+          "status": "added",
+          "additions": 4,
+          "deletions": 0,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-20.md",
+          "status": "added",
+          "additions": 5,
+          "deletions": 0,
+          "changes": 5,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-21.md",
+          "status": "added",
+          "additions": 8,
+          "deletions": 0,
+          "changes": 8,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-22.md",
+          "status": "added",
+          "additions": 11,
+          "deletions": 0,
+          "changes": 11,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-23.md",
+          "status": "added",
+          "additions": 10,
+          "deletions": 0,
+          "changes": 10,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-24.md",
+          "status": "added",
+          "additions": 8,
+          "deletions": 0,
+          "changes": 8,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-25.md",
+          "status": "added",
+          "additions": 9,
+          "deletions": 0,
+          "changes": 9,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-26.md",
+          "status": "added",
+          "additions": 8,
+          "deletions": 0,
+          "changes": 8,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-27.md",
+          "status": "added",
+          "additions": 18,
+          "deletions": 0,
+          "changes": 18,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-28.md",
+          "status": "added",
+          "additions": 11,
+          "deletions": 0,
+          "changes": 11,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-29.md",
+          "status": "added",
+          "additions": 10,
+          "deletions": 0,
+          "changes": 10,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-30.md",
+          "status": "added",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Console/Commands/BilingualContentInventory.php",
+          "status": "added",
+          "additions": 203,
+          "deletions": 0,
+          "changes": 203,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Console/Commands/PublishEnglishCatalog.php",
+          "status": "added",
+          "additions": 21,
+          "deletions": 0,
+          "changes": 21,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Console/Commands/UpdateCardContentReview.php",
+          "status": "added",
+          "additions": 178,
+          "deletions": 0,
+          "changes": 178,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Helpers/helpers.php",
+          "status": "modified",
+          "additions": 46,
+          "deletions": 42,
+          "changes": 88,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Admin/BlogController.php",
+          "status": "modified",
+          "additions": 13,
+          "deletions": 9,
+          "changes": 22,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Admin/LanguageController.php",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 4,
+          "changes": 12,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Admin/ManageMenuController.php",
+          "status": "modified",
+          "additions": 23,
+          "deletions": 47,
+          "changes": 70,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Admin/Module/CampaignController.php",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 3,
+          "changes": 11,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Admin/Module/CardController.php",
+          "status": "modified",
+          "additions": 42,
+          "deletions": 8,
+          "changes": 50,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Admin/Module/CardServiceController.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Admin/Module/CategoryController.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Admin/Module/TopUpController.php",
+          "status": "modified",
+          "additions": 53,
+          "deletions": 11,
+          "changes": 64,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Admin/Module/TopUpServiceController.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Admin/NotificationTemplateController.php",
+          "status": "modified",
+          "additions": 28,
+          "deletions": 220,
+          "changes": 248,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Admin/PageController.php",
+          "status": "modified",
+          "additions": 40,
+          "deletions": 42,
+          "changes": 82,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Api/BuyController.php",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 7,
+          "changes": 14,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Api/CardController.php",
+          "status": "modified",
+          "additions": 12,
+          "deletions": 16,
+          "changes": 28,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Api/HomeController.php",
+          "status": "modified",
+          "additions": 9,
+          "deletions": 7,
+          "changes": 16,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Api/MyOrderController.php",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 4,
+          "changes": 8,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Api/ProfileController.php",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 6,
+          "changes": 13,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Api/ShopController.php",
+          "status": "modified",
+          "additions": 17,
+          "deletions": 21,
+          "changes": 38,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Api/TopUpController.php",
+          "status": "modified",
+          "additions": 14,
+          "deletions": 14,
+          "changes": 28,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Auth/ForgotPasswordController.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Frontend/BlogController.php",
+          "status": "modified",
+          "additions": 16,
+          "deletions": 25,
+          "changes": 41,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Frontend/CardController.php",
+          "status": "modified",
+          "additions": 15,
+          "deletions": 13,
+          "changes": 28,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Frontend/CartController.php",
+          "status": "modified",
+          "additions": 20,
+          "deletions": 3,
+          "changes": 23,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Frontend/TopUpController.php",
+          "status": "modified",
+          "additions": 11,
+          "deletions": 14,
+          "changes": 25,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/FrontendController.php",
+          "status": "modified",
+          "additions": 48,
+          "deletions": 61,
+          "changes": 109,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/User/HomeController.php",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 2,
+          "changes": 8,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Kernel.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Middleware/ApiLanguage.php",
+          "status": "added",
+          "additions": 39,
+          "deletions": 0,
+          "changes": 39,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Middleware/Language.php",
+          "status": "modified",
+          "additions": 50,
+          "deletions": 25,
+          "changes": 75,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Requests/CardServiceRequest.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Requests/CardStoreRequest.php",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 0,
+          "changes": 8,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Requests/CategoryStoreRequest.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Requests/CategoryUpdateRequest.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Requests/TopUpServiceRequest.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Requests/TopUpStoreRequest.php",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 0,
+          "changes": 8,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Models/Blog.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 1,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Models/BlogDetails.php",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 0,
+          "changes": 5,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Models/Campaign.php",
+          "status": "modified",
+          "additions": 25,
+          "deletions": 0,
+          "changes": 25,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Models/Card.php",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 2,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Models/CardService.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 1,
+          "changes": 3,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Models/Category.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 1,
+          "changes": 3,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Models/Language.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Models/ManageMenu.php",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 4,
+          "changes": 11,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Models/NotificationTemplate.php",
+          "status": "modified",
+          "additions": 25,
+          "deletions": 7,
+          "changes": 32,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Models/Page.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 1,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Models/PageDetail.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 1,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Models/TopUp.php",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 2,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Models/TopUpService.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 1,
+          "changes": 3,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Providers/AppServiceProvider.php",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 1,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Services/FirebaseNotificationTransport.php",
+          "status": "added",
+          "additions": 41,
+          "deletions": 0,
+          "changes": 41,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Services/LocalizationService.php",
+          "status": "modified",
+          "additions": 192,
+          "deletions": 12,
+          "changes": 204,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Services/LocalizedCatalogCopy.php",
+          "status": "added",
+          "additions": 91,
+          "deletions": 0,
+          "changes": 91,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Services/LocalizedNotificationEditor.php",
+          "status": "added",
+          "additions": 99,
+          "deletions": 0,
+          "changes": 99,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Services/LocalizedSeo.php",
+          "status": "added",
+          "additions": 69,
+          "deletions": 0,
+          "changes": 69,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Traits/ApiValidation.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Traits/HasLocalizedCatalogCopy.php",
+          "status": "added",
+          "additions": 85,
+          "deletions": 0,
+          "changes": 85,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Traits/HasLocalizedCatalogName.php",
+          "status": "added",
+          "additions": 42,
+          "deletions": 0,
+          "changes": 42,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Traits/Notify.php",
+          "status": "modified",
+          "additions": 72,
+          "deletions": 161,
+          "changes": 233,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Traits/PaymentValidationCheck.php",
+          "status": "modified",
+          "additions": 9,
+          "deletions": 9,
+          "changes": 18,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Translation/CatalogLoader.php",
+          "status": "modified",
+          "additions": 13,
+          "deletions": 4,
+          "changes": 17,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/assets/admin/js/topup-order-fields.js",
+          "status": "added",
+          "additions": 57,
+          "deletions": 0,
+          "changes": 57,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/assets/global/css/localization.css",
+          "status": "modified",
+          "additions": 220,
+          "deletions": 0,
+          "changes": 220,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/assets/global/js/card-packages.js",
+          "status": "added",
+          "additions": 87,
+          "deletions": 0,
+          "changes": 87,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/config/app.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/database/migrations/2026_12_11_000000_create_language_catalog_publications.php",
+          "status": "added",
+          "additions": 31,
+          "deletions": 0,
+          "changes": 31,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/database/migrations/2026_12_11_010000_add_localized_catalog_names.php",
+          "status": "added",
+          "additions": 29,
+          "deletions": 0,
+          "changes": 29,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/database/migrations/2026_12_14_000000_backfill_arabic_stock_page_titles.php",
+          "status": "added",
+          "additions": 17,
+          "deletions": 0,
+          "changes": 17,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/database/migrations/2026_12_14_010000_add_localized_cms_seo.php",
+          "status": "added",
+          "additions": 22,
+          "deletions": 0,
+          "changes": 22,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/database/migrations/2026_12_14_020000_add_localized_catalog_copy.php",
+          "status": "added",
+          "additions": 22,
+          "deletions": 0,
+          "changes": 22,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/database/migrations/2026_12_14_030000_add_localized_product_seo.php",
+          "status": "added",
+          "additions": 22,
+          "deletions": 0,
+          "changes": 22,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/database/migrations/2026_12_14_040000_extend_published_api_messages.php",
+          "status": "added",
+          "additions": 32,
+          "deletions": 0,
+          "changes": 32,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/database/migrations/2026_12_14_050000_pin_arabic_as_site_default.php",
+          "status": "added",
+          "additions": 31,
+          "deletions": 0,
+          "changes": 31,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/database/migrations/2026_12_14_060000_extend_missing_interface_feedback.php",
+          "status": "added",
+          "additions": 31,
+          "deletions": 0,
+          "changes": 31,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/database/migrations/2026_12_14_070000_extend_localized_blade_feedback.php",
+          "status": "added",
+          "additions": 33,
+          "deletions": 0,
+          "changes": 33,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/database/migrations/2026_12_14_080000_add_localized_campaign_name.php",
+          "status": "added",
+          "additions": 22,
+          "deletions": 0,
+          "changes": 22,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/database/migrations/2026_12_14_090000_add_localized_menu_targets.php",
+          "status": "added",
+          "additions": 20,
+          "deletions": 0,
+          "changes": 20,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/database/migrations/2026_12_14_100000_quarantine_stock_reset_payout_duplicate.php",
+          "status": "added",
+          "additions": 55,
+          "deletions": 0,
+          "changes": 55,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/database/migrations/2026_12_14_110000_extend_wallet_availability_message.php",
+          "status": "added",
+          "additions": 19,
+          "deletions": 0,
+          "changes": 19,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/database/seeders/ArabicStockPageSeeder.php",
+          "status": "added",
+          "additions": 70,
+          "deletions": 0,
+          "changes": 70,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/content/update-card-review.json",
+          "status": "added",
+          "additions": 383,
+          "deletions": 0,
+          "changes": 383,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/lang/ar.json",
+          "status": "modified",
+          "additions": 52,
+          "deletions": 1,
+          "changes": 53,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/lang/ar/card-packages.php",
+          "status": "added",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/lang/ar/cms.php",
+          "status": "added",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/lang/ar/stock-page-titles.php",
+          "status": "added",
+          "additions": 19,
+          "deletions": 0,
+          "changes": 19,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/lang/ar/topup-order.php",
+          "status": "added",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/lang/en.json",
+          "status": "modified",
+          "additions": 52,
+          "deletions": 1,
+          "changes": 53,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/lang/en/card-packages.php",
+          "status": "added",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/lang/en/cms.php",
+          "status": "added",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/lang/en/topup-order.php",
+          "status": "added",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/blogs/create.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/blogs/edit.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/blogs/seo.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/campaign/view.blade.php",
+          "status": "modified",
+          "additions": 18,
+          "deletions": 14,
+          "changes": 32,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/card/code/index.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/card/create.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/card/edit.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/card/index.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/card/order/index.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/card/order/view.blade.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/card/seo.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/card/service/create-edit-modal.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/card/service/index.blade.php",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 1,
+          "changes": 5,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/category/create-edit-modal.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/category/index.blade.php",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 1,
+          "changes": 5,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/coupon/list.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/currency/index.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/dashboard-alternative.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/frontend_management/manage-menu.blade.php",
+          "status": "modified",
+          "additions": 29,
+          "deletions": 31,
+          "changes": 60,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/frontend_management/page/edit.blade.php",
+          "status": "modified",
+          "additions": 13,
+          "deletions": 0,
+          "changes": 13,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/frontend_management/page/seo.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/kyc/view.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/language/create.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 9,
+          "changes": 11,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/language/edit.blade.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 10,
+          "changes": 13,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/notification_templates/email_template/edit.blade.php",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 7,
+          "changes": 15,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/notification_templates/email_template/index.blade.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/notification_templates/in_app_notification_template/edit.blade.php",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 5,
+          "changes": 11,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/notification_templates/in_app_notification_template/index.blade.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/notification_templates/push_notification_template/edit.blade.php",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 5,
+          "changes": 11,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/notification_templates/push_notification_template/index.blade.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/notification_templates/sms_template/edit.blade.php",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 5,
+          "changes": 11,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/notification_templates/sms_template/index.blade.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/partials/catalog-name-translations.blade.php",
+          "status": "added",
+          "additions": 12,
+          "deletions": 0,
+          "changes": 12,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/partials/localized-catalog-copy.blade.php",
+          "status": "added",
+          "additions": 38,
+          "deletions": 0,
+          "changes": 38,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/partials/localized-seo.blade.php",
+          "status": "added",
+          "additions": 18,
+          "deletions": 0,
+          "changes": 18,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/payment/request.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/payment_methods/manual/create.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/sellPostCategory/categoryList.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/sellPostList/edit.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/sms_controls/manual_sms_config.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/topUp/create.blade.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 60,
+          "changes": 63,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/topUp/edit.blade.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 60,
+          "changes": 63,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/topUp/index.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/topUp/order/index.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/topUp/order/view.blade.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/topUp/partials/create-dynamic-field.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 2,
+          "changes": 3,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/topUp/partials/edit-dynamic-field.blade.php",
+          "status": "modified",
+          "additions": 17,
+          "deletions": 50,
+          "changes": 67,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/topUp/seo.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/topUp/service/create-edit-modal.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/topUp/service/index.blade.php",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 1,
+          "changes": 5,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/user_management/card-order.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/user_management/components/email_section.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/user_management/list.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/user_management/topUp-order.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/components/card-package-options.blade.php",
+          "status": "added",
+          "additions": 34,
+          "deletions": 0,
+          "changes": 34,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/components/card-package-summary.blade.php",
+          "status": "added",
+          "additions": 58,
+          "deletions": 0,
+          "changes": 58,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/components/cms-translation-pending.blade.php",
+          "status": "added",
+          "additions": 15,
+          "deletions": 0,
+          "changes": 15,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/components/locale-switch.blade.php",
+          "status": "modified",
+          "additions": 28,
+          "deletions": 10,
+          "changes": 38,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/components/topup-order-form.blade.php",
+          "status": "added",
+          "additions": 58,
+          "deletions": 0,
+          "changes": 58,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/partials/catalog-search.blade.php",
+          "status": "added",
+          "additions": 122,
+          "deletions": 0,
+          "changes": 122,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/seo.blade.php",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 6,
+          "changes": 12,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/frontend/card/details.blade.php",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 179,
+          "changes": 184,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/frontend/card/index.blade.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/frontend/card/order.blade.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/frontend/card/related.blade.php",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 6,
+          "changes": 12,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/frontend/card/review.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/frontend/topUp/details.blade.php",
+          "status": "modified",
+          "additions": 20,
+          "deletions": 110,
+          "changes": 130,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/frontend/topUp/list.blade.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/frontend/topUp/order.blade.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/frontend/topUp/review.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/layouts/app.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/partials/nav.blade.php",
+          "status": "modified",
+          "additions": 12,
+          "deletions": 61,
+          "changes": 73,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/partials/user/daybreak/script.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 67,
+          "changes": 68,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/partials/user/daybreak/topbar.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/partials/user/nightfall/topbar.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/sections/dark_campaign.blade.php",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 5,
+          "changes": 10,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/sections/dark_exclusive_card.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/sections/dark_hero.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/sections/dark_top_up.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/user/daybreak/api-key.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/user/daybreak/fund/add_fund.blade.php",
+          "status": "modified",
+          "additions": 12,
+          "deletions": 10,
+          "changes": 22,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/user/daybreak/gameSell/orderList.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/user/daybreak/gameSell/seo.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/user/daybreak/order/card/index.blade.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/user/daybreak/sell_post/sell-post-payment.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/user/daybreak/twoFA/index.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/user/nightfall/api-key.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/user/nightfall/fund/add_fund.blade.php",
+          "status": "modified",
+          "additions": 12,
+          "deletions": 10,
+          "changes": 22,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/user/nightfall/gameSell/orderList.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/user/nightfall/gameSell/seo.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/user/nightfall/order/card/index.blade.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/user/nightfall/sell_post/sell-post-payment.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/user/nightfall/twoFA/index.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/light/frontend/card/details.blade.php",
+          "status": "modified",
+          "additions": 12,
+          "deletions": 182,
+          "changes": 194,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/light/frontend/card/index.blade.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/light/frontend/card/order.blade.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/light/frontend/card/related.blade.php",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 6,
+          "changes": 12,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/light/frontend/card/review.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/light/frontend/topUp/details.blade.php",
+          "status": "modified",
+          "additions": 24,
+          "deletions": 115,
+          "changes": 139,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/light/frontend/topUp/list.blade.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/light/frontend/topUp/order.blade.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/light/frontend/topUp/review.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/light/layouts/app.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/light/partials/nav.blade.php",
+          "status": "modified",
+          "additions": 12,
+          "deletions": 61,
+          "changes": 73,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/light/sections/light_campaign.blade.php",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 6,
+          "changes": 12,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/light/sections/light_exclusive_card.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/light/sections/light_hero.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/light/sections/light_top_up.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/light/sections/light_trending_item.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Audit/bilingual-dictionary.py",
+          "status": "added",
+          "additions": 55,
+          "deletions": 0,
+          "changes": 55,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Audit/bilingual-ui-literals.py",
+          "status": "added",
+          "additions": 22,
+          "deletions": 0,
+          "changes": 22,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Browser/bilingual-admin.cjs",
+          "status": "added",
+          "additions": 56,
+          "deletions": 0,
+          "changes": 56,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Browser/bilingual-card-packages.cjs",
+          "status": "added",
+          "additions": 112,
+          "deletions": 0,
+          "changes": 112,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Browser/bilingual-cms-pending.cjs",
+          "status": "added",
+          "additions": 51,
+          "deletions": 0,
+          "changes": 51,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Browser/bilingual-commerce.cjs",
+          "status": "added",
+          "additions": 146,
+          "deletions": 0,
+          "changes": 146,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Browser/bilingual-guest.cjs",
+          "status": "added",
+          "additions": 79,
+          "deletions": 0,
+          "changes": 79,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Browser/bilingual-products.cjs",
+          "status": "added",
+          "additions": 115,
+          "deletions": 0,
+          "changes": 115,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Browser/bilingual-topup-authoring.cjs",
+          "status": "added",
+          "additions": 212,
+          "deletions": 0,
+          "changes": 212,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Browser/seed-cms-pending.php",
+          "status": "added",
+          "additions": 15,
+          "deletions": 0,
+          "changes": 15,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Browser/update-card-content-review.cjs",
+          "status": "added",
+          "additions": 46,
+          "deletions": 0,
+          "changes": 46,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Feature/BilingualContentInventoryTest.php",
+          "status": "added",
+          "additions": 48,
+          "deletions": 0,
+          "changes": 48,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Feature/LanguageManagementTest.php",
+          "status": "modified",
+          "additions": 9,
+          "deletions": 7,
+          "changes": 16,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Feature/LocalizationAcceptanceTest.php",
+          "status": "modified",
+          "additions": 74,
+          "deletions": 0,
+          "changes": 74,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Feature/LocalizedCampaignTest.php",
+          "status": "added",
+          "additions": 54,
+          "deletions": 0,
+          "changes": 54,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Feature/LocalizedCatalogCopyTest.php",
+          "status": "added",
+          "additions": 177,
+          "deletions": 0,
+          "changes": 177,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Feature/LocalizedCmsPageLifecycleTest.php",
+          "status": "added",
+          "additions": 75,
+          "deletions": 0,
+          "changes": 75,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Feature/LocalizedCmsSeoTest.php",
+          "status": "added",
+          "additions": 78,
+          "deletions": 0,
+          "changes": 78,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Feature/LocalizedMenuTest.php",
+          "status": "added",
+          "additions": 70,
+          "deletions": 0,
+          "changes": 70,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Feature/LocalizedNotificationDeliveryTest.php",
+          "status": "added",
+          "additions": 109,
+          "deletions": 0,
+          "changes": 109,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Feature/LocalizedNotificationEditorTest.php",
+          "status": "added",
+          "additions": 102,
+          "deletions": 0,
+          "changes": 102,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Feature/LocalizedWalletAvailabilityTest.php",
+          "status": "added",
+          "additions": 32,
+          "deletions": 0,
+          "changes": 32,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Feature/PublicEdgeStatusTest.php",
+          "status": "modified",
+          "additions": 19,
+          "deletions": 0,
+          "changes": 19,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Feature/StockPasswordResetDuplicateTest.php",
+          "status": "added",
+          "additions": 55,
+          "deletions": 0,
+          "changes": 55,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Feature/UpdateCardContentReviewTest.php",
+          "status": "added",
+          "additions": 66,
+          "deletions": 0,
+          "changes": 66,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Integration/bilingual-admin-fixture.php",
+          "status": "added",
+          "additions": 34,
+          "deletions": 0,
+          "changes": 34,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Integration/bilingual-commerce-fixture.php",
+          "status": "added",
+          "additions": 45,
+          "deletions": 0,
+          "changes": 45,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Integration/bilingual-mail-fixture.php",
+          "status": "added",
+          "additions": 65,
+          "deletions": 0,
+          "changes": 65,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Integration/bilingual-product-visual-fixture.php",
+          "status": "added",
+          "additions": 97,
+          "deletions": 0,
+          "changes": 97,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Integration/bilingual-recovery.sh",
+          "status": "added",
+          "additions": 163,
+          "deletions": 0,
+          "changes": 163,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Integration/bilingual-restored-mail-fixture.php",
+          "status": "added",
+          "additions": 68,
+          "deletions": 0,
+          "changes": 68,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Integration/bilingual-topup-authoring-fixture.php",
+          "status": "added",
+          "additions": 37,
+          "deletions": 0,
+          "changes": 37,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Unit/EnglishCatalogPublicationTest.php",
+          "status": "added",
+          "additions": 299,
+          "deletions": 0,
+          "changes": 299,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Unit/LocalizedCatalogNameTest.php",
+          "status": "added",
+          "additions": 155,
+          "deletions": 0,
+          "changes": 155,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Unit/catalog-search.test.cjs",
+          "status": "added",
+          "additions": 143,
+          "deletions": 0,
+          "changes": 143,
+          "previous_filename": null
+        },
+        {
+          "filename": "railway/demo-setup.sh",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "railway/staging-db-check.sh",
+          "status": "added",
+          "additions": 27,
+          "deletions": 0,
+          "changes": 27,
+          "previous_filename": null
+        },
+        {
+          "filename": "railway/staging-migrations.txt",
+          "status": "added",
+          "additions": 18,
+          "deletions": 0,
+          "changes": 18,
+          "previous_filename": null
+        },
+        {
+          "filename": "railway/staging-volume.sh",
+          "status": "added",
+          "additions": 34,
+          "deletions": 0,
+          "changes": 34,
+          "previous_filename": null
+        },
+        {
+          "filename": "railway/start.sh",
+          "status": "modified",
+          "additions": 28,
+          "deletions": 7,
+          "changes": 35,
+          "previous_filename": null
+        },
+        {
+          "filename": "railway/tests/staging-image-fixture.php",
+          "status": "added",
+          "additions": 43,
+          "deletions": 0,
+          "changes": 43,
+          "previous_filename": null
+        },
+        {
+          "filename": "railway/tests/staging-image-upload.cjs",
+          "status": "added",
+          "additions": 44,
+          "deletions": 0,
+          "changes": 44,
+          "previous_filename": null
+        },
+        {
+          "filename": "railway/tests/staging-image.sh",
+          "status": "added",
+          "additions": 132,
+          "deletions": 0,
+          "changes": 132,
+          "previous_filename": null
+        },
+        {
+          "filename": "railway/tests/staging-profile.sh",
+          "status": "added",
+          "additions": 25,
+          "deletions": 0,
+          "changes": 25,
+          "previous_filename": null
+        },
+        {
+          "filename": "railway/tests/staging-volume-kernel.sh",
+          "status": "added",
+          "additions": 25,
+          "deletions": 0,
+          "changes": 25,
+          "previous_filename": null
+        },
+        {
+          "filename": "railway/tests/staging-volume.sh",
+          "status": "added",
+          "additions": 44,
+          "deletions": 0,
+          "changes": 44,
+          "previous_filename": null
+        }
+      ]
+    },
+    {
+      "base": "b405dd9107583929ea280e091a945f0ced4ccba8",
+      "base_label": "historical general-analysis target",
+      "ahead_by": 46,
+      "behind_by": 0,
+      "files": [
+        {
+          "filename": ".github/workflows/bilingual-image-acceptance.yml",
+          "status": "added",
+          "additions": 21,
+          "deletions": 0,
+          "changes": 21,
+          "previous_filename": null
+        },
+        {
+          "filename": "Dockerfile",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 0,
+          "changes": 3,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/BILINGUAL-RELEASE-CHECKLIST.md",
+          "status": "added",
+          "additions": 62,
+          "deletions": 0,
+          "changes": 62,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/BILINGUAL-RESUME.md",
+          "status": "added",
+          "additions": 96,
+          "deletions": 0,
+          "changes": 96,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/UPDATE-CARD-CONTENT-REVIEW.md",
+          "status": "added",
+          "additions": 24,
+          "deletions": 0,
+          "changes": 24,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-01-browser.json",
+          "status": "added",
+          "additions": 226,
+          "deletions": 0,
+          "changes": 226,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-01-login-390.webp",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-01.md",
+          "status": "added",
+          "additions": 16,
+          "deletions": 0,
+          "changes": 16,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-02-after.json",
+          "status": "added",
+          "additions": 128,
+          "deletions": 0,
+          "changes": 128,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-02-before.json",
+          "status": "added",
+          "additions": 128,
+          "deletions": 0,
+          "changes": 128,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-02.md",
+          "status": "added",
+          "additions": 23,
+          "deletions": 0,
+          "changes": 23,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-03.md",
+          "status": "added",
+          "additions": 18,
+          "deletions": 0,
+          "changes": 18,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-04.md",
+          "status": "added",
+          "additions": 11,
+          "deletions": 0,
+          "changes": 11,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-05.md",
+          "status": "added",
+          "additions": 13,
+          "deletions": 0,
+          "changes": 13,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-06-commerce.json",
+          "status": "added",
+          "additions": 46,
+          "deletions": 0,
+          "changes": 46,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-06.md",
+          "status": "added",
+          "additions": 9,
+          "deletions": 0,
+          "changes": 9,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-07.md",
+          "status": "added",
+          "additions": 8,
+          "deletions": 0,
+          "changes": 8,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-08.md",
+          "status": "added",
+          "additions": 5,
+          "deletions": 0,
+          "changes": 5,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-09.md",
+          "status": "added",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-10.md",
+          "status": "added",
+          "additions": 5,
+          "deletions": 0,
+          "changes": 5,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-11-admin.json",
+          "status": "added",
+          "additions": 58,
+          "deletions": 0,
+          "changes": 58,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-11.md",
+          "status": "added",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-12-dictionary.json",
+          "status": "added",
+          "additions": 26,
+          "deletions": 0,
+          "changes": 26,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-12.md",
+          "status": "added",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-13-products.json",
+          "status": "added",
+          "additions": 354,
+          "deletions": 0,
+          "changes": 354,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-13.md",
+          "status": "added",
+          "additions": 9,
+          "deletions": 0,
+          "changes": 9,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-14.md",
+          "status": "added",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-15.md",
+          "status": "added",
+          "additions": 6,
+          "deletions": 0,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-16.md",
+          "status": "added",
+          "additions": 5,
+          "deletions": 0,
+          "changes": 5,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-17.md",
+          "status": "added",
+          "additions": 6,
+          "deletions": 0,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-18.md",
+          "status": "added",
+          "additions": 6,
+          "deletions": 0,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-19.md",
+          "status": "added",
+          "additions": 4,
+          "deletions": 0,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-20.md",
+          "status": "added",
+          "additions": 5,
+          "deletions": 0,
+          "changes": 5,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-21.md",
+          "status": "added",
+          "additions": 8,
+          "deletions": 0,
+          "changes": 8,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-22.md",
+          "status": "added",
+          "additions": 11,
+          "deletions": 0,
+          "changes": 11,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-23.md",
+          "status": "added",
+          "additions": 10,
+          "deletions": 0,
+          "changes": 10,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-24.md",
+          "status": "added",
+          "additions": 8,
+          "deletions": 0,
+          "changes": 8,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-25.md",
+          "status": "added",
+          "additions": 9,
+          "deletions": 0,
+          "changes": 9,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-26.md",
+          "status": "added",
+          "additions": 8,
+          "deletions": 0,
+          "changes": 8,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-27.md",
+          "status": "added",
+          "additions": 18,
+          "deletions": 0,
+          "changes": 18,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-28.md",
+          "status": "added",
+          "additions": 11,
+          "deletions": 0,
+          "changes": 11,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-29.md",
+          "status": "added",
+          "additions": 10,
+          "deletions": 0,
+          "changes": 10,
+          "previous_filename": null
+        },
+        {
+          "filename": "docs/localization/bilingual-evidence/BIL-30.md",
+          "status": "added",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Console/Commands/BilingualContentInventory.php",
+          "status": "added",
+          "additions": 203,
+          "deletions": 0,
+          "changes": 203,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Console/Commands/PublishEnglishCatalog.php",
+          "status": "added",
+          "additions": 21,
+          "deletions": 0,
+          "changes": 21,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Console/Commands/UpdateCardContentReview.php",
+          "status": "added",
+          "additions": 178,
+          "deletions": 0,
+          "changes": 178,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Helpers/helpers.php",
+          "status": "modified",
+          "additions": 46,
+          "deletions": 42,
+          "changes": 88,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Admin/BlogController.php",
+          "status": "modified",
+          "additions": 13,
+          "deletions": 9,
+          "changes": 22,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Admin/LanguageController.php",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 4,
+          "changes": 12,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Admin/ManageMenuController.php",
+          "status": "modified",
+          "additions": 23,
+          "deletions": 47,
+          "changes": 70,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Admin/Module/CampaignController.php",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 3,
+          "changes": 11,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Admin/Module/CardController.php",
+          "status": "modified",
+          "additions": 42,
+          "deletions": 8,
+          "changes": 50,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Admin/Module/CardServiceController.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Admin/Module/CategoryController.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Admin/Module/TopUpController.php",
+          "status": "modified",
+          "additions": 53,
+          "deletions": 11,
+          "changes": 64,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Admin/Module/TopUpServiceController.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Admin/NotificationTemplateController.php",
+          "status": "modified",
+          "additions": 28,
+          "deletions": 220,
+          "changes": 248,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Admin/PageController.php",
+          "status": "modified",
+          "additions": 40,
+          "deletions": 42,
+          "changes": 82,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Api/BuyController.php",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 7,
+          "changes": 14,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Api/CardController.php",
+          "status": "modified",
+          "additions": 12,
+          "deletions": 16,
+          "changes": 28,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Api/HomeController.php",
+          "status": "modified",
+          "additions": 9,
+          "deletions": 7,
+          "changes": 16,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Api/MyOrderController.php",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 4,
+          "changes": 8,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Api/ProfileController.php",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 6,
+          "changes": 13,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Api/ShopController.php",
+          "status": "modified",
+          "additions": 17,
+          "deletions": 21,
+          "changes": 38,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Api/TopUpController.php",
+          "status": "modified",
+          "additions": 14,
+          "deletions": 14,
+          "changes": 28,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Auth/ForgotPasswordController.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Frontend/BlogController.php",
+          "status": "modified",
+          "additions": 16,
+          "deletions": 25,
+          "changes": 41,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Frontend/CardController.php",
+          "status": "modified",
+          "additions": 15,
+          "deletions": 13,
+          "changes": 28,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Frontend/CartController.php",
+          "status": "modified",
+          "additions": 20,
+          "deletions": 3,
+          "changes": 23,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/Frontend/TopUpController.php",
+          "status": "modified",
+          "additions": 11,
+          "deletions": 14,
+          "changes": 25,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/FrontendController.php",
+          "status": "modified",
+          "additions": 48,
+          "deletions": 61,
+          "changes": 109,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Controllers/User/HomeController.php",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 2,
+          "changes": 8,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Kernel.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Middleware/ApiLanguage.php",
+          "status": "added",
+          "additions": 39,
+          "deletions": 0,
+          "changes": 39,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Middleware/Language.php",
+          "status": "modified",
+          "additions": 50,
+          "deletions": 25,
+          "changes": 75,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Requests/CardServiceRequest.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Requests/CardStoreRequest.php",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 0,
+          "changes": 8,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Requests/CategoryStoreRequest.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Requests/CategoryUpdateRequest.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Requests/TopUpServiceRequest.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Http/Requests/TopUpStoreRequest.php",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 0,
+          "changes": 8,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Models/Blog.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 1,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Models/BlogDetails.php",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 0,
+          "changes": 5,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Models/Campaign.php",
+          "status": "modified",
+          "additions": 25,
+          "deletions": 0,
+          "changes": 25,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Models/Card.php",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 2,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Models/CardService.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 1,
+          "changes": 3,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Models/Category.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 1,
+          "changes": 3,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Models/Language.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Models/ManageMenu.php",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 4,
+          "changes": 11,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Models/NotificationTemplate.php",
+          "status": "modified",
+          "additions": 25,
+          "deletions": 7,
+          "changes": 32,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Models/Page.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 1,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Models/PageDetail.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 1,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Models/TopUp.php",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 2,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Models/TopUpService.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 1,
+          "changes": 3,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Models/User.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 2,
+          "changes": 5,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Providers/AppServiceProvider.php",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 1,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Services/FirebaseNotificationTransport.php",
+          "status": "added",
+          "additions": 41,
+          "deletions": 0,
+          "changes": 41,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Services/LocalizationService.php",
+          "status": "modified",
+          "additions": 192,
+          "deletions": 12,
+          "changes": 204,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Services/LocalizedCatalogCopy.php",
+          "status": "added",
+          "additions": 91,
+          "deletions": 0,
+          "changes": 91,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Services/LocalizedNotificationEditor.php",
+          "status": "added",
+          "additions": 99,
+          "deletions": 0,
+          "changes": 99,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Services/LocalizedSeo.php",
+          "status": "added",
+          "additions": 69,
+          "deletions": 0,
+          "changes": 69,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Traits/ApiValidation.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Traits/HasLocalizedCatalogCopy.php",
+          "status": "added",
+          "additions": 85,
+          "deletions": 0,
+          "changes": 85,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Traits/HasLocalizedCatalogName.php",
+          "status": "added",
+          "additions": 42,
+          "deletions": 0,
+          "changes": 42,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Traits/Notify.php",
+          "status": "modified",
+          "additions": 72,
+          "deletions": 161,
+          "changes": 233,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Traits/PaymentValidationCheck.php",
+          "status": "modified",
+          "additions": 9,
+          "deletions": 9,
+          "changes": 18,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/app/Translation/CatalogLoader.php",
+          "status": "modified",
+          "additions": 13,
+          "deletions": 4,
+          "changes": 17,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/assets/admin/js/topup-order-fields.js",
+          "status": "added",
+          "additions": 57,
+          "deletions": 0,
+          "changes": 57,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/assets/global/css/localization.css",
+          "status": "modified",
+          "additions": 220,
+          "deletions": 0,
+          "changes": 220,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/assets/global/css/mobile-product-cards.css",
+          "status": "added",
+          "additions": 44,
+          "deletions": 0,
+          "changes": 44,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/assets/global/js/card-packages.js",
+          "status": "added",
+          "additions": 87,
+          "deletions": 0,
+          "changes": 87,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/assets/identity/update-card-logo.webp",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/assets/themes/light/js/main.js",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/config/app.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/database/migrations/2026_12_02_020000_update_store_name_and_logo.php",
+          "status": "added",
+          "additions": 37,
+          "deletions": 0,
+          "changes": 37,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/database/migrations/2026_12_11_000000_create_language_catalog_publications.php",
+          "status": "added",
+          "additions": 31,
+          "deletions": 0,
+          "changes": 31,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/database/migrations/2026_12_11_010000_add_localized_catalog_names.php",
+          "status": "added",
+          "additions": 29,
+          "deletions": 0,
+          "changes": 29,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/database/migrations/2026_12_14_000000_backfill_arabic_stock_page_titles.php",
+          "status": "added",
+          "additions": 17,
+          "deletions": 0,
+          "changes": 17,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/database/migrations/2026_12_14_010000_add_localized_cms_seo.php",
+          "status": "added",
+          "additions": 22,
+          "deletions": 0,
+          "changes": 22,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/database/migrations/2026_12_14_020000_add_localized_catalog_copy.php",
+          "status": "added",
+          "additions": 22,
+          "deletions": 0,
+          "changes": 22,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/database/migrations/2026_12_14_030000_add_localized_product_seo.php",
+          "status": "added",
+          "additions": 22,
+          "deletions": 0,
+          "changes": 22,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/database/migrations/2026_12_14_040000_extend_published_api_messages.php",
+          "status": "added",
+          "additions": 32,
+          "deletions": 0,
+          "changes": 32,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/database/migrations/2026_12_14_050000_pin_arabic_as_site_default.php",
+          "status": "added",
+          "additions": 31,
+          "deletions": 0,
+          "changes": 31,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/database/migrations/2026_12_14_060000_extend_missing_interface_feedback.php",
+          "status": "added",
+          "additions": 31,
+          "deletions": 0,
+          "changes": 31,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/database/migrations/2026_12_14_070000_extend_localized_blade_feedback.php",
+          "status": "added",
+          "additions": 33,
+          "deletions": 0,
+          "changes": 33,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/database/migrations/2026_12_14_080000_add_localized_campaign_name.php",
+          "status": "added",
+          "additions": 22,
+          "deletions": 0,
+          "changes": 22,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/database/migrations/2026_12_14_090000_add_localized_menu_targets.php",
+          "status": "added",
+          "additions": 20,
+          "deletions": 0,
+          "changes": 20,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/database/migrations/2026_12_14_100000_quarantine_stock_reset_payout_duplicate.php",
+          "status": "added",
+          "additions": 55,
+          "deletions": 0,
+          "changes": 55,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/database/migrations/2026_12_14_110000_extend_wallet_availability_message.php",
+          "status": "added",
+          "additions": 19,
+          "deletions": 0,
+          "changes": 19,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/database/seeders/ArabicStockPageSeeder.php",
+          "status": "added",
+          "additions": 70,
+          "deletions": 0,
+          "changes": 70,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/content/update-card-review.json",
+          "status": "added",
+          "additions": 383,
+          "deletions": 0,
+          "changes": 383,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/lang/ar.json",
+          "status": "modified",
+          "additions": 52,
+          "deletions": 1,
+          "changes": 53,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/lang/ar/card-packages.php",
+          "status": "added",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/lang/ar/cms.php",
+          "status": "added",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/lang/ar/stock-page-titles.php",
+          "status": "added",
+          "additions": 19,
+          "deletions": 0,
+          "changes": 19,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/lang/ar/topup-order.php",
+          "status": "added",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/lang/en.json",
+          "status": "modified",
+          "additions": 52,
+          "deletions": 1,
+          "changes": 53,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/lang/en/card-packages.php",
+          "status": "added",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/lang/en/cms.php",
+          "status": "added",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/lang/en/topup-order.php",
+          "status": "added",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/blogs/create.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/blogs/edit.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/blogs/seo.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/campaign/view.blade.php",
+          "status": "modified",
+          "additions": 18,
+          "deletions": 14,
+          "changes": 32,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/card/code/index.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/card/create.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/card/edit.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/card/index.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/card/order/index.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/card/order/view.blade.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/card/seo.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/card/service/create-edit-modal.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/card/service/index.blade.php",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 1,
+          "changes": 5,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/category/create-edit-modal.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/category/index.blade.php",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 1,
+          "changes": 5,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/coupon/list.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/currency/index.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/dashboard-alternative.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/frontend_management/manage-menu.blade.php",
+          "status": "modified",
+          "additions": 29,
+          "deletions": 31,
+          "changes": 60,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/frontend_management/page/edit.blade.php",
+          "status": "modified",
+          "additions": 13,
+          "deletions": 0,
+          "changes": 13,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/frontend_management/page/seo.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/kyc/view.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/language/create.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 9,
+          "changes": 11,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/language/edit.blade.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 10,
+          "changes": 13,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/notification_templates/email_template/edit.blade.php",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 7,
+          "changes": 15,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/notification_templates/email_template/index.blade.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/notification_templates/in_app_notification_template/edit.blade.php",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 5,
+          "changes": 11,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/notification_templates/in_app_notification_template/index.blade.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/notification_templates/push_notification_template/edit.blade.php",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 5,
+          "changes": 11,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/notification_templates/push_notification_template/index.blade.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/notification_templates/sms_template/edit.blade.php",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 5,
+          "changes": 11,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/notification_templates/sms_template/index.blade.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/partials/catalog-name-translations.blade.php",
+          "status": "added",
+          "additions": 12,
+          "deletions": 0,
+          "changes": 12,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/partials/localized-catalog-copy.blade.php",
+          "status": "added",
+          "additions": 38,
+          "deletions": 0,
+          "changes": 38,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/partials/localized-seo.blade.php",
+          "status": "added",
+          "additions": 18,
+          "deletions": 0,
+          "changes": 18,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/payment/request.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/payment_methods/manual/create.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/sellPostCategory/categoryList.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/sellPostList/edit.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/sms_controls/manual_sms_config.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/topUp/create.blade.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 60,
+          "changes": 63,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/topUp/edit.blade.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 60,
+          "changes": 63,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/topUp/index.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/topUp/order/index.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/topUp/order/view.blade.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/topUp/partials/create-dynamic-field.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 2,
+          "changes": 3,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/topUp/partials/edit-dynamic-field.blade.php",
+          "status": "modified",
+          "additions": 17,
+          "deletions": 50,
+          "changes": 67,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/topUp/seo.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/topUp/service/create-edit-modal.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/topUp/service/index.blade.php",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 1,
+          "changes": 5,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/user_management/card-order.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/user_management/components/email_section.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/user_management/list.blade.php",
+          "status": "modified",
+          "additions": 13,
+          "deletions": 1,
+          "changes": 14,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/admin/user_management/topUp-order.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/components/card-package-options.blade.php",
+          "status": "added",
+          "additions": 34,
+          "deletions": 0,
+          "changes": 34,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/components/card-package-summary.blade.php",
+          "status": "added",
+          "additions": 58,
+          "deletions": 0,
+          "changes": 58,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/components/cms-translation-pending.blade.php",
+          "status": "added",
+          "additions": 15,
+          "deletions": 0,
+          "changes": 15,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/components/locale-switch.blade.php",
+          "status": "modified",
+          "additions": 28,
+          "deletions": 10,
+          "changes": 38,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/components/topup-order-form.blade.php",
+          "status": "added",
+          "additions": 58,
+          "deletions": 0,
+          "changes": 58,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/partials/catalog-search.blade.php",
+          "status": "added",
+          "additions": 122,
+          "deletions": 0,
+          "changes": 122,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/seo.blade.php",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 6,
+          "changes": 12,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/frontend/card/details.blade.php",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 179,
+          "changes": 184,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/frontend/card/index.blade.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/frontend/card/order.blade.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/frontend/card/related.blade.php",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 6,
+          "changes": 12,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/frontend/card/review.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/frontend/topUp/details.blade.php",
+          "status": "modified",
+          "additions": 20,
+          "deletions": 110,
+          "changes": 130,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/frontend/topUp/list.blade.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/frontend/topUp/order.blade.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/frontend/topUp/review.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/layouts/app.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 1,
+          "changes": 3,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/partials/nav.blade.php",
+          "status": "modified",
+          "additions": 12,
+          "deletions": 61,
+          "changes": 73,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/partials/user/daybreak/script.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 67,
+          "changes": 68,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/partials/user/daybreak/topbar.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/partials/user/nightfall/topbar.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/sections/dark_campaign.blade.php",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 5,
+          "changes": 10,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/sections/dark_exclusive_card.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/sections/dark_hero.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/sections/dark_top_up.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/user/daybreak/api-key.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/user/daybreak/fund/add_fund.blade.php",
+          "status": "modified",
+          "additions": 12,
+          "deletions": 10,
+          "changes": 22,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/user/daybreak/gameSell/orderList.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/user/daybreak/gameSell/seo.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/user/daybreak/order/card/index.blade.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/user/daybreak/sell_post/sell-post-payment.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/user/daybreak/twoFA/index.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/user/nightfall/api-key.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/user/nightfall/fund/add_fund.blade.php",
+          "status": "modified",
+          "additions": 12,
+          "deletions": 10,
+          "changes": 22,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/user/nightfall/gameSell/orderList.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/user/nightfall/gameSell/seo.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/user/nightfall/order/card/index.blade.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/user/nightfall/sell_post/sell-post-payment.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/dark/user/nightfall/twoFA/index.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/light/frontend/card/details.blade.php",
+          "status": "modified",
+          "additions": 12,
+          "deletions": 182,
+          "changes": 194,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/light/frontend/card/index.blade.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/light/frontend/card/order.blade.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/light/frontend/card/related.blade.php",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 6,
+          "changes": 12,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/light/frontend/card/review.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/light/frontend/topUp/details.blade.php",
+          "status": "modified",
+          "additions": 24,
+          "deletions": 115,
+          "changes": 139,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/light/frontend/topUp/list.blade.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/light/frontend/topUp/order.blade.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/light/frontend/topUp/review.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/light/layouts/app.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/light/partials/nav.blade.php",
+          "status": "modified",
+          "additions": 12,
+          "deletions": 61,
+          "changes": 73,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/light/partials/style.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/light/sections/light_campaign.blade.php",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 6,
+          "changes": 12,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/light/sections/light_exclusive_card.blade.php",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 4,
+          "changes": 8,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/light/sections/light_hero.blade.php",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/light/sections/light_top_up.blade.php",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/resources/views/themes/light/sections/light_trending_item.blade.php",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Audit/bilingual-dictionary.py",
+          "status": "added",
+          "additions": 55,
+          "deletions": 0,
+          "changes": 55,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Audit/bilingual-ui-literals.py",
+          "status": "added",
+          "additions": 22,
+          "deletions": 0,
+          "changes": 22,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Browser/bilingual-admin.cjs",
+          "status": "added",
+          "additions": 56,
+          "deletions": 0,
+          "changes": 56,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Browser/bilingual-card-packages.cjs",
+          "status": "added",
+          "additions": 112,
+          "deletions": 0,
+          "changes": 112,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Browser/bilingual-cms-pending.cjs",
+          "status": "added",
+          "additions": 51,
+          "deletions": 0,
+          "changes": 51,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Browser/bilingual-commerce.cjs",
+          "status": "added",
+          "additions": 146,
+          "deletions": 0,
+          "changes": 146,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Browser/bilingual-guest.cjs",
+          "status": "added",
+          "additions": 79,
+          "deletions": 0,
+          "changes": 79,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Browser/bilingual-products.cjs",
+          "status": "added",
+          "additions": 115,
+          "deletions": 0,
+          "changes": 115,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Browser/bilingual-topup-authoring.cjs",
+          "status": "added",
+          "additions": 212,
+          "deletions": 0,
+          "changes": 212,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Browser/seed-cms-pending.php",
+          "status": "added",
+          "additions": 15,
+          "deletions": 0,
+          "changes": 15,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Browser/update-card-content-review.cjs",
+          "status": "added",
+          "additions": 46,
+          "deletions": 0,
+          "changes": 46,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Feature/BilingualContentInventoryTest.php",
+          "status": "added",
+          "additions": 48,
+          "deletions": 0,
+          "changes": 48,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Feature/LanguageManagementTest.php",
+          "status": "modified",
+          "additions": 9,
+          "deletions": 7,
+          "changes": 16,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Feature/LocalizationAcceptanceTest.php",
+          "status": "modified",
+          "additions": 74,
+          "deletions": 0,
+          "changes": 74,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Feature/LocalizedCampaignTest.php",
+          "status": "added",
+          "additions": 54,
+          "deletions": 0,
+          "changes": 54,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Feature/LocalizedCatalogCopyTest.php",
+          "status": "added",
+          "additions": 177,
+          "deletions": 0,
+          "changes": 177,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Feature/LocalizedCmsPageLifecycleTest.php",
+          "status": "added",
+          "additions": 75,
+          "deletions": 0,
+          "changes": 75,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Feature/LocalizedCmsSeoTest.php",
+          "status": "added",
+          "additions": 78,
+          "deletions": 0,
+          "changes": 78,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Feature/LocalizedMenuTest.php",
+          "status": "added",
+          "additions": 70,
+          "deletions": 0,
+          "changes": 70,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Feature/LocalizedNotificationDeliveryTest.php",
+          "status": "added",
+          "additions": 109,
+          "deletions": 0,
+          "changes": 109,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Feature/LocalizedNotificationEditorTest.php",
+          "status": "added",
+          "additions": 102,
+          "deletions": 0,
+          "changes": 102,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Feature/LocalizedWalletAvailabilityTest.php",
+          "status": "added",
+          "additions": 32,
+          "deletions": 0,
+          "changes": 32,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Feature/PublicEdgeStatusTest.php",
+          "status": "modified",
+          "additions": 19,
+          "deletions": 0,
+          "changes": 19,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Feature/StockPasswordResetDuplicateTest.php",
+          "status": "added",
+          "additions": 55,
+          "deletions": 0,
+          "changes": 55,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Feature/UpdateCardContentReviewTest.php",
+          "status": "added",
+          "additions": 66,
+          "deletions": 0,
+          "changes": 66,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Integration/bilingual-admin-fixture.php",
+          "status": "added",
+          "additions": 34,
+          "deletions": 0,
+          "changes": 34,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Integration/bilingual-commerce-fixture.php",
+          "status": "added",
+          "additions": 45,
+          "deletions": 0,
+          "changes": 45,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Integration/bilingual-mail-fixture.php",
+          "status": "added",
+          "additions": 65,
+          "deletions": 0,
+          "changes": 65,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Integration/bilingual-product-visual-fixture.php",
+          "status": "added",
+          "additions": 97,
+          "deletions": 0,
+          "changes": 97,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Integration/bilingual-recovery.sh",
+          "status": "added",
+          "additions": 163,
+          "deletions": 0,
+          "changes": 163,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Integration/bilingual-restored-mail-fixture.php",
+          "status": "added",
+          "additions": 68,
+          "deletions": 0,
+          "changes": 68,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Integration/bilingual-topup-authoring-fixture.php",
+          "status": "added",
+          "additions": 37,
+          "deletions": 0,
+          "changes": 37,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Unit/EnglishCatalogPublicationTest.php",
+          "status": "added",
+          "additions": 299,
+          "deletions": 0,
+          "changes": 299,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Unit/LocalizedCatalogNameTest.php",
+          "status": "added",
+          "additions": 155,
+          "deletions": 0,
+          "changes": 155,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Unit/UserProfilePictureUtf8Test.php",
+          "status": "added",
+          "additions": 25,
+          "deletions": 0,
+          "changes": 25,
+          "previous_filename": null
+        },
+        {
+          "filename": "project/project/tests/Unit/catalog-search.test.cjs",
+          "status": "added",
+          "additions": 143,
+          "deletions": 0,
+          "changes": 143,
+          "previous_filename": null
+        },
+        {
+          "filename": "railway/demo-setup.sh",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "railway/staging-db-check.sh",
+          "status": "added",
+          "additions": 27,
+          "deletions": 0,
+          "changes": 27,
+          "previous_filename": null
+        },
+        {
+          "filename": "railway/staging-migrations.txt",
+          "status": "added",
+          "additions": 18,
+          "deletions": 0,
+          "changes": 18,
+          "previous_filename": null
+        },
+        {
+          "filename": "railway/staging-volume.sh",
+          "status": "added",
+          "additions": 34,
+          "deletions": 0,
+          "changes": 34,
+          "previous_filename": null
+        },
+        {
+          "filename": "railway/start.sh",
+          "status": "modified",
+          "additions": 32,
+          "deletions": 8,
+          "changes": 40,
+          "previous_filename": null
+        },
+        {
+          "filename": "railway/tests/staging-image-fixture.php",
+          "status": "added",
+          "additions": 43,
+          "deletions": 0,
+          "changes": 43,
+          "previous_filename": null
+        },
+        {
+          "filename": "railway/tests/staging-image-upload.cjs",
+          "status": "added",
+          "additions": 44,
+          "deletions": 0,
+          "changes": 44,
+          "previous_filename": null
+        },
+        {
+          "filename": "railway/tests/staging-image.sh",
+          "status": "added",
+          "additions": 132,
+          "deletions": 0,
+          "changes": 132,
+          "previous_filename": null
+        },
+        {
+          "filename": "railway/tests/staging-profile.sh",
+          "status": "added",
+          "additions": 25,
+          "deletions": 0,
+          "changes": 25,
+          "previous_filename": null
+        },
+        {
+          "filename": "railway/tests/staging-volume-kernel.sh",
+          "status": "added",
+          "additions": 25,
+          "deletions": 0,
+          "changes": 25,
+          "previous_filename": null
+        },
+        {
+          "filename": "railway/tests/staging-volume.sh",
+          "status": "added",
+          "additions": 44,
+          "deletions": 0,
+          "changes": 44,
+          "previous_filename": null
+        }
+      ]
+    }
+  ]
+}

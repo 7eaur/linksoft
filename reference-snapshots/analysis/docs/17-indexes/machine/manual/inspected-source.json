@@ -1,0 +1,57 @@
+[
+  {
+    "id": "M02-CodeSendBuyer",
+    "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
+    "path": "project/project/app/Jobs/CodeSendBuyer.php",
+    "lines": "1-69",
+    "blob_sha": "e7a4cab1eaeb7c5a81f8b08b981becf1e81dee74",
+    "status": "PARTIAL",
+    "doc_ref": "docs/07-scenarios/business/card-stock-delivery.md",
+    "verified_at": "2026-12-01T18:13:43.861080+00:00",
+    "test_result": "STATIC_ONLY"
+  },
+  {
+    "id": "M02-MakeOrder",
+    "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
+    "path": "project/project/app/Traits/MakeOrder.php",
+    "lines": "87-109",
+    "blob_sha": "1fe680060456b55ca71d50ce2f037f1de8492760",
+    "status": "PARTIAL",
+    "doc_ref": "docs/07-scenarios/business/card-stock-delivery.md",
+    "verified_at": "2026-12-01T18:13:43.861080+00:00",
+    "test_result": "STATIC_ONLY"
+  },
+  {
+    "id": "M02-OrderDetail",
+    "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
+    "path": "project/project/app/Models/OrderDetail.php",
+    "lines": "1-27",
+    "blob_sha": "5c24943d4cdcf9add013ec31615e88ba0b70b0aa",
+    "status": "PARTIAL",
+    "doc_ref": "docs/07-scenarios/business/card-stock-delivery.md",
+    "verified_at": "2026-12-01T18:13:43.861080+00:00",
+    "test_result": "STATIC_ONLY"
+  },
+  {
+    "id": "M02-Order",
+    "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
+    "path": "project/project/app/Models/Order.php",
+    "lines": "18-36",
+    "blob_sha": "7bd3aef233de97affcedf39870bfef97a5f5935f",
+    "status": "PARTIAL",
+    "doc_ref": "docs/07-scenarios/business/card-stock-delivery.md",
+    "verified_at": "2026-12-01T18:13:43.861080+00:00",
+    "test_result": "STATIC_ONLY"
+  },
+  {
+    "id": "M02-MyOrderController",
+    "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
+    "path": "project/project/app/Http/Controllers/Api/MyOrderController.php",
+    "lines": "100-165",
+    "blob_sha": "d4b243df1a667cfb4387a9971d4628b382d36772",
+    "status": "PARTIAL",
+    "doc_ref": "docs/07-scenarios/business/card-stock-delivery.md",
+    "verified_at": "2026-12-01T18:13:43.861080+00:00",
+    "test_result": "STATIC_ONLY"
+  }
+]

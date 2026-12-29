@@ -1,0 +1,1603 @@
+{
+  "batch": "A00-R03",
+  "documentation_head": "ec14625810083ec21c715487b7e3e5d51047537f",
+  "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
+  "node": "v24.22.3",
+  "marked_version": "17.0.5",
+  "slugger_upstream_commit": "3461c4350868329c8530904d170358bca1d31448",
+  "document_count": 226,
+  "parsed_link_count": 9969,
+  "counts": {
+    "PASS_LOCAL_TARGET": 1502,
+    "EXTERNAL_NOT_REQUESTED": 8409,
+    "PASS_HEADING_FRAGMENT_MODEL": 58
+  },
+  "tool_sha256": "cfe4e28201754d120189b69f386d410a0b66268493c65e6f6492f0248c633c3d",
+  "marked_module_sha256": "0b4487359ce6b85108708e7a532e1242a27f4718241e7b2de109ac6cd307d2dc",
+  "slugger_provenance": {
+    "repository": "https://github.com/Flet/github-slugger",
+    "commit": "3461c4350868329c8530904d170358bca1d31448",
+    "version": "2.0.0",
+    "license": "ISC",
+    "files": [
+      {
+        "path": "index.js",
+        "upstream_blob_sha": "dc8c3f1ff112af6090dc656a95fabc243b7b2e84",
+        "local_blob_sha": "dc8c3f1ff112af6090dc656a95fabc243b7b2e84",
+        "sha256": "76082571f2ada4508b1d5ab1267e58c888a5cbc964663221e05830d413d52b14",
+        "bytes": 1843
+      },
+      {
+        "path": "regex.js",
+        "upstream_blob_sha": "6b30d7e5649a887c1bf5f63a99e29bbde10f385b",
+        "local_blob_sha": "6b30d7e5649a887c1bf5f63a99e29bbde10f385b",
+        "sha256": "3bcbb3836a4e76f0f343c34d223ddd9eac83cc73a4e2c7a1118ef0829bc9129b",
+        "bytes": 8321
+      },
+      {
+        "path": "LICENSE",
+        "upstream_blob_sha": "7349890cd201f5053c2933dba8fb1b8ad376db41",
+        "local_blob_sha": "7349890cd201f5053c2933dba8fb1b8ad376db41",
+        "sha256": "542aefa99456832996da0cc63b14d8b89f04a30ba403e241dbe3e5aaf49fa372",
+        "bytes": 750
+      }
+    ],
+    "local_package_json": "Locally generated private type=module declaration; not the upstream package manifest."
+  },
+  "unresolved_reference_candidates": [],
+  "malformed_inline_link_candidates": [],
+  "failures": [],
+  "checked_fragments": [
+    {
+      "document": "docs/02-architecture/FILE-CATALOG.md",
+      "line": 26,
+      "href": "../03-database/TABLES.md#a01-r02--المقام-الكامل-لتعريفات-installsql-ومصالحة-السجل",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/03-database/TABLES.md",
+      "fragment": "a01-r02--المقام-الكامل-لتعريفات-installsql-ومصالحة-السجل",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 1101
+    },
+    {
+      "document": "docs/03-database/ENTITIES-RELATIONS.md",
+      "line": 15,
+      "href": "../11-security/PERMISSIONS.md#a07-r02--مجال-هوية-مالك-الدور-وقيد-قاعدة-البيانات",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/11-security/PERMISSIONS.md",
+      "fragment": "a07-r02--مجال-هوية-مالك-الدور-وقيد-قاعدة-البيانات",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 239
+    },
+    {
+      "document": "docs/03-database/ENTITIES-RELATIONS.md",
+      "line": 19,
+      "href": "TABLES.md#a01-r06--تعريفات-kyc-وطلبات-التحقق-وحقول-القرار",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/03-database/TABLES.md",
+      "fragment": "a01-r06--تعريفات-kyc-وطلبات-التحقق-وحقول-القرار",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 1245
+    },
+    {
+      "document": "docs/03-database/migration-inventory-a05.md",
+      "line": 72,
+      "href": "TABLES.md#a05-n25--الهوية-والإعدادات-واللغة-والدعم-والمهام",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/03-database/TABLES.md",
+      "fragment": "a05-n25--الهوية-والإعدادات-واللغة-والدعم-والمهام",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 238
+    },
+    {
+      "document": "docs/03-database/TABLES.md",
+      "line": 1151,
+      "href": "../11-security/PERMISSIONS.md#a07-r02--مجال-هوية-مالك-الدور-وقيد-قاعدة-البيانات",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/11-security/PERMISSIONS.md",
+      "fragment": "a07-r02--مجال-هوية-مالك-الدور-وقيد-قاعدة-البيانات",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 239
+    },
+    {
+      "document": "docs/05-pages/admin-route-view-map.md",
+      "line": 52,
+      "href": "../11-security/PERMISSIONS.md#journeyadmin-role-management-وjourneyadmin-staff-management",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/11-security/PERMISSIONS.md",
+      "fragment": "journeyadmin-role-management-وjourneyadmin-staff-management",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 41
+    },
+    {
+      "document": "docs/09-settings/control-panel-writers.md",
+      "line": 53,
+      "href": "../05-pages/admin-support-website-map.md#a08-n10l1--basic-control-الحقول-والإجراءات",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/05-pages/admin-support-website-map.md",
+      "fragment": "a08-n10l1--basic-control-الحقول-والإجراءات",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 140
+    },
+    {
+      "document": "docs/10-integrations/API-CONTRACTS.md",
+      "line": 123,
+      "href": "contracts/HOME.md#t4-api-l49--language",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/10-integrations/contracts/HOME.md",
+      "fragment": "t4-api-l49--language",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 2
+    },
+    {
+      "document": "docs/11-security/PERMISSIONS.md",
+      "line": 323,
+      "href": "../03-database/TABLES.md#a01-r06--تعريفات-kyc-وطلبات-التحقق-وحقول-القرار",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/03-database/TABLES.md",
+      "fragment": "a01-r06--تعريفات-kyc-وطلبات-التحقق-وحقول-القرار",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 1245
+    },
+    {
+      "document": "docs/12-infrastructure/foundation/RUNTIME.md",
+      "line": 8,
+      "href": "../../03-database/TABLES.md#a01-r03--مصالحة-سجل-الترحيلات-ومسارات-الإقلاع",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/03-database/TABLES.md",
+      "fragment": "a01-r03--مصالحة-سجل-الترحيلات-ومسارات-الإقلاع",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 1153
+    },
+    {
+      "document": "docs/13-testing/TEST-MATRIX.md",
+      "line": 139,
+      "href": "../16-proposals/multi-provider-topup-architecture.md#7-مصفوفة-فشل-وقبول",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/16-proposals/multi-provider-topup-architecture.md",
+      "fragment": "7-مصفوفة-فشل-وقبول",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 45
+    },
+    {
+      "document": "docs/13-testing/TEST-MATRIX.md",
+      "line": 750,
+      "href": "../05-pages/admin-card-code-list.md#a02-r02--تنفيذ-معالجات-التحديد-بوحدة-javascript-معزولة",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/05-pages/admin-card-code-list.md",
+      "fragment": "a02-r02--تنفيذ-معالجات-التحديد-بوحدة-javascript-معزولة",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 15
+    },
+    {
+      "document": "docs/13-testing/TEST-MATRIX.md",
+      "line": 755,
+      "href": "../06-components/backend/card-code-csv-dependencies.md#a02-r03--مصالحة-هويات-النطاق-واعتمادات-المصدر",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/06-components/backend/card-code-csv-dependencies.md",
+      "fragment": "a02-r03--مصالحة-هويات-النطاق-واعتمادات-المصدر",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 40
+    },
+    {
+      "document": "docs/13-testing/TEST-MATRIX.md",
+      "line": 786,
+      "href": "../03-database/TABLES.md#a01-r02--المقام-الكامل-لتعريفات-installsql-ومصالحة-السجل",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/03-database/TABLES.md",
+      "fragment": "a01-r02--المقام-الكامل-لتعريفات-installsql-ومصالحة-السجل",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 1101
+    },
+    {
+      "document": "docs/13-testing/TEST-MATRIX.md",
+      "line": 789,
+      "href": "../11-security/PERMISSIONS.md#a07-r02--مجال-هوية-مالك-الدور-وقيد-قاعدة-البيانات",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/11-security/PERMISSIONS.md",
+      "fragment": "a07-r02--مجال-هوية-مالك-الدور-وقيد-قاعدة-البيانات",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 239
+    },
+    {
+      "document": "docs/13-testing/TEST-MATRIX.md",
+      "line": 792,
+      "href": "../03-database/TABLES.md#a01-r03--مصالحة-سجل-الترحيلات-ومسارات-الإقلاع",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/03-database/TABLES.md",
+      "fragment": "a01-r03--مصالحة-سجل-الترحيلات-ومسارات-الإقلاع",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 1153
+    },
+    {
+      "document": "docs/14-audit/COVERAGE.md",
+      "line": 64,
+      "href": "../07-scenarios/business/card-stock-delivery.md#a02-r01--إعادة-تحقق-الأدلة-وتصحيح-عقد-orderdetail",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/07-scenarios/business/card-stock-delivery.md",
+      "fragment": "a02-r01--إعادة-تحقق-الأدلة-وتصحيح-عقد-orderdetail",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 92
+    },
+    {
+      "document": "docs/14-audit/COVERAGE.md",
+      "line": 153,
+      "href": "../05-pages/admin-card-code-list.md#a02-r02--تنفيذ-معالجات-التحديد-بوحدة-javascript-معزولة",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/05-pages/admin-card-code-list.md",
+      "fragment": "a02-r02--تنفيذ-معالجات-التحديد-بوحدة-javascript-معزولة",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 15
+    },
+    {
+      "document": "docs/14-audit/COVERAGE.md",
+      "line": 156,
+      "href": "../06-components/backend/card-code-csv-dependencies.md#a02-r03--مصالحة-هويات-النطاق-واعتمادات-المصدر",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/06-components/backend/card-code-csv-dependencies.md",
+      "fragment": "a02-r03--مصالحة-هويات-النطاق-واعتمادات-المصدر",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 40
+    },
+    {
+      "document": "docs/14-audit/COVERAGE.md",
+      "line": 159,
+      "href": "../03-database/TABLES.md#a01-r02--المقام-الكامل-لتعريفات-installsql-ومصالحة-السجل",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/03-database/TABLES.md",
+      "fragment": "a01-r02--المقام-الكامل-لتعريفات-installsql-ومصالحة-السجل",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 1101
+    },
+    {
+      "document": "docs/14-audit/COVERAGE.md",
+      "line": 162,
+      "href": "../11-security/PERMISSIONS.md#a07-r02--مجال-هوية-مالك-الدور-وقيد-قاعدة-البيانات",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/11-security/PERMISSIONS.md",
+      "fragment": "a07-r02--مجال-هوية-مالك-الدور-وقيد-قاعدة-البيانات",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 239
+    },
+    {
+      "document": "docs/14-audit/COVERAGE.md",
+      "line": 165,
+      "href": "../03-database/TABLES.md#a01-r03--مصالحة-سجل-الترحيلات-ومسارات-الإقلاع",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/03-database/TABLES.md",
+      "fragment": "a01-r03--مصالحة-سجل-الترحيلات-ومسارات-الإقلاع",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 1153
+    },
+    {
+      "document": "docs/14-audit/COVERAGE.md",
+      "line": 185,
+      "href": "../02-architecture/FILE-CATALOG.md#a01-r04--أسماء-الرموز-والحزم-بمفسر-php-فعلي",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/02-architecture/FILE-CATALOG.md",
+      "fragment": "a01-r04--أسماء-الرموز-والحزم-بمفسر-php-فعلي",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 29
+    },
+    {
+      "document": "docs/14-audit/COVERAGE.md",
+      "line": 189,
+      "href": "../07-scenarios/business/card-stock-delivery.md#a02-r04--تشغيل-العامل-والاستيراد-والتصدير-كوحدات-php-معزولة",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/07-scenarios/business/card-stock-delivery.md",
+      "fragment": "a02-r04--تشغيل-العامل-والاستيراد-والتصدير-كوحدات-php-معزولة",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 103
+    },
+    {
+      "document": "docs/14-audit/COVERAGE.md",
+      "line": 193,
+      "href": "../04-modules/controllers/admin-card-service.md#a03-r02--تشغيل-عقود-الخصم-وقواعد-الحقول",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/04-modules/controllers/admin-card-service.md",
+      "fragment": "a03-r02--تشغيل-عقود-الخصم-وقواعد-الحقول",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 28
+    },
+    {
+      "document": "docs/14-audit/COVERAGE.md",
+      "line": 197,
+      "href": "../07-scenarios/business/order-creation-payment.md#a04-r02--تنفيذ-الإنشاء-والتفاصيل-والدفع-والإتمام-دون-التطبيق",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/07-scenarios/business/order-creation-payment.md",
+      "fragment": "a04-r02--تنفيذ-الإنشاء-والتفاصيل-والدفع-والإتمام-دون-التطبيق",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 47
+    },
+    {
+      "document": "docs/14-audit/COVERAGE.md",
+      "line": 201,
+      "href": "../10-integrations/topup-provider-readiness.md#a05-r02--اختبار-الفصل-بين-دفع-الطلب-وتنفيذ-المزود",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/10-integrations/topup-provider-readiness.md",
+      "fragment": "a05-r02--اختبار-الفصل-بين-دفع-الطلب-وتنفيذ-المزود",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 49
+    },
+    {
+      "document": "docs/14-audit/COVERAGE.md",
+      "line": 205,
+      "href": "../07-scenarios/business/wallet-funding-ledger.md#a06-r02--الإيداع-والدفتر-والاسترداد-وموصل-دفع-وهمي",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/07-scenarios/business/wallet-funding-ledger.md",
+      "fragment": "a06-r02--الإيداع-والدفتر-والاسترداد-وموصل-دفع-وهمي",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 647
+    },
+    {
+      "document": "docs/14-audit/COVERAGE.md",
+      "line": 209,
+      "href": "../11-security/PERMISSIONS.md#a07-r03--اختبارات-دفاعية-معزولة-ومصالحة-تدقيق-الاستقلال",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/11-security/PERMISSIONS.md",
+      "fragment": "a07-r03--اختبارات-دفاعية-معزولة-ومصالحة-تدقيق-الاستقلال",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 283
+    },
+    {
+      "document": "docs/14-audit/COVERAGE.md",
+      "line": 242,
+      "href": "../02-architecture/FILE-CATALOG.md#a01-r04--أسماء-الرموز-والحزم-بمفسر-php-فعلي",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/02-architecture/FILE-CATALOG.md",
+      "fragment": "a01-r04--أسماء-الرموز-والحزم-بمفسر-php-فعلي",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 29
+    },
+    {
+      "document": "docs/14-audit/COVERAGE.md",
+      "line": 243,
+      "href": "../07-scenarios/business/card-stock-delivery.md#a02-r04--تشغيل-العامل-والاستيراد-والتصدير-كوحدات-php-معزولة",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/07-scenarios/business/card-stock-delivery.md",
+      "fragment": "a02-r04--تشغيل-العامل-والاستيراد-والتصدير-كوحدات-php-معزولة",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 103
+    },
+    {
+      "document": "docs/14-audit/COVERAGE.md",
+      "line": 244,
+      "href": "../04-modules/controllers/admin-card-service.md#a03-r02--تشغيل-عقود-الخصم-وقواعد-الحقول",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/04-modules/controllers/admin-card-service.md",
+      "fragment": "a03-r02--تشغيل-عقود-الخصم-وقواعد-الحقول",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 28
+    },
+    {
+      "document": "docs/14-audit/COVERAGE.md",
+      "line": 245,
+      "href": "../07-scenarios/business/order-creation-payment.md#a04-r02--تنفيذ-الإنشاء-والتفاصيل-والدفع-والإتمام-دون-التطبيق",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/07-scenarios/business/order-creation-payment.md",
+      "fragment": "a04-r02--تنفيذ-الإنشاء-والتفاصيل-والدفع-والإتمام-دون-التطبيق",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 47
+    },
+    {
+      "document": "docs/14-audit/COVERAGE.md",
+      "line": 246,
+      "href": "../10-integrations/topup-provider-readiness.md#a05-r02--اختبار-الفصل-بين-دفع-الطلب-وتنفيذ-المزود",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/10-integrations/topup-provider-readiness.md",
+      "fragment": "a05-r02--اختبار-الفصل-بين-دفع-الطلب-وتنفيذ-المزود",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 49
+    },
+    {
+      "document": "docs/14-audit/COVERAGE.md",
+      "line": 247,
+      "href": "../07-scenarios/business/wallet-funding-ledger.md#a06-r02--الإيداع-والدفتر-والاسترداد-وموصل-دفع-وهمي",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/07-scenarios/business/wallet-funding-ledger.md",
+      "fragment": "a06-r02--الإيداع-والدفتر-والاسترداد-وموصل-دفع-وهمي",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 647
+    },
+    {
+      "document": "docs/14-audit/COVERAGE.md",
+      "line": 248,
+      "href": "../11-security/PERMISSIONS.md#a07-r03--اختبارات-دفاعية-معزولة-ومصالحة-تدقيق-الاستقلال",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/11-security/PERMISSIONS.md",
+      "fragment": "a07-r03--اختبارات-دفاعية-معزولة-ومصالحة-تدقيق-الاستقلال",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 283
+    },
+    {
+      "document": "docs/14-audit/COVERAGE.md",
+      "line": 276,
+      "href": "../03-database/TABLES.md#a01-r05--المعنى-والقراء-والكتّاب-لأعمدة-coupons",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/03-database/TABLES.md",
+      "fragment": "a01-r05--المعنى-والقراء-والكتّاب-لأعمدة-coupons",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 1196
+    },
+    {
+      "document": "docs/14-audit/COVERAGE.md",
+      "line": 282,
+      "href": "../03-database/TABLES.md#a01-r06--تعريفات-kyc-وطلبات-التحقق-وحقول-القرار",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/03-database/TABLES.md",
+      "fragment": "a01-r06--تعريفات-kyc-وطلبات-التحقق-وحقول-القرار",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 1245
+    },
+    {
+      "document": "docs/14-audit/COVERAGE.md",
+      "line": 286,
+      "href": "../03-database/TABLES.md#a01-r07--سجل-الترحيلات-والأدوار-والمشتركين",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/03-database/TABLES.md",
+      "fragment": "a01-r07--سجل-الترحيلات-والأدوار-والمشتركين",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 1304
+    },
+    {
+      "document": "docs/14-audit/SOURCE-DELTA.md",
+      "line": 120,
+      "href": "../02-architecture/FILE-CATALOG.md#a01-r01--المقام-الكامل-للملفات-وفروق-المصدر-2026-12-04-utc",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/02-architecture/FILE-CATALOG.md",
+      "fragment": "a01-r01--المقام-الكامل-للملفات-وفروق-المصدر-2026-12-04-utc",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 6
+    },
+    {
+      "document": "docs/KNOWN-ISSUES.md",
+      "line": 254,
+      "href": "10-integrations/topup-provider-source-scan.md#a05-n06--إكمال-المتحكمات-المتبقية-19-ملفًا",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/10-integrations/topup-provider-source-scan.md",
+      "fragment": "a05-n06--إكمال-المتحكمات-المتبقية-19-ملفًا",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 254
+    },
+    {
+      "document": "docs/KNOWN-ISSUES.md",
+      "line": 421,
+      "href": "07-scenarios/business/wallet-funding-ledger.md#a06-n02a--كتّاب-الرصيد-وقرّاء-السجل-والتسوية-المؤجلة",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/07-scenarios/business/wallet-funding-ledger.md",
+      "fragment": "a06-n02a--كتّاب-الرصيد-وقرّاء-السجل-والتسوية-المؤجلة",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 51
+    },
+    {
+      "document": "docs/KNOWN-ISSUES.md",
+      "line": 782,
+      "href": "14-audit/COVERAGE.md#a00-r01--مراجعة-الحوكمة-وجودة-الاستئناف-2026-12-04-utc",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/14-audit/COVERAGE.md",
+      "fragment": "a00-r01--مراجعة-الحوكمة-وجودة-الاستئناف-2026-12-04-utc",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 38
+    },
+    {
+      "document": "docs/KNOWN-ISSUES.md",
+      "line": 796,
+      "href": "07-scenarios/business/card-stock-delivery.md#a02-r01--إعادة-تحقق-الأدلة-وتصحيح-عقد-orderdetail",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/07-scenarios/business/card-stock-delivery.md",
+      "fragment": "a02-r01--إعادة-تحقق-الأدلة-وتصحيح-عقد-orderdetail",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 92
+    },
+    {
+      "document": "docs/KNOWN-ISSUES.md",
+      "line": 807,
+      "href": "05-pages/admin-card-code-list.md#a02-r02--تنفيذ-معالجات-التحديد-بوحدة-javascript-معزولة",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/05-pages/admin-card-code-list.md",
+      "fragment": "a02-r02--تنفيذ-معالجات-التحديد-بوحدة-javascript-معزولة",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 15
+    },
+    {
+      "document": "docs/KNOWN-ISSUES.md",
+      "line": 830,
+      "href": "03-database/TABLES.md#a01-r02--المقام-الكامل-لتعريفات-installsql-ومصالحة-السجل",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/03-database/TABLES.md",
+      "fragment": "a01-r02--المقام-الكامل-لتعريفات-installsql-ومصالحة-السجل",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 1101
+    },
+    {
+      "document": "docs/KNOWN-ISSUES.md",
+      "line": 835,
+      "href": "11-security/PERMISSIONS.md#a07-r02--مجال-هوية-مالك-الدور-وقيد-قاعدة-البيانات",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/11-security/PERMISSIONS.md",
+      "fragment": "a07-r02--مجال-هوية-مالك-الدور-وقيد-قاعدة-البيانات",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 239
+    },
+    {
+      "document": "docs/KNOWN-ISSUES.md",
+      "line": 843,
+      "href": "03-database/TABLES.md#a01-r03--مصالحة-سجل-الترحيلات-ومسارات-الإقلاع",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/03-database/TABLES.md",
+      "fragment": "a01-r03--مصالحة-سجل-الترحيلات-ومسارات-الإقلاع",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 1153
+    },
+    {
+      "document": "docs/KNOWN-ISSUES.md",
+      "line": 874,
+      "href": "07-scenarios/business/card-stock-delivery.md#a02-r04--تشغيل-العامل-والاستيراد-والتصدير-كوحدات-php-معزولة",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/07-scenarios/business/card-stock-delivery.md",
+      "fragment": "a02-r04--تشغيل-العامل-والاستيراد-والتصدير-كوحدات-php-معزولة",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 103
+    },
+    {
+      "document": "docs/KNOWN-ISSUES.md",
+      "line": 878,
+      "href": "04-modules/controllers/admin-card-service.md#a03-r02--تشغيل-عقود-الخصم-وقواعد-الحقول",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/04-modules/controllers/admin-card-service.md",
+      "fragment": "a03-r02--تشغيل-عقود-الخصم-وقواعد-الحقول",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 28
+    },
+    {
+      "document": "docs/KNOWN-ISSUES.md",
+      "line": 882,
+      "href": "07-scenarios/business/order-creation-payment.md#a04-r02--تنفيذ-الإنشاء-والتفاصيل-والدفع-والإتمام-دون-التطبيق",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/07-scenarios/business/order-creation-payment.md",
+      "fragment": "a04-r02--تنفيذ-الإنشاء-والتفاصيل-والدفع-والإتمام-دون-التطبيق",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 47
+    },
+    {
+      "document": "docs/KNOWN-ISSUES.md",
+      "line": 886,
+      "href": "10-integrations/topup-provider-readiness.md#a05-r02--اختبار-الفصل-بين-دفع-الطلب-وتنفيذ-المزود",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/10-integrations/topup-provider-readiness.md",
+      "fragment": "a05-r02--اختبار-الفصل-بين-دفع-الطلب-وتنفيذ-المزود",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 49
+    },
+    {
+      "document": "docs/KNOWN-ISSUES.md",
+      "line": 890,
+      "href": "07-scenarios/business/wallet-funding-ledger.md#a06-r02--الإيداع-والدفتر-والاسترداد-وموصل-دفع-وهمي",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/07-scenarios/business/wallet-funding-ledger.md",
+      "fragment": "a06-r02--الإيداع-والدفتر-والاسترداد-وموصل-دفع-وهمي",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 647
+    },
+    {
+      "document": "docs/KNOWN-ISSUES.md",
+      "line": 894,
+      "href": "11-security/PERMISSIONS.md#a07-r03--اختبارات-دفاعية-معزولة-ومصالحة-تدقيق-الاستقلال",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/11-security/PERMISSIONS.md",
+      "fragment": "a07-r03--اختبارات-دفاعية-معزولة-ومصالحة-تدقيق-الاستقلال",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 283
+    },
+    {
+      "document": "docs/KNOWN-ISSUES.md",
+      "line": 906,
+      "href": "14-audit/COVERAGE.md#a00-r03--سد-فجوة-روابط-الأقسام-والروابط-ناقصة-الصياغة",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/14-audit/COVERAGE.md",
+      "fragment": "a00-r03--سد-فجوة-روابط-الأقسام-والروابط-ناقصة-الصياغة",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 252
+    },
+    {
+      "document": "docs/KNOWN-ISSUES.md",
+      "line": 910,
+      "href": "03-database/TABLES.md#a01-r05--المعنى-والقراء-والكتّاب-لأعمدة-coupons",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/03-database/TABLES.md",
+      "fragment": "a01-r05--المعنى-والقراء-والكتّاب-لأعمدة-coupons",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 1196
+    },
+    {
+      "document": "docs/KNOWN-ISSUES.md",
+      "line": 917,
+      "href": "03-database/TABLES.md#a01-r06--تعريفات-kyc-وطلبات-التحقق-وحقول-القرار",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/03-database/TABLES.md",
+      "fragment": "a01-r06--تعريفات-kyc-وطلبات-التحقق-وحقول-القرار",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 1245
+    },
+    {
+      "document": "docs/KNOWN-ISSUES.md",
+      "line": 925,
+      "href": "03-database/TABLES.md#a01-r07--سجل-الترحيلات-والأدوار-والمشتركين",
+      "kind": "link",
+      "location": "EXACT_RAW_TOKEN",
+      "target": "docs/03-database/TABLES.md",
+      "fragment": "a01-r07--سجل-الترحيلات-والأدوار-والمشتركين",
+      "result": "PASS_HEADING_FRAGMENT_MODEL",
+      "heading_line": 1304
+    }
+  ],
+  "inputs": [
+    {
+      "path": "docs/00-governance/ANALYSIS-PLAN.md",
+      "sha256": "1030de464cd86b6ac490fa062838833b8ceed9b4afa147a6d542d22ce3a36da6"
+    },
+    {
+      "path": "docs/00-governance/ANALYSIS-PROGRESS.md",
+      "sha256": "e34c117286d8e1d14d61143b216a207ac816208b2521b9db8ec64e5459ef4a68"
+    },
+    {
+      "path": "docs/00-governance/BASELINE.md",
+      "sha256": "c73a467a6f2c001918787c73715fb54e74e687873307f6c836b109bd555fc492"
+    },
+    {
+      "path": "docs/00-governance/COMPREHENSIVE-AUDIT.md",
+      "sha256": "ebb33e31df9863bad669dbfa026d1d1860d8cfee12e4a21d7fd18fdb6d7f3070"
+    },
+    {
+      "path": "docs/00-governance/PROTOCOL.md",
+      "sha256": "91d69c984e45e7a1b3c328dd78c75aa0f3360e05414501befd3669746749d391"
+    },
+    {
+      "path": "docs/00-governance/REGISTRY-MAP.md",
+      "sha256": "8e5b06162828d6cc6609bddafb2e37585608851c681db263861b2e546cb8069c"
+    },
+    {
+      "path": "docs/00-governance/REGISTRY.md",
+      "sha256": "c011e190b1a782d910fda060c09558d01e69d8377240e20c69295e695fb5237e"
+    },
+    {
+      "path": "docs/00-governance/RESUME.md",
+      "sha256": "7bce3e12a92538f38720348f7832c86bf8ac88d76953301ec30cc11f5bbe72f2"
+    },
+    {
+      "path": "docs/00-governance/SKILL.md",
+      "sha256": "e018086ee9eacb62eef341efeca5d757462f76ff22bc5cb9efe2cbf96e735394"
+    },
+    {
+      "path": "docs/00-governance/TASK-BOARD.md",
+      "sha256": "1ded56351d6f67cbf776d365f4bda2825295a19c0d5d7d23634ccc2f707cec84"
+    },
+    {
+      "path": "docs/00-governance/TEMPLATES.md",
+      "sha256": "dba4cc41989475e317fd7b22c59215674b3c2340b22a684946984eecc4225fbb"
+    },
+    {
+      "path": "docs/01-project-overview/FEATURES.md",
+      "sha256": "81633d3a22687991832ef0342219b5137073c5ff39d3b9f560b9acb0d14d175b"
+    },
+    {
+      "path": "docs/01-project-overview/README.md",
+      "sha256": "eda9c32d528c2e1d36620098125ade1ef85a47fb813d02589a4a46a7892267b2"
+    },
+    {
+      "path": "docs/01-project-overview/ROLES.md",
+      "sha256": "370ef4a6ed65caf8283bdcb9b18f026b41b62433a67c6cf7cbcc0da346a03ecd"
+    },
+    {
+      "path": "docs/02-architecture/FILE-CATALOG.md",
+      "sha256": "765a28c78132e90036fe3072bd2968ef34d8975c31ed3fed5e991cc17e13a2c9"
+    },
+    {
+      "path": "docs/02-architecture/README.md",
+      "sha256": "7a50a44c0b7b139e10746775162444ca8266c2762df048c33b4e78cdbf988683"
+    },
+    {
+      "path": "docs/02-architecture/REQUEST-LIFECYCLE.md",
+      "sha256": "be0d2c8b24d12c7fc98c958bf3a97e0e1de11321ccd808224009720dc2c33640"
+    },
+    {
+      "path": "docs/02-architecture/TECH-STACK.md",
+      "sha256": "372c3a4c5ee07cde20fd059503cd774fd1bc64485f626fe68c01e723612b9867"
+    },
+    {
+      "path": "docs/03-database/ENTITIES-RELATIONS.md",
+      "sha256": "309a8295563a21ac5ff84a883db13933b166ea0ee6347c583a25aac9389bcf18"
+    },
+    {
+      "path": "docs/03-database/ERD.md",
+      "sha256": "aebe616b91afa33ef5129d3cfd85a23e8effd017ba9b131f2ab1dfac1cc41a6f"
+    },
+    {
+      "path": "docs/03-database/migration-inventory-a05.md",
+      "sha256": "c9ce326fa983803a87ccdc5a8f70e4d687650376396096b0b1e6243ff8ce514f"
+    },
+    {
+      "path": "docs/03-database/README.md",
+      "sha256": "5ce3259dc1a6c4e95c74bcf3002efa602a3354bb5cb732c816f4c03448a641a6"
+    },
+    {
+      "path": "docs/03-database/TABLES.md",
+      "sha256": "db61e7e426284f59272eaa7960fe536677a3f42eec741d533ec1962f3cb82f1b"
+    },
+    {
+      "path": "docs/04-modules/controllers/admin-blog-contracts.md",
+      "sha256": "6d92c63efa2891e310f2b763f9325a2d0e06e9e74cef8a37f4546d391014bf5c"
+    },
+    {
+      "path": "docs/04-modules/controllers/admin-card-category.md",
+      "sha256": "9e177c8e44c0afeac10e1495b550086cae2d7d40fa4e2d0227382a3fca55e86e"
+    },
+    {
+      "path": "docs/04-modules/controllers/admin-card-service.md",
+      "sha256": "5ee5a722b8430dd4e061ffc5e70c6e1f7b53c535d78d21a54f92f6b60bec1ef4"
+    },
+    {
+      "path": "docs/04-modules/controllers/admin-currency-contracts.md",
+      "sha256": "42e438784c0fefe7215d6d30c185599cb4a58624a58f037feb115b9e36e32e0b"
+    },
+    {
+      "path": "docs/04-modules/controllers/admin-customer-ledger-contracts.md",
+      "sha256": "bbf1f452c43e85495ce50fd93f3455e93e48a475a7d3ab39f77c4d5ea39b5768"
+    },
+    {
+      "path": "docs/04-modules/controllers/admin-kyc-payout-contracts.md",
+      "sha256": "9b2b2878c9e1b49739bd17cf26da9ecaed454c7bb0f4ab1522311c3771d253da"
+    },
+    {
+      "path": "docs/04-modules/controllers/admin-marketing-contracts.md",
+      "sha256": "d91b7f4e8182faafacc8642bed9c8e0a3ecf8192f38e4f26fab1d27d8745e553"
+    },
+    {
+      "path": "docs/04-modules/controllers/admin-marketplace-contracts.md",
+      "sha256": "a79e3446fab8380cc4878849e9254b1a6fcbcee0e23c7c205f1b8e5ef9c323e5"
+    },
+    {
+      "path": "docs/04-modules/controllers/admin-support-website-contracts.md",
+      "sha256": "a8628d568aaadcd7eba42694e5b9433e31ab86668d8152cb0476a38b8b872f65"
+    },
+    {
+      "path": "docs/04-modules/controllers/admin-tail-settings-contracts.md",
+      "sha256": "1705c6107b1a4c36aeb7fcc0eb1bc38dfc2091f3fd05909695db364246af586e"
+    },
+    {
+      "path": "docs/04-modules/controllers/admin-topup.md",
+      "sha256": "7d0288242e7097bf7e7359b73b763511132014fba8391fb1ee5210f0846b0046"
+    },
+    {
+      "path": "docs/04-modules/controllers/campaign-lifecycle.md",
+      "sha256": "b7e7c83e31a018975e8ff63fc4c5c682696f9499b598faa2ac223ea9c2065afd"
+    },
+    {
+      "path": "docs/04-modules/controllers/card-service-code-lifecycle.md",
+      "sha256": "06438368d882964a77cf5f550178c40ba6e31e2c3318b3af8fa89562ebf61528"
+    },
+    {
+      "path": "docs/04-modules/controllers/import-export-validation-scopes.md",
+      "sha256": "c6f6af2c10f4c596ac3e23e85a48a82552cd133771613e368d90df6b7564c489"
+    },
+    {
+      "path": "docs/04-modules/controllers/mail-localization-loader.md",
+      "sha256": "ae93058e3043d94e404b009880053ef40ca17fc9ada689915845314ca409dd86"
+    },
+    {
+      "path": "docs/04-modules/controllers/storefront-catalog.md",
+      "sha256": "511e45920e07ee2db529988d86e7ba30967bebe61ea749ee89b9b6b72d0e7039"
+    },
+    {
+      "path": "docs/04-modules/FILE-DETAILS.md",
+      "sha256": "6619fb7c86044e42d5016900844e34316ca4cffc31d1694ba64788eccbf6e77d"
+    },
+    {
+      "path": "docs/04-modules/models/card-code.md",
+      "sha256": "216e0653d290f72a7008143c2979fc960ef6c9390c4f05c64f6b211a422ec32e"
+    },
+    {
+      "path": "docs/04-modules/models/card-service.md",
+      "sha256": "92ebc471718d53f2fe2eba6344bec37bf43c49cfe0bea7e7817b6f2110505bac"
+    },
+    {
+      "path": "docs/04-modules/models/card.md",
+      "sha256": "652152cd1d8c4aa1addb0ce587bc178566d574eac2df9356fd9fed296f3a4732"
+    },
+    {
+      "path": "docs/04-modules/models/catalog-category-topup.md",
+      "sha256": "2ba224bb7e8de9decab62217c47bc441599fcd414d53de9e234259d42fd947f0"
+    },
+    {
+      "path": "docs/04-modules/models/content-finance-settings-notifications.md",
+      "sha256": "693581f441a177ac6228b779bcca72e4e048761b2d0951b3072d3589872e395e"
+    },
+    {
+      "path": "docs/04-modules/models/core-admin-content-catalog.md",
+      "sha256": "f7bb7876f4a4ab480fac81c4c544cdbddc8d7877001ced287de1819fee8b835e"
+    },
+    {
+      "path": "docs/04-modules/models/marketplace-support-transactions.md",
+      "sha256": "486e9a6624b8b5e4e758d5cac788eda40fe2ae97a235ac8970d20a5479291a65"
+    },
+    {
+      "path": "docs/04-modules/models/order-page-notification-payout-role.md",
+      "sha256": "3c54903658a4f359426a07dd1591c2068c01e0bb948fd27cbc2f79127b3d386b"
+    },
+    {
+      "path": "docs/04-modules/models/topup-service.md",
+      "sha256": "d4859a49e3ab9210c61e410051c56854ddd1b269c09a7bd14ab4c197e1269a2a"
+    },
+    {
+      "path": "docs/04-modules/models/user-identity-broadcast.md",
+      "sha256": "ff475581dee11f74bd12da6da818788474abf3aa6b2e21f0344e630b4c933e17"
+    },
+    {
+      "path": "docs/04-modules/MODULE-CATALOG.md",
+      "sha256": "682c8d0cb95c3dd5a9bba9402a76a44f0fbb0d7686da648ceefb69c36ed927cf"
+    },
+    {
+      "path": "docs/04-modules/README.md",
+      "sha256": "416b4f7359ccd9d9a841315c9abf0043a25ac772c57e39d9bbffafc54aa2da9c"
+    },
+    {
+      "path": "docs/05-pages/admin-auth-batch-02.md",
+      "sha256": "eb338e762b5a17ba001c918ce9a5b8b69d3fd1944994351c5e105f5fa2f2a37e"
+    },
+    {
+      "path": "docs/05-pages/admin-blog-map.md",
+      "sha256": "d1eed0c0dde2f56ddb147905a696c7c1747c5e2494a120e3aaa6d4731222ef05"
+    },
+    {
+      "path": "docs/05-pages/admin-card-catalog.md",
+      "sha256": "dd779ffa53380f578b97e87ce48f8c7a6563dab44256e81be77b4ae2b719b548"
+    },
+    {
+      "path": "docs/05-pages/admin-card-code-lifecycle.md",
+      "sha256": "ad74d174248b5f90c320e826aa7e7c748a82ecc5f5fd23c6a0edb7e0cda39b9a"
+    },
+    {
+      "path": "docs/05-pages/admin-card-code-list.md",
+      "sha256": "5a89ddc462f7bee0343a00c123f3ac0501547809d8cb93e35451e09087e13136"
+    },
+    {
+      "path": "docs/05-pages/admin-card-order-detail.md",
+      "sha256": "e6ec652858bf492ff33adb0ddba2da125248d5e6ec9e1ceedbde9f198d63fbe5"
+    },
+    {
+      "path": "docs/05-pages/admin-card-orders-list.md",
+      "sha256": "b7504d9cd5550aaf3a68db1b5a21939cd61b7b75889b07ab4cc554a126662234"
+    },
+    {
+      "path": "docs/05-pages/admin-card-service.md",
+      "sha256": "3a6787801ea191c28a24f252a71ac43edbfc57119052401e72021381efcd0723"
+    },
+    {
+      "path": "docs/05-pages/admin-control-panel-map.md",
+      "sha256": "91f297ed257268566f09cad7c25e27c5aad5c820880a3da7dfe11f58336e731a"
+    },
+    {
+      "path": "docs/05-pages/admin-customer-ledger-map.md",
+      "sha256": "35f9fa853ceae0ae181dfa55465eae4b22a3d37e97c5f88c0230871634a472f4"
+    },
+    {
+      "path": "docs/05-pages/admin-header-dashboard-partials-map.md",
+      "sha256": "65634d1c8573e31dc49169b825a0902992e5a25829da39fb359045880b130375"
+    },
+    {
+      "path": "docs/05-pages/admin-kyc-payout-map.md",
+      "sha256": "beb3a816b616130f36af0f16eb90548267c3b0f1bc0583ab5444835e33e366c3"
+    },
+    {
+      "path": "docs/05-pages/admin-legacy-layout-map.md",
+      "sha256": "38ff8fdd4597335098397bd790118cf7fa75b6322cd5ba517a5b79831b6b7997"
+    },
+    {
+      "path": "docs/05-pages/admin-module-card-stock-map.md",
+      "sha256": "274bf024216c115af86164231b74042f770e9319d1d0f1923f368652161bd90f"
+    },
+    {
+      "path": "docs/05-pages/admin-module-currency-catalog-map.md",
+      "sha256": "1f947265a5c46f50a97695813a4b3414767c8ce4ecf4d16246f86e2c83a3ff3f"
+    },
+    {
+      "path": "docs/05-pages/admin-module-marketing-map.md",
+      "sha256": "309c5aeba3466a00a8da96eed0620b090b4aa7425ecc070ab387d44d1ba9fde3"
+    },
+    {
+      "path": "docs/05-pages/admin-module-marketplace-map.md",
+      "sha256": "fb9bd5f522ff10d6d641ee6fc3f38cfd400707e6d587bfa0ff74caa765063cd4"
+    },
+    {
+      "path": "docs/05-pages/admin-module-orders-map.md",
+      "sha256": "a627128dbb9d6d819784f863894a30e63c602303a9afd9b351d3de35ac5c93a0"
+    },
+    {
+      "path": "docs/05-pages/admin-notification-language-map.md",
+      "sha256": "ead9b86598d340bda203277d7a075be5f8aa039178849acd24a0a415f2ebfc02"
+    },
+    {
+      "path": "docs/05-pages/admin-route-view-map.md",
+      "sha256": "3f01c1498b894bb41ad496420b1041a75e748adaf2c8af264d0e4018ba0d6069"
+    },
+    {
+      "path": "docs/05-pages/admin-support-website-map.md",
+      "sha256": "8f24c5817763711e53371ba899766e1676dbc24ec3f838fe3a21ec269a3fab9e"
+    },
+    {
+      "path": "docs/05-pages/admin-tail-settings-map.md",
+      "sha256": "c234967ceb5c44883cb2eb99ca9b411926a0c9687bb6b2aa8905f26b7c1c8612"
+    },
+    {
+      "path": "docs/05-pages/admin-topup-catalog.md",
+      "sha256": "cfe21c3bb874b76927de958f56b63982c813538d65f62d11f943d7bb3bcc8e06"
+    },
+    {
+      "path": "docs/05-pages/card-checkout.md",
+      "sha256": "c0d8e134c656eaa649d80a32c63ee7ba9ae34371ad1ed753976c6653fa216f71"
+    },
+    {
+      "path": "docs/05-pages/customer-account-profile-password-ui-map.md",
+      "sha256": "f2fd455ddc380ebc432c020a1d90ba62b54f575692d9985d82ea38dd4bbb205f"
+    },
+    {
+      "path": "docs/05-pages/customer-api-key-ui-map.md",
+      "sha256": "e8e47949326a04187ac06a76906e8e802efc513c3790f8b2d9a52428724f80ec"
+    },
+    {
+      "path": "docs/05-pages/customer-card-orders.md",
+      "sha256": "dc91d9eeb1cd3d712db3218ff7e4dbabc4b444ecdbcc0c44f659f38a4f037607"
+    },
+    {
+      "path": "docs/05-pages/customer-kyc-ui-map.md",
+      "sha256": "a02c4e81f06da07b4c029b5636d65118c73b1d7e1f28948d29a6e7eb20a7aa93"
+    },
+    {
+      "path": "docs/05-pages/customer-marketplace-chat-ui-map.md",
+      "sha256": "22c9bf0645661e9eed7e67ea9c92cc192e82f1240db27f1545eefbd65d0b599f"
+    },
+    {
+      "path": "docs/05-pages/customer-marketplace-listings-ui-map.md",
+      "sha256": "e3b08bd93fc997cc2561bed2270222f463625b1e063b1cc33536409f5bbf5ec3"
+    },
+    {
+      "path": "docs/05-pages/customer-marketplace-offers-ui-map.md",
+      "sha256": "3bed24988bbc921df6ffe741a064036c0389b04a89834fe603a3789328374c98"
+    },
+    {
+      "path": "docs/05-pages/customer-marketplace-payment-ui-map.md",
+      "sha256": "057c08c403e1812b3e356d0b84c4ff641df8be9041ea39e3fde2499e31ee7046"
+    },
+    {
+      "path": "docs/05-pages/customer-marketplace-purchases-ui-map.md",
+      "sha256": "549fe759f6352c11b1217f7a5519befd5d1cd79c8a11e6d0771e3615d29a72ea"
+    },
+    {
+      "path": "docs/05-pages/customer-notification-preferences-ui-map.md",
+      "sha256": "4e871fd2ff8999b1b29d2969cc6e3f8f60ca45d547fb6c85b9e1c646e438b5e2"
+    },
+    {
+      "path": "docs/05-pages/customer-product-collection-ui-map.md",
+      "sha256": "31cfe3e90c1ce01708bcb093b79abfc3f27f6c64e6acbdef6fcdd3e5d56f877a"
+    },
+    {
+      "path": "docs/05-pages/customer-support-ticket-conversation-ui-map.md",
+      "sha256": "dfccb2bba49a4fc1f4da589d91f1999f7024ebf4d7118407378d2e0808dca63b"
+    },
+    {
+      "path": "docs/05-pages/customer-support-ticket-list-create-ui-map.md",
+      "sha256": "6e5584dbe74efbfcbea2994515e207212911a3a850c7dbf087d6e1998cbee10f"
+    },
+    {
+      "path": "docs/05-pages/customer-transaction-ledger-ui-map.md",
+      "sha256": "c6432349508acfa59f80af7c3f17e3e8473898bf4014c3c88acd3d6a02cc79c3"
+    },
+    {
+      "path": "docs/05-pages/customer-two-factor-ui-map.md",
+      "sha256": "06a937690fd1ccf0da4de24242a7d9eb411efcd9846bc0783cb3e94db3c377f3"
+    },
+    {
+      "path": "docs/05-pages/order-topup-cart-payment.md",
+      "sha256": "da56c6bca431301aad5280ce2bad7d210283e4798477af70d3a0c142d6f694cb"
+    },
+    {
+      "path": "docs/05-pages/PAGE-CATALOG.md",
+      "sha256": "a8fcaf8354704219b60f8350f511e73842b8dd83d2c1d38f97056564acc8c279"
+    },
+    {
+      "path": "docs/05-pages/payment-gateway-views.md",
+      "sha256": "2c22dc69915718aaa47c53f35d91684efb7866b538d519eaa7607a809934ce3b"
+    },
+    {
+      "path": "docs/05-pages/README.md",
+      "sha256": "780f10ae2318bfd85027f27c0ed444674cd2403a0efa95628852076e8fecf233"
+    },
+    {
+      "path": "docs/05-pages/shared-feedback-navigation-notification-map.md",
+      "sha256": "7e86eeb9de61393234facd51d8c7ecb9aaea5840cfafdbb2429443eb8803689d"
+    },
+    {
+      "path": "docs/05-pages/shared-mail-cookie-auth-background-map.md",
+      "sha256": "19b51f013d291ff445d26b74df8ff29478fe03c0de027a1a370d4bc06b10509c"
+    },
+    {
+      "path": "docs/05-pages/storefront-api-docs-auth-catalog-map.md",
+      "sha256": "388c1b4209721b669d0fbf58760edbc7066af08f0b862a6a3b1cd0c4a7cba771"
+    },
+    {
+      "path": "docs/05-pages/storefront-api-docs-orders-map.md",
+      "sha256": "bbd348c4a479793153f5a91c4a065a8fc4c7f50fa86504d8bb393c5ac2ee4420"
+    },
+    {
+      "path": "docs/05-pages/storefront-auth-ui-map.md",
+      "sha256": "6a10364f7516ac8dbbbbdd3ffdf706b470f87fe6026548db582f2d851d3b1d03"
+    },
+    {
+      "path": "docs/05-pages/storefront-blog-ui-map.md",
+      "sha256": "6d79651fde6b70ebe577f5fc1574375adcea33f6ea9bd0d8df356341dd41ee80"
+    },
+    {
+      "path": "docs/05-pages/storefront-cart-checkout-ui-map.md",
+      "sha256": "4a7d0a8088c60821f440b1e8ef39cfded9b10515cca305921102ed3bd4af941b"
+    },
+    {
+      "path": "docs/05-pages/storefront-catalog-ui-map.md",
+      "sha256": "dc3430261d76e59311938090b4ffc624f95449296ad5355dca6602363c0cb4fd"
+    },
+    {
+      "path": "docs/05-pages/storefront-catalog.md",
+      "sha256": "6c9da7c9ec147e84c9e7ffda2fb17c97e010a3a049b52693c17f9a3e8c13325e"
+    },
+    {
+      "path": "docs/05-pages/storefront-cms-ui-map.md",
+      "sha256": "13acf3d369c39b2df6ce2ce5ba094ed77592997e9a44a63fc6155795ab38bd99"
+    },
+    {
+      "path": "docs/05-pages/storefront-error-maintenance-ui-map.md",
+      "sha256": "b559afb7b8ac22365c5e5bd026e98fb1026d7d53794b3474e65603658e3cf982"
+    },
+    {
+      "path": "docs/05-pages/storefront-marketplace-ui-map.md",
+      "sha256": "533aedff2f4d32e5e0a4b0451db96d86c3bb0c58c0a6227f06bec6c2a2df44da"
+    },
+    {
+      "path": "docs/05-pages/storefront-verification-ui-map.md",
+      "sha256": "bc5e6ec21c60007e741caa2d368478a161a881b7fc99f7fbce729c502e6125de"
+    },
+    {
+      "path": "docs/05-pages/wallet-deposit-payment-ui-map.md",
+      "sha256": "aa3b6e986dd223a6f008cfeeac397d849be5ad1680bd60c02e4bde2d0986316a"
+    },
+    {
+      "path": "docs/05-pages/web-route-view-map.md",
+      "sha256": "b9c8bf89ef925d65aa0520e1df9185229754f936a8d8585d1549807854a8f69a"
+    },
+    {
+      "path": "docs/06-components/backend/card-code-csv-dependencies.md",
+      "sha256": "1037f671b8752dc91cbe391a0639092cf8bf7718b1a428893c233426a2d8efc2"
+    },
+    {
+      "path": "docs/06-components/backend/COMPONENTS.md",
+      "sha256": "f237c7a937f18c3fce68e0678d9abbf791b5a21cc07acb890de0d67e5e9373aa"
+    },
+    {
+      "path": "docs/06-components/frontend/card-code-dependencies.md",
+      "sha256": "48d07477da9dca9f5998ac90bbe4b3a30c387eaaf67e6e3d1db6de547b75c9d0"
+    },
+    {
+      "path": "docs/06-components/frontend/card-code-reverse-impact.md",
+      "sha256": "79f7fe413e5e2732c9098305763be9bae774bad03da4cd83a2a689f6b0a4c296"
+    },
+    {
+      "path": "docs/06-components/frontend/COMPONENTS.md",
+      "sha256": "9e7b4b7803b99fe245e8f1a426f46d580b8e83580b5b91030b9d879467799c47"
+    },
+    {
+      "path": "docs/06-components/frontend/root-views-batch-01.md",
+      "sha256": "49810f161c3e77ff0e9e00de7936c0afa9bbca89d37b62d369fd3867b4f86d07"
+    },
+    {
+      "path": "docs/06-components/IMPACT-MATRIX.md",
+      "sha256": "ee4cc8f4096532209653bc70bcc2ab053d9ce6773891089ca64affd9af595f9f"
+    },
+    {
+      "path": "docs/06-components/README.md",
+      "sha256": "bf7b54e9ea60c6f899f62c9f635b8752458bc928b04eba0773e45f1ebe6bf307"
+    },
+    {
+      "path": "docs/07-scenarios/admin-blog-management.md",
+      "sha256": "6f15429c907852553604cb686d1cafd84ca195f8a9199021265e0246c7f95e02"
+    },
+    {
+      "path": "docs/07-scenarios/admin-currency-management.md",
+      "sha256": "4dc6577f41018051483970d8df1564716a1597cdea5fac6ac79c44cb46b0b386"
+    },
+    {
+      "path": "docs/07-scenarios/admin-customer-ledger-review.md",
+      "sha256": "06119cddae0f04df5c2749739d609333cfd6b3fd21ce7f39136d57ab8e326708"
+    },
+    {
+      "path": "docs/07-scenarios/admin-kyc-payout-management.md",
+      "sha256": "a856983e3435976f696acb79b06204a6497ef8fc2864322700e646076aa4639e"
+    },
+    {
+      "path": "docs/07-scenarios/admin-notification-language-settings.md",
+      "sha256": "8a0ff8eee7ae9f0d8f461e05bce1c9c2f1fa816d64cfb4297c45d3e7cc0510b2"
+    },
+    {
+      "path": "docs/07-scenarios/admin-support-website-management.md",
+      "sha256": "0c6184a1c61512324a37acd0b2a1fec8b0fc4c213407c0d55456fa7009d9ebad"
+    },
+    {
+      "path": "docs/07-scenarios/admin-tail-settings-management.md",
+      "sha256": "9be2e9ad7a3ac6edeb68acb04579491fd28c37a6cc222f0ce136f0e0e55a8b04"
+    },
+    {
+      "path": "docs/07-scenarios/business/card-stock-delivery.md",
+      "sha256": "27e5c04bf52e91d28992ccb2cd426a99d43bf503ab4fc3750eea26798b43cfb2"
+    },
+    {
+      "path": "docs/07-scenarios/business/order-creation-payment.md",
+      "sha256": "9ddd21886cdd3f782b2611d4fbcd320e1779f7ac6d07a2704d57c7d8126571fe"
+    },
+    {
+      "path": "docs/07-scenarios/business/order-payment-confirmation.md",
+      "sha256": "a1e66ac45873be9134e5da488d641a4225ab017b9d224730dee4a5ef205a5d50"
+    },
+    {
+      "path": "docs/07-scenarios/business/SCENARIOS.md",
+      "sha256": "c17c4d5a78d5139167e84a52afcba051078abd36a5a004c5d6cdcaee0d49cdea"
+    },
+    {
+      "path": "docs/07-scenarios/business/wallet-funding-ledger.md",
+      "sha256": "d51a6110d5b976afa7c9c6de0f9f530b56fc08c9d9c2e36887c56ae2c51de283"
+    },
+    {
+      "path": "docs/07-scenarios/integrations/SCENARIOS.md",
+      "sha256": "d24958cd248a485f11d2b3a55c2ca3798421807db69144697a4e4322d7f10e62"
+    },
+    {
+      "path": "docs/07-scenarios/README.md",
+      "sha256": "97bce8231b80beaa1a2ad276ee0a4106365b8cd029803bd511685a7481092a1d"
+    },
+    {
+      "path": "docs/07-scenarios/ui/SCENARIOS.md",
+      "sha256": "27226e6255ba60d8380e2f5189176fff40040852a8e984861934c51df207450f"
+    },
+    {
+      "path": "docs/08-business-rules/README.md",
+      "sha256": "c6c89c2a374aefb4a51beb3ce4ef0b25d9d0516bd6db93338e3e55c0d7420d4a"
+    },
+    {
+      "path": "docs/08-business-rules/RULES.md",
+      "sha256": "3b206dd2b84d66dbe8d4037cba2344254acf18dda46c313c13cf8ca0087b0c99"
+    },
+    {
+      "path": "docs/09-settings/content-presentation-config-contracts.md",
+      "sha256": "9038fb679171d49e5a374226594f6f7317fd58bdcf45f266152ae8a6120d866f"
+    },
+    {
+      "path": "docs/09-settings/control-panel-writers.md",
+      "sha256": "48d67b8799b08937ab7ef77f168b9649d92e6d5261a45d805ec9e262e92953c3"
+    },
+    {
+      "path": "docs/09-settings/infrastructure-config-contracts.md",
+      "sha256": "6d0b8dbecb7d1898a847e3e43c1b9b37d1eb69d605b904691800ded4034b2a07"
+    },
+    {
+      "path": "docs/09-settings/notification-language-plugin-writers.md",
+      "sha256": "d6473e86e1bb6e00131f3154e6eb952578850fbfdf2462dfdfb85c6e16701892"
+    },
+    {
+      "path": "docs/09-settings/notification-localization-config-contracts.md",
+      "sha256": "d79797511495fabd5b55738767a3d13c351e424f40d2c915e09fc8187b90503f"
+    },
+    {
+      "path": "docs/09-settings/payout-demo-install-config-contracts.md",
+      "sha256": "6fee95223c238d7ecf65921fea2e51337aa1b29a5d03fdcc86370b01316703d4"
+    },
+    {
+      "path": "docs/09-settings/README.md",
+      "sha256": "074be0ba7cb0db4b7f26e1bea248a23f954f08224a6b30e56d76ce974417e6f1"
+    },
+    {
+      "path": "docs/09-settings/SETTINGS-REGISTRY.md",
+      "sha256": "6267f00caf6226a3af9e42d1981539dbf3ded61ee0d27a6a782b4cd57674ce61"
+    },
+    {
+      "path": "docs/10-integrations/API-CONTRACTS.md",
+      "sha256": "1c3839cf6c6764ac6a48c21507ae16e8e537b01771e64dd74039f843c7445db4"
+    },
+    {
+      "path": "docs/10-integrations/contracts/ADMIN-CARD-CATALOG.md",
+      "sha256": "345e6eabcc031984e0fa05ed7678078894640aac85d0239749a5d9e2ccff43f9"
+    },
+    {
+      "path": "docs/10-integrations/contracts/ADMIN-CARD-CODE-LIFECYCLE.md",
+      "sha256": "92225ba4594663437351650098d4075bee6a1250fc7c5937517818ffa9737980"
+    },
+    {
+      "path": "docs/10-integrations/contracts/ADMIN-CARD-CODE-LIST.md",
+      "sha256": "6f162b5556ee6154042558e416101081c7b3f40bb325e92b44e38b83da3fd421"
+    },
+    {
+      "path": "docs/10-integrations/contracts/ADMIN-CARD-ORDER.md",
+      "sha256": "857c6f79ff80b71616acdb0c01015d26ad203d5a943492877fbcd99a3d5d34aa"
+    },
+    {
+      "path": "docs/10-integrations/contracts/ADMIN-CARD-SERVICE.md",
+      "sha256": "c2ae879fc72c326b8ddb44ff96328c3648a5de6ea2c640b11b4998eccba00dc1"
+    },
+    {
+      "path": "docs/10-integrations/contracts/ADMIN-TOPUP-CATALOG.md",
+      "sha256": "c7e1dac7a8435b570e1f81c0cf6c2fca579fb6e27f7dc26f58c9e86cbdf6454c"
+    },
+    {
+      "path": "docs/10-integrations/contracts/AUTH.md",
+      "sha256": "e24639c583f48a91e1651df28fa704ec77e6327578947b7d30883a020e92e4ea"
+    },
+    {
+      "path": "docs/10-integrations/contracts/HOME.md",
+      "sha256": "95abd88295ae7d70ae69a5e92e6691856209c42a97927a0a1b32d80e0610c38f"
+    },
+    {
+      "path": "docs/10-integrations/contracts/STOREFRONT-CATALOG.md",
+      "sha256": "13d7fab3c0b628ee44fde7da8706cd3a761c901a4d9548a1d27ecd25f6f0248f"
+    },
+    {
+      "path": "docs/10-integrations/PROVIDERS.md",
+      "sha256": "04d3d3a7bcfca63c4db5fb5c315c24302b3515740657f1f8d302419dd7f7ab1b"
+    },
+    {
+      "path": "docs/10-integrations/README.md",
+      "sha256": "de802f434f4210690c282564778a3f0698210032a1e9ce1bcaea5fa6ee2f69b8"
+    },
+    {
+      "path": "docs/10-integrations/topup-provider-readiness.md",
+      "sha256": "1a43aac7a82f1660fd5330cc865335ff3035b5188185d9a8105ef64e16b67348"
+    },
+    {
+      "path": "docs/10-integrations/topup-provider-source-scan.md",
+      "sha256": "0bac1e019c54faa1deaa1c06811a0b9d83ea4dcbd388e8b0adef287a75155acf"
+    },
+    {
+      "path": "docs/11-security/PERMISSIONS.md",
+      "sha256": "da019a6b2998241e6a495a70fa0df6c0125f82edbf82f2fa21e0f7628edf6eca"
+    },
+    {
+      "path": "docs/11-security/README.md",
+      "sha256": "b6cdf4b48519193844054042791e06d23d92de23c03ccfa56d06c65fe1b53642"
+    },
+    {
+      "path": "docs/12-infrastructure/foundation/RUNTIME.md",
+      "sha256": "90abfebe031ed360790ba0cf0afd64a0fb6511d484dd5b78e8280fba7225bc08"
+    },
+    {
+      "path": "docs/12-infrastructure/jobs/JOBS-SCHEDULER.md",
+      "sha256": "fb4fc3a10a0393ed4d602de561e141a8d9b67e73f8ca1b7e6dc715d694f5dfc2"
+    },
+    {
+      "path": "docs/12-infrastructure/README.md",
+      "sha256": "fc0d4554a06b3ca3a0a78193da8d1204c22c4ade5aee8b82f8d484a0954a8c78"
+    },
+    {
+      "path": "docs/13-testing/checks/README.md",
+      "sha256": "e4f85dcbd2a72004ed43569e7e2e6d36a6803163a83e9a802c77ba180a6d2993"
+    },
+    {
+      "path": "docs/13-testing/README.md",
+      "sha256": "e7d571a225aa7e7241be4091dc83b91a2a3c400f4b89265c9d39164fb8117414"
+    },
+    {
+      "path": "docs/13-testing/TEST-MATRIX.md",
+      "sha256": "73de46cc7421c8167ffaaa1244911cc3fc5e806c8f8bfd3d5bcfdadfeb027a0d"
+    },
+    {
+      "path": "docs/14-audit/A00-A07-CLOSURE-GUIDE.md",
+      "sha256": "56d7b4657b8d8b45ce4b80a8edfbce58430ac042585cc0301c0583a8bd0bbe12"
+    },
+    {
+      "path": "docs/14-audit/A08-ACCEPTANCE-RECONCILIATION.md",
+      "sha256": "972c5c73690f21061f38747ce9f2ed981ca19302660ce6774190e5eda9fd4bdd"
+    },
+    {
+      "path": "docs/14-audit/A08-VIEW-FRESHNESS-RECONCILIATION.md",
+      "sha256": "93fef630fef23a85f8aada5e9c9350fb6b1fe2267854e69add4ab13b775c6f73"
+    },
+    {
+      "path": "docs/14-audit/API-ROW-RECONCILIATION.md",
+      "sha256": "6bdd7621599aaae3857ab72d534503a92025fef92803a1c95da6e209d8a07491"
+    },
+    {
+      "path": "docs/14-audit/CARDS-STOCK-01.md",
+      "sha256": "13ba6ebaf05efcc54ab0601d8fffb14b13624e525908f4951a37d6aa2423c0cf"
+    },
+    {
+      "path": "docs/14-audit/CARDS-STOCK-02.md",
+      "sha256": "867ccfdad71384f33ba1908ba29e7108e2d95a0d880e6c6149d2d4f581d88834"
+    },
+    {
+      "path": "docs/14-audit/COVERAGE.md",
+      "sha256": "262c68ac93078b731079d567ea6322396a14e0947f6a9ce80e313813278c7a99"
+    },
+    {
+      "path": "docs/14-audit/GAPS.md",
+      "sha256": "d77f600967cea70f35c513091b30a00b2031342ae58669de9734533a032073a4"
+    },
+    {
+      "path": "docs/14-audit/README.md",
+      "sha256": "a98aca1b008a18cbe8472a0bbe3779aef9f9197602ab358c869a5a2b6bb687fa"
+    },
+    {
+      "path": "docs/14-audit/SOURCE-DELTA.md",
+      "sha256": "74f43a2476324047a08b721c6f93fdae802ecff3151537989e7a8149da642119"
+    },
+    {
+      "path": "docs/14-audit/VIEW-ROW-RECONCILIATION.md",
+      "sha256": "bc37a618249670b42ffb42e512e0eb52566e1834a3d9bfdbc51b6a433611511d"
+    },
+    {
+      "path": "docs/15-history/DECISIONS.md",
+      "sha256": "432ad5745fd7685b8f860dc88254ca5c3e5a6de5ba3cfb10099c92255bd9f48d"
+    },
+    {
+      "path": "docs/15-history/README.md",
+      "sha256": "06a23e4846b7f3da8137bf4db526b0611c58c3ff011df4dc881fdaa1b2b3bf9e"
+    },
+    {
+      "path": "docs/15-history/study-evidence/README.md",
+      "sha256": "d705a7649e0c3f68548f6dc1ec542c5399874a1a1337dc9613cdee6940d5f840"
+    },
+    {
+      "path": "docs/15-history/study-evidence/results/README.md",
+      "sha256": "5ed310f4061441b2fb33709bfb6a6143ac203e4c8b5d25e193269e5f9a452a62"
+    },
+    {
+      "path": "docs/15-history/study-evidence/results/T1.md",
+      "sha256": "7e69a5848994c71c11ada93d1fe3967294ac7d7cf8af4498eb3796424187019f"
+    },
+    {
+      "path": "docs/15-history/study-evidence/results/T2.md",
+      "sha256": "736b838c3249d15dc7439ef68699b165e6ce0e3b300f46c9235dfb3e7a9269bd"
+    },
+    {
+      "path": "docs/15-history/study-evidence/results/T3.md",
+      "sha256": "caf20d2a6f24b9da6defd107bcdecfcf9e0fb7cc0dda16704cee8bafe9c46273"
+    },
+    {
+      "path": "docs/15-history/study-evidence/results/T4.md",
+      "sha256": "d07ecf3628e1c4df78cb7e035918e34b03cf7233721c266b79725d0daae61602"
+    },
+    {
+      "path": "docs/15-history/study-evidence/results/T5.md",
+      "sha256": "496154f28ae689c3f3707282fd5c8162faf6b0334a417bbbafc021c0091ccc0b"
+    },
+    {
+      "path": "docs/15-history/study-evidence/state/T1/findings.md",
+      "sha256": "7ab28d277a67a589230c1f995a4e492152cbf3dcc7f8c0215eca9d4b091c8691"
+    },
+    {
+      "path": "docs/15-history/study-evidence/state/T1/handoffs.md",
+      "sha256": "c1679b66a7ebf37e913ebc5d0a11c06835d6b3da1e9cc9252598c0ef210c7f00"
+    },
+    {
+      "path": "docs/15-history/study-evidence/state/T1/proposals.md",
+      "sha256": "b9c038d1151413a705cd4f713a026ca2df1bc4a10db06f37ec2a8499e943c3ed"
+    },
+    {
+      "path": "docs/15-history/study-evidence/state/T1/run-log.md",
+      "sha256": "be5eb5c751036f31b466df37827871b8e279c22fd1f938fc5d3365837a67d728"
+    },
+    {
+      "path": "docs/15-history/study-evidence/state/T2/findings.md",
+      "sha256": "2e9b5ad56fd23e23a565ac62ebf137aeb386ea6eef19e93a446c6c3069036ebc"
+    },
+    {
+      "path": "docs/15-history/study-evidence/state/T2/handoffs.md",
+      "sha256": "0bafcb3047c27605c547d15409a245d9b37e4474537c93eb0718284dc962a30c"
+    },
+    {
+      "path": "docs/15-history/study-evidence/state/T2/proposals.md",
+      "sha256": "c1aa8782d218beb6c9fc93994de14c8fa5d0905d36b5154182c2255a2237aa46"
+    },
+    {
+      "path": "docs/15-history/study-evidence/state/T2/run-log.md",
+      "sha256": "e7857aefeaa4763c9d1a3d70d503b7a2b7b90dea506fdc47b77aaca6d54a2311"
+    },
+    {
+      "path": "docs/15-history/study-evidence/state/T3/findings.md",
+      "sha256": "10809fd1f6984ba0163b52f9622fc3e7ab930eb9b082b80d2959fbac80d6a8c5"
+    },
+    {
+      "path": "docs/15-history/study-evidence/state/T3/handoffs.md",
+      "sha256": "250e0e2bc3d5e42b3a99055c7fb7b6ab2d7d24c384225c216c49cfd791a989af"
+    },
+    {
+      "path": "docs/15-history/study-evidence/state/T3/proposals.md",
+      "sha256": "40a5df5aed9e9c808c24a2e6dbface46d930d6659a1181778aa900404c1191f5"
+    },
+    {
+      "path": "docs/15-history/study-evidence/state/T3/run-log.md",
+      "sha256": "055f437d0d7a52ac4f9a8d247a0775308f1b29cd6f2609b891d19c99c9afd7e9"
+    },
+    {
+      "path": "docs/15-history/study-evidence/state/T4/findings.md",
+      "sha256": "3ec7a099b24fe46f39a174029062df3e37a9bb95132951697ee2470b61275bb9"
+    },
+    {
+      "path": "docs/15-history/study-evidence/state/T4/handoffs.md",
+      "sha256": "8070abbaa4533b681b71e4cef89eb8117eca9bd602beccd365aa53be431e8e35"
+    },
+    {
+      "path": "docs/15-history/study-evidence/state/T4/proposals.md",
+      "sha256": "5842f9b100221819f32dd82e6d2505d0fd781c769bccc2c996710af87389dc9b"
+    },
+    {
+      "path": "docs/15-history/study-evidence/state/T4/run-log.md",
+      "sha256": "ad170ee381c0658ded9b3aa777f4b86a0bbd532571fdef287f736e211b5f1a0e"
+    },
+    {
+      "path": "docs/15-history/study-evidence/state/T5/findings.md",
+      "sha256": "49a50bc722636bb0ea08171b20aa8f3a0340d5e5c3990e1f929b5ec8a8eb1f4d"
+    },
+    {
+      "path": "docs/15-history/study-evidence/state/T5/handoffs.md",
+      "sha256": "e866e5d214afaac9f66330066f2fa54103315485438180803a8941b0e355c108"
+    },
+    {
+      "path": "docs/15-history/study-evidence/state/T5/proposals.md",
+      "sha256": "40a133ec9535d742f3b99c22138b1994e9c67e567aea0ee9b65a81254fcd8189"
+    },
+    {
+      "path": "docs/15-history/study-evidence/state/T5/run-log.md",
+      "sha256": "8349cf8f0ada763bd5bfa86df4352c425fc574bc62129a8770dd9f60e1d52efd"
+    },
+    {
+      "path": "docs/15-history/study-evidence/team/CARDS-CATALOG.md",
+      "sha256": "1a2f853574138bc57ceba42d3adae1d2fe4c013fa1abba791e5f580751b5637d"
+    },
+    {
+      "path": "docs/15-history/study-evidence/team/CARDS-ORDER.md",
+      "sha256": "d50182ded2b4f56da7ea40b682d681930464a5ec0a77a6ed126dd117eeba5bcc"
+    },
+    {
+      "path": "docs/15-history/study-evidence/team/CARDS-STOCK-01.md",
+      "sha256": "3667dc4ef97e8e5497b50014502823f78cbca1b963baf3fb29410af6191cf814"
+    },
+    {
+      "path": "docs/15-history/study-evidence/team/CARDS-STOCK-02.md",
+      "sha256": "48e17fb6fc386af1a4e7dcd5b987e553b3545e0fe9bbc6909416474ade465a3c"
+    },
+    {
+      "path": "docs/15-history/TECHNICAL-DEBT.md",
+      "sha256": "5b4c2ca7ec67ea19eac8cb3a9cd9699563341b9c9dfb73b118d79eecb903a2d0"
+    },
+    {
+      "path": "docs/16-proposals/multi-provider-topup-architecture.md",
+      "sha256": "403a2c5cf0e8648b7a53ffd769cbe8e0d4ca5f98af5fb4c4f715e5a2018120a9"
+    },
+    {
+      "path": "docs/16-roadmap/PROPOSALS.md",
+      "sha256": "2007f947204313b056d01af2884b7ecbedef3fc2f7777c9289e18d8bfb73892b"
+    },
+    {
+      "path": "docs/16-roadmap/README.md",
+      "sha256": "c1466e1b4f7d9a93e5741a99569d9d8f20a96dddea75226485caa0c34ff56a49"
+    },
+    {
+      "path": "docs/17-indexes/inventory/import-release.md",
+      "sha256": "4b3397fe1ca0f630882318a1e55335b46086ddb37d1b432df2e88a2249948afc"
+    },
+    {
+      "path": "docs/17-indexes/machine/README.md",
+      "sha256": "6004c68197d12858c215293679c5e9746b2ed84874fb2cbb734629243649d1a5"
+    },
+    {
+      "path": "docs/17-indexes/MASTER-INDEX.md",
+      "sha256": "707c0f45035b4e9dd2c935eccb6de0bb7f5a5b6202038dee342cdf3fd3dae8b4"
+    },
+    {
+      "path": "docs/17-indexes/README.md",
+      "sha256": "0237e5b9b3463489b274bfaa759fb69daf92e580c255e73a94d3d5b9ec616e6e"
+    },
+    {
+      "path": "docs/CHANGELOG.md",
+      "sha256": "f0933b08abb51e835a7b79f7126d0924a798079c42d857b2482f7124c177cb7d"
+    },
+    {
+      "path": "docs/KNOWN-ISSUES.md",
+      "sha256": "6bc58652154c572664b51768ada824567bc87397a3b87ffecf7fdaebb7f93074"
+    },
+    {
+      "path": "docs/localization/demo-catalog.md",
+      "sha256": "01bbb9065115f08fbe3af4ddb798e4226928a256521e87dfaa4790b6fea5138b"
+    },
+    {
+      "path": "docs/localization/demo-marketing.md",
+      "sha256": "be49ee01d5feb6767addc47b704bd22e0f3415a906921e57e838d79f6ce83aeb"
+    },
+    {
+      "path": "docs/localization/demo-stock-release.md",
+      "sha256": "795a516c72e21689221139205eafee5f67cbe20f64bd7b66b885561fc37732e5"
+    },
+    {
+      "path": "docs/LOCALIZATION-SYSTEM.md",
+      "sha256": "a31fb7c2347febb1cc33b45f59081e1ceee3ae371988453be0e47595d5e5e2f5"
+    },
+    {
+      "path": "docs/PROJECT-ROADMAP.md",
+      "sha256": "bc9fa9cd1a58d20ee24731c743f34a1248506242f9bd500e8e8bf1a4e005c96d"
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "a71098b43b3a36ac04b8962b21504f0ecc4cefb807f100ff2479817e24163002"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "59c5b11591da54099264547e913a833a4116d928dde8710b276b23fdabc3e803"
+    }
+  ],
+  "limits": [
+    "Offline marked lexer and pinned github-slugger heading model; not GitHub-rendered HTML or browser verification.",
+    "HTML entities beyond six common names/numeric forms, sanitization, unusual HTML and unresolved shortcut references need manual review.",
+    "Existing non-Markdown fragment semantics and external URLs are not checked; no network requests or app execution.",
+    "Missing fragments are candidates until compared with the actual heading and intended section; no automatic fuzzy edits.",
+    "Reference definitions resolve through marked; unresolved full-reference candidates are distinct from validated links."
+  ]
+}

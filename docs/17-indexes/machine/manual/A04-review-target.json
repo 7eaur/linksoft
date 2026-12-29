@@ -1,0 +1,80 @@
+{
+  "stage": "A04",
+  "source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
+  "method": "selected literal source claims and local named method slices; not AST/runtime",
+  "files": [
+    {
+      "path": "project/project/routes/api.php",
+      "blob_sha": "d44d30a3eb672049845477e43178b69050b04428",
+      "sha256": "35c99d5ae41b19a08fea775d163e6bae8093af33f372fcdfaf8bd0932e83d4b9",
+      "lines": 206
+    },
+    {
+      "path": "project/project/app/Http/Controllers/Api/ShopController.php",
+      "blob_sha": "5a9744368da0e4b86f169df2ee9982df6166ab7b",
+      "sha256": "f2b54e0f2e0f345887fd8959e4961cb29ae7e1f018663fad5ec35c9a33dfae08",
+      "lines": 444
+    }
+  ],
+  "checks": [
+    {
+      "id": "wallet-route-local-handler",
+      "existing_issue": "A04-O09",
+      "result": "PASS_STATIC",
+      "evidence": [
+        {
+          "path": "project/project/routes/api.php",
+          "blob_sha": "d44d30a3eb672049845477e43178b69050b04428",
+          "matching_lines": [
+            162
+          ]
+        },
+        {
+          "path": "project/project/app/Http/Controllers/Api/ShopController.php",
+          "blob_sha": "5a9744368da0e4b86f169df2ee9982df6166ab7b",
+          "matching_lines": []
+        }
+      ]
+    },
+    {
+      "id": "card-currency-field-contract",
+      "existing_issue": "A04-O04",
+      "result": "PASS_STATIC",
+      "evidence": [
+        {
+          "path": "project/project/app/Http/Controllers/Api/ShopController.php",
+          "blob_sha": "5a9744368da0e4b86f169df2ee9982df6166ab7b",
+          "matching_lines": [
+            38,
+            43,
+            52,
+            295,
+            331,
+            392,
+            425
+          ]
+        }
+      ]
+    }
+  ],
+  "pass_static": 2,
+  "fail_static": 0,
+  "limits": [
+    "Named-method slices are lexical; no dynamic dispatch, inheritance, PHP, database or browser tested.",
+    "Absence is confined to the inspected local source; no global absence or live exploit claim.",
+    "This source subset is not a phase denominator or closure assessment."
+  ],
+  "observed_sha": "55e286591ac09b60129153c364212d4d5f1067aa",
+  "observed_blob_comparison": [
+    {
+      "path": "project/project/routes/api.php",
+      "same_blob": true,
+      "observed_blob_sha": "d44d30a3eb672049845477e43178b69050b04428"
+    },
+    {
+      "path": "project/project/app/Http/Controllers/Api/ShopController.php",
+      "same_blob": true,
+      "observed_blob_sha": "5a9744368da0e4b86f169df2ee9982df6166ab7b"
+    }
+  ]
+}

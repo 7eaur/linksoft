@@ -1,0 +1,26 @@
+{
+  "entries": {
+    "ar": 2393,
+    "en": 2393
+  },
+  "duplicates": {},
+  "missing_ar": [],
+  "missing_en": [],
+  "blank": {
+    "ar": [],
+    "en": []
+  },
+  "placeholder_mismatches": [],
+  "scanned_literal_sites": {
+    "helpers": 3241,
+    "flash": 241
+  },
+  "uncovered_english_literal_candidates": {
+    "helpers": {},
+    "flash": {}
+  },
+  "limits": [
+    "PHP/Blade literal calls and static flash messages only",
+    "not JS dynamic keys, Laravel groups, database content, or semantic acceptance"
+  ]
+}

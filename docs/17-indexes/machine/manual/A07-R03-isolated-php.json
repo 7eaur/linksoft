@@ -1,0 +1,218 @@
+{
+  "stage": "A07",
+  "source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
+  "php": "8.2.32",
+  "checks": [
+    {
+      "id": "admin-policy-allowed",
+      "issue": "A07-S01",
+      "expected": true,
+      "actual": true,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "admin-policy-denied",
+      "issue": "A07-S01",
+      "expected": false,
+      "actual": false,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "admin-policy-empty-employee",
+      "issue": "A07-S01",
+      "expected": false,
+      "actual": true,
+      "result": "FAIL_UNIT_PHP"
+    },
+    {
+      "id": "admin-policy-disabled-role",
+      "issue": "A07-S01",
+      "expected": false,
+      "actual": true,
+      "result": "FAIL_UNIT_PHP"
+    },
+    {
+      "id": "admin-policy-missing-role",
+      "issue": "A07-S01",
+      "expected": false,
+      "actual": true,
+      "result": "FAIL_UNIT_PHP"
+    },
+    {
+      "id": "api-guest-rejected",
+      "issue": "A07-S10",
+      "expected": 401,
+      "actual": 401,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "api-status-valid",
+      "issue": "A07-S10",
+      "expected": true,
+      "actual": true,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "api-status-suspended",
+      "issue": "A07-S10",
+      "expected": false,
+      "actual": false,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "api-status-twofa-missing",
+      "issue": "A07-S10",
+      "expected": false,
+      "actual": false,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "api-status-email-cooldown",
+      "issue": "A07-S10",
+      "expected": false,
+      "actual": true,
+      "result": "FAIL_UNIT_PHP"
+    },
+    {
+      "id": "api-status-sms-cooldown",
+      "issue": "A07-S10",
+      "expected": false,
+      "actual": true,
+      "result": "FAIL_UNIT_PHP"
+    },
+    {
+      "id": "api-status-email-expired-resend",
+      "issue": "A07-S10",
+      "expected": false,
+      "actual": false,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "api-status-sms-expired-resend",
+      "issue": "A07-S10",
+      "expected": false,
+      "actual": false,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "verification-notification-doubles-only",
+      "issue": "A07-S10",
+      "expected": [
+        1,
+        1
+      ],
+      "actual": [
+        1,
+        1
+      ],
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "totp-fixed-counter-vector",
+      "issue": "A07-S09",
+      "expected": "287082",
+      "actual": "287082",
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "totp-valid-current-window",
+      "issue": "A07-S09",
+      "expected": true,
+      "actual": true,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "totp-expired-outside-window",
+      "issue": "A07-S09",
+      "expected": false,
+      "actual": false,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "totp-invalid-length",
+      "issue": "A07-S09",
+      "expected": false,
+      "actual": false,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "totp-secret-not-in-external-qr-url",
+      "issue": "A07-S09",
+      "expected": false,
+      "actual": true,
+      "result": "FAIL_UNIT_PHP"
+    }
+  ],
+  "blocked": [
+    {
+      "id": "session-regeneration-and-revocation",
+      "result": "NOT_RUN_INTEGRATION",
+      "requirement": "Needs complete synthetic app/schema/container/browser or network-denied lab; no real identities or services permitted."
+    },
+    {
+      "id": "sanctum-token-issue-revoke-expiry",
+      "result": "NOT_RUN_INTEGRATION",
+      "requirement": "Needs complete synthetic app/schema/container/browser or network-denied lab; no real identities or services permitted."
+    },
+    {
+      "id": "csrf-route-matrix",
+      "result": "NOT_RUN_INTEGRATION",
+      "requirement": "Needs complete synthetic app/schema/container/browser or network-denied lab; no real identities or services permitted."
+    },
+    {
+      "id": "otp-reset-expiry-one-use",
+      "result": "NOT_RUN_INTEGRATION",
+      "requirement": "Needs complete synthetic app/schema/container/browser or network-denied lab; no real identities or services permitted."
+    },
+    {
+      "id": "kyc-file-authorization",
+      "result": "NOT_RUN_INTEGRATION",
+      "requirement": "Needs complete synthetic app/schema/container/browser or network-denied lab; no real identities or services permitted."
+    },
+    {
+      "id": "employee-impersonation-and-audit",
+      "result": "NOT_RUN_INTEGRATION",
+      "requirement": "Needs complete synthetic app/schema/container/browser or network-denied lab; no real identities or services permitted."
+    },
+    {
+      "id": "all-resource-ownership",
+      "result": "NOT_RUN_INTEGRATION",
+      "requirement": "Needs complete synthetic app/schema/container/browser or network-denied lab; no real identities or services permitted."
+    },
+    {
+      "id": "live-outbound-ownership-and-egress",
+      "result": "NOT_RUN_INTEGRATION",
+      "requirement": "Needs complete synthetic app/schema/container/browser or network-denied lab; no real identities or services permitted."
+    }
+  ],
+  "pass": 13,
+  "fail": 6,
+  "limits": [
+    "Actual pinned class methods; DB/ORM/Excel/queue/HTTP/notification dependencies are memory doubles.",
+    "Simulated read interleaving is not a MySQL lock/race test. Fault injection is a unit contract, not real rollback.",
+    "No app bootstrap/autoload, .env, migration, seeder, queue worker, cron, live account, provider or payment."
+  ],
+  "exit_code": 1,
+  "sources": [
+    {
+      "path": "project/project/app/Traits/ApiValidation.php",
+      "sha256": "037974086a8404a4bd64a9e7fe8cb8c81c3be17b904b6ed21f18bd2459e0f385",
+      "extraction": "FULL_CLASS_OR_TRAIT"
+    },
+    {
+      "path": "project/project/app/Http/Middleware/AdminAuthorizeMiddleware.php",
+      "sha256": "94b344beffd4ea13e396650eeee35ca43e09311c5926a9141a9ea002687eec44",
+      "extraction": "FULL_CLASS_OR_TRAIT"
+    },
+    {
+      "path": "project/project/app/Http/Middleware/CheckStatusApi.php",
+      "sha256": "b7845dad1eb37fd043aad127c521fd6d5ca77a728d9b724bcd29231ee389797b",
+      "extraction": "FULL_CLASS_OR_TRAIT"
+    },
+    {
+      "path": "project/project/app/Helpers/GoogleAuthenticator.php",
+      "sha256": "7b93119a5484ec22b1d2df392ce6734c646c7f4c76d3545d44ba3e5d61381554",
+      "extraction": "FULL_CLASS_OR_TRAIT"
+    }
+  ]
+}

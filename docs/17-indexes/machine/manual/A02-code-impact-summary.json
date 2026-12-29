@@ -1,0 +1,128 @@
+{
+  "batch": "A02-R03",
+  "root_id": "FILE:project/project/app/Models/Code.php",
+  "command": "python3 docs/13-testing/checks/validate_docs.py --impact FILE:project/project/app/Models/Code.php",
+  "candidate_count": 2713,
+  "by_type": {
+    "file": 72,
+    "journey": 19,
+    "test-plan": 99,
+    "endpoint": 370,
+    "view": 256,
+    "scope": 2,
+    "table": 7,
+    "page": 25,
+    "column": 99,
+    "ui-element": 1736,
+    "role": 2,
+    "setting": 11,
+    "feature": 15
+  },
+  "sample_first_20": [
+    {
+      "id": "FILE:project/project/app/Exports/CodeExport.php",
+      "type": "file",
+      "dependency_state": "PARTIAL"
+    },
+    {
+      "id": "FILE:project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php",
+      "type": "file",
+      "dependency_state": "PARTIAL"
+    },
+    {
+      "id": "FILE:project/project/app/Imports/CodeImport.php",
+      "type": "file",
+      "dependency_state": "PARTIAL"
+    },
+    {
+      "id": "FILE:project/project/app/Models/CardService.php",
+      "type": "file",
+      "dependency_state": "PARTIAL"
+    },
+    {
+      "id": "FILE:project/project/database/seeders/UpdateCardDemoStockSeeder.php",
+      "type": "file",
+      "dependency_state": "PARTIAL"
+    },
+    {
+      "id": "JOURNEY:card-stock-authorization",
+      "type": "journey",
+      "dependency_state": "PARTIAL"
+    },
+    {
+      "id": "TEST:security-card-stock-custody",
+      "type": "test-plan",
+      "dependency_state": "PARTIAL"
+    },
+    {
+      "id": "FILE:project/project/app/Exports/CardServiceExport.php",
+      "type": "file",
+      "dependency_state": "PARTIAL"
+    },
+    {
+      "id": "FILE:project/project/app/Http/Controllers/Admin/Module/CardServiceController.php",
+      "type": "file",
+      "dependency_state": "PARTIAL"
+    },
+    {
+      "id": "FILE:project/project/app/Imports/CardServiceImport.php",
+      "type": "file",
+      "dependency_state": "PARTIAL"
+    },
+    {
+      "id": "FILE:project/project/app/Jobs/CodeSendBuyer.php",
+      "type": "file",
+      "dependency_state": "PARTIAL"
+    },
+    {
+      "id": "FILE:project/project/tests/Feature/UpdateCardDemoStockTest.php",
+      "type": "file",
+      "dependency_state": "PARTIAL"
+    },
+    {
+      "id": "ROUTE:project/project/routes/module/admin-module.php:ANY:card/service/code/store:CardServiceCodeController::store",
+      "type": "endpoint",
+      "dependency_state": "PARTIAL"
+    },
+    {
+      "id": "ROUTE:project/project/routes/module/admin-module.php:GET:card/service/code/export:CardServiceCodeController::export",
+      "type": "endpoint",
+      "dependency_state": "PARTIAL"
+    },
+    {
+      "id": "ROUTE:project/project/routes/module/admin-module.php:GET:card/service/code/list:CardServiceCodeController::list",
+      "type": "endpoint",
+      "dependency_state": "PARTIAL"
+    },
+    {
+      "id": "ROUTE:project/project/routes/module/admin-module.php:GET:card/service/code/sample:CardServiceCodeController::sample",
+      "type": "endpoint",
+      "dependency_state": "PARTIAL"
+    },
+    {
+      "id": "ROUTE:project/project/routes/module/admin-module.php:GET:card/service/code/search:CardServiceCodeController::search",
+      "type": "endpoint",
+      "dependency_state": "PARTIAL"
+    },
+    {
+      "id": "ROUTE:project/project/routes/module/admin-module.php:POST:card/service/code/import:CardServiceCodeController::import",
+      "type": "endpoint",
+      "dependency_state": "PARTIAL"
+    },
+    {
+      "id": "ROUTE:project/project/routes/module/admin-module.php:POST:card/service/code/multiple-delete:CardServiceCodeController::multipleDelete",
+      "type": "endpoint",
+      "dependency_state": "PARTIAL"
+    },
+    {
+      "id": "ROUTE:project/project/routes/module/admin-module.php:POST:card/service/code/multiple/status-change:CardServiceCodeController::multipleStatusChange",
+      "type": "endpoint",
+      "dependency_state": "PARTIAL"
+    }
+  ],
+  "limits": [
+    "Derived transitive reference candidates, not verified runtime consumers or a complete impact analysis.",
+    "Shared dependencies and cycles can broaden the candidate set; use source evidence before change decisions.",
+    "Full list is reproducible from the sole active registry with the command above."
+  ]
+}

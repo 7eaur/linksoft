@@ -1,0 +1,1056 @@
+{
+  "batch": "A01-R05",
+  "source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
+  "observed_sha": "55e286591ac09b60129153c364212d4d5f1067aa",
+  "documentation_parent": "360065cd07653e8a1ae2a3ad30de4ee78f217565",
+  "table": "coupons",
+  "ddl": {
+    "name": "coupons",
+    "create_line": 563,
+    "columns": {
+      "id": {
+        "name": "id",
+        "data_type": "bigint",
+        "type_numbers": [
+          "20"
+        ],
+        "nullable_clause": "NOT NULL",
+        "unsigned": true,
+        "auto_increment": true,
+        "default": {
+          "kind": "ABSENT"
+        },
+        "source_lines": [
+          564,
+          2265
+        ],
+        "check_count": 0
+      },
+      "title": {
+        "name": "title",
+        "data_type": "varchar",
+        "type_numbers": [
+          "255"
+        ],
+        "nullable_clause": "UNSPECIFIED",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NULL"
+        },
+        "source_lines": [
+          565
+        ],
+        "check_count": 0
+      },
+      "code": {
+        "name": "code",
+        "data_type": "varchar",
+        "type_numbers": [
+          "255"
+        ],
+        "nullable_clause": "UNSPECIFIED",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NULL"
+        },
+        "source_lines": [
+          566
+        ],
+        "check_count": 0
+      },
+      "discount": {
+        "name": "discount",
+        "data_type": "float",
+        "type_numbers": [],
+        "nullable_clause": "UNSPECIFIED",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NUMBER",
+          "value": "0"
+        },
+        "source_lines": [
+          567
+        ],
+        "check_count": 0
+      },
+      "discount_type": {
+        "name": "discount_type",
+        "data_type": "enum",
+        "type_numbers": [],
+        "nullable_clause": "UNSPECIFIED",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NONEMPTY_STRING_NOT_EXPORTED"
+        },
+        "source_lines": [
+          568
+        ],
+        "check_count": 0,
+        "member_count": 2,
+        "members": "NOT_EXPORTED"
+      },
+      "used_limit": {
+        "name": "used_limit",
+        "data_type": "int",
+        "type_numbers": [
+          "11"
+        ],
+        "nullable_clause": "NOT NULL",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NUMBER",
+          "value": "0"
+        },
+        "source_lines": [
+          569
+        ],
+        "check_count": 0
+      },
+      "is_unlimited": {
+        "name": "is_unlimited",
+        "data_type": "tinyint",
+        "type_numbers": [
+          "1"
+        ],
+        "nullable_clause": "NOT NULL",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NUMBER",
+          "value": "1"
+        },
+        "source_lines": [
+          570
+        ],
+        "check_count": 0,
+        "comment": "NOT_EXPORTED"
+      },
+      "top_up_list": {
+        "name": "top_up_list",
+        "data_type": "longtext",
+        "type_numbers": [],
+        "nullable_clause": "UNSPECIFIED",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NULL"
+        },
+        "source_lines": [
+          571
+        ],
+        "check_count": 0
+      },
+      "card_list": {
+        "name": "card_list",
+        "data_type": "longtext",
+        "type_numbers": [],
+        "nullable_clause": "UNSPECIFIED",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NULL"
+        },
+        "source_lines": [
+          572
+        ],
+        "check_count": 0
+      },
+      "start_date": {
+        "name": "start_date",
+        "data_type": "datetime",
+        "type_numbers": [],
+        "nullable_clause": "UNSPECIFIED",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NULL"
+        },
+        "source_lines": [
+          573
+        ],
+        "check_count": 0
+      },
+      "end_date": {
+        "name": "end_date",
+        "data_type": "datetime",
+        "type_numbers": [],
+        "nullable_clause": "UNSPECIFIED",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NULL"
+        },
+        "source_lines": [
+          574
+        ],
+        "check_count": 0
+      },
+      "total_use": {
+        "name": "total_use",
+        "data_type": "int",
+        "type_numbers": [
+          "11"
+        ],
+        "nullable_clause": "NOT NULL",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NUMBER",
+          "value": "0"
+        },
+        "source_lines": [
+          575
+        ],
+        "check_count": 0
+      },
+      "status": {
+        "name": "status",
+        "data_type": "tinyint",
+        "type_numbers": [
+          "1"
+        ],
+        "nullable_clause": "UNSPECIFIED",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NUMBER",
+          "value": "1"
+        },
+        "source_lines": [
+          576
+        ],
+        "check_count": 0
+      },
+      "created_at": {
+        "name": "created_at",
+        "data_type": "timestamp",
+        "type_numbers": [],
+        "nullable_clause": "NULL",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NULL"
+        },
+        "source_lines": [
+          577
+        ],
+        "check_count": 0
+      },
+      "updated_at": {
+        "name": "updated_at",
+        "data_type": "timestamp",
+        "type_numbers": [],
+        "nullable_clause": "NULL",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NULL"
+        },
+        "source_lines": [
+          578
+        ],
+        "check_count": 0
+      }
+    },
+    "constraints": [
+      {
+        "kind": "PRIMARY",
+        "name": "PRIMARY",
+        "columns": [
+          "id"
+        ],
+        "line": 1876
+      },
+      {
+        "kind": "UNIQUE",
+        "name": "code",
+        "columns": [
+          "code"
+        ],
+        "line": 1877
+      }
+    ],
+    "options": {
+      "engine": "InnoDB",
+      "charset": "utf8mb4",
+      "collate": "utf8mb4_general_ci"
+    }
+  },
+  "fields": [
+    {
+      "id": "COLUMN:coupons.id",
+      "ddl": {
+        "name": "id",
+        "data_type": "bigint",
+        "type_numbers": [
+          "20"
+        ],
+        "nullable_clause": "NOT NULL",
+        "unsigned": true,
+        "auto_increment": true,
+        "default": {
+          "kind": "ABSENT"
+        },
+        "source_lines": [
+          564,
+          2265
+        ],
+        "check_count": 0
+      },
+      "meaning": "Generated primary key; orders.coupon_id refers to this key through an Eloquent belongsTo relationship. The dump declares no FK for this relationship."
+    },
+    {
+      "id": "COLUMN:coupons.title",
+      "ddl": {
+        "name": "title",
+        "data_type": "varchar",
+        "type_numbers": [
+          "255"
+        ],
+        "nullable_clause": "UNSPECIFIED",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NULL"
+        },
+        "source_lines": [
+          565
+        ],
+        "check_count": 0
+      },
+      "meaning": "Administrative/display label; created and edited by staff and rendered by coupon list/edit views."
+    },
+    {
+      "id": "COLUMN:coupons.code",
+      "ddl": {
+        "name": "code",
+        "data_type": "varchar",
+        "type_numbers": [
+          "255"
+        ],
+        "nullable_clause": "UNSPECIFIED",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NULL"
+        },
+        "source_lines": [
+          566
+        ],
+        "check_count": 0
+      },
+      "meaning": "Redeemable promotion identifier with unique(code) in source DDL; admin validation requires at least six characters. Orders keep a separate coupon_code snapshot."
+    },
+    {
+      "id": "COLUMN:coupons.discount",
+      "ddl": {
+        "name": "discount",
+        "data_type": "float",
+        "type_numbers": [],
+        "nullable_clause": "UNSPECIFIED",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NUMBER",
+          "value": "0"
+        },
+        "source_lines": [
+          567
+        ],
+        "check_count": 0
+      },
+      "meaning": "Raw coupon flat amount or percentage. discountFor restores the pre-coupon subtotal, clamps the discount to [0,subtotal], and rounds to two decimals."
+    },
+    {
+      "id": "COLUMN:coupons.discount_type",
+      "ddl": {
+        "name": "discount_type",
+        "data_type": "enum",
+        "type_numbers": [],
+        "nullable_clause": "UNSPECIFIED",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NONEMPTY_STRING_NOT_EXPORTED"
+        },
+        "source_lines": [
+          568
+        ],
+        "check_count": 0,
+        "member_count": 2,
+        "members": "NOT_EXPORTED"
+      },
+      "meaning": "Coupon percent/flat discriminator; this percent spelling differs from the percentage spelling used by product service discounts."
+    },
+    {
+      "id": "COLUMN:coupons.used_limit",
+      "ddl": {
+        "name": "used_limit",
+        "data_type": "int",
+        "type_numbers": [
+          "11"
+        ],
+        "nullable_clause": "NOT NULL",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NUMBER",
+          "value": "0"
+        },
+        "source_lines": [
+          569
+        ],
+        "check_count": 0
+      },
+      "meaning": "Usage ceiling enforced only when is_unlimited is false; application checks used_limit against total_use before applying a coupon. No reservation is made here."
+    },
+    {
+      "id": "COLUMN:coupons.is_unlimited",
+      "ddl": {
+        "name": "is_unlimited",
+        "data_type": "tinyint",
+        "type_numbers": [
+          "1"
+        ],
+        "nullable_clause": "NOT NULL",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NUMBER",
+          "value": "1"
+        },
+        "source_lines": [
+          570
+        ],
+        "check_count": 0,
+        "comment": "NOT_EXPORTED"
+      },
+      "meaning": "Flag bypassing the usage ceiling. Admin maps the yes form value to 1 and other values to 0; source DDL defaults to 1."
+    },
+    {
+      "id": "COLUMN:coupons.top_up_list",
+      "ddl": {
+        "name": "top_up_list",
+        "data_type": "longtext",
+        "type_numbers": [],
+        "nullable_clause": "UNSPECIFIED",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NULL"
+        },
+        "source_lines": [
+          571
+        ],
+        "check_count": 0
+      },
+      "meaning": "JSON/array-cast allowlist of parent TopUp ids; appliesTo requires every order-detail parent_id to be included for a topup order."
+    },
+    {
+      "id": "COLUMN:coupons.card_list",
+      "ddl": {
+        "name": "card_list",
+        "data_type": "longtext",
+        "type_numbers": [],
+        "nullable_clause": "UNSPECIFIED",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NULL"
+        },
+        "source_lines": [
+          572
+        ],
+        "check_count": 0
+      },
+      "meaning": "JSON/array-cast allowlist of parent Card ids; appliesTo requires every order-detail parent_id to be included for a card order."
+    },
+    {
+      "id": "COLUMN:coupons.start_date",
+      "ddl": {
+        "name": "start_date",
+        "data_type": "datetime",
+        "type_numbers": [],
+        "nullable_clause": "UNSPECIFIED",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NULL"
+        },
+        "source_lines": [
+          573
+        ],
+        "check_count": 0
+      },
+      "meaning": "Start timestamp parsed by admin into a stored datetime. Apply queries accept start_date <= now; check_status display uses strict comparisons."
+    },
+    {
+      "id": "COLUMN:coupons.end_date",
+      "ddl": {
+        "name": "end_date",
+        "data_type": "datetime",
+        "type_numbers": [],
+        "nullable_clause": "UNSPECIFIED",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NULL"
+        },
+        "source_lines": [
+          574
+        ],
+        "check_count": 0
+      },
+      "meaning": "Optional expiry; null means no expiry. Web applies only before end; API rejects end < now, so equality semantics differ. Display status uses strict > now."
+    },
+    {
+      "id": "COLUMN:coupons.total_use",
+      "ddl": {
+        "name": "total_use",
+        "data_type": "int",
+        "type_numbers": [
+          "11"
+        ],
+        "nullable_clause": "NOT NULL",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NUMBER",
+          "value": "0"
+        },
+        "source_lines": [
+          575
+        ],
+        "check_count": 0
+      },
+      "meaning": "Counter incremented once per orderCompleteAction invocation with a coupon_id, after payment state save. This body does not provide local idempotency or atomic increment."
+    },
+    {
+      "id": "COLUMN:coupons.status",
+      "ddl": {
+        "name": "status",
+        "data_type": "tinyint",
+        "type_numbers": [
+          "1"
+        ],
+        "nullable_clause": "UNSPECIFIED",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NUMBER",
+          "value": "1"
+        },
+        "source_lines": [
+          576
+        ],
+        "check_count": 0
+      },
+      "meaning": "Administrative activation flag read by application eligibility and display status; bulk actions toggle it."
+    },
+    {
+      "id": "COLUMN:coupons.created_at",
+      "ddl": {
+        "name": "created_at",
+        "data_type": "timestamp",
+        "type_numbers": [],
+        "nullable_clause": "NULL",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NULL"
+        },
+        "source_lines": [
+          577
+        ],
+        "check_count": 0
+      },
+      "meaning": "ORM creation timestamp, maintained through Eloquent HasTimestamps when enabled; latest() consumes creation ordering."
+    },
+    {
+      "id": "COLUMN:coupons.updated_at",
+      "ddl": {
+        "name": "updated_at",
+        "data_type": "timestamp",
+        "type_numbers": [],
+        "nullable_clause": "NULL",
+        "unsigned": false,
+        "auto_increment": false,
+        "default": {
+          "kind": "NULL"
+        },
+        "source_lines": [
+          578
+        ],
+        "check_count": 0
+      },
+      "meaning": "ORM update timestamp, maintained through Eloquent HasTimestamps when enabled; no explicit coupon-specific business read identified in this reviewed subset."
+    }
+  ],
+  "direct_consumers": {
+    "project/project/app/Models/Coupon.php": [
+      "card_list",
+      "top_up_list",
+      "discount",
+      "discount_type",
+      "status",
+      "start_date",
+      "end_date"
+    ],
+    "project/project/app/Http/Controllers/Admin/Module/CouponController.php": [
+      "id",
+      "title",
+      "code",
+      "discount",
+      "discount_type",
+      "used_limit",
+      "is_unlimited",
+      "start_date",
+      "end_date",
+      "status",
+      "card_list",
+      "top_up_list"
+    ],
+    "project/project/app/Http/Controllers/Api/CouponController.php": [
+      "id",
+      "code",
+      "status",
+      "start_date",
+      "end_date",
+      "is_unlimited",
+      "used_limit",
+      "total_use"
+    ],
+    "project/project/app/Http/Controllers/Frontend/TopUpController.php": [
+      "id",
+      "code",
+      "status",
+      "start_date",
+      "end_date",
+      "is_unlimited",
+      "used_limit",
+      "total_use"
+    ],
+    "project/project/app/Traits/MakeOrder.php": [
+      "total_use"
+    ],
+    "project/project/database/seeders/UpdateCardMarketingSeeder.php": [
+      "title",
+      "code",
+      "discount_type",
+      "discount",
+      "card_list",
+      "top_up_list",
+      "start_date",
+      "end_date",
+      "status",
+      "is_unlimited",
+      "used_limit",
+      "total_use"
+    ]
+  },
+  "reviewed_files": [
+    {
+      "path": "project/project/app/Models/Coupon.php",
+      "reviewed_range": "L10-60: casts; appliesTo; discountFor; getCheckStatusAttribute",
+      "sha256": "14c57afb99c9b7a6e237fab9334ede8ca053b016719b1245e6cf02b301eaa798",
+      "target_blob": "e0edd6ee8b1b6eb51fa535f69ac9efc406fbcea4",
+      "observed_blob": "e0edd6ee8b1b6eb51fa535f69ac9efc406fbcea4"
+    },
+    {
+      "path": "project/project/app/Http/Controllers/Admin/Module/CouponController.php",
+      "reviewed_range": "L14-190: list/create/edit/delete/bulk/allowlist writers",
+      "sha256": "1c0eaaf823ddadec4513ef1ddd09b2144c348fe8c1363a2093abf8af05a7b311",
+      "target_blob": "6ab4ecd9c4c78891ff794646a1290d8ebf7ecb60",
+      "observed_blob": "6ab4ecd9c4c78891ff794646a1290d8ebf7ecb60"
+    },
+    {
+      "path": "project/project/app/Http/Controllers/Api/CouponController.php",
+      "reviewed_range": "L18-97: coupons/couponApply",
+      "sha256": "d5b848b470b69dac912a008d982e7bc22cfad1089402a36fefcf759f59632117",
+      "target_blob": "7bd00c24614ee0b78a00551f780b8c9004b90191",
+      "observed_blob": "7bd00c24614ee0b78a00551f780b8c9004b90191"
+    },
+    {
+      "path": "project/project/app/Http/Controllers/Frontend/TopUpController.php",
+      "reviewed_range": "L264-319: couponApply",
+      "sha256": "6fefb7073a4ece3dcb1f80feee2b2e9c94ec5090dfb93dbd8c5ff972bb3c499a",
+      "target_blob": "625613729f9bb451d8a9096d7981ca501fe16d99",
+      "observed_blob": "625613729f9bb451d8a9096d7981ca501fe16d99"
+    },
+    {
+      "path": "project/project/app/Traits/MakeOrder.php",
+      "reviewed_range": "L87-109: orderCompleteAction coupon counter",
+      "sha256": "f73b0fab0b5799cdba0ac4ae5e25354dedbcad1ae0d7fd4490e63651deaf3009",
+      "target_blob": "1fe680060456b55ca71d50ce2f037f1de8492760",
+      "observed_blob": "1fe680060456b55ca71d50ce2f037f1de8492760"
+    },
+    {
+      "path": "project/project/database/seeders/UpdateCardMarketingSeeder.php",
+      "reviewed_range": "L53-56 and L118-145: demo coupon initialization; SOURCE_ONLY, NEVER_EXECUTED",
+      "sha256": "cbe0e11bda7012aed88ad27ffb95358056cd665c9b03cbfb648999e7786a04ae",
+      "target_blob": "47a6c1aaa084daba7742c6c0f19f4d363f428f97",
+      "observed_blob": "47a6c1aaa084daba7742c6c0f19f4d363f428f97"
+    },
+    {
+      "path": "project/project/app/Models/Order.php",
+      "reviewed_range": "L48-52: belongsTo Coupon through coupon_id",
+      "sha256": "03998e3440219b6a5e96248da9660661b00362d3daf08593192e21aec8e942dd",
+      "target_blob": "7bd3aef233de97affcedf39870bfef97a5f5935f",
+      "observed_blob": "7bd3aef233de97affcedf39870bfef97a5f5935f"
+    },
+    {
+      "path": "project/project/resources/views/admin/coupon/list.blade.php",
+      "reviewed_range": "L114-170: list field readers and check_status",
+      "sha256": "ade3617d80d4b083c63b17c2c81f854c2316107f909a6e58693aa00f19b9deec",
+      "target_blob": "77e8458bfbfc972560ed161393cb7e5a875f2977",
+      "observed_blob": "77e8458bfbfc972560ed161393cb7e5a875f2977"
+    },
+    {
+      "path": "project/project/resources/views/admin/coupon/edit.blade.php",
+      "reviewed_range": "L30-183,L315,L464,L522: field readers and selection",
+      "sha256": "7ca26929027796d5e9004658f368752309e2bc9e3b690ba5efa6f90cbe1dddd7",
+      "target_blob": "a9f17706be38d4546611ec7d3bf27a06e76608cf",
+      "observed_blob": "a9f17706be38d4546611ec7d3bf27a06e76608cf"
+    },
+    {
+      "path": "project/project/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Concerns/HasTimestamps.php",
+      "reviewed_range": "L14,L62-79,L132-135: enabled timestamps and created/updated writes",
+      "sha256": "3d5bf702fd7060d2b474d7b32435414a0308924262f1b57f8ff251aa46cea1d1",
+      "target_blob": "2b6dfab6548ec5b2f7d275f711c1d1d79eb8dc47",
+      "observed_blob": "2b6dfab6548ec5b2f7d275f711c1d1d79eb8dc47"
+    },
+    {
+      "path": "project/project/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php",
+      "reviewed_range": "L1204-1205,L1289-1290: insert/update timestamp hooks",
+      "sha256": "1cd2aa40c32d236183ecd448f2d6290c044929776e8eaddeb83960179380a125",
+      "target_blob": "8444d8251324819b19828526d504550b5347443f",
+      "observed_blob": "8444d8251324819b19828526d504550b5347443f"
+    }
+  ],
+  "lexical_scan_php_paths": 836,
+  "lexical_candidate_files": [
+    {
+      "path": "project/project/app/Http/Controllers/Admin/Module/CouponController.php",
+      "matching_lines": [
+        7,
+        16,
+        17,
+        23,
+        27,
+        34,
+        45,
+        51,
+        55,
+        59,
+        66,
+        84,
+        85,
+        92,
+        95,
+        107,
+        110,
+        120,
+        123,
+        124,
+        125,
+        127,
+        128,
+        138,
+        141,
+        142,
+        143,
+        144,
+        145,
+        158,
+        161,
+        162,
+        163,
+        165,
+        166,
+        176,
+        179,
+        180,
+        181,
+        182,
+        183
+      ],
+      "meaning": "LEXICAL_CANDIDATE_NOT_COMPLETE_SEMANTIC_COVERAGE"
+    },
+    {
+      "path": "project/project/app/Http/Controllers/Api/CouponController.php",
+      "matching_lines": [
+        6,
+        18,
+        20,
+        33,
+        51,
+        55,
+        60,
+        62,
+        66,
+        68,
+        72,
+        74,
+        79,
+        81,
+        82
+      ],
+      "meaning": "LEXICAL_CANDIDATE_NOT_COMPLETE_SEMANTIC_COVERAGE"
+    },
+    {
+      "path": "project/project/app/Http/Controllers/Frontend/TopUpController.php",
+      "matching_lines": [
+        8,
+        278,
+        281,
+        283,
+        286,
+        290,
+        291,
+        293,
+        294,
+        312
+      ],
+      "meaning": "LEXICAL_CANDIDATE_NOT_COMPLETE_SEMANTIC_COVERAGE"
+    },
+    {
+      "path": "project/project/app/Http/Middleware/VerifyCsrfToken.php",
+      "matching_lines": [
+        19
+      ],
+      "meaning": "LEXICAL_CANDIDATE_NOT_COMPLETE_SEMANTIC_COVERAGE"
+    },
+    {
+      "path": "project/project/app/Models/Coupon.php",
+      "matching_lines": [
+        8,
+        32
+      ],
+      "meaning": "LEXICAL_CANDIDATE_NOT_COMPLETE_SEMANTIC_COVERAGE"
+    },
+    {
+      "path": "project/project/app/Models/Order.php",
+      "matching_lines": [
+        48,
+        50
+      ],
+      "meaning": "LEXICAL_CANDIDATE_NOT_COMPLETE_SEMANTIC_COVERAGE"
+    },
+    {
+      "path": "project/project/app/Traits/MakeOrder.php",
+      "matching_lines": [
+        96,
+        97,
+        98
+      ],
+      "meaning": "LEXICAL_CANDIDATE_NOT_COMPLETE_SEMANTIC_COVERAGE"
+    },
+    {
+      "path": "project/project/database/seeders/UpdateCardMarketingSeeder.php",
+      "matching_lines": [
+        9,
+        50,
+        53,
+        54,
+        123,
+        132,
+        133
+      ],
+      "meaning": "LEXICAL_CANDIDATE_NOT_COMPLETE_SEMANTIC_COVERAGE"
+    },
+    {
+      "path": "project/project/resources/views/admin/card/order/view.blade.php",
+      "matching_lines": [
+        194,
+        215
+      ],
+      "meaning": "LEXICAL_CANDIDATE_NOT_COMPLETE_SEMANTIC_COVERAGE"
+    },
+    {
+      "path": "project/project/resources/views/admin/coupon/create.blade.php",
+      "matching_lines": [
+        2,
+        13,
+        15,
+        18,
+        26,
+        189,
+        216,
+        231,
+        232
+      ],
+      "meaning": "LEXICAL_CANDIDATE_NOT_COMPLETE_SEMANTIC_COVERAGE"
+    },
+    {
+      "path": "project/project/resources/views/admin/coupon/edit.blade.php",
+      "matching_lines": [
+        2,
+        13,
+        15,
+        18,
+        26,
+        30,
+        38,
+        51,
+        60,
+        83,
+        103,
+        117,
+        119,
+        145,
+        172,
+        183,
+        195,
+        315,
+        464,
+        522
+      ],
+      "meaning": "LEXICAL_CANDIDATE_NOT_COMPLETE_SEMANTIC_COVERAGE"
+    },
+    {
+      "path": "project/project/resources/views/admin/coupon/list.blade.php",
+      "matching_lines": [
+        2,
+        13,
+        15,
+        18,
+        23,
+        33,
+        64,
+        114,
+        206
+      ],
+      "meaning": "LEXICAL_CANDIDATE_NOT_COMPLETE_SEMANTIC_COVERAGE"
+    },
+    {
+      "path": "project/project/resources/views/admin/layouts/sidebar.blade.php",
+      "matching_lines": [
+        276
+      ],
+      "meaning": "LEXICAL_CANDIDATE_NOT_COMPLETE_SEMANTIC_COVERAGE"
+    },
+    {
+      "path": "project/project/resources/views/admin/topUp/order/view.blade.php",
+      "matching_lines": [
+        221,
+        242
+      ],
+      "meaning": "LEXICAL_CANDIDATE_NOT_COMPLETE_SEMANTIC_COVERAGE"
+    },
+    {
+      "path": "project/project/resources/views/themes/dark/frontend/card/order.blade.php",
+      "matching_lines": [
+        171,
+        173
+      ],
+      "meaning": "LEXICAL_CANDIDATE_NOT_COMPLETE_SEMANTIC_COVERAGE"
+    },
+    {
+      "path": "project/project/resources/views/themes/dark/frontend/topUp/order.blade.php",
+      "matching_lines": [
+        132,
+        134
+      ],
+      "meaning": "LEXICAL_CANDIDATE_NOT_COMPLETE_SEMANTIC_COVERAGE"
+    },
+    {
+      "path": "project/project/resources/views/themes/light/frontend/card/order.blade.php",
+      "matching_lines": [
+        166,
+        168
+      ],
+      "meaning": "LEXICAL_CANDIDATE_NOT_COMPLETE_SEMANTIC_COVERAGE"
+    },
+    {
+      "path": "project/project/resources/views/themes/light/frontend/topUp/order.blade.php",
+      "matching_lines": [
+        131,
+        133
+      ],
+      "meaning": "LEXICAL_CANDIDATE_NOT_COMPLETE_SEMANTIC_COVERAGE"
+    },
+    {
+      "path": "project/project/routes/api.php",
+      "matching_lines": [
+        170,
+        171
+      ],
+      "meaning": "LEXICAL_CANDIDATE_NOT_COMPLETE_SEMANTIC_COVERAGE"
+    },
+    {
+      "path": "project/project/routes/module/admin-module.php",
+      "matching_lines": [
+        172,
+        174
+      ],
+      "meaning": "LEXICAL_CANDIDATE_NOT_COMPLETE_SEMANTIC_COVERAGE"
+    },
+    {
+      "path": "project/project/routes/module/frontend-module.php",
+      "matching_lines": [
+        28
+      ],
+      "meaning": "LEXICAL_CANDIDATE_NOT_COMPLETE_SEMANTIC_COVERAGE"
+    },
+    {
+      "path": "project/project/tests/Feature/UpdateCardMarketingSeederTest.php",
+      "matching_lines": [
+        8,
+        68,
+        70,
+        71,
+        75,
+        76,
+        77,
+        83,
+        84,
+        85,
+        146,
+        147,
+        148,
+        149,
+        150,
+        171,
+        173,
+        175,
+        176,
+        187,
+        194,
+        195,
+        198
+      ],
+      "meaning": "LEXICAL_CANDIDATE_NOT_COMPLETE_SEMANTIC_COVERAGE"
+    }
+  ],
+  "coupon_literal_migration_hits": [],
+  "order_coupon_code_definition": {
+    "name": "coupon_code",
+    "data_type": "varchar",
+    "type_numbers": [
+      "20"
+    ],
+    "nullable_clause": "UNSPECIFIED",
+    "unsigned": false,
+    "auto_increment": false,
+    "default": {
+      "kind": "NULL"
+    },
+    "source_lines": [
+      1081
+    ],
+    "check_count": 0
+  },
+  "apply_module_writer_not_in_source_ddl": true,
+  "limits": [
+    "No SQL INSERT values read from install.sql; DDL comes from the prior redacted census, which remains unchanged.",
+    "No migration, seeder, queue, cron, database, HTTP, live coupon or payment executed.",
+    "Lexical candidates and reviewed direct edges do not prove all dynamic/global consumers or live schema.",
+    "No dedicated coupons migration/literal in this search is not a global proof of absent dynamic DDL.",
+    "Column states may become PARTIAL after this reconciliation; no VERIFIED or final phase acceptance."
+  ]
+}

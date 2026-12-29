@@ -1,0 +1,368 @@
+# مصفوفة حالات الاختبار والأدلة والتغطية
+
+المالك: T5 | baseline: d166a513988abce8b705de057665f63a3fe04e70 | run: T5-20261129T015000Z-manual | لقطة الدليل UTC: 2026-11-29T01:53:05Z | HEAD المراجع: cb0d0f36c1ebfb01d9ba5abeaeeb7906659dbeee
+PARTIAL. مصفوفة أولية لا اختبارات حية ولا تشغيل تطبيق. الحالات التالية مخطط اختبار معزول لا نتيجة PASS.
+
+| test_id | target_id | case | expected | actual/evidence | status |
+|---|---|---|---|---|---|
+| T5-TEST-001 | T3-F001 | metadata للصفحة ببيانات اصطناعية | نوع twitter:card صالح ومعاينة سليمة | مصدر seo.blade.php:15 يضع عنوان الصفحة؛ لم تُفحص المعاينة | NOT TESTED |
+| T5-TEST-002 | T3-F002 | مكون header بدون statsSection مع التفاعل | عدم استثناء JS | المصدر L57–66؛ لا تشغيل متصفح | NOT TESTED |
+| T5-TEST-003 | T1-F001 | فحص readiness عند تعطل DB معزولة | تمييز صحة العملية عن الاعتماد | Dockerfile:L9 يكتب healthz ثابتًا؛ لا فشل DB محاكى | NOT TESTED |
+| T5-TEST-004 | T4-F-001 | تحقق صلاحيات وحالات ناقصة مع fixture وهمية | رفض من الخادم وفق العقد المعتمد | تقرير T4؛ لا اختبار أمني حي | NOT TESTED |
+| T5-TEST-005 | T4-F-002 | أخطاء API مع عميل وهمي | schema وstatus متوافقان مع العقد | تقرير T4؛ لا تنفيذ | NOT TESTED |
+| T5-TEST-006 | T5-G003 | RTL/responsive على اللغتين وحالات فراغ وفشل | عدم تداخل العناصر وتكافؤ الوظائف | لم يتوفر تشغيل محلي | NOT TESTED |
+| T5-TEST-007 | S01/Q03 | دفع ومخزون معزولان وretry/rollback | اتساق الحالة والرصيد والمخزون | سجل KNOWN-ISSUES السابق؛ لا معاملات | NOT TESTED |
+
+التحقق السجلي من CSV وقياس تعريفات API مثبت في [COVERAGE](../14-audit/COVERAGE.md)؛ ليس اختبارًا وظيفيًا. اختبار القارئ الجديد لخمسة تغييرات لم يُنفذ بعد، فلا نتيجة له.
+
+## T5-2026-11-30T09:47:32.182Z-impact — CARDS-STOCK-02
+UTC 2026-11-30T09:48:24.825Z; HEAD evidence 7f08811a77e642bb591bc73c23376703b37e389a; baseline d166a513988abce8b705de057665f63a3fe04e70; PARTIAL. 9 impact records, 8 independently checked at source in six files, one carried from T2 pending independent source check. All regression tests NOT TESTED. No acceptance or change to application.
+
+| ID | scenario | expected verification | result |
+|---|---|---|---|
+| T5-I-T01 | CSV round trip | preserve code and status; report failed rows | NOT TESTED |
+| T5-I-T02 | repeated toggle | define intended state and retry policy | NOT TESTED |
+| T5-I-T03 | code mutation | reread active count; verify job/cache separately | NOT TESTED |
+| T5-I-T04 | shared sample | three downloads and missing file | NOT TESTED |
+
+## M02 — تحقق مباشر 2026-12-01
+- PASS: [فاحص المصدر](checks/card_stock_source.py)،305 ملف PHP،16 موضعًا في10 ملفات،7 تحققات اتساق. [الناتج](../17-indexes/machine/manual/card-stock-consumers.json).
+- NOT TESTED: PHP/Laravel/DB وCSV الحقيقي وHTTP والمرئي والتزامن. أمر php غير متوفر بهذه البيئة.
+- حالات التشغيل التالية: تكرار عامل التسليم، نقص جزئي، خدمة مفقودة، فشل بين حفظ التفاصيل والحذف، إعادة استيراد رمز سبق تسليمه، عاملان متزامنان. [الدليل](../07-scenarios/business/card-stock-delivery.md).
+
+## A02-N01 — مراجعة اختبارات النسخة الحالية
+[UpdateCardDemoStockTest.php](https://github.com/7eaur/linksoft/blob/b405dd9107583929ea280e091a945f0ced4ccba8/project/project/tests/Feature/UpdateCardDemoStockTest.php) يعرّف 4 اختبارات Feature: ثبات البذر وعدده المتوقع (95 رمزًا تجريبيًا/19 خدمة)، شراء محلي ونقص المخزون، وعدم إعادة إصدار demo المسلّم، ودخول الإدارة ببيانات اختبار. تستخدم DatabaseTransactions وبدائل للإرسال الخارجي في setUp. هذه assertions من المصدر، لم تُشغل في هذه الدفعة. لا إعادة طباعة بيانات الدخول.
+| حالة الفحص | مرجع | النتيجة |
+|---|---|---|
+| مراجعة استمرارية عامل التسليم والبذر مقابل M02 | Q03/M02-I01..04 | SOURCE_ONLY |
+| ملكية الطلب وحدود الحراس/تكرار إتمام الدفع | D06/A02-P01 | NOT TESTED |
+| تناسق الاسترجاع والإكمال والتسليم اليدوي، الفشل والتزامن | A02-P02 | NOT TESTED |
+| تطابق ربط إجراءات الإدارة | A02-UI01 | SOURCE_MISMATCH؛ اختبار UI/HTTP غير منفذ |
+| ترجمة مودال التأكيد والنقص والنسخ، العربية والإنجليزية، RTL/LTR | A02-UI02 | SOURCE_MISMATCH؛ VISUAL_NOT_TESTED |
+| العرض لدى العميل، حالات عدم وجود أكواد والطلب الناقص والمسترجع | A02-N02 | PENDING |
+لا عمليات حية أو بيانات فعلية. اختبار الأداة المحلية للتوثيق منفصل عن اختبار التطبيق.
+
+## A02-N02 — تحقق المصدر والواجهات
+- PASS_STATIC: استخراج الاستدعاءات الحرفية @lang/__ /trans في القوالب الأربعة (19/19/14/12 مفتاحًا مميزًا داخل كل قالب، 33 فريدة مجتمعة)، مطابقة 33/33 مع ar.json وen.json. لا فحص overrides/مفاتيح ديناميكية أو جودة كل ترجمة. 
+- PASS_STATIC: مطابقة blobs لثلاثة قوالب المخزون السابقة؛ لا إعادة جرد.
+- SOURCE_MISMATCH: A02-UI02 وA02-UI03؛ لم يشغّل PHP/JS/Browser.
+| حالة | النطاق | النتيجة |
+|---|---|---|
+| checkout × theme light/dark × ar/en × 360/768/1440 | المحفظة والبوابة والقسيمة والرفض والرسوم وتبديل الحجم | 12 توليفة أساسية، VISUAL_NOT_TESTED لكل منها؛ حالات الوظائف NOT TESTED |
+| الطلبات × Daybreak/Nightfall × ar/en × 360/768/1440 | كاملة/ناقصة/مستردة/فارغة/خدمة غائبة، بحث وفلاتر ونسخ/إظهار | 12 توليفة أساسية، VISUAL_NOT_TESTED؛ الوظائف NOT TESTED |
+| المخزون الإداري | CSV، إضافة وحذف وحالة، العربية والإنجليزية و3 أحجام، مظهر admin بحسب إعداداته | NOT TESTED |
+| حالات خاصة | تحويل العملة، رفض checkAmount، resize أثناء modal، اتجاه الكود بعد إظهاره، إتاحة لوحة المفاتيح | NOT TESTED |
+Light user layout غير منطبق على مسارات user.* وفق template؛ لا تدّع نقصًا لعدم وجوده. لا اختبار حي.
+
+## A02-N03 — تحقق مصدر فقط
+- 39 مفتاحًا حرفيًا مميزًا استخرجت من admin order index وCardOrderController، 39/39 في ar.json وen.json؛ لا ادعاء ترجمة كل النصوص أو جودة RTL.
+- مطابقة DDL CREATE/ALTER لثلاثة جداول، 39 عمودًا، مقابل migrations الإنشاء؛ لا DB فعلية.
+| الاختبار | النطاق | الحالة |
+|---|---|---|
+| A02-UI07 | عدادات وفلتر 0/1/2/3 وكل الطلبات المدفوعة وحالة صفر بيانات | SOURCE_MISMATCH; NOT TESTED runtime |
+| A02-UI08 | يوم واحد ومدى ونهاية اليوم وتاريخ خاطئ | NOT TESTED |
+| إدارة الطلب | 8 أعمدة، بحث سريع ومتقدم، zeroRecords، loading/error، modal عرض/تأكيد، 10/15/20/30 | NOT TESTED |
+| واجهة الإدارة | ar/en × 360/768/1440 × المظهر المتاح، لوحة مفاتيح/RTL/scroll | VISUAL_NOT_TESTED |
+| Nightfall/Daybreak | الوصول إلى جميع فلاتر الحالة من التنقل، الهاتف | SOURCE_PRESENT; VISUAL_NOT_TESTED |
+| D07/D09 | مطابقة schema فعلي محلي مع dump/migrations؛ signed وconstraints وحقول إضافية | BLOCKED_RUNTIME |
+لم تشغل PHP أو DB أو HTTP أو المتصفح أو queue، ولا بيانات إنتاج.
+
+## A03-N07 — مصفوفة قبول الكتالوج (خطة، لا نتائج)
+source b405dd9107583929ea280e091a945f0ced4ccba8. السيناريوهات التالية مصدرية، كل توليفة غير منفذة. 4 صفحات storefront (Card list/details وTopUp list/details) × light/dark × ar/en × 360/768/1440 = 48 توليفة أساسية للزائر/عميل التصفح؛ الأدوار وحالات الشراء تضاف ولا تدخل هذا العدد. Home campaign component × نفس الأبعاد =12 توليفة مكون لا صفحة مستقلة. ADMIN: اختبر القوالب الإدارية الفعلية ar/en × ثلاث شاشات، لا تفترض ثيمين عامين. كل خلية VISUAL_NOT_TESTED (لا بيئة PHP/browser موثوقة).
+| ID | نطاق | حالات قبول معزولة | الحالة |
+|---|---|---|---|
+| TEST:catalog-visibility | Web/API/AJAX | فئة/والد/خدمة مفعلة أو معطلة، حذف/فراغ، search/sort/page، عقود route وmodule | NOT_TESTED |
+| TEST:catalog-cache | الأسعار والفئات والقائمة | warm cache، تغيير سعر/حالة/استيراد، ترتيب الفئات، تبديل الثيم، تحديث الإعداد، عدة عمليات | NOT_TESTED |
+| TEST:catalog-campaign | light/dark + API + admin | 0/1/2/4/5+ خدمات، RTL/LTR، swipe/dots، بداية/انتهاء/تعطيل، limit/qty وتزامن/إعادة الدفع | NOT_TESTED |
+| TEST:catalog-ratings | Card/TopUp، Web/API/admin | active/inactive، تعديل قديم، حذف آخر تقييم، متوسط وعد وترتيب، أهلية التقييم | NOT_TESTED |
+| TEST:catalog-admin-ui | category/card/topup/services/campaign | CRUD/form validation، modal/keyboard، filter/empty/error/loading، CSV، الصور، حقول ديناميكية وSEO | VISUAL_NOT_TESTED |
+| TEST:catalog-ddl | dump/migrations | schema معزول، nullable/FK/unique، الحذف والتاريخ، casts/JSON | BLOCKED_RUNTIME |
+المراجع: [الواجهات](../05-pages/storefront-catalog.md)، [إدارة البطاقات](../05-pages/admin-card-catalog.md)، [الخدمات](../05-pages/admin-card-service.md)، [TopUp](../05-pages/admin-topup-catalog.md)، [الحملة](../04-modules/controllers/campaign-lifecycle.md)، [الصلاحيات](../11-security/PERMISSIONS.md). ليست هذه مقامات تغطية كل عناصر UI؛ الحالات التفصيلية في الملفات المذكورة، اكتمال جرد UI/الـbrowser وschema وglobal consumers متبقٍ A08/A12/A13/A14. لا إعلان قبول A03.
+
+## A04-N01 — مقترحات NOT TESTED
+| اختبار | مرجع | النتيجة |
+|---|---|---|
+| كمية غير صالحة/عدم تطابق ID/qty/سلة فارغة/خدمة معطلة | A04-O01 | NOT TESTED |
+| سعر/حملة متغيرة وflat/percent | A04-O02 | NOT TESTED |
+| قناة WEB/API وتطابق الأب والحقول | A04-O03 | NOT TESTED |
+| عقد العملة | A04-O04 | NOT TESTED |
+| ملكية/حالة/retry/فشل جزئي/ذرية | D06/A02-P01 | NOT TESTED |
+| cart/topup checkout × light/dark × ar/en × 360/768/1440 | 24 توليفة أساسية | VISUAL_NOT_TESTED |
+[الدليل](../07-scenarios/business/order-creation-payment.md).
+
+## A04-N02 — اختبارات مقترحة
+| الحالة | المعرف | النتيجة |
+|---|---|---|
+| إثبات الدفع والملكية والحالة والمرجع ومطابقة المبلغ/العملة، callbacks متكررة | D06/A02-P01/A03-CA10 | NOT TESTED |
+| currencyInfo ناقص/تحويل غير صالح/حدود المبلغ والرسوم | A04-O05 | NOT TESTED |
+| manual upload وحدود الحجم وdriver وفشل الإشعار بعد الحفظ | A04-O06 | NOT TESTED |
+| تطابق trxId/charge ومصالحة ledger | A04-O07 | NOT TESTED |
+| بحث transaction_id ونتائج فارغة وخدمة غائبة وتغيير السعر | A04-O08/A02-UI05 | NOT TESTED |
+| إتمام وإلغاء TopUp متزامنان، فشل جزئي، رد المحفظة | A02-P02 | NOT TESTED |
+| payment/manual/mobile وadmin/customer TopUp، theme/locale/viewport | جرد قوالب A04-N03 متبقٍ | VISUAL_NOT_TESTED |
+[الدليل](../07-scenarios/business/order-payment-confirmation.md).
+
+## A04-N03 — واجهات الطلبات
+| حالة | مرجع | النتيجة |
+|---|---|---|
+| حذف عند qty1/إدخال يدوي/empty/retry | A04-UI01/A04-O01 | NOT TESTED |
+| network/reject/loader | A04-UI02 | NOT TESTED |
+| info null/متعدد/modal focus | A04-UI03/D06 | NOT TESTED |
+| breadcrumb/Paid/complete/cancel | A04-UI04/D06/A02-P02 | NOT TESTED |
+| wallet/currency/coupon/disabled | A02-UI03/04 | NOT TESTED |
+| manual file/metadata | A04-O06 | NOT TESTED |
+| route walletPayment | A04-O09 | NOT TESTED |
+مصفوفة ar/en×360/768/1440: storefront 24 (سابقة)، customer 12، admin 24، manual 24 مشروطة، root results 12؛ VISUAL_NOT_TESTED؛ 22 قالب gateway لم تقرأ. [الدليل](../05-pages/order-topup-cart-payment.md).
+
+## A04-N04 — بوابات الدفع
+| حالة | مرجع | النتيجة |
+|---|---|---|
+| mobile view وجود/redirect/native/disabled | A04-UI05 | NOT TESTED |
+| Square مبلغ/handler/reachability | A04-UI06 | NOT TESTED |
+| VoguePay mobile one-time/recurring | A04-UI07 | NOT TESTED |
+| SDK error/close/pending/retry/load order | A04-UI08 | NOT TESTED |
+| walletPayment handler dispatch | A04-O09 | NOT TESTED |
+| 15 WEB extends×4 layout candidates×2 locale×3 viewport +2 standalone redirect×2×3 +5 mobile×2×3 | مصفوفة مشروطة | VISUAL_NOT_TESTED |
+[الدليل](../05-pages/payment-gateway-views.md).
+
+## A05-N01 — مزود الشحن
+| حالة | مرجع | النتيجة |
+|---|---|---|
+| order paid → fulfillment أو manual وفق mode | A05-P01/P02 | NOT TESTED |
+| حفظ external SKU/cost/status والتزامن | A05-P01 | NOT IMPLEMENTED IN REVIEWED FLOW / NOT TESTED |
+| timeout مجهول/reconcile قبل retry أو failover | A05-P01/A02-P01/P02 | NOT TESTED |
+| API topUpOrder alternative registration / client | A05-P03 | NOT TESTED |
+| locale/RTL/instant delivery label/empty/error | A05-P02 | VISUAL_NOT_TESTED؛ مصفوفات A03/A04 لا تكرر |
+[الدليل](../10-integrations/topup-provider-readiness.md).
+
+## A05-N02 — قبول مقترح متعدد المزودين (غير منفذ)
+[مصفوفة الفشل والقبول](../16-proposals/multi-provider-topup-architecture.md#7-مصفوفة-فشل-وقبول)؛ crash قبل/بعد commit، dedup، worker concurrency، timeout unknown، partial sync، pending/out-of-order events، refund/success race، retry وفصل manual، margin/FX، RTL. A05-P01/P04 وA02-P01/P02. جميعها NOT IMPLEMENTED/NOT TESTED؛ لا اتصال خارجي.
+
+## A05-N03 — أثر المزود على المستهلكين
+| حالة مقترحة | مرجع | النتيجة |
+|---|---|---|
+| module flag مستقل عن execution mode | A05-P01/P02 | NOT TESTED |
+| search/campaign يحافظان على retail/local catalog عند sync | P-A05-01 | NOT TESTED |
+| paid vs fulfilled metrics/history، legacy status وAPI | P-A05-01/A02-UI05 | NOT TESTED |
+| dynamic gateway/payout callback لا يختلط بمسار مزود شحن | A05-P01/D06 | NOT TESTED |
+لا تشغيل أو معاينة؛ [N03](../10-integrations/topup-provider-source-scan.md).
+
+## A05-N06 — اختبارات مقترحة فقط
+| الحالة | المرجع | النتيجة |
+|---|---|---|
+| إنشاء وإغلاق تذكرة بمعرف تذكرة مختلف عن معرف المستخدم؛ تحقق نسبة النشاط والـFK ومعالجة فشل job | A05-S01/Q06 | NOT TESTED |
+| التسجيل/الدخول/التحقق والإشعارات لا تطلق fulfillment؛ تتبع الأحداث ومستهلكيها | A05-P01/P02 | NOT TESTED |
+| تبديل theme صالح/غير صالح، session/cache وar/en، معاينة 360/768/1440 | A09 | VISUAL_NOT_TESTED |
+لا تشغيل PHP/DB/queue/browser أو خدمة خارجية. [المصدر](../10-integrations/topup-provider-source-scan.md).
+
+## A05-N07 — قبول مقترح (غير منفذ)
+| الحالة | المرجع | النتيجة |
+|---|---|---|
+| اتساق رفض الحساب والتحقق والأدوار/KYC بين WEB/API، module off، route alias resolution | D06/A05-P01 | NOT TESTED |
+| canonical input/signature، callback منع التكرار والتحويل غير المقصود، حماية مستقلة | D06/A05-P04 | NOT IMPLEMENTED/NOT TESTED |
+| أسعار صرف ناقصة/غير رقمية/غير موجبة، precision وDB والـcheckout | A05-F01/A04-O05 | NOT TESTED |
+| query count وlatency في authenticated AJAX/polling والحضور وlast_seen | A05-R01 | NOT TESTED |
+| رسائل المنع واللغة والثيم والـredirect وloading/error في الأجهزة المختلفة | A07/A08/A09 | VISUAL_NOT_TESTED |
+[الدليل](../10-integrations/topup-provider-source-scan.md). لا تشغيل تطبيق أو DB أو خدمة حية.
+
+## A05-N08 — اختبارات مقترحة (غير منفذة)
+| الحالة | المرجع | النتيجة |
+|---|---|---|
+| Azure fake: دفعات وحدود/token/لغة خاطئة/timeout ورد ناقص وتعديل catalog متزامن، لا partial publish | A09 | NOT TESTED |
+| Google legacy: غياب القاموس والهدف وناتج SDK، تحقق المستهلكين | A05-L01 | NOT TESTED |
+| SMS fake: كل adapter، الوجهة/النص، قبول/رفض/timeout/نتيجة مجهولة، منع تكرار الإرسال | A05-SMS01/02 | NOT TESTED |
+| FX fake: رد فشل/ناقص/سعر غير صالح/قديم، حفظ آخر قيمة سليمة | S04/S05/A05-F01 | NOT TESTED |
+| رفض التحقق الخارجي بطريقة موحدة وحماية الرحلة | D06 | NOT TESTED |
+| إعدادات الترجمة والرسائل، ar/en/RTL، الهاتف/اللوحي/سطح المكتب | A09/A11 | VISUAL_NOT_TESTED |
+لا اتصال بمزود أو إرسال رسائل أو تشغيل تطبيق. [الدليل](../10-integrations/topup-provider-source-scan.md).
+
+## A05-N09 — قبول مقترح للدفعة الأولى من Gateway
+| الحالة | المرجع | النتيجة |
+|---|---|---|
+| fake SDK initiation / pending / confirmed / rejected / malformed response / timeout | A05-G01/G03/D06 | NOT TESTED |
+| تطابق المبلغ والعملة والمرجع والحالة، وعدم تكرار الأثر المالي عند إعادة الإشعار | D06/A02-P01 | NOT TESTED |
+| direct/hosted card flow ومرجع المحاولة والخصوصية، دون بيانات حقيقية | A05-G02 | NOT TESTED |
+| الفصل بين payment confirmation وsupplier fulfillment، refund مقابل reconcile | A05-P01/P04 | NOT IMPLEMENTED/NOT TESTED |
+| واجهة الدفع والredirect ورسائل الفشل ar/en/RTL والأجهزة | A04-UI05/A08 | VISUAL_NOT_TESTED |
+لا تشغيل دفع أو سحب أو اتصال بمزود. [الدليل](../10-integrations/topup-provider-source-scan.md).
+
+## A05-N10 — قبول مقترح لدفعة Gateway الثانية
+| الحالة | المرجع | النتيجة |
+|---|---|---|
+| أسعار بكسور وعملات مختلفة وحدود rounding/minor units، تطابق مبلغ البدء والتأكيد | A05-G04 | NOT TESTED |
+| fake transport: timeout/slow/unknown/malformed JSON، لا تكرار غير آمن | A05-G05/A02-P01 | NOT TESTED |
+| ربط محاولة الدفع بسجل دائم، انتهاء الجلسة/العودة المؤجلة وتعدد الطلبات | A05-G06/D06 | NOT TESTED |
+| تحقق مصدر الرد وتطابق الحالة/المبلغ/العملة/المرجع، نتائج موحدة لكل موصل | D06/A05-G03 | NOT TESTED |
+| فصل التأكيد المالي عن تنفيذ طلب المورد، حالات pending/unknown | A05-P01/P04 | NOT IMPLEMENTED/NOT TESTED |
+| واجهة الدفع ورسائل الانتظار/الفشل والعودة ar/en/RTL والأجهزة | A04/A08/A09 | VISUAL_NOT_TESTED |
+[الدليل](../10-integrations/topup-provider-source-scan.md). لا اتصال حي أو تنفيذ معاملات.
+
+## A05-N11 — قبول مقترح لدفعة Gateway الثالثة
+| الحالة | المرجع | النتيجة |
+|---|---|---|
+| مصالحة دفعات كبيرة اصطناعية وحدود الموارد وإعادة المحاولة دون أثر مالي مكرر | A05-G07/A02-P01 | NOT TESTED |
+| مطابقة حقل مرجع الدفع مع DDL واستعلام السجلات المؤهلة | A05-G08 | NOT TESTED |
+| رفض نقل غير موثوق عبر fake transport/بيئة TLS محلية دون مزود حي | A05-G09 | NOT TESTED |
+| minor units/rounding، timeout/unknown، نتيجة موحدة ورفض تأكيد غير مطابق | A05-G04/G05/G03/D06 | NOT TESTED |
+| فصل payment reconciliation عن fulfillment reconciliation | A05-P01/P04 | NOT IMPLEMENTED/NOT TESTED |
+| عرض حالات الانتظار والعودة والفشل ar/en/RTL ومقاسات الأجهزة | A04/A08/A09 | VISUAL_NOT_TESTED |
+[الدليل](../10-integrations/topup-provider-source-scan.md). لا اتصال مالي حي.
+
+## A05-N12 — قبول مقترح لإكمال Gateway (غير منفذ)
+| الحالة | المرجع | النتيجة |
+|---|---|---|
+| mapping عملة الدفع المستقلة عن معرف البوابة ومطابقة DDL/عقد المزود | A05-G10 | NOT TESTED |
+| مبلغ كسري وتحويل minor units ودقة عملات مختلفة | A05-G04 | NOT TESTED |
+| response fake ناقص/فارغ/غير مطابق ونتائج pending/failed/unknown | A05-G03/D06 | NOT TESTED |
+| مراجعة timeout لكل بوابة ومصدر التأكيد والمرجع والحالة وعدم تكرار الأثر | A05-G05/D06/A02-P01 | NOT TESTED |
+| فصل تأكيد الدفع عن تنفيذ المورد وreconciliation المستقل | A05-P01/P04 | NOT IMPLEMENTED/NOT TESTED |
+| توافق واجهات الدفع والرسائل والعودة ar/en/RTL ومقاسات الأجهزة | A04/A08/A09 | VISUAL_NOT_TESTED |
+[الدليل](../10-integrations/topup-provider-source-scan.md). لا اتصال مالي حي ولا قبول A06.
+
+## A05-N13 — قبول مقترح لخدمات السحب
+| الحالة | المرجع | النتيجة |
+|---|---|---|
+| مطابقة Payout DTO/DDL وinformation والعملة/وحدات المبلغ والسجلات القديمة | A05-W01/A05-G04 | NOT TESTED |
+| fake Razorpay: contact جديد/قائم/فشل ونتيجة موحدة | A05-W02 | NOT TESTED |
+| fake payout: accepted/pending/settled/failed/unknown، تكرار وتأخر الرد ومصالحة الرصيد | A05-W03/D06/A02-P01 | NOT TESTED |
+| مطابقة admin/user/API وحفظ المرجع واستعلام الحالة، worker/reconcile | A06/A13 | NOT TESTED |
+| عرض حالات السحب والفشل والانتظار في ar/en/RTL والأجهزة | A08/A09 | VISUAL_NOT_TESTED |
+[الدليل](../10-integrations/topup-provider-source-scan.md). لا تنفيذ سحب أو اتصال مالي حي.
+
+## A05-N14 — قبول وظيفي للنماذج (غير منفذ)
+| الحالة | النطاق | النتيجة |
+|---|---|---|
+| ActivityLog polymorphic، Admin role/presence/profile/serialization والإشعارات | A07/A11 | NOT TESTED |
+| BasicControl cache hit/miss وتعديل الإعداد وmetaKeywords وrestart | A09/A13 | NOT TESTED |
+| Blog category/detail eager load، ar/en fallback، إدارة التصنيف وslug/SEO والبحث | A09/A12 | NOT TESTED |
+| Content single/multiple/media/locale create/edit/delete والعرض | A08/A09 | NOT TESTED/VISUAL_NOT_TESTED |
+| Card/Category/Service/Code scopes/events/soft delete/discount/campaign/stock | A02/A03/A10 | NOT TESTED؛ اختبارات الوحدات السابقة لا تكرر |
+[عقود النماذج](../04-modules/models/core-admin-content-catalog.md). لا تشغيل.
+
+## A05-N15 — قبول مقترح لعقود النماذج
+| الحالة | النطاق | النتيجة |
+|---|---|---|
+| ContentDetails locale/fallback وعلاقة الرأس وCRUD single/multiple | A09/A12 | NOT TESTED |
+| Coupon أهلية كل parent وخصم ثابت/نسبي/استبدال وحدود الوقت؛ Currency دقة وسعر غير صالح | A06/A10 | NOT TESTED |
+| Deposit مرجع متزامن وprune وحالة/علاقة غائبة؛ Gateway shape وتصنيف وحدود مالية | A06/A12/A13 | NOT TESTED |
+| FileStorage تبديل وrollback وقراءة قديمة واستمرار config | A09/A13 | NOT TESTED |
+| الإشعار/device token وملكية الأدوار وعزلها وJSON والتاريخ | A07/A11/A12 | NOT TESTED |
+| Kyc نموذج نشط/معدل وحماية المستندات؛ Language default/status/locale/RTL | A07/A09 | NOT TESTED |
+| صيانة سجل غائب وفشل حفظ وتفعيل/تعطيل، menu cache بعد تبديل الثيم | A05-M01/A03-W04/A13 | NOT TESTED |
+| العرض ar/en/RTL والثيمان والهاتف/اللوحي/سطح المكتب | A08/A09 | VISUAL_NOT_TESTED |
+[العقود](../04-modules/models/content-finance-settings-notifications.md). لا تشغيل.
+
+## A05-N16 — قبول مقترح لعقود النماذج
+| الحالة | النطاق | النتيجة |
+|---|---|---|
+| SMS fake: إعداد غائب/متعدد، شكل الطلب وفشل النقل وحماية الاعتمادات | A09/A11/A13 | NOT TESTED |
+| قالب لكل لغة وجمهور ونوع مالك، قناة معطلة، مفاتيح ناقصة | A05-M02/A07/A11 | NOT TESTED |
+| مرجع الطلب والتزامن وملكية التفاصيل وserialization | A04/A06/A12 | NOT TESTED |
+| Page SEO null/array وaccessor واللغات والأقسام والروابط | A05-M03/A08/A09/A12 | NOT TESTED |
+| حالة سحب مجهولة وشعار/علاقة مفقودة، fake contact جديد/قائم وفشل | A05-M04/A05-W02/A06 | NOT TESTED |
+| تقييم الأنواع والعدادات، دور مرتبط/مفقود/معطل وتفويض access | A05-M05/A07/A08/A10 | NOT TESTED |
+| عرض ar/en/RTL والثيمات والأجهزة للنماذج ذات الواجهة | A08/A09 | VISUAL_NOT_TESTED |
+[العقود](../04-modules/models/order-page-notification-payout-role.md). لا تشغيل.
+
+## A05-N17 — قبول مقترح لعقود النماذج
+| الحالة | النطاق | النتيجة |
+|---|---|---|
+| إعلان وحالاته وحقول اعتماد الحساب: serialization وعزل الأدوار | A05-M06/A07/A12 | NOT TESTED |
+| تصنيف بلغتين وfallback ونماذج مواصفات وتعداد | A05-M07/A08/A09 | NOT TESTED |
+| عرض ومحادثة لطرفين وإدارة وغياب عرض وتاريخ محلي | A07/A11/A12 | NOT TESTED |
+| علاقات الدفع وتحرير الرصيد بشكل ذري ومصالحة | A05-M08/S01/A06 | NOT TESTED |
+| اشتراك مكرر وSMS fake ومصدر إعداد | A10/A11/A13 | NOT TESTED |
+| تذكرة بلا رسالة، مرفقات API متعددة وملكية ورفع فاشل | A05-M09/M10/A07/A11 | NOT TESTED |
+| مرجع الحركة والتزامن ووصف المعاملات ar/en | A06/A09/A12 | NOT TESTED |
+| عرض الحالات والثيمات واللغات والأجهزة | A08/A09 | VISUAL_NOT_TESTED |
+[العقود](../04-modules/models/marketplace-support-transactions.md). لا تشغيل.
+
+## A05-N18 — قبول مقترح
+| الحالة | النطاق | النتيجة |
+|---|---|---|
+| User serialization/soft delete/restore/ملكية/رموز وهمية/cache | A05-M11/A07/A12/A13 | NOT TESTED |
+| User avatar وpresence وتعدد العلاقات واللغة | A08/A09/A11 | NOT TESTED/VISUAL_NOT_TESTED |
+| KYC قالب/مستند وهمي/صلاحيات وحالات وكاش | A07/A09/A12 | NOT TESTED |
+| login/tracking موقع غائب وبيانات وهمية وتقليل الاحتفاظ | Q06/A05-S01/A07/A13 | NOT TESTED |
+| علاقات Fund/TopUpSell وتحميلها عند الاستعمال | A05-M08/A06/A12 | NOT TESTED |
+| fake broadcast: تفويض القناة وpayload وأدوار وإعادة تحميل وفشل النقل | A05-M12/A07/A11/A13 | NOT TESTED |
+[العقود](../04-modules/models/user-identity-broadcast.md). لا تشغيل.
+
+## A05-N19 — قبول مقترح
+| الحالة | النطاق | النتيجة |
+|---|---|---|
+| CSV خام/رأس خاطئ/صف ناقص/مكرر/فشل جزئي وأكواد وهمية | A03-S04/M02-I04 | NOT TESTED |
+| تقرير أسعار وخصم وعملة وحالة وتوافق schema والعينات | A03-S05 | NOT TESTED |
+| CSV UTF-8 وأصفار وقيم نصية/تحييد صيغ وملكية التصدير | A05-M13/A07/A12 | NOT TESTED |
+| slug حالة الأحرف والاستثناء والتصادم والروابط | A05-M14/A09 | NOT TESTED |
+| phone length/code/type/normalization ورسائل ar/en | A05-M15/A07/A09 | NOT TESTED |
+| SQL projection/default/eager load/aggregate والحفظ والعداد | A05-M16/A02/A03/A12 | NOT TESTED |
+| validation/old input/redaction واستجابات الخطأ HTML/JSON | A07/A12/A13 | NOT TESTED |
+| صفحات رفع/تصدير/تحقق ورسائل RTL والثيمات | A08/A09 | VISUAL_NOT_TESTED |
+[العقود](../04-modules/controllers/import-export-validation-scopes.md). لا تشغيل.
+
+## A05-N20 — قبول مقترح
+| الحالة | النطاق | النتيجة |
+|---|---|---|
+| fake mail/queue: sender/subject/recipient/locale/fallback/failure | A11/A13 | NOT TESTED |
+| HTML template/placeholder/UTF-8/lang/dir وأمان البيانات | A05-M17/A07/A09 | NOT TESTED/VISUAL_NOT_TESTED |
+| TestMail payload وsendTestMail enabled/disabled وtransport fake | A05-M18/A11 | NOT TESTED |
+| JSON override وPHP group وnamespace delegation وDB outage وهمي | A09/A12/A13 | NOT TESTED |
+| إدارة اللغة وcache وrestart والـplaceholders والثيمات | A09/A13 | NOT TESTED/VISUAL_NOT_TESTED |
+[العقود](../04-modules/controllers/mail-localization-loader.md). لا تشغيل.
+
+## A05-N21 — قبول مقترح
+| الحالة | النطاق | النتيجة |
+|---|---|---|
+| عزل guards/brokers واستعادة حسابات وهمية | A05-M19/A07/A12 | NOT TESTED |
+| session/cookie/CSRF/restart/replicas/cache locks | A05-M20/A13 | NOT TESTED |
+| bearer/SPA/revoke/expiry/abilities/CORS | A05-M21/A07 | NOT TESTED |
+| hash verify/rehash/latency | A07/A13 | NOT TESTED |
+| DB strict/precision/constraints/UTF8/TLS policy | A05-M22/A12/A13 | NOT TESTED |
+| fake storage/public-private/driver change/failure/restart | A05-M23/A11/A13 | NOT TESTED |
+| fake log redaction/rotation/failure | A05-M24/A13 | NOT TESTED |
+| fake broadcast/ownership/transport failure | A05-M12/A11 | NOT TESTED |
+| الواجهات المتأثرة واللغات والثيمات | A08/A09 | VISUAL_NOT_TESTED |
+[العقود](../09-settings/infrastructure-config-contracts.md). لا تشغيل.
+
+## A05-N22 — قبول مقترح
+| الحالة | النطاق | النتيجة |
+|---|---|---|
+| fake SMS/manual/Infobip config precedence/timeout/rejection | A05-M25/SMS01/02 | NOT TESTED |
+| fake mail/transport map/failover/config rollback/restart | A05-M26/M27 | NOT TESTED |
+| fake Firebase foreground/background/device ownership/credential failure | A05-M28/M02 | NOT TESTED |
+| fake OAuth flags/callback/account state/restart وreCAPTCHA | A05-M29/D06 | NOT TESTED |
+| fake Azure availability/placeholder/locale/DB overrides | A09/A05-L01 | NOT TESTED |
+| Unicode/langCode/country picker والواجهات RTL/LTR | A05-M30/A08/A09 | VISUAL_NOT_TESTED |
+[العقود](../09-settings/notification-localization-config-contracts.md). لا تشغيل.
+
+## A05-N23 — قبول مقترح
+| الحالة | النطاق | النتيجة |
+|---|---|---|
+| content single/multiple لكل schema/validation/preview/locale/rollback | A05-M31/M32/A09/A12 | NOT TESTED |
+| country/phone prefix/flag/shared dialing code وdate/time/locale | A05-M15/A09 | NOT TESTED |
+| fake DataTables query/filters/search/escaping/fields/latency | A05-M33/M11/A13 | NOT TESTED |
+| fake storage breadcrumb create/update/GD MIME/encoding/resize | A05-M34/M35/A03-C02 | NOT TESTED |
+| Purify rich-text/structured/non-HTML/placeholder وrenderer | A05-M36/M17/A07 | NOT TESTED |
+| theme/preview/compiled views وRTL/LTR وأحجام العرض | A08/A09/A13 | VISUAL_NOT_TESTED |
+[العقود](../09-settings/content-presentation-config-contracts.md). لا تشغيل.
+
+## A05-N24 — قبول مقترح
+| الحالة | النطاق | النتيجة |
+|---|---|---|
+| fake payout: أنواع التحويل وvalidation/meta/رفض | A05-M37/W02/W03 | NOT TESTED |
+| withdrawal day/timezone/boundaries/config cache/restart | A05-M38/A06/A13 | NOT TESTED |
+| demo middleware/route coverage وPHP version/extensions/permissions | A05-M39/A07/A13 | NOT TESTED |
+| test.php config load وheaders/CSRF ومطابقة العبارات | D02/A09/A13 | NOT TESTED |
+| واجهات السحب والإدارة ar/en والثيمين | A08/A09 | VISUAL_NOT_TESTED |
+[العقود](../09-settings/payout-demo-install-config-contracts.md). لا تشغيل.
+
+## A05-N25 — قبول مقترح
+| الحالة | النطاق | النتيجة |
+|---|---|---|
+| migration vs dump vs isolated schema/constraints/rollback | A12/A13 | NOT TESTED |
+| fake account uniqueness/roles/brokers/token lifecycle/balance precision | A05-M40/M19/M21/A06/A07 | NOT TESTED |
+| fake storage schema/parameters and config restore | A05-M41/M23 | NOT TESTED |
+| language uniqueness/default/transaction/locale | A05-M42/A09 | NOT TESTED |
+| ticket/message/attachment FK/index/ownership/deletion | A05-M43/A11/A12 | NOT TESTED |
+| queue failed payload/retention/redaction وواجهات الهوية والدعم | A13/A08/A09 | NOT TESTED/VISUAL_NOT_TESTED |

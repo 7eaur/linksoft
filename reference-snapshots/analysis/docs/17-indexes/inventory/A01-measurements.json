@@ -1,0 +1,139 @@
+{
+  "batch": "A01-R01",
+  "documentation_head": "019e553a352feaee76a8d50f7d5a960cd20a130d",
+  "method": "git ls-tree -r -l -z for complete pinned trees; exact delta reconstruction",
+  "versions": {
+    "d166a513988abce8b705de057665f63a3fe04e70": {
+      "tree_sha": "cec56d11eb7efb2f40c0a96f76671c13104b305d",
+      "tracked_files": 54283,
+      "top_level": {
+        ".dockerignore": 1,
+        ".github": 1,
+        "Dockerfile": 1,
+        "README.md": 1,
+        "docs": 22,
+        "project": 54255,
+        "railway": 2
+      },
+      "classification": {
+        "other_origin_unconfirmed": 612,
+        "documentation": 22,
+        "application_logic": 305,
+        "asset_path_origin_unconfirmed": 1880,
+        "runtime_or_cache_path": 193,
+        "third_party_path": 51271
+      },
+      "line_results": {
+        "NOT_MEASURED_OUTSIDE_SOURCE_SUBSET": 53061,
+        "METADATA_ONLY_SENSITIVE_PATH": 332,
+        "MEASURED_LF": 890
+      },
+      "app_php_files": 305,
+      "php_symbol_candidates": 1668,
+      "registered_file_view_paths": 854
+    },
+    "b405dd9107583929ea280e091a945f0ced4ccba8": {
+      "tree_sha": "a4b4cdfba32a822aa65ef2023802a67d9bb938c2",
+      "tracked_files": 54320,
+      "top_level": {
+        ".dockerignore": 1,
+        ".github": 1,
+        "Dockerfile": 1,
+        "README.md": 1,
+        "docs": 26,
+        "project": 54286,
+        "railway": 4
+      },
+      "classification": {
+        "other_origin_unconfirmed": 625,
+        "documentation": 26,
+        "application_logic": 305,
+        "asset_path_origin_unconfirmed": 1900,
+        "runtime_or_cache_path": 193,
+        "third_party_path": 51271
+      },
+      "line_results": {
+        "NOT_MEASURED_OUTSIDE_SOURCE_SUBSET": 53087,
+        "METADATA_ONLY_SENSITIVE_PATH": 332,
+        "MEASURED_LF": 901
+      },
+      "app_php_files": 305,
+      "php_symbol_candidates": 1674,
+      "registered_file_view_paths": 858
+    },
+    "55e286591ac09b60129153c364212d4d5f1067aa": {
+      "tree_sha": "4d60e4fc4fb5eb27b3b304745a94d00ada43a507",
+      "tracked_files": 54324,
+      "top_level": {
+        ".dockerignore": 1,
+        ".github": 1,
+        "Dockerfile": 1,
+        "README.md": 1,
+        "docs": 26,
+        "project": 54290,
+        "railway": 4
+      },
+      "classification": {
+        "other_origin_unconfirmed": 627,
+        "documentation": 26,
+        "application_logic": 305,
+        "asset_path_origin_unconfirmed": 1902,
+        "runtime_or_cache_path": 193,
+        "third_party_path": 51271
+      },
+      "line_results": {
+        "NOT_MEASURED_OUTSIDE_SOURCE_SUBSET": 53089,
+        "METADATA_ONLY_SENSITIVE_PATH": 332,
+        "MEASURED_LF": 903
+      },
+      "app_php_files": 305,
+      "php_symbol_candidates": 1674,
+      "registered_file_view_paths": 862
+    }
+  },
+  "deltas": {
+    "baseline-target": {
+      "files": 48,
+      "statuses": {
+        "M": 11,
+        "A": 37
+      }
+    },
+    "target-observed": {
+      "files": 12,
+      "statuses": {
+        "M": 8,
+        "A": 4
+      }
+    }
+  },
+  "checks": {
+    "all_tree_entries_parsed": true,
+    "both_delta_reconstructions": true,
+    "baseline_csv_rows": 54283
+  },
+  "limitations": [
+    "No AST/symbol completeness, semantic file review or live deployment verification.",
+    "Not every text file has a line count. Sensitive-named files and SQL are metadata-only.",
+    "Classifications describe paths, not proof of original authorship or licenses.",
+    "Registered document links do not prove semantic completeness or freshness."
+  ],
+  "artifacts": {
+    "A01-baseline-files.csv.gz": {
+      "bytes": 1971269,
+      "sha256": "b2dbbb80a304386badd8889b67be984d87ca8e4040f1729764d40e4a9f3b57ea"
+    },
+    "A01-baseline-target.csv": {
+      "bytes": 11349,
+      "sha256": "923fa90a1b3748169cf4810c5dc2ff422598217282846bc46dd5c0dbbcf6d4f4"
+    },
+    "A01-php-symbol-candidates.csv.gz": {
+      "bytes": 74175,
+      "sha256": "87eb21da74c5c418880e60543f6592c2fc7178fe00a97b9ef4f21b6ae19653fc"
+    },
+    "A01-target-observed.csv": {
+      "bytes": 3333,
+      "sha256": "8c0b1b9e49a509c2791ea12200e814cdef29873b5c40f7f7d004e20d8a22edf0"
+    }
+  }
+}

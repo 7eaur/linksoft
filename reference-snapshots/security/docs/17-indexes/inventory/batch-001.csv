@@ -1,0 +1,4 @@
+id,path,type,bytes,sha,lines,status,owner,source
+"FILE:.dockerignore",".dockerignore","blob","236","eb895253b823be3b19db4a5a1e518edd768270a4","","PARTIAL","T1","https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/.dockerignore"
+"FILE:Dockerfile","Dockerfile","blob","2009","a2b21cb4b21a3cd47fab6a24fc7a0a5d6ad3bfd3","","PARTIAL","T1","https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/Dockerfile"
+"FILE:README.md","README.md","blob","10","298fcb83f99dc6da85e695601fdb82c5cc787c39","","PARTIAL","T1","https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/README.md"

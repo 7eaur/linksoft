@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
+  "method": "comment-masked line-level lexical candidates; direct Route::, same-line chain, possible continuation",
+  "files": [
+    {
+      "path": "project/project/routes/admin.php",
+      "blob_sha": "c2a3232ff80099513dab88d51387acd39b52b6fa",
+      "lines": 494,
+      "direct": 257,
+      "chain": 0,
+      "continuation": 0,
+      "total": 257
+    },
+    {
+      "path": "project/project/routes/api.php",
+      "blob_sha": "d44d30a3eb672049845477e43178b69050b04428",
+      "lines": 206,
+      "direct": 94,
+      "chain": 1,
+      "continuation": 0,
+      "total": 95
+    },
+    {
+      "path": "project/project/routes/channels.php",
+      "blob_sha": "5d451e1fae88c81c097aa55de6ff039a3cc0a1c3",
+      "lines": 18,
+      "direct": 0,
+      "chain": 0,
+      "continuation": 0,
+      "total": 0
+    },
+    {
+      "path": "project/project/routes/console.php",
+      "blob_sha": "e05f4c9a1b27a35c20ac897b44dfb7a9238ff9b7",
+      "lines": 19,
+      "direct": 0,
+      "chain": 0,
+      "continuation": 0,
+      "total": 0
+    },
+    {
+      "path": "project/project/routes/module/admin-module.php",
+      "blob_sha": "96d354f2ab6db94c1c951d3a6dcdc8e6a7365979",
+      "lines": 244,
+      "direct": 123,
+      "chain": 0,
+      "continuation": 0,
+      "total": 123
+    },
+    {
+      "path": "project/project/routes/module/frontend-module.php",
+      "blob_sha": "0a386e8c5bd4ea15d7a3b448d2c5b98fbaa019e5",
+      "lines": 61,
+      "direct": 19,
+      "chain": 0,
+      "continuation": 0,
+      "total": 19
+    },
+    {
+      "path": "project/project/routes/module/user-module.php",
+      "blob_sha": "8d172cff6df1937eadc6123297670f850785e66d",
+      "lines": 57,
+      "direct": 29,
+      "chain": 0,
+      "continuation": 0,
+      "total": 29
+    },
+    {
+      "path": "project/project/routes/web.php",
+      "blob_sha": "8582fee80793617727013cb84fb3df11a2efc1a7",
+      "lines": 203,
+      "direct": 81,
+      "chain": 0,
+      "continuation": 0,
+      "total": 81
+    }
+  ],
+  "total_candidates": 604,
+  "limitations": [
+    "Not Laravel runtime route:list",
+    "Dynamic declarations, macro calls, resource expansion, strings/heredoc and multiline expressions require owner verification",
+    "No endpoint paths, payloads, security decisions or full coverage inferred",
+    "Non-route continuation may be false positive"
+  ]
+}

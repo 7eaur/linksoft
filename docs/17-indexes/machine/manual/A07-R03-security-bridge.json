@@ -1,0 +1,698 @@
+{
+  "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
+  "observed_source_sha": "55e286591ac09b60129153c364212d4d5f1067aa",
+  "independent_security_docs_sha": "119e6463c94efeaa2a00d4c31263640cf47fde68",
+  "documentation_parent": "30012a1c6bc76ecc796ebf0086f56b39524ed341",
+  "package_files": 51,
+  "package_same_blobs": 51,
+  "package_identity": [
+    {
+      "path": "project/project/vendor/strilluminate/default/README.md",
+      "target_blob": "37bd47f9f20a66a40a07e65759aa453756bb08f2",
+      "observed_blob": "37bd47f9f20a66a40a07e65759aa453756bb08f2"
+    },
+    {
+      "path": "project/project/vendor/strilluminate/default/composer.json",
+      "target_blob": "5e0eac8a1a95ed79b38f6f977ad4e7468f6cbe1d",
+      "observed_blob": "5e0eac8a1a95ed79b38f6f977ad4e7468f6cbe1d"
+    },
+    {
+      "path": "project/project/vendor/strilluminate/default/src/Activedwe/w.php",
+      "target_blob": "7cc418d8e72338573c145e7f3eb347a71727afa5",
+      "observed_blob": "7cc418d8e72338573c145e7f3eb347a71727afa5"
+    },
+    {
+      "path": "project/project/vendor/strilluminate/default/src/Activegiv/A.php",
+      "target_blob": "8fffd8bd5c147dbc5ed023999404573c5efe272a",
+      "observed_blob": "8fffd8bd5c147dbc5ed023999404573c5efe272a"
+    },
+    {
+      "path": "project/project/vendor/strilluminate/default/src/Activegiv/C.php",
+      "target_blob": "577c52751e9d1462380646e182bd3a7d67bb89ef",
+      "observed_blob": "577c52751e9d1462380646e182bd3a7d67bb89ef"
+    },
+    {
+      "path": "project/project/vendor/strilluminate/default/src/Activegiv/E.php",
+      "target_blob": "45ef66157f2fe3de2bd77e0e6003d8b2be43aeb8",
+      "observed_blob": "45ef66157f2fe3de2bd77e0e6003d8b2be43aeb8"
+    },
+    {
+      "path": "project/project/vendor/strilluminate/default/src/Activegiv/R.php",
+      "target_blob": "4c49992c04f6dceeee2d9d72955673b361e423de",
+      "observed_blob": "4c49992c04f6dceeee2d9d72955673b361e423de"
+    },
+    {
+      "path": "project/project/vendor/strilluminate/default/src/Activereq/Activeck/CP.php",
+      "target_blob": "92341704a2622baf71bef796bc118e1cf44725b6",
+      "observed_blob": "92341704a2622baf71bef796bc118e1cf44725b6"
+    },
+    {
+      "path": "project/project/vendor/strilluminate/default/src/Activereq/Activeck/CPd.php",
+      "target_blob": "f4184a1842cc4317bd274ca2fd90fab90d579175",
+      "observed_blob": "f4184a1842cc4317bd274ca2fd90fab90d579175"
+    },
+    {
+      "path": "project/project/vendor/strilluminate/default/src/Activereq/Activeck/M.php",
+      "target_blob": "70a0f6bf4fb09ce52192b7b1f73179af1a713e0b",
+      "observed_blob": "70a0f6bf4fb09ce52192b7b1f73179af1a713e0b"
+    },
+    {
+      "path": "project/project/vendor/strilluminate/default/src/Activereq/Activeck/WTC.php",
+      "target_blob": "4f68997ec9de877825b5c15f7dcf93b0a74ee708",
+      "observed_blob": "4f68997ec9de877825b5c15f7dcf93b0a74ee708"
+    },
+    {
+      "path": "project/project/vendor/strilluminate/default/src/Activereq/Activemod/PC.php",
+      "target_blob": "44a0de2d9399d7782cfe9a52473feb2ee09df9f3",
+      "observed_blob": "44a0de2d9399d7782cfe9a52473feb2ee09df9f3"
+    },
+    {
+      "path": "project/project/vendor/strilluminate/default/src/Activesce/Activearr/AP.blade.php",
+      "target_blob": "0f2c502b53414a3d9b50b357ce783edb27d25591",
+      "observed_blob": "0f2c502b53414a3d9b50b357ce783edb27d25591"
+    },
+    {
+      "path": "project/project/vendor/strilluminate/default/src/Activesce/CP.blade.php",
+      "target_blob": "5195ca43b0f05e5296a3d40566b9dd5f433253c6",
+      "observed_blob": "5195ca43b0f05e5296a3d40566b9dd5f433253c6"
+    },
+    {
+      "path": "project/project/vendor/strilluminate/default/src/Activesce/CR.blade.php",
+      "target_blob": "8a3e26a2fdad9a26f10e9105585a24e6442de614",
+      "observed_blob": "8a3e26a2fdad9a26f10e9105585a24e6442de614"
+    },
+    {
+      "path": "project/project/vendor/strilluminate/default/src/Activesce/IN.blade.php",
+      "target_blob": "8781cfc403c07fdd8b4557bf43f8cd25153a6041",
+      "observed_blob": "8781cfc403c07fdd8b4557bf43f8cd25153a6041"
+    },
+    {
+      "path": "project/project/vendor/strilluminate/default/src/Activesce/M.blade.php",
+      "target_blob": "f4950ffbb244ccde796ce6e8bf4cea31e8b23e97",
+      "observed_blob": "f4950ffbb244ccde796ce6e8bf4cea31e8b23e97"
+    },
+    {
+      "path": "project/project/vendor/strilluminate/default/src/Activesce/PV.blade.php",
+      "target_blob": "7a321cdcc82a2f8852c1c4fbc31e927389b4f5a7",
+      "observed_blob": "7a321cdcc82a2f8852c1c4fbc31e927389b4f5a7"
+    },
+    {
+      "path": "project/project/vendor/strilluminate/default/src/Activesce/S.blade.php",
+      "target_blob": "1ea84795dba79ffaf2cabf28c2c12908f03747d6",
+      "observed_blob": "1ea84795dba79ffaf2cabf28c2c12908f03747d6"
+    },
+    {
+      "path": "project/project/vendor/strilluminate/default/src/Activesol/Activedec/GDC.php",
+      "target_blob": "6f27781e38f846ffe5d6b200d4875a561911c5a5",
+      "observed_blob": "6f27781e38f846ffe5d6b200d4875a561911c5a5"
+    },
+    {
+      "path": "project/project/vendor/strilluminate/default/src/Activesol/Activedec/RDC.php",
+      "target_blob": "607887db2f4e9c3ef10d86954d52250608c6dab6",
+      "observed_blob": "607887db2f4e9c3ef10d86954d52250608c6dab6"
+    },
+    {
+      "path": "project/project/vendor/strilluminate/default/src/Activesol/Activetalk/TM.php",
+      "target_blob": "5b63e9bc8396624b505d75b45b547ce01a6d7aaa",
+      "observed_blob": "5b63e9bc8396624b505d75b45b547ce01a6d7aaa"
+    },
+    {
+      "path": "project/project/vendor/strilluminate/default/src/Activesyno/DL.php",
+      "target_blob": "481d0ede90a61858599bf039b46f126bde98b93b",
+      "observed_blob": "481d0ede90a61858599bf039b46f126bde98b93b"
+    },
+    {
+      "path": "project/project/vendor/strilluminate/default/src/Activesyno/JS.php",
+      "target_blob": "d0ab9c8104f7b3c599e6da7080b4cff55b253766",
+      "observed_blob": "d0ab9c8104f7b3c599e6da7080b4cff55b253766"
+    },
+    {
+      "path": "project/project/vendor/strilluminate/default/src/Activesyno/JV.php",
+      "target_blob": "60e5b09c75ab7d0307f08cf85ca386007446d6c9",
+      "observed_blob": "60e5b09c75ab7d0307f08cf85ca386007446d6c9"
+    },
+    {
+      "path": "project/project/vendor/strilluminate/default/src/Activesyno/OW.json",
+      "target_blob": "0a94db7305ce62189622106fda5c53a37bdff53c",
+      "observed_blob": "0a94db7305ce62189622106fda5c53a37bdff53c"
+    },
+    {
+      "path": "project/project/vendor/strilluminate/default/src/Activesyno/ST.php",
+      "target_blob": "41baed5886c464f56209f4d38fcf665213d52d3e",
+      "observed_blob": "41baed5886c464f56209f4d38fcf665213d52d3e"
+    },
+    {
+      "path": "project/project/vendor/strilluminate/default/src/Activewor/BS.php",
+      "target_blob": "a2fd8a5f55f70d1e04489f0f355c2885164822eb",
+      "observed_blob": "a2fd8a5f55f70d1e04489f0f355c2885164822eb"
+    },
+    {
+      "path": "project/project/vendor/strilluminate/default/src/Activewor/DH.php",
+      "target_blob": "3f3a157ffc77c23b350d5481cc7f6f8e7329c50a",
+      "observed_blob": "3f3a157ffc77c23b350d5481cc7f6f8e7329c50a"
+    },
+    {
+      "path": "project/project/vendor/strilluminate/default/src/Activewor/IN.php",
+      "target_blob": "8cd1dd5a6f2260f3ba97dccd9123f3bd7e32b861",
+      "observed_blob": "8cd1dd5a6f2260f3ba97dccd9123f3bd7e32b861"
+    },
+    {
+      "path": "project/project/vendor/strilluminate/default/src/Activewor/RD.php",
+      "target_blob": "0419927c9db41e25185bb7d6025ef01f075fa180",
+      "observed_blob": "0419927c9db41e25185bb7d6025ef01f075fa180"
+    },
+    {
+      "path": "project/project/vendor/strilluminate/default/src/Activewor/RR.php",
+      "target_blob": "0dd9cfc9b47257bcae716f581e85569a7acf23e0",
+      "observed_blob": "0dd9cfc9b47257bcae716f581e85569a7acf23e0"
+    },
+    {
+      "path": "project/project/vendor/xsoap/init/README.md",
+      "target_blob": "eb79026e66f14589bfcae172ce9c40f126aec69f",
+      "observed_blob": "eb79026e66f14589bfcae172ce9c40f126aec69f"
+    },
+    {
+      "path": "project/project/vendor/xsoap/init/composer.json",
+      "target_blob": "e9906288602eb44e38ba14a16bd1123e27a41902",
+      "observed_blob": "e9906288602eb44e38ba14a16bd1123e27a41902"
+    },
+    {
+      "path": "project/project/vendor/xsoap/init/src/Ars/Ai.php",
+      "target_blob": "95ff01ea8c6ef4858029d8abdda130cf19bf75c7",
+      "observed_blob": "95ff01ea8c6ef4858029d8abdda130cf19bf75c7"
+    },
+    {
+      "path": "project/project/vendor/xsoap/init/src/Asp/CN.php",
+      "target_blob": "62740ce2f32211fd297f84009cd8b2d2839b2f59",
+      "observed_blob": "62740ce2f32211fd297f84009cd8b2d2839b2f59"
+    },
+    {
+      "path": "project/project/vendor/xsoap/init/src/Cont/AP.php",
+      "target_blob": "1d0514359f5b559839d175eb9d368766526956d2",
+      "observed_blob": "1d0514359f5b559839d175eb9d368766526956d2"
+    },
+    {
+      "path": "project/project/vendor/xsoap/init/src/Cont/RT.php",
+      "target_blob": "00e133dae0dd8a04c500169a4d2a1846559c7a8f",
+      "observed_blob": "00e133dae0dd8a04c500169a4d2a1846559c7a8f"
+    },
+    {
+      "path": "project/project/vendor/xsoap/init/src/Cri/AL.php",
+      "target_blob": "841d8b5cd751047739635473cd111b9b09051bfa",
+      "observed_blob": "841d8b5cd751047739635473cd111b9b09051bfa"
+    },
+    {
+      "path": "project/project/vendor/xsoap/init/src/Cri/MT.php",
+      "target_blob": "fbb3bf4f97878f7e4bee1132705e403f873482f4",
+      "observed_blob": "fbb3bf4f97878f7e4bee1132705e403f873482f4"
+    },
+    {
+      "path": "project/project/vendor/xsoap/init/src/Draug/MD.php",
+      "target_blob": "d73f9ce4d1826de4532c919eb2c46fd540f4a84d",
+      "observed_blob": "d73f9ce4d1826de4532c919eb2c46fd540f4a84d"
+    },
+    {
+      "path": "project/project/vendor/xsoap/init/src/Enc/EN.php",
+      "target_blob": "7a65e51d6cc01c337e1196f0fc0c3ed36f12c565",
+      "observed_blob": "7a65e51d6cc01c337e1196f0fc0c3ed36f12c565"
+    },
+    {
+      "path": "project/project/vendor/xsoap/init/src/Rec/DIG.php",
+      "target_blob": "9d318b32df587665a0aa2a086777c28cff7a79db",
+      "observed_blob": "9d318b32df587665a0aa2a086777c28cff7a79db"
+    },
+    {
+      "path": "project/project/vendor/xsoap/init/src/tmp/A.tmp",
+      "target_blob": "9ad2b638e691ee64851012aae76115656109c380",
+      "observed_blob": "9ad2b638e691ee64851012aae76115656109c380"
+    },
+    {
+      "path": "project/project/vendor/xsoap/init/src/tmp/C.tmp",
+      "target_blob": "e50e3cedc5c1967717eb8be81f0c804cd6be5631",
+      "observed_blob": "e50e3cedc5c1967717eb8be81f0c804cd6be5631"
+    },
+    {
+      "path": "project/project/vendor/xsoap/init/src/tmp/CP.tmp",
+      "target_blob": "64e2011122d1063d9e6aa2f2790cd605276a7779",
+      "observed_blob": "64e2011122d1063d9e6aa2f2790cd605276a7779"
+    },
+    {
+      "path": "project/project/vendor/xsoap/init/src/tmp/CPd.tmp",
+      "target_blob": "00e1831edb06c08c77dd6d04e01aa0a6b4625bcb",
+      "observed_blob": "00e1831edb06c08c77dd6d04e01aa0a6b4625bcb"
+    },
+    {
+      "path": "project/project/vendor/xsoap/init/src/tmp/E.tmp",
+      "target_blob": "eddc9da05af118361c0a003c768b87c3dfcca71b",
+      "observed_blob": "eddc9da05af118361c0a003c768b87c3dfcca71b"
+    },
+    {
+      "path": "project/project/vendor/xsoap/init/src/tmp/M.tmp",
+      "target_blob": "99c0e91b553f2ca4a71e17f67f02199ed3b15b73",
+      "observed_blob": "99c0e91b553f2ca4a71e17f67f02199ed3b15b73"
+    },
+    {
+      "path": "project/project/vendor/xsoap/init/src/tmp/R.tmp",
+      "target_blob": "9f5349d47af05fd534eb6bdfc670b0b974c80b1b",
+      "observed_blob": "9f5349d47af05fd534eb6bdfc670b0b974c80b1b"
+    },
+    {
+      "path": "project/project/vendor/xsoap/init/src/tmp/WTC.tmp",
+      "target_blob": "072d35f7e705eeb38bb0c7c4d3dc2ba2fa060246",
+      "observed_blob": "072d35f7e705eeb38bb0c7c4d3dc2ba2fa060246"
+    }
+  ],
+  "source_locations": [
+    {
+      "path": "project/project/vendor/xsoap/init/src/Cont/RT.php",
+      "target_blob": "00e133dae0dd8a04c500169a4d2a1846559c7a8f",
+      "observed_blob": "00e133dae0dd8a04c500169a4d2a1846559c7a8f",
+      "matching_lines": {
+        "pushMiddlewareToGroup": [
+          14
+        ]
+      }
+    },
+    {
+      "path": "project/project/vendor/xsoap/init/src/Draug/MD.php",
+      "target_blob": "d73f9ce4d1826de4532c919eb2c46fd540f4a84d",
+      "observed_blob": "d73f9ce4d1826de4532c919eb2c46fd540f4a84d",
+      "matching_lines": {
+        "Ai::getData": [
+          12
+        ]
+      }
+    },
+    {
+      "path": "project/project/vendor/xsoap/init/src/Ars/Ai.php",
+      "target_blob": "95ff01ea8c6ef4858029d8abdda130cf19bf75c7",
+      "observed_blob": "95ff01ea8c6ef4858029d8abdda130cf19bf75c7",
+      "matching_lines": {
+        "class_exists": [
+          20
+        ],
+        "rrmdir": [
+          23
+        ]
+      }
+    },
+    {
+      "path": "project/project/vendor/xsoap/init/src/Cri/MT.php",
+      "target_blob": "fbb3bf4f97878f7e4bee1132705e403f873482f4",
+      "observed_blob": "fbb3bf4f97878f7e4bee1132705e403f873482f4",
+      "matching_lines": {
+        "filetype": [
+          13
+        ],
+        "unlink": [
+          15
+        ],
+        "rmdir": [
+          7,
+          14,
+          19
+        ]
+      }
+    },
+    {
+      "path": "project/project/vendor/strilluminate/default/src/Activewor/IN.php",
+      "target_blob": "8cd1dd5a6f2260f3ba97dccd9123f3bd7e32b861",
+      "observed_blob": "8cd1dd5a6f2260f3ba97dccd9123f3bd7e32b861",
+      "matching_lines": {
+        "function getToken": [
+          42
+        ],
+        "http_build_query": [
+          44
+        ],
+        "www:": [
+          49
+        ],
+        "function setEnv": [
+          60
+        ],
+        "fopen": [
+          76
+        ],
+        "fwrite": [
+          77
+        ]
+      }
+    },
+    {
+      "path": "project/project/vendor/strilluminate/default/src/Activewor/RR.php",
+      "target_blob": "0dd9cfc9b47257bcae716f581e85569a7acf23e0",
+      "observed_blob": "0dd9cfc9b47257bcae716f581e85569a7acf23e0",
+      "matching_lines": {
+        "curl_exec": [
+          25
+        ],
+        "function fwCircuit": [
+          30
+        ],
+        "file_put_contents": [
+          36
+        ]
+      }
+    },
+    {
+      "path": "project/project/bootstrap/cache/packages.php",
+      "target_blob": "5aff62ee41680aa341a687f0acfb824a2c9cd04f",
+      "observed_blob": "5aff62ee41680aa341a687f0acfb824a2c9cd04f",
+      "matching_lines": {
+        "strilluminate/default": [
+          157
+        ],
+        "xsoap/init": [
+          167
+        ]
+      }
+    },
+    {
+      "path": "project/project/app/Http/Middleware/AdminAuthorizeMiddleware.php",
+      "target_blob": "9fa0db840840a89f9673ab4763e26a6cdfdd2847",
+      "observed_blob": "9fa0db840840a89f9673ab4763e26a6cdfdd2847",
+      "matching_lines": {
+        "permissionLists": [
+          18,
+          19,
+          22
+        ],
+        "return $next": [
+          20,
+          23
+        ]
+      }
+    },
+    {
+      "path": "project/project/app/Http/Middleware/CheckStatusApi.php",
+      "target_blob": "0ce9ed71fc8a71567d8d81b04d65e1586ad0a352",
+      "observed_blob": "0ce9ed71fc8a71567d8d81b04d65e1586ad0a352",
+      "matching_lines": {
+        "diffInSeconds": [
+          36,
+          50
+        ],
+        "return $next": [
+          32,
+          72
+        ]
+      }
+    },
+    {
+      "path": "project/project/app/Helpers/GoogleAuthenticator.php",
+      "target_blob": "0139a7c430bf6c62e44eeacae59574b08fdbd76c",
+      "observed_blob": "0139a7c430bf6c62e44eeacae59574b08fdbd76c",
+      "matching_lines": {
+        "chart.googleapis.com": [
+          92
+        ],
+        "secret=": [
+          87
+        ]
+      }
+    }
+  ],
+  "security_issue_count": 39,
+  "issue_review": [
+    {
+      "id": "A07-S01",
+      "line": 479,
+      "prior_classification": "عاجلة قبل اعتماد إدارة الموظفين؛ SOURCE_ONLY؛ A07",
+      "review": "ISOLATED_UNIT_SUBSET_FAILS_OPEN",
+      "status": "OPEN_NO_ACCEPTANCE_CHANGE"
+    },
+    {
+      "id": "A07-S02",
+      "line": 480,
+      "prior_classification": "عالية؛ SOURCE_ONLY؛ A07/A12",
+      "review": "PRIOR_EVIDENCE_READ_INTEGRATION_NOT_RUN",
+      "status": "OPEN_NO_ACCEPTANCE_CHANGE"
+    },
+    {
+      "id": "A07-S03",
+      "line": 481,
+      "prior_classification": "عالية؛ SOURCE_ONLY مشروط؛ A07/A13",
+      "review": "PRIOR_EVIDENCE_READ_INTEGRATION_NOT_RUN",
+      "status": "OPEN_NO_ACCEPTANCE_CHANGE"
+    },
+    {
+      "id": "A07-S04",
+      "line": 482,
+      "prior_classification": "متوسطة؛ SOURCE_MISMATCH؛ A07/A08/A09",
+      "review": "PRIOR_EVIDENCE_READ_INTEGRATION_NOT_RUN",
+      "status": "OPEN_NO_ACCEPTANCE_CHANGE"
+    },
+    {
+      "id": "A07-S05",
+      "line": 484,
+      "prior_classification": "عالية؛ SOURCE_ONLY؛ A07/A09",
+      "review": "PRIOR_EVIDENCE_READ_INTEGRATION_NOT_RUN",
+      "status": "OPEN_NO_ACCEPTANCE_CHANGE"
+    },
+    {
+      "id": "A07-S06",
+      "line": 485,
+      "prior_classification": "عاجلة قبل اعتماد الاستعادة؛ SOURCE_ONLY؛ A07/A12",
+      "review": "PRIOR_EVIDENCE_READ_INTEGRATION_NOT_RUN",
+      "status": "OPEN_NO_ACCEPTANCE_CHANGE"
+    },
+    {
+      "id": "A07-S07",
+      "line": 486,
+      "prior_classification": "متوسطة/عالية مشروطة؛ SOURCE_ONLY؛ A07/A08/A12",
+      "review": "PRIOR_EVIDENCE_READ_INTEGRATION_NOT_RUN",
+      "status": "OPEN_NO_ACCEPTANCE_CHANGE"
+    },
+    {
+      "id": "A07-S08",
+      "line": 488,
+      "prior_classification": "عالية قبل اعتماد API؛ SOURCE_ONLY؛ A07/A12",
+      "review": "PRIOR_EVIDENCE_READ_INTEGRATION_NOT_RUN",
+      "status": "OPEN_NO_ACCEPTANCE_CHANGE"
+    },
+    {
+      "id": "A07-S09",
+      "line": 489,
+      "prior_classification": "عاجلة قبل اعتماد 2FA؛ SOURCE_ONLY؛ A07/A08/A11/A12",
+      "review": "ISOLATED_UNIT_SUBSET_FAILS_OPEN",
+      "status": "OPEN_NO_ACCEPTANCE_CHANGE"
+    },
+    {
+      "id": "A07-S10",
+      "line": 490,
+      "prior_classification": "عاجلة قبل اعتماد المصادقة؛ SOURCE_ONLY؛ A07/A12",
+      "review": "ISOLATED_UNIT_SUBSET_FAILS_OPEN",
+      "status": "OPEN_NO_ACCEPTANCE_CHANGE"
+    },
+    {
+      "id": "A07-S11",
+      "line": 491,
+      "prior_classification": "متوسطة؛ SOURCE_MISMATCH؛ A07/A08/A11",
+      "review": "PRIOR_EVIDENCE_READ_INTEGRATION_NOT_RUN",
+      "status": "OPEN_NO_ACCEPTANCE_CHANGE"
+    },
+    {
+      "id": "A07-S12",
+      "line": 493,
+      "prior_classification": "عالية؛ SOURCE_ONLY؛ A07",
+      "review": "PRIOR_EVIDENCE_READ_INTEGRATION_NOT_RUN",
+      "status": "OPEN_NO_ACCEPTANCE_CHANGE"
+    },
+    {
+      "id": "A07-S13",
+      "line": 494,
+      "prior_classification": "عالية؛ SOURCE_MISMATCH؛ A07/A12",
+      "review": "PRIOR_EVIDENCE_READ_INTEGRATION_NOT_RUN",
+      "status": "OPEN_NO_ACCEPTANCE_CHANGE"
+    },
+    {
+      "id": "A07-S14",
+      "line": 495,
+      "prior_classification": "عالية؛ SOURCE_ONLY؛ A07/A09/A12",
+      "review": "PRIOR_EVIDENCE_READ_INTEGRATION_NOT_RUN",
+      "status": "OPEN_NO_ACCEPTANCE_CHANGE"
+    },
+    {
+      "id": "A07-S15",
+      "line": 496,
+      "prior_classification": "عاجلة قبل اعتماد KYC؛ SOURCE_ONLY؛ A07/A12/A13",
+      "review": "PRIOR_EVIDENCE_READ_INTEGRATION_NOT_RUN",
+      "status": "OPEN_NO_ACCEPTANCE_CHANGE"
+    },
+    {
+      "id": "A07-S16",
+      "line": 497,
+      "prior_classification": "متوسطة؛ SOURCE_MISMATCH؛ A07/A08/A12",
+      "review": "PRIOR_EVIDENCE_READ_INTEGRATION_NOT_RUN",
+      "status": "OPEN_NO_ACCEPTANCE_CHANGE"
+    },
+    {
+      "id": "A07-S17",
+      "line": 499,
+      "prior_classification": "عالية؛ SOURCE_ONLY؛ A07/A08/A12",
+      "review": "PRIOR_EVIDENCE_READ_INTEGRATION_NOT_RUN",
+      "status": "OPEN_NO_ACCEPTANCE_CHANGE"
+    },
+    {
+      "id": "A07-S18",
+      "line": 500,
+      "prior_classification": "عاجلة قبل اعتماد صلاحيات الموظفين؛ SOURCE_ONLY؛ A07/A12",
+      "review": "PRIOR_EVIDENCE_READ_INTEGRATION_NOT_RUN",
+      "status": "OPEN_NO_ACCEPTANCE_CHANGE"
+    },
+    {
+      "id": "A07-S19",
+      "line": 501,
+      "prior_classification": "عالية؛ SOURCE_MISMATCH؛ A07/A12",
+      "review": "PRIOR_EVIDENCE_READ_INTEGRATION_NOT_RUN",
+      "status": "OPEN_NO_ACCEPTANCE_CHANGE"
+    },
+    {
+      "id": "A07-S20",
+      "line": 502,
+      "prior_classification": "عاجلة قبل تفعيل حذف الحساب؛ SOURCE_ONLY؛ A07/A12/A13",
+      "review": "PRIOR_EVIDENCE_READ_INTEGRATION_NOT_RUN",
+      "status": "OPEN_NO_ACCEPTANCE_CHANGE"
+    },
+    {
+      "id": "A07-S21",
+      "line": 505,
+      "prior_classification": "عالية؛ SOURCE_MISMATCH؛ A07/A12",
+      "review": "PRIOR_EVIDENCE_READ_INTEGRATION_NOT_RUN",
+      "status": "OPEN_NO_ACCEPTANCE_CHANGE"
+    },
+    {
+      "id": "A07-S22",
+      "line": 506,
+      "prior_classification": "عاجلة قبل اعتماد الشراء؛ SOURCE_ONLY؛ A07/A12",
+      "review": "PRIOR_EVIDENCE_READ_INTEGRATION_NOT_RUN",
+      "status": "OPEN_NO_ACCEPTANCE_CHANGE"
+    },
+    {
+      "id": "A07-S23",
+      "line": 507,
+      "prior_classification": "عاجلة قبل اعتماد الدفع والسحب؛ SOURCE_ONLY؛ A07/A12/A13",
+      "review": "PRIOR_EVIDENCE_READ_INTEGRATION_NOT_RUN",
+      "status": "OPEN_NO_ACCEPTANCE_CHANGE"
+    },
+    {
+      "id": "A07-S24",
+      "line": 509,
+      "prior_classification": "عاجلة قبل اعتماد السوق؛ SOURCE_ONLY؛ A07/A12",
+      "review": "PRIOR_EVIDENCE_READ_INTEGRATION_NOT_RUN",
+      "status": "OPEN_NO_ACCEPTANCE_CHANGE"
+    },
+    {
+      "id": "A07-S25",
+      "line": 510,
+      "prior_classification": "عاجلة قبل تفعيل السوق؛ SOURCE_ONLY؛ A07/A12",
+      "review": "PRIOR_EVIDENCE_READ_INTEGRATION_NOT_RUN",
+      "status": "OPEN_NO_ACCEPTANCE_CHANGE"
+    },
+    {
+      "id": "A07-S26",
+      "line": 511,
+      "prior_classification": "عالية؛ SOURCE_ONLY؛ A07",
+      "review": "PRIOR_EVIDENCE_READ_INTEGRATION_NOT_RUN",
+      "status": "OPEN_NO_ACCEPTANCE_CHANGE"
+    },
+    {
+      "id": "A07-S27",
+      "line": 512,
+      "prior_classification": "عاجلة قبل تفعيل مخزون الأكواد؛ SOURCE_ONLY؛ A07/A12/A13",
+      "review": "PRIOR_EVIDENCE_READ_INTEGRATION_NOT_RUN",
+      "status": "OPEN_NO_ACCEPTANCE_CHANGE"
+    },
+    {
+      "id": "A07-S28",
+      "line": 513,
+      "prior_classification": "عالية؛ SOURCE_ONLY؛ A07/A12",
+      "review": "PRIOR_EVIDENCE_READ_INTEGRATION_NOT_RUN",
+      "status": "OPEN_NO_ACCEPTANCE_CHANGE"
+    },
+    {
+      "id": "A07-S29",
+      "line": 514,
+      "prior_classification": "عالية قبل الربط الخارجي؛ SOURCE_ONLY؛ A07/A12",
+      "review": "PRIOR_EVIDENCE_READ_INTEGRATION_NOT_RUN",
+      "status": "OPEN_NO_ACCEPTANCE_CHANGE"
+    },
+    {
+      "id": "A07-S30",
+      "line": 516,
+      "prior_classification": "عاجلة قبل اعتماد الدعم؛ SOURCE_ONLY؛ A07/A11/A12",
+      "review": "PRIOR_EVIDENCE_READ_INTEGRATION_NOT_RUN",
+      "status": "OPEN_NO_ACCEPTANCE_CHANGE"
+    },
+    {
+      "id": "A07-S31",
+      "line": 517,
+      "prior_classification": "عالية؛ SOURCE_ONLY؛ A07/A11/A12",
+      "review": "PRIOR_EVIDENCE_READ_INTEGRATION_NOT_RUN",
+      "status": "OPEN_NO_ACCEPTANCE_CHANGE"
+    },
+    {
+      "id": "A07-S32",
+      "line": 518,
+      "prior_classification": "عاجلة قبل المحادثات؛ SOURCE_ONLY؛ A07/A11",
+      "review": "PRIOR_EVIDENCE_READ_INTEGRATION_NOT_RUN",
+      "status": "OPEN_NO_ACCEPTANCE_CHANGE"
+    },
+    {
+      "id": "A07-S33",
+      "line": 519,
+      "prior_classification": "عالية؛ SOURCE_ONLY؛ A07/A11",
+      "review": "PRIOR_EVIDENCE_READ_INTEGRATION_NOT_RUN",
+      "status": "OPEN_NO_ACCEPTANCE_CHANGE"
+    },
+    {
+      "id": "A07-S34",
+      "line": 520,
+      "prior_classification": "عالية؛ SOURCE_ONLY؛ A07/A11",
+      "review": "PRIOR_EVIDENCE_READ_INTEGRATION_NOT_RUN",
+      "status": "OPEN_NO_ACCEPTANCE_CHANGE"
+    },
+    {
+      "id": "A07-S35",
+      "line": 521,
+      "prior_classification": "عاجلة قبل البث؛ SOURCE_ONLY؛ A07/A11/A13",
+      "review": "PRIOR_EVIDENCE_READ_INTEGRATION_NOT_RUN",
+      "status": "OPEN_NO_ACCEPTANCE_CHANGE"
+    },
+    {
+      "id": "A07-S36",
+      "line": 522,
+      "prior_classification": "متوسطة/عالية؛ SOURCE_ONLY؛ A07/A11/A13",
+      "review": "PRIOR_EVIDENCE_READ_INTEGRATION_NOT_RUN",
+      "status": "OPEN_NO_ACCEPTANCE_CHANGE"
+    },
+    {
+      "id": "A07-S37",
+      "line": 524,
+      "prior_classification": "عالية قبل اعتماد الاتصال؛ SOURCE_ONLY؛ A07/A09/A13",
+      "review": "PRIOR_EVIDENCE_READ_INTEGRATION_NOT_RUN",
+      "status": "OPEN_NO_ACCEPTANCE_CHANGE"
+    },
+    {
+      "id": "A07-S38",
+      "line": 525,
+      "prior_classification": "عالية؛ SOURCE_ONLY؛ A07/A11/A12",
+      "review": "PRIOR_EVIDENCE_READ_INTEGRATION_NOT_RUN",
+      "status": "OPEN_NO_ACCEPTANCE_CHANGE"
+    },
+    {
+      "id": "A07-S39",
+      "line": 835,
+      "prior_classification": "عالية للتحقق؛ SOURCE_MISMATCH مشروط بالمخطط؛ OPEN؛ A07/A12/A13",
+      "review": "PRIOR_SOURCE_CONTRACT_FAIL_OPEN",
+      "status": "OPEN_NO_ACCEPTANCE_CHANGE"
+    }
+  ],
+  "limits": [
+    "Package metadata identity does not prove upstream provenance, absence of malicious code, or live runtime state.",
+    "Independent audit findings retain original SEC-AUDIT IDs and pinned documents; advisory queries and remote account permissions are historical, not revalidated here.",
+    "No license state file content, secrets, phpinfo, live HTTP, installer, deletion, migration, seeder or worker executed.",
+    "Only selected source locations and unit subset revalidated; other security issues remain open pending full synthetic integration."
+  ]
+}

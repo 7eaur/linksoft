@@ -1,0 +1,98 @@
+{
+  "stage": "A06",
+  "source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
+  "method": "selected literal source claims and local named method slices; not AST/runtime",
+  "files": [
+    {
+      "path": "project/project/app/Services/BasicService.php",
+      "blob_sha": "e7620460d61c6b5cc9fc7ce2edb0e8272264fadc",
+      "sha256": "77cc1976705c48af08bab43b00b0e85f42fd811fee8af2597a8503f358ada492",
+      "lines": 132
+    },
+    {
+      "path": "project/project/app/Traits/MakeOrder.php",
+      "blob_sha": "1fe680060456b55ca71d50ce2f037f1de8492760",
+      "sha256": "f73b0fab0b5799cdba0ac4ae5e25354dedbcad1ae0d7fd4490e63651deaf3009",
+      "lines": 258
+    }
+  ],
+  "checks": [
+    {
+      "id": "deposit-save-before-dependent-effects",
+      "existing_issue": "A03-CA10",
+      "result": "PASS_STATIC",
+      "evidence": [
+        {
+          "path": "project/project/app/Services/BasicService.php",
+          "blob_sha": "e7620460d61c6b5cc9fc7ce2edb0e8272264fadc",
+          "matching_lines": [
+            29,
+            34,
+            39
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ledger-reference-local-omission",
+      "existing_issue": "A04-O07",
+      "result": "PASS_STATIC",
+      "evidence": [
+        {
+          "path": "project/project/app/Services/BasicService.php",
+          "blob_sha": "e7620460d61c6b5cc9fc7ce2edb0e8272264fadc",
+          "matching_lines": [
+            46,
+            55,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            84
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wallet-save-before-completion",
+      "existing_issue": "A02-P01",
+      "result": "PASS_STATIC",
+      "evidence": [
+        {
+          "path": "project/project/app/Traits/MakeOrder.php",
+          "blob_sha": "1fe680060456b55ca71d50ce2f037f1de8492760",
+          "matching_lines": [
+            87,
+            208,
+            221,
+            228,
+            246
+          ]
+        }
+      ]
+    }
+  ],
+  "pass_static": 3,
+  "fail_static": 0,
+  "limits": [
+    "Named-method slices are lexical; no dynamic dispatch, inheritance, PHP, database or browser tested.",
+    "Absence is confined to the inspected local source; no global absence or live exploit claim.",
+    "This source subset is not a phase denominator or closure assessment."
+  ],
+  "observed_sha": "55e286591ac09b60129153c364212d4d5f1067aa",
+  "observed_blob_comparison": [
+    {
+      "path": "project/project/app/Services/BasicService.php",
+      "same_blob": true,
+      "observed_blob_sha": "e7620460d61c6b5cc9fc7ce2edb0e8272264fadc"
+    },
+    {
+      "path": "project/project/app/Traits/MakeOrder.php",
+      "same_blob": true,
+      "observed_blob_sha": "1fe680060456b55ca71d50ce2f037f1de8492760"
+    }
+  ]
+}

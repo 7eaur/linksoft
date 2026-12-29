@@ -1,0 +1,100 @@
+{
+  "stage": "A05",
+  "source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
+  "method": "selected literal source claims and local named method slices; not AST/runtime",
+  "files": [
+    {
+      "path": "project/project/app/Traits/MakeOrder.php",
+      "blob_sha": "1fe680060456b55ca71d50ce2f037f1de8492760",
+      "sha256": "f73b0fab0b5799cdba0ac4ae5e25354dedbcad1ae0d7fd4490e63651deaf3009",
+      "lines": 258
+    },
+    {
+      "path": "project/project/app/Imports/TopUpServiceImport.php",
+      "blob_sha": "adc915a86244c13ac85e2412df4f60f600427bd6",
+      "sha256": "97b1f0c22b5b220575fc49670fa61a01ba0adddb6b448c4e6b2ebd5e703f23c3",
+      "lines": 46
+    },
+    {
+      "path": "project/project/app/Http/Middleware/CheckModuleApi.php",
+      "blob_sha": "eec738d8911db830d3ae7038fb829a0fd9992e9a",
+      "sha256": "e3f66388aabea382c7288bc108e35b59fdd7485616365a8679399c5b0f42d21c",
+      "lines": 27
+    }
+  ],
+  "checks": [
+    {
+      "id": "card-delivery-branch",
+      "existing_issue": "A05-P01",
+      "result": "PASS_STATIC",
+      "evidence": [
+        {
+          "path": "project/project/app/Traits/MakeOrder.php",
+          "blob_sha": "1fe680060456b55ca71d50ce2f037f1de8492760",
+          "matching_lines": [
+            6,
+            87,
+            105,
+            246
+          ]
+        }
+      ]
+    },
+    {
+      "id": "local-import-not-upsert",
+      "existing_issue": "A03-S04",
+      "result": "PASS_STATIC",
+      "evidence": [
+        {
+          "path": "project/project/app/Imports/TopUpServiceImport.php",
+          "blob_sha": "adc915a86244c13ac85e2412df4f60f600427bd6",
+          "matching_lines": [
+            27,
+            29,
+            30
+          ]
+        }
+      ]
+    },
+    {
+      "id": "module-flag-gate",
+      "existing_issue": "A05-P02",
+      "result": "PASS_STATIC",
+      "evidence": [
+        {
+          "path": "project/project/app/Http/Middleware/CheckModuleApi.php",
+          "blob_sha": "eec738d8911db830d3ae7038fb829a0fd9992e9a",
+          "matching_lines": [
+            22,
+            25
+          ]
+        }
+      ]
+    }
+  ],
+  "pass_static": 3,
+  "fail_static": 0,
+  "limits": [
+    "Named-method slices are lexical; no dynamic dispatch, inheritance, PHP, database or browser tested.",
+    "Absence is confined to the inspected local source; no global absence or live exploit claim.",
+    "This source subset is not a phase denominator or closure assessment."
+  ],
+  "observed_sha": "55e286591ac09b60129153c364212d4d5f1067aa",
+  "observed_blob_comparison": [
+    {
+      "path": "project/project/app/Traits/MakeOrder.php",
+      "same_blob": true,
+      "observed_blob_sha": "1fe680060456b55ca71d50ce2f037f1de8492760"
+    },
+    {
+      "path": "project/project/app/Imports/TopUpServiceImport.php",
+      "same_blob": true,
+      "observed_blob_sha": "adc915a86244c13ac85e2412df4f60f600427bd6"
+    },
+    {
+      "path": "project/project/app/Http/Middleware/CheckModuleApi.php",
+      "same_blob": true,
+      "observed_blob_sha": "eec738d8911db830d3ae7038fb829a0fd9992e9a"
+    }
+  ]
+}

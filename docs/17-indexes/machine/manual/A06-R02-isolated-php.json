@@ -1,0 +1,308 @@
+{
+  "stage": "A06",
+  "source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
+  "php": "8.2.32",
+  "checks": [
+    {
+      "id": "fund-eligible-status-0",
+      "issue": "A03-CA10",
+      "expected": [
+        1,
+        110,
+        1,
+        1
+      ],
+      "actual": [
+        1,
+        110,
+        1,
+        1
+      ],
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "fund-eligible-status-2",
+      "issue": "A03-CA10",
+      "expected": [
+        1,
+        110,
+        1,
+        1
+      ],
+      "actual": [
+        1,
+        110,
+        1,
+        1
+      ],
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "fund-ineligible-status-1",
+      "issue": "A03-CA10",
+      "expected": 100,
+      "actual": 100,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "fund-ineligible-status-3",
+      "issue": "A03-CA10",
+      "expected": 100,
+      "actual": 100,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "fund-sequential-repeat-once",
+      "issue": "A02-P01",
+      "expected": [
+        110,
+        1
+      ],
+      "actual": [
+        110,
+        1
+      ],
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "fund-simulated-stale-snapshots-once",
+      "issue": "A02-P01",
+      "expected": 110,
+      "actual": 120,
+      "result": "FAIL_UNIT_PHP"
+    },
+    {
+      "id": "fund-local-ledger-reconciliation-after-failure",
+      "issue": "A06-F03",
+      "expected": true,
+      "actual": false,
+      "result": "FAIL_UNIT_PHP"
+    },
+    {
+      "id": "fund-retry-repairs-missing-ledger",
+      "issue": "A03-CA10",
+      "expected": 1,
+      "actual": 0,
+      "result": "FAIL_UNIT_PHP"
+    },
+    {
+      "id": "ledger-preserves-reference-and-charge",
+      "issue": "A04-O07",
+      "expected": [
+        "SYNTHETIC-REF",
+        2
+      ],
+      "actual": [
+        null,
+        null
+      ],
+      "result": "FAIL_UNIT_PHP"
+    },
+    {
+      "id": "payout-failure-sequential-refund-once",
+      "issue": "A05-W03",
+      "expected": [
+        3,
+        105
+      ],
+      "actual": [
+        3,
+        105
+      ],
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "payout-refund-failure-local-state",
+      "issue": "A05-W03",
+      "expected": [
+        1,
+        100
+      ],
+      "actual": [
+        3,
+        100
+      ],
+      "result": "FAIL_UNIT_PHP"
+    },
+    {
+      "id": "paypal-mock-COMPLETED",
+      "issue": "D06",
+      "expected": [
+        "success",
+        1
+      ],
+      "actual": [
+        "success",
+        1
+      ],
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "paypal-mock-PENDING",
+      "issue": "D06",
+      "expected": [
+        "error",
+        0
+      ],
+      "actual": [
+        "error",
+        0
+      ],
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "paypal-mock-MALFORMED",
+      "issue": "D06",
+      "expected": [
+        "error",
+        0
+      ],
+      "actual": [
+        "error",
+        0
+      ],
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "paypal-mock-WRONG_AMOUNT",
+      "issue": "D06",
+      "expected": [
+        "error",
+        0
+      ],
+      "actual": [
+        "error",
+        0
+      ],
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "paypal-mock-WRONG_CURRENCY",
+      "issue": "D06",
+      "expected": [
+        "error",
+        0
+      ],
+      "actual": [
+        "error",
+        0
+      ],
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "paypal-timeout-structured-outcome",
+      "issue": "A05-G05",
+      "expected": true,
+      "actual": false,
+      "result": "FAIL_UNIT_PHP",
+      "observed_outcome": "RuntimeException"
+    },
+    {
+      "id": "quote-fees-currency-arithmetic",
+      "issue": "A04-O05",
+      "expected": [
+        true,
+        2,
+        22,
+        10,
+        1
+      ],
+      "actual": [
+        true,
+        2,
+        22,
+        10,
+        1
+      ],
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "quote-unsupported-currency",
+      "issue": "A04-O05",
+      "expected": false,
+      "actual": false,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "quote-limit-includes-fees",
+      "issue": "A04-O05",
+      "expected": false,
+      "actual": false,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "quote-eight-decimal-amount",
+      "issue": "A06-F02",
+      "expected": [
+        8,
+        1.12345679
+      ],
+      "actual": [
+        8,
+        1.12345679
+      ],
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "quote-missing-config-structured-rejection",
+      "issue": "A04-O05",
+      "expected": true,
+      "actual": false,
+      "result": "FAIL_UNIT_PHP"
+    },
+    {
+      "id": "quote-zero-rate-rejected-with-contract",
+      "issue": "A04-O05",
+      "expected": "rejected",
+      "actual": "DivisionByZeroError",
+      "result": "FAIL_UNIT_PHP"
+    }
+  ],
+  "blocked": [
+    {
+      "id": "all-adapter-callback-matrix",
+      "result": "NOT_RUN_FULL_GATEWAY_MATRIX",
+      "requirement": "PayPal subset only; remaining 44 Gateway and all 7 Payout adapters still require per-adapter mocks/signature/status/precision/timeout/reconcile tests."
+    }
+  ],
+  "pass": 15,
+  "fail": 8,
+  "limits": [
+    "Actual pinned class methods; DB/ORM/Excel/queue/HTTP/notification dependencies are memory doubles.",
+    "Simulated read interleaving is not a MySQL lock/race test. Fault injection is a unit contract, not real rollback.",
+    "No app bootstrap/autoload, .env, migration, seeder, queue worker, cron, live account, provider or payment."
+  ],
+  "exit_code": 1,
+  "sources": [
+    {
+      "path": "project/project/app/Traits/MakeOrder.php",
+      "sha256": "f73b0fab0b5799cdba0ac4ae5e25354dedbcad1ae0d7fd4490e63651deaf3009",
+      "extraction": "FULL_CLASS_OR_TRAIT"
+    },
+    {
+      "path": "project/project/app/Jobs/CodeSendBuyer.php",
+      "sha256": "cdc84efc8e664271252c8f3de4359be7c27ecfbe0e1aa5df68280f1078a76b69",
+      "extraction": "FULL_CLASS_OR_TRAIT"
+    },
+    {
+      "path": "project/project/app/Services/BasicService.php",
+      "sha256": "77cc1976705c48af08bab43b00b0e85f42fd811fee8af2597a8503f358ada492",
+      "extraction": "FULL_CLASS_OR_TRAIT"
+    },
+    {
+      "path": "project/project/app/Services/Gateway/paypal/Payment.php",
+      "sha256": "db5387553aeb7b08744330bdf037154f950f394dfb20401eb82d5ef7be820456",
+      "extraction": "FULL_CLASS_OR_TRAIT"
+    },
+    {
+      "path": "project/project/app/Traits/PaymentValidationCheck.php",
+      "sha256": "023bf1148bd5ae0181c0695bc4ba74ba286598e4af5b4d81d6f8d61f246d47df",
+      "extraction": "FULL_CLASS_OR_TRAIT"
+    },
+    {
+      "path": "project/project/app/Helpers/helpers.php",
+      "sha256": "3d70fc1c88b6c1186fe8ec0533c2803d89975ba32c1fabfc1c5f1d2e3739cf5c",
+      "extraction": "getAmount"
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+TAP version 13
+# Subtest: Arabic headings and duplicate collision suffixes are preserved
+ok 1 - Arabic headings and duplicate collision suffixes are preserved
+  ---
+  duration_ms: 8.135886
+  type: 'test'
+  ...
+# Subtest: inline code and emphasis contribute visible heading text
+ok 2 - inline code and emphasis contribute visible heading text
+  ---
+  duration_ms: 2.517581
+  type: 'test'
+  ...
+# Subtest: setext headings are included
+ok 3 - setext headings are included
+  ---
+  duration_ms: 7.001118
+  type: 'test'
+  ...
+# Subtest: full reference links resolve their definitions including titles
+ok 4 - full reference links resolve their definitions including titles
+  ---
+  duration_ms: 2.743105
+  type: 'test'
+  ...
+# Subtest: collapsed and shortcut reference links resolve
+ok 5 - collapsed and shortcut reference links resolve
+  ---
+  duration_ms: 0.705563
+  type: 'test'
+  ...
+# Subtest: links in fenced code are not counted
+ok 6 - links in fenced code are not counted
+  ---
+  duration_ms: 0.226004
+  type: 'test'
+  ...
+# Subtest: inline code containing bracket syntax is not a link candidate
+ok 7 - inline code containing bracket syntax is not a link candidate
+  ---
+  duration_ms: 0.213926
+  type: 'test'
+  ...
+# Subtest: ordinary array text is an unresolved-reference candidate, not a proven bad link
+ok 8 - ordinary array text is an unresolved-reference candidate, not a proven bad link
+  ---
+  duration_ms: 0.240045
+  type: 'test'
+  ...
+# Subtest: image targets are included
+ok 9 - image targets are included
+  ---
+  duration_ms: 0.243941
+  type: 'test'
+  ...
+# Subtest: parentheses in filenames are not truncated
+ok 10 - parentheses in filenames are not truncated
+  ---
+  duration_ms: 0.486399
+  type: 'test'
+  ...
+# Subtest: percent encoded paths and Arabic fragments are decoded
+ok 11 - percent encoded paths and Arabic fragments are decoded
+  ---
+  duration_ms: 0.410627
+  type: 'test'
+  ...
+# Subtest: external links are classified without fetching them
+ok 12 - external links are classified without fetching them
+  ---
+  duration_ms: 0.199485
+  type: 'test'
+  ...
+# Subtest: paths outside the repository are never read
+ok 13 - paths outside the repository are never read
+  ---
+  duration_ms: 0.163893
+  type: 'test'
+  ...
+# Subtest: invalid percent escapes have a distinct error
+ok 14 - invalid percent escapes have a distinct error
+  ---
+  duration_ms: 0.159896
+  type: 'test'
+  ...
+# Subtest: a valid destination heading and a missing fragment are distinguished
+ok 15 - a valid destination heading and a missing fragment are distinguished
+  ---
+  duration_ms: 0.762678
+  type: 'test'
+  ...
+# Subtest: same-document fragments are checked
+ok 16 - same-document fragments are checked
+  ---
+  duration_ms: 0.415855
+  type: 'test'
+  ...
+# Subtest: explicit HTML anchors are modeled without rendering
+ok 17 - explicit HTML anchors are modeled without rendering
+  ---
+  duration_ms: 0.659755
+  type: 'test'
+  ...
+# Subtest: missing files are reported before fragment checks
+ok 18 - missing files are reported before fragment checks
+  ---
+  duration_ms: 0.32507
+  type: 'test'
+  ...
+# Subtest: entities contribute decoded heading text
+ok 19 - entities contribute decoded heading text
+  ---
+  duration_ms: 0.177062
+  type: 'test'
+  ...
+# Subtest: source line numbers refer to the exact token occurrence
+ok 20 - source line numbers refer to the exact token occurrence
+  ---
+  duration_ms: 0.253505
+  type: 'test'
+  ...
+# Subtest: unterminated inline links are candidates rather than silently ignored
+ok 21 - unterminated inline links are candidates rather than silently ignored
+  ---
+  duration_ms: 0.240345
+  type: 'test'
+  ...
+# Subtest: HTML comments do not introduce anchors
+ok 22 - HTML comments do not introduce anchors
+  ---
+  duration_ms: 0.170902
+  type: 'test'
+  ...
+# Subtest: escaped brackets do not create reference candidates
+ok 23 - escaped brackets do not create reference candidates
+  ---
+  duration_ms: 0.217521
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 183.713266

@@ -1,0 +1,81 @@
+{
+  "batch": "A01-R05",
+  "recorded_utc": "2026-12-04T22:09:54.883292+00:00",
+  "documentation_parent": "360065cd07653e8a1ae2a3ad30de4ee78f217565",
+  "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
+  "observed_application_branch_sha": "55e286591ac09b60129153c364212d4d5f1067aa",
+  "registry_rows": 6449,
+  "column_statuses": {
+    "PARTIAL": 663,
+    "PENDING": 109
+  },
+  "new_cohort": {
+    "table": "coupons",
+    "columns": 15,
+    "status": "PARTIAL",
+    "runtime": "23_PASS_COUPON_METHOD_UNITS;NO_DATABASE_ACCEPTANCE"
+  },
+  "resume_fields_preserved": {
+    "current_unit": "A08",
+    "last_batch": "A08-N10n8",
+    "next_action": {
+      "id": "A08-N10n9",
+      "description": "استكمل zero-edge dashboard profile/KYC/password وsupport_ticket create/view في daybreak/nightfall ثم payout forms/gateway وmarketplace offer/payment/orderList. ثبت المسار والمنتج والاعتماديات الحقيقية، احتفظ بمراجع root/local/admin legacy غير المحسومة. 28 VIEW بلا edges و51 VIEW فيها 54 refs. special assets/PAGE/UI/graph/runtime مفتوحة.",
+      "source_paths": [
+        "project/project/resources/views/themes/dark/user/daybreak/profile",
+        "project/project/resources/views/themes/dark/user/nightfall/profile",
+        "project/project/resources/views/themes/dark/user/daybreak/support_ticket",
+        "project/project/resources/views/themes/dark/user/nightfall/support_ticket",
+        "project/project/resources/views/themes/dark/user/daybreak/payout",
+        "project/project/resources/views/themes/dark/user/nightfall/payout",
+        "project/project/routes/web.php"
+      ],
+      "read_first": [
+        "docs/14-audit/A08-ACCEPTANCE-RECONCILIATION.md",
+        "docs/06-components/IMPACT-MATRIX.md",
+        "docs/00-governance/REGISTRY.md",
+        "docs/17-indexes/registry",
+        "docs/13-testing/TEST-MATRIX.md"
+      ]
+    },
+    "remaining_units": [
+      "A00",
+      "A01",
+      "A02",
+      "A03",
+      "A04",
+      "A05",
+      "A06",
+      "A07",
+      "A08",
+      "A09",
+      "A10",
+      "A11",
+      "A12",
+      "A13",
+      "A14"
+    ]
+  },
+  "resume_fields_unchanged": true,
+  "markdown_summary": {
+    "document_count": 226,
+    "parsed_links": 9897,
+    "counts": {
+      "PASS_LOCAL_TARGET": 1480,
+      "EXTERNAL_NOT_REQUESTED": 8365,
+      "PASS_HEADING_FRAGMENT_MODEL": 52
+    },
+    "missing_candidates": 0,
+    "malformed_candidates": 0,
+    "unresolved_reference_candidates": 0
+  },
+  "validator": {
+    "errors": 0,
+    "warnings": 82,
+    "exit_code": 0
+  },
+  "limits": [
+    "Counts reflect this pre-save snapshot, not final semantic closure of A01 or the application.",
+    "A00 parser fixtures are separate from these PHP model units; previous application failures remain unchanged."
+  ]
+}

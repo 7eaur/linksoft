@@ -1,0 +1,47 @@
+{
+  "results": [
+    {
+      "stage": "A02",
+      "pass_unit": 4,
+      "fail_unit": 6,
+      "exit_code": 1,
+      "case_results_unchanged": true
+    },
+    {
+      "stage": "A03",
+      "pass_unit": 12,
+      "fail_unit": 7,
+      "exit_code": 1,
+      "case_results_unchanged": true
+    },
+    {
+      "stage": "A04",
+      "pass_unit": 7,
+      "fail_unit": 4,
+      "exit_code": 1,
+      "case_results_unchanged": true
+    },
+    {
+      "stage": "A05",
+      "pass_unit": 5,
+      "fail_unit": 1,
+      "exit_code": 1,
+      "case_results_unchanged": true
+    },
+    {
+      "stage": "A06",
+      "pass_unit": 15,
+      "fail_unit": 8,
+      "exit_code": 1,
+      "case_results_unchanged": true
+    },
+    {
+      "stage": "A07",
+      "pass_unit": 13,
+      "fail_unit": 6,
+      "exit_code": 1,
+      "case_results_unchanged": true
+    }
+  ],
+  "meaning": "Harness regression comparison only. Application FAIL cases remain FAIL, not converted to PASS."
+}

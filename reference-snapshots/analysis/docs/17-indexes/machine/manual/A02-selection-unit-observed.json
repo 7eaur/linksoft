@@ -1,0 +1,173 @@
+{
+  "batch": "A02-R02",
+  "source_sha": "55e286591ac09b60129153c364212d4d5f1067aa",
+  "source_path": "project/project/resources/views/admin/card/code/index.blade.php",
+  "blob_sha": "1e2c8cec9c1468414e853797c50693c19eef0dca",
+  "extracted_sha256": "5feec7b748c6239f065814c8ca97e558b97a346cc7fc74390cc4445f4368ad6f",
+  "extracted_range": {
+    "start_line": 455,
+    "end_line": 510
+  },
+  "hs_select": {
+    "path": "project/project/assets/admin/js/theme.min.js",
+    "blob_sha": "0fead9cf0d06ba6ce687c1d1fff38a493313d347",
+    "extracted_sha256": "a0b4fcee923932cf43cc786292ee32b17aca51b9c7d6f6d9bc97a7a5506624f5",
+    "byte_range": [
+      33645,
+      34607
+    ]
+  },
+  "environment": {
+    "node": "v24.22.3",
+    "browser": "NOT_RUN",
+    "jquery": "CONTRACT_DOUBLE",
+    "ajax": "CAPTURE_ONLY",
+    "php": "NOT_RUN",
+    "datatables": "CONTRACT_DOUBLE_FOR_HS_SELECT_CASES"
+  },
+  "cases": [
+    {
+      "id": "select-all-selects-table-rows",
+      "scope": "header click handler",
+      "expected": [
+        true,
+        true
+      ],
+      "actual": [
+        true,
+        true
+      ],
+      "result": "PASS_UNIT_JS"
+    },
+    {
+      "id": "select-all-preserves-unrelated-checkbox",
+      "scope": "synthetic checkbox outside table; live presence/integration not established",
+      "expected": false,
+      "actual": true,
+      "result": "FAIL_UNIT_JS"
+    },
+    {
+      "id": "all-individual-rows-check-real-header",
+      "scope": "local change handler only",
+      "expected": true,
+      "actual": false,
+      "result": "FAIL_UNIT_JS"
+    },
+    {
+      "id": "deselect-one-clears-real-header",
+      "scope": "local change handler only",
+      "expected": false,
+      "actual": true,
+      "result": "FAIL_UNIT_JS"
+    },
+    {
+      "id": "bulk-delete-sends-selected-row-only",
+      "scope": "AJAX contract double; URL rendering/server/authorization not tested",
+      "expected": [
+        {
+          "ids": [
+            "fixture-row-a"
+          ],
+          "method": "post",
+          "action": "delete"
+        }
+      ],
+      "actual": [
+        {
+          "ids": [
+            "fixture-row-a"
+          ],
+          "method": "post",
+          "action": "delete"
+        }
+      ],
+      "result": "PASS_UNIT_JS"
+    },
+    {
+      "id": "bulk-change-sends-selected-row-only",
+      "scope": "AJAX contract double; URL rendering/server/authorization not tested",
+      "expected": [
+        {
+          "ids": [
+            "fixture-row-a"
+          ],
+          "method": "post",
+          "action": "change"
+        }
+      ],
+      "actual": [
+        {
+          "ids": [
+            "fixture-row-a"
+          ],
+          "method": "post",
+          "action": "change"
+        }
+      ],
+      "result": "PASS_UNIT_JS"
+    },
+    {
+      "id": "hs-select-all-updates-rows-counter",
+      "scope": "original HSCore select wrapper plus DataTable contract double",
+      "expected": {
+        "checked": [
+          true,
+          true
+        ],
+        "selected": 2,
+        "count": 2,
+        "info": true
+      },
+      "actual": {
+        "checked": [
+          true,
+          true
+        ],
+        "selected": 2,
+        "count": 2,
+        "info": true
+      },
+      "result": "PASS_UNIT_JS"
+    },
+    {
+      "id": "hs-and-local-header-still-preserve-unrelated-checkbox",
+      "scope": "original direct wrapper handler then local delegated handler; fixture-only outside checkbox",
+      "expected": false,
+      "actual": true,
+      "result": "FAIL_UNIT_JS"
+    },
+    {
+      "id": "hs-partial-selection-keeps-header-clear",
+      "scope": "DataTable select event modeled; real plugin event emission not executed",
+      "expected": false,
+      "actual": false,
+      "result": "PASS_UNIT_JS"
+    },
+    {
+      "id": "hs-select-event-corrects-header-despite-local-mismatch",
+      "scope": "source-backed compensating listener; not browser integration",
+      "expected": true,
+      "actual": true,
+      "result": "PASS_UNIT_JS"
+    },
+    {
+      "id": "hs-deselect-event-corrects-header-despite-local-mismatch",
+      "scope": "source-backed compensating listener; not browser integration",
+      "expected": false,
+      "actual": false,
+      "result": "PASS_UNIT_JS"
+    }
+  ],
+  "counts": {
+    "pass": 7,
+    "fail": 4
+  },
+  "limits": [
+    "Original four handler bodies execute unchanged; extraction omits the ready wrapper and initialization.",
+    "jQuery selector/prop/on/each/attr operations are modeled, not a real DOM or jQuery execution.",
+    "Original HSCore select wrapper also executes in five cases, with direct-before-delegated dispatch modeled.",
+    "DataTable selection events are explicit fixture calls, not the real plugin; integrated page behavior remains untested.",
+    "No HTML rendering, CSS, accessibility, pagination, filtering, server, DB, CSRF or authorization test.",
+    "Failing acceptance expectations concern this unit fixture; no live defect or transaction is proven."
+  ]
+}

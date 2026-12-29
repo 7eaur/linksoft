@@ -1,0 +1,821 @@
+{
+  "schema_version": 1,
+  "description": "Heuristic exact text/basename matches against historic issue logs; may miss indirect paths, and repeated basenames may be ambiguous. Never an issue resolution or complete impact analysis.",
+  "base": "b405dd9107583929ea280e091a945f0ced4ccba8",
+  "head": "480730bc174006b72a2cb9e69cd0d343ff932a3b",
+  "sources": [
+    {
+      "key": "analysis",
+      "path": "docs/KNOWN-ISSUES.md"
+    },
+    {
+      "key": "security",
+      "path": "reference-snapshots/security/docs/KNOWN-ISSUES.md"
+    }
+  ],
+  "matches": [
+    {
+      "path": "Dockerfile",
+      "changed_basename_count": 1,
+      "candidates": {
+        "analysis": [
+          93
+        ],
+        "security": [
+          93
+        ]
+      }
+    },
+    {
+      "path": "project/project/app/Helpers/helpers.php",
+      "changed_basename_count": 1,
+      "candidates": {
+        "analysis": [
+          966,
+          968,
+          974
+        ],
+        "security": [
+          461,
+          506
+        ]
+      }
+    },
+    {
+      "path": "project/project/app/Http/Controllers/Admin/ManageMenuController.php",
+      "changed_basename_count": 1,
+      "candidates": {
+        "analysis": [
+          851,
+          852,
+          966
+        ]
+      }
+    },
+    {
+      "path": "project/project/app/Http/Controllers/Admin/Module/CardController.php",
+      "changed_basename_count": 3,
+      "candidates": {
+        "analysis": [
+          974,
+          976
+        ]
+      }
+    },
+    {
+      "path": "project/project/app/Http/Controllers/Admin/Module/TopUpController.php",
+      "changed_basename_count": 3,
+      "candidates": {
+        "analysis": [
+          976
+        ]
+      }
+    },
+    {
+      "path": "project/project/app/Http/Controllers/Admin/PageController.php",
+      "changed_basename_count": 1,
+      "candidates": {
+        "analysis": [
+          848
+        ]
+      }
+    },
+    {
+      "path": "project/project/app/Http/Controllers/Api/CardController.php",
+      "changed_basename_count": 3,
+      "candidates": {
+        "analysis": [
+          974,
+          976
+        ]
+      }
+    },
+    {
+      "path": "project/project/app/Http/Controllers/Api/HomeController.php",
+      "changed_basename_count": 2,
+      "candidates": {
+        "analysis": [
+          856
+        ]
+      }
+    },
+    {
+      "path": "project/project/app/Http/Controllers/Api/ShopController.php",
+      "changed_basename_count": 1,
+      "candidates": {
+        "analysis": [
+          976
+        ]
+      }
+    },
+    {
+      "path": "project/project/app/Http/Controllers/Api/TopUpController.php",
+      "changed_basename_count": 3,
+      "candidates": {
+        "analysis": [
+          976
+        ]
+      }
+    },
+    {
+      "path": "project/project/app/Http/Controllers/Auth/ForgotPasswordController.php",
+      "changed_basename_count": 1,
+      "candidates": {
+        "analysis": [
+          858
+        ]
+      }
+    },
+    {
+      "path": "project/project/app/Http/Controllers/Frontend/CardController.php",
+      "changed_basename_count": 3,
+      "candidates": {
+        "analysis": [
+          974,
+          976
+        ]
+      }
+    },
+    {
+      "path": "project/project/app/Http/Controllers/Frontend/CartController.php",
+      "changed_basename_count": 1,
+      "candidates": {
+        "analysis": [
+          974
+        ]
+      }
+    },
+    {
+      "path": "project/project/app/Http/Controllers/Frontend/TopUpController.php",
+      "changed_basename_count": 3,
+      "candidates": {
+        "analysis": [
+          976
+        ]
+      }
+    },
+    {
+      "path": "project/project/app/Http/Controllers/FrontendController.php",
+      "changed_basename_count": 1,
+      "candidates": {
+        "analysis": [
+          972
+        ]
+      }
+    },
+    {
+      "path": "project/project/app/Http/Controllers/User/HomeController.php",
+      "changed_basename_count": 2,
+      "candidates": {
+        "analysis": [
+          856
+        ]
+      }
+    },
+    {
+      "path": "project/project/app/Http/Kernel.php",
+      "changed_basename_count": 1,
+      "candidates": {
+        "analysis": [
+          7,
+          16,
+          855
+        ],
+        "security": [
+          7,
+          16
+        ]
+      }
+    },
+    {
+      "path": "project/project/app/Models/Card.php",
+      "changed_basename_count": 1,
+      "candidates": {
+        "security": [
+          462,
+          463
+        ]
+      }
+    },
+    {
+      "path": "project/project/app/Models/Page.php",
+      "changed_basename_count": 1,
+      "candidates": {
+        "security": [
+          494
+        ]
+      }
+    },
+    {
+      "path": "project/project/app/Providers/AppServiceProvider.php",
+      "changed_basename_count": 1,
+      "candidates": {
+        "analysis": [
+          968,
+          972
+        ]
+      }
+    },
+    {
+      "path": "project/project/app/Traits/Notify.php",
+      "changed_basename_count": 1,
+      "candidates": {
+        "security": [
+          439
+        ]
+      }
+    },
+    {
+      "path": "project/project/assets/themes/light/js/main.js",
+      "changed_basename_count": 1,
+      "candidates": {
+        "analysis": [
+          803
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/lang/ar.json",
+      "changed_basename_count": 1,
+      "candidates": {
+        "analysis": [
+          109
+        ],
+        "security": [
+          109
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/lang/en.json",
+      "changed_basename_count": 1,
+      "candidates": {
+        "analysis": [
+          109
+        ],
+        "security": [
+          109
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/admin/blogs/edit.blade.php",
+      "changed_basename_count": 10,
+      "candidates": {
+        "analysis": [
+          846,
+          847,
+          867,
+          869,
+          970
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/admin/blogs/seo.blade.php",
+      "changed_basename_count": 7,
+      "candidates": {
+        "analysis": [
+          91,
+          848
+        ],
+        "security": [
+          91
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/admin/campaign/view.blade.php",
+      "changed_basename_count": 4,
+      "candidates": {
+        "analysis": [
+          913
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/admin/card/code/index.blade.php",
+      "changed_basename_count": 19,
+      "candidates": {
+        "analysis": [
+          867,
+          868,
+          937
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/admin/card/edit.blade.php",
+      "changed_basename_count": 10,
+      "candidates": {
+        "analysis": [
+          846,
+          847,
+          867,
+          869,
+          970
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/admin/card/index.blade.php",
+      "changed_basename_count": 19,
+      "candidates": {
+        "analysis": [
+          867,
+          868,
+          937
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/admin/card/order/index.blade.php",
+      "changed_basename_count": 19,
+      "candidates": {
+        "analysis": [
+          867,
+          868,
+          937
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/admin/card/order/view.blade.php",
+      "changed_basename_count": 4,
+      "candidates": {
+        "analysis": [
+          913
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/admin/card/seo.blade.php",
+      "changed_basename_count": 7,
+      "candidates": {
+        "analysis": [
+          91,
+          848
+        ],
+        "security": [
+          91
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/admin/card/service/index.blade.php",
+      "changed_basename_count": 19,
+      "candidates": {
+        "analysis": [
+          867,
+          868,
+          937
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/admin/category/index.blade.php",
+      "changed_basename_count": 19,
+      "candidates": {
+        "analysis": [
+          867,
+          868,
+          937
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/admin/currency/index.blade.php",
+      "changed_basename_count": 19,
+      "candidates": {
+        "analysis": [
+          867,
+          868,
+          937
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/admin/dashboard-alternative.blade.php",
+      "changed_basename_count": 1,
+      "candidates": {
+        "analysis": [
+          861,
+          862
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/admin/frontend_management/manage-menu.blade.php",
+      "changed_basename_count": 1,
+      "candidates": {
+        "analysis": [
+          850,
+          851,
+          852
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/admin/frontend_management/page/edit.blade.php",
+      "changed_basename_count": 10,
+      "candidates": {
+        "analysis": [
+          846,
+          847,
+          867,
+          869,
+          970
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/admin/frontend_management/page/seo.blade.php",
+      "changed_basename_count": 7,
+      "candidates": {
+        "analysis": [
+          91,
+          848
+        ],
+        "security": [
+          91
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/admin/kyc/view.blade.php",
+      "changed_basename_count": 4,
+      "candidates": {
+        "analysis": [
+          913
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/admin/language/edit.blade.php",
+      "changed_basename_count": 10,
+      "candidates": {
+        "analysis": [
+          846,
+          847,
+          867,
+          869,
+          970
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/admin/notification_templates/email_template/edit.blade.php",
+      "changed_basename_count": 10,
+      "candidates": {
+        "analysis": [
+          846,
+          847,
+          867,
+          869,
+          970
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/admin/notification_templates/email_template/index.blade.php",
+      "changed_basename_count": 19,
+      "candidates": {
+        "analysis": [
+          867,
+          868,
+          937
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/admin/notification_templates/in_app_notification_template/edit.blade.php",
+      "changed_basename_count": 10,
+      "candidates": {
+        "analysis": [
+          846,
+          847,
+          867,
+          869,
+          970
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/admin/notification_templates/in_app_notification_template/index.blade.php",
+      "changed_basename_count": 19,
+      "candidates": {
+        "analysis": [
+          867,
+          868,
+          937
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/admin/notification_templates/push_notification_template/edit.blade.php",
+      "changed_basename_count": 10,
+      "candidates": {
+        "analysis": [
+          846,
+          847,
+          867,
+          869,
+          970
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/admin/notification_templates/push_notification_template/index.blade.php",
+      "changed_basename_count": 19,
+      "candidates": {
+        "analysis": [
+          867,
+          868,
+          937
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/admin/notification_templates/sms_template/edit.blade.php",
+      "changed_basename_count": 10,
+      "candidates": {
+        "analysis": [
+          846,
+          847,
+          867,
+          869,
+          970
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/admin/notification_templates/sms_template/index.blade.php",
+      "changed_basename_count": 19,
+      "candidates": {
+        "analysis": [
+          867,
+          868,
+          937
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/admin/sellPostList/edit.blade.php",
+      "changed_basename_count": 10,
+      "candidates": {
+        "analysis": [
+          846,
+          847,
+          867,
+          869,
+          970
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/admin/topUp/edit.blade.php",
+      "changed_basename_count": 10,
+      "candidates": {
+        "analysis": [
+          846,
+          847,
+          867,
+          869,
+          970
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/admin/topUp/index.blade.php",
+      "changed_basename_count": 19,
+      "candidates": {
+        "analysis": [
+          867,
+          868,
+          937
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/admin/topUp/order/index.blade.php",
+      "changed_basename_count": 19,
+      "candidates": {
+        "analysis": [
+          867,
+          868,
+          937
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/admin/topUp/order/view.blade.php",
+      "changed_basename_count": 4,
+      "candidates": {
+        "analysis": [
+          913
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/admin/topUp/seo.blade.php",
+      "changed_basename_count": 7,
+      "candidates": {
+        "analysis": [
+          91,
+          848
+        ],
+        "security": [
+          91
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/admin/topUp/service/index.blade.php",
+      "changed_basename_count": 19,
+      "candidates": {
+        "analysis": [
+          867,
+          868,
+          937
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/admin/user_management/card-order.blade.php",
+      "changed_basename_count": 1,
+      "candidates": {
+        "analysis": [
+          934
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/seo.blade.php",
+      "changed_basename_count": 7,
+      "candidates": {
+        "analysis": [
+          91,
+          848
+        ],
+        "security": [
+          91
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/themes/dark/frontend/card/index.blade.php",
+      "changed_basename_count": 19,
+      "candidates": {
+        "analysis": [
+          867,
+          868,
+          937
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/themes/dark/frontend/card/order.blade.php",
+      "changed_basename_count": 4,
+      "candidates": {
+        "analysis": [
+          934
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/themes/dark/frontend/topUp/order.blade.php",
+      "changed_basename_count": 4,
+      "candidates": {
+        "analysis": [
+          934
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/themes/dark/partials/user/daybreak/topbar.blade.php",
+      "changed_basename_count": 2,
+      "candidates": {
+        "analysis": [
+          898
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/themes/dark/partials/user/nightfall/topbar.blade.php",
+      "changed_basename_count": 2,
+      "candidates": {
+        "analysis": [
+          898
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/themes/dark/user/daybreak/gameSell/seo.blade.php",
+      "changed_basename_count": 7,
+      "candidates": {
+        "analysis": [
+          91,
+          848
+        ],
+        "security": [
+          91
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/themes/dark/user/daybreak/order/card/index.blade.php",
+      "changed_basename_count": 19,
+      "candidates": {
+        "analysis": [
+          867,
+          868,
+          937
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/themes/dark/user/daybreak/twoFA/index.blade.php",
+      "changed_basename_count": 19,
+      "candidates": {
+        "analysis": [
+          867,
+          868,
+          937
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/themes/dark/user/nightfall/gameSell/seo.blade.php",
+      "changed_basename_count": 7,
+      "candidates": {
+        "analysis": [
+          91,
+          848
+        ],
+        "security": [
+          91
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/themes/dark/user/nightfall/order/card/index.blade.php",
+      "changed_basename_count": 19,
+      "candidates": {
+        "analysis": [
+          867,
+          868,
+          937
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/themes/dark/user/nightfall/twoFA/index.blade.php",
+      "changed_basename_count": 19,
+      "candidates": {
+        "analysis": [
+          867,
+          868,
+          937
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/themes/light/frontend/card/index.blade.php",
+      "changed_basename_count": 19,
+      "candidates": {
+        "analysis": [
+          867,
+          868,
+          937
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/themes/light/frontend/card/order.blade.php",
+      "changed_basename_count": 4,
+      "candidates": {
+        "analysis": [
+          934
+        ]
+      }
+    },
+    {
+      "path": "project/project/resources/views/themes/light/frontend/topUp/order.blade.php",
+      "changed_basename_count": 4,
+      "candidates": {
+        "analysis": [
+          934
+        ]
+      }
+    },
+    {
+      "path": "railway/demo-setup.sh",
+      "changed_basename_count": 1,
+      "candidates": {
+        "security": [
+          418
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,487 @@
+path,net_status,lines_added,lines_deleted,all_commits_touching_path_vs_first_parent,localization_implementation_commits
+.dockerignore,A,8,0,ad3d6854f,
+Dockerfile,A,14,0,ad3d6854f a62837d6a 6d094a62c 1be3f4211 b405dd910,
+docs/01-localization-task.md,A,26,0,8b6216c49 d166a5139,
+docs/02-architecture-plan.md,A,18,0,8b6216c49 d166a5139,
+docs/CHANGELOG.md,A,18,0,b8e08d03d 1be3f4211,
+docs/README.md,A,9,0,8b6216c49 d166a5139,
+docs/localization/database-content.md,A,16,0,b4fefdeb0 f433595a0,b4fefdeb0
+docs/localization/demo-catalog.md,A,59,0,d96381f61 b43294eb0,
+docs/localization/demo-marketing.md,A,73,0,b43294eb0,
+docs/localization/demo-stock-release.md,A,36,0,b405dd910,
+docs/localization/glossary.md,A,22,0,ed06774a4 d166a5139,
+docs/localization/handoff-language-management.md,A,52,0,f5e47f590 d166a5139,
+docs/localization/inventory.md,A,22,0,ed06774a4 d166a5139,
+docs/localization/progress.md,A,15,0,ed06774a4 5d10bceb8 1be3f4211 29b5150ac 83179dfcb ab36a597d d166a5139,5d10bceb8 29b5150ac 83179dfcb ab36a597d
+docs/localization/report.md,A,132,0,5d10bceb8 1be3f4211 29b5150ac 83179dfcb ab36a597d d166a5139,5d10bceb8 29b5150ac 83179dfcb ab36a597d
+docs/localization/screenshots/admin-dark-ar-desktop.webp,A,-,-,5d10bceb8 d166a5139,5d10bceb8
+docs/localization/screenshots/customer-ar-mobile.webp,A,-,-,5d10bceb8 d166a5139,5d10bceb8
+docs/localization/screenshots/language-keywords-ar-desktop.webp,A,-,-,29b5150ac d166a5139,29b5150ac
+docs/localization/screenshots/language-provider-ar-mobile.webp,A,-,-,29b5150ac d166a5139,29b5150ac
+docs/localization/screenshots/r17-admin-ar-320.webp,A,-,-,83179dfcb d166a5139,83179dfcb
+docs/localization/screenshots/r17-admin-en-320.webp,A,-,-,83179dfcb d166a5139,83179dfcb
+docs/localization/screenshots/r17-customer-ar-320.webp,A,-,-,83179dfcb d166a5139,83179dfcb
+docs/localization/screenshots/r17-store-ar-320.webp,A,-,-,83179dfcb d166a5139,83179dfcb
+docs/localization/screenshots/r17-store-en-320.webp,A,-,-,83179dfcb d166a5139,83179dfcb
+docs/localization/screenshots/r18-privacy-ar-320.webp,A,-,-,ab36a597d d166a5139,ab36a597d
+docs/localization/screenshots/r18-privacy-en-320.webp,A,-,-,ab36a597d d166a5139,ab36a597d
+docs/localization/screenshots/store-dark-ar-mobile.webp,A,-,-,5d10bceb8 d166a5139,5d10bceb8
+docs/localization/screenshots/store-light-en-desktop.webp,A,-,-,5d10bceb8 d166a5139,5d10bceb8
+docs/storefront/content-completion.md,no-net-change,,,4c9cb0244 9d41a6534 644f1a8a1,
+project/project/.phpunit.result.cache,no-net-change,,,7774d51e6 67e8c251f b8e08d03d,
+project/project/app/Console/Commands/CampaignCheck.php,M,11,2,b43294eb0,
+project/project/app/Helpers/helpers.php,M,14,17,9c04d74d4 7774d51e6 1be3f4211 d166a5139 e054ab458 9d41a6534 644f1a8a1,9c04d74d4
+project/project/app/Http/Controllers/Admin/Auth/ForgotPasswordController.php,M,2,2,9c04d74d4 d166a5139,9c04d74d4
+project/project/app/Http/Controllers/Admin/Auth/LoginController.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/app/Http/Controllers/Admin/CurrencyController.php,M,1,1,83179dfcb d166a5139,83179dfcb
+project/project/app/Http/Controllers/Admin/LanguageController.php,M,223,224,29b5150ac 83179dfcb d166a5139,29b5150ac 83179dfcb
+project/project/app/Http/Controllers/Admin/Module/CardController.php,M,1,1,83179dfcb d166a5139,83179dfcb
+project/project/app/Http/Controllers/Admin/Module/CardServiceController.php,M,1,1,83179dfcb d166a5139,83179dfcb
+project/project/app/Http/Controllers/Admin/Module/CategoryController.php,M,1,1,83179dfcb d166a5139,83179dfcb
+project/project/app/Http/Controllers/Admin/Module/TopUpController.php,M,1,1,83179dfcb d166a5139,83179dfcb
+project/project/app/Http/Controllers/Admin/Module/TopUpServiceController.php,M,1,1,83179dfcb d166a5139,83179dfcb
+project/project/app/Http/Controllers/Admin/PageController.php,no-net-change,,,e054ab458 9d41a6534 644f1a8a1,
+project/project/app/Http/Controllers/Admin/TransactionLogController.php,M,2,2,ab36a597d d166a5139,ab36a597d
+project/project/app/Http/Controllers/Admin/TranslateAPISettingController.php,M,16,53,29b5150ac d166a5139,29b5150ac
+project/project/app/Http/Controllers/Admin/UsersController.php,M,2,2,ab36a597d d166a5139,ab36a597d
+project/project/app/Http/Controllers/Api/CouponController.php,M,2,13,b43294eb0,
+project/project/app/Http/Controllers/Api/HomeController.php,M,1,7,29b5150ac d166a5139,29b5150ac
+project/project/app/Http/Controllers/Auth/ForgotPasswordController.php,M,4,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/app/Http/Controllers/Auth/LoginController.php,M,4,5,9c04d74d4 12dba7a4e d166a5139,9c04d74d4 12dba7a4e
+project/project/app/Http/Controllers/Auth/RegisterController.php,M,2,2,9c04d74d4 d166a5139,9c04d74d4
+project/project/app/Http/Controllers/Frontend/BlogController.php,M,2,1,67e8c251f 1be3f4211,
+project/project/app/Http/Controllers/Frontend/CardController.php,M,7,12,12dba7a4e 7774d51e6 1be3f4211 ab36a597d d166a5139,12dba7a4e ab36a597d
+project/project/app/Http/Controllers/Frontend/CartController.php,M,4,4,5d10bceb8 ab36a597d d166a5139,5d10bceb8 ab36a597d
+project/project/app/Http/Controllers/Frontend/TopUpController.php,M,11,25,7774d51e6 1be3f4211 b43294eb0 e054ab458 9d41a6534 644f1a8a1,
+project/project/app/Http/Controllers/FrontendController.php,M,12,14,9c04d74d4 12dba7a4e ab36a597d d166a5139 e054ab458 9d41a6534 644f1a8a1,9c04d74d4 12dba7a4e ab36a597d
+project/project/app/Http/Controllers/PaymentController.php,M,1,1,83179dfcb d166a5139,83179dfcb
+project/project/app/Http/Controllers/User/DepositController.php,M,1,0,67e8c251f 1be3f4211,
+project/project/app/Http/Controllers/User/HomeController.php,M,1,1,83179dfcb d166a5139,83179dfcb
+project/project/app/Http/Controllers/User/KycVerificationController.php,M,1,1,83179dfcb d166a5139,83179dfcb
+project/project/app/Http/Controllers/User/PayoutController.php,M,2,2,83179dfcb d166a5139,83179dfcb
+project/project/app/Http/Controllers/User/SocialiteController.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/app/Http/Controllers/User/SupportTicketController.php,M,6,6,83179dfcb d166a5139,83179dfcb
+project/project/app/Http/Controllers/User/VerificationController.php,M,7,7,83179dfcb d166a5139,83179dfcb
+project/project/app/Http/Kernel.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/app/Http/Middleware/Language.php,M,51,36,9c04d74d4 29b5150ac 83179dfcb d166a5139,9c04d74d4 29b5150ac 83179dfcb
+project/project/app/Http/Middleware/TrustProxies.php,M,1,1,3b51b5039,
+project/project/app/Http/Middleware/ValidateRequestData.php,M,4,0,29b5150ac d166a5139,29b5150ac
+project/project/app/Jobs/CodeSendBuyer.php,M,1,1,b405dd910,
+project/project/app/Mail/SendMail.php,M,1,0,9c04d74d4 d166a5139,9c04d74d4
+project/project/app/Models/BlogDetails.php,M,2,0,9c04d74d4 d166a5139,9c04d74d4
+project/project/app/Models/Card.php,no-net-change,,,e054ab458 9d41a6534 644f1a8a1,
+project/project/app/Models/Category.php,M,28,0,7774d51e6 1be3f4211,
+project/project/app/Models/ContentDetails.php,M,2,0,9c04d74d4 d166a5139,9c04d74d4
+project/project/app/Models/Coupon.php,M,23,0,b43294eb0,
+project/project/app/Models/Language.php,M,6,0,9c04d74d4 d166a5139,9c04d74d4
+project/project/app/Models/NotificationTemplate.php,M,18,0,b4fefdeb0 f433595a0,b4fefdeb0
+project/project/app/Models/PageDetail.php,M,2,0,9c04d74d4 d166a5139,9c04d74d4
+project/project/app/Models/TopUp.php,no-net-change,,,e054ab458 9d41a6534 644f1a8a1,
+project/project/app/Models/Transaction.php,M,15,0,ab36a597d d166a5139,ab36a597d
+project/project/app/Models/User.php,M,3,2,55e286591,
+project/project/app/Providers/AppServiceProvider.php,M,4,3,9c04d74d4 29b5150ac d166a5139,9c04d74d4 29b5150ac
+project/project/app/Providers/RouteServiceProvider.php,M,4,0,9c04d74d4 d166a5139,9c04d74d4
+project/project/app/Services/LocalizationService.php,M,187,47,29b5150ac d166a5139,29b5150ac
+project/project/app/Services/Translate/AzureTranslateService.php,M,105,54,29b5150ac d166a5139,29b5150ac
+project/project/app/Services/Translate/BaseTranslateService.php,M,18,11,29b5150ac d166a5139,29b5150ac
+project/project/app/Traits/Frontend.php,M,3,2,ab36a597d d166a5139 e054ab458 9d41a6534 644f1a8a1,ab36a597d
+project/project/app/Traits/Notify.php,M,52,86,9c04d74d4 d166a5139 b4fefdeb0 f433595a0,9c04d74d4 b4fefdeb0
+project/project/app/Traits/StorefrontProductSearch.php,no-net-change,,,e054ab458 9d41a6534 644f1a8a1,
+project/project/app/Traits/Translatable.php,M,21,15,9c04d74d4 d166a5139,9c04d74d4
+project/project/app/Translation/CatalogLoader.php,A,37,0,29b5150ac d166a5139,29b5150ac
+project/project/assets/brand/update-card/OFL.txt,no-net-change,,,e054ab458 9d41a6534 644f1a8a1,
+project/project/assets/brand/update-card/about.avif,no-net-change,,,4c9cb0244 9d41a6534 644f1a8a1,
+project/project/assets/brand/update-card/cairo-v31-arabic.woff2,no-net-change,,,e054ab458 9d41a6534 644f1a8a1,
+project/project/assets/brand/update-card/cairo-v31-latin.woff2,no-net-change,,,e054ab458 9d41a6534 644f1a8a1,
+project/project/assets/brand/update-card/favicon.png,no-net-change,,,e054ab458 9d41a6534 644f1a8a1,
+project/project/assets/brand/update-card/hero.avif,no-net-change,,,e054ab458 9d41a6534 644f1a8a1,
+project/project/assets/brand/update-card/logo.webp,no-net-change,,,e054ab458 9d41a6534 644f1a8a1,
+project/project/assets/brand/update-card/retail.avif,no-net-change,,,4c9cb0244 9d41a6534 644f1a8a1,
+project/project/assets/brand/update-card/storefront.css,no-net-change,,,e054ab458 4c9cb0244 9d41a6534 e9ae39843 73a29d216 644f1a8a1,
+project/project/assets/brand/update-card/storefront.js,no-net-change,,,e054ab458 9d41a6534 644f1a8a1,
+project/project/assets/brand/update-card/wholesale.avif,no-net-change,,,4c9cb0244 9d41a6534 644f1a8a1,
+project/project/assets/global/css/localization.css,A,242,0,9c04d74d4 29b5150ac 83179dfcb ab36a597d d166a5139,9c04d74d4 29b5150ac 83179dfcb ab36a597d
+project/project/assets/global/css/mobile-product-cards.css,A,44,0,44decf75a,
+project/project/assets/global/fonts/NotoSansArabic-Bold.woff2,A,-,-,9c04d74d4 d166a5139,9c04d74d4
+project/project/assets/global/fonts/NotoSansArabic-OFL.txt,A,118,0,9c04d74d4 d166a5139,9c04d74d4
+project/project/assets/global/fonts/NotoSansArabic-Regular.woff2,A,-,-,9c04d74d4 d166a5139,9c04d74d4
+project/project/assets/identity/update-card-logo.webp,A,-,-,44decf75a,
+project/project/assets/themes/dark/css/style.css,M,6,1,5d10bceb8 d166a5139,5d10bceb8
+project/project/assets/themes/dark/js/main.js,M,3,3,9c04d74d4 d166a5139,9c04d74d4
+project/project/assets/themes/dark/user/daybreak/js/dashboard.js,M,12,0,9c04d74d4 d166a5139,9c04d74d4
+project/project/assets/themes/dark/user/nightfall/js/dashboard.js,M,12,0,9c04d74d4 d166a5139,9c04d74d4
+project/project/assets/themes/light/js/main.js,M,5,5,9c04d74d4 d166a5139 44decf75a,9c04d74d4
+project/project/assets/upload/card/update-card-demo/amazon.avif,A,-,-,d96381f61,
+project/project/assets/upload/card/update-card-demo/apple-itunes.avif,A,-,-,d96381f61,
+project/project/assets/upload/card/update-card-demo/google-play.avif,A,-,-,d96381f61,
+project/project/assets/upload/card/update-card-demo/microsoft-office.avif,A,-,-,d96381f61,
+project/project/assets/upload/card/update-card-demo/playstation.avif,A,-,-,d96381f61,
+project/project/assets/upload/card/update-card-demo/windows-11.avif,A,-,-,d96381f61,
+project/project/assets/upload/card/update-card-demo/xbox.avif,A,-,-,d96381f61,
+project/project/assets/upload/top-up/update-card-demo/bigo-live.avif,A,-,-,d96381f61,
+project/project/assets/upload/top-up/update-card-demo/call-of-duty.avif,A,-,-,d96381f61,
+project/project/assets/upload/top-up/update-card-demo/efootball.avif,A,-,-,d96381f61,
+project/project/assets/upload/top-up/update-card-demo/fc-mobile.avif,A,-,-,d96381f61,
+project/project/assets/upload/top-up/update-card-demo/free-fire.avif,A,-,-,d96381f61,
+project/project/assets/upload/top-up/update-card-demo/jawaker.avif,A,-,-,d96381f61,
+project/project/assets/upload/top-up/update-card-demo/netflix.avif,A,-,-,d96381f61,
+project/project/assets/upload/top-up/update-card-demo/pubg-mobile.avif,A,-,-,d96381f61,
+project/project/assets/upload/top-up/update-card-demo/shahid-vip.avif,A,-,-,d96381f61,
+project/project/assets/upload/top-up/update-card-demo/tiktok.avif,A,-,-,d96381f61,
+project/project/assets/upload/top-up/update-card-demo/toptop.avif,A,-,-,d96381f61,
+project/project/assets/upload/top-up/update-card-demo/weplay.avif,A,-,-,d96381f61,
+project/project/assets/upload/top-up/update-card-demo/youtube-premium.avif,A,-,-,d96381f61,
+project/project/config/contents.php,no-net-change,,,e054ab458 4c9cb0244 9d41a6534 644f1a8a1,
+project/project/config/generalsettings.php,M,1,1,29b5150ac d166a5139,29b5150ac
+project/project/config/storefront.php,no-net-change,,,e054ab458 9d41a6534 644f1a8a1,
+project/project/config/test.php,M,0,1,9c04d74d4 e20c272d1,9c04d74d4
+project/project/database/migrations/2026_11_28_000000_enable_arabic_locale.php,A,60,0,9c04d74d4 d166a5139,9c04d74d4
+project/project/database/migrations/2026_11_29_000000_create_language_catalog_overrides.php,A,22,0,29b5150ac d166a5139,29b5150ac
+project/project/database/migrations/2026_11_29_010000_add_arabic_store_content.php,A,25,0,b4fefdeb0 f433595a0,b4fefdeb0
+project/project/database/migrations/2026_12_02_000000_apply_update_card_storefront.php,no-net-change,,,e054ab458 9d41a6534 644f1a8a1,
+project/project/database/migrations/2026_12_02_010000_normalize_update_card_name.php,no-net-change,,,87c4f37cd 644f1a8a1,
+project/project/database/migrations/2026_12_02_020000_update_store_name_and_logo.php,A,37,0,44decf75a,
+project/project/database/seeders/ArabicDemoArticleSeeder.php,A,44,0,83179dfcb d166a5139,83179dfcb
+project/project/database/seeders/ArabicDemoContentSeeder.php,A,80,0,9c04d74d4 d166a5139 b4fefdeb0 f433595a0,9c04d74d4 b4fefdeb0
+project/project/database/seeders/ArabicDemoNotificationSeeder.php,A,62,0,9c04d74d4 d166a5139,9c04d74d4
+project/project/database/seeders/ArabicDemoPolicySeeder.php,A,53,0,ab36a597d d166a5139,ab36a597d
+project/project/database/seeders/UpdateCardDemoAdminSeeder.php,A,32,0,b405dd910,
+project/project/database/seeders/UpdateCardDemoSeeder.php,A,139,0,d96381f61 b43294eb0,
+project/project/database/seeders/UpdateCardDemoStockSeeder.php,A,48,0,b405dd910,
+project/project/database/seeders/UpdateCardMarketingSeeder.php,A,141,0,b43294eb0,
+project/project/database/seeders/UpdateCardStorefrontSeeder.php,no-net-change,,,e054ab458 4c9cb0244 9d41a6534 644f1a8a1,
+project/project/database/seeders/data/update-card-demo.json,A,516,0,d96381f61,
+project/project/resources/lang/ar.json,A,2358,0,9c04d74d4 12dba7a4e 5d10bceb8 29b5150ac 83179dfcb ab36a597d d166a5139 e054ab458 9d41a6534 644f1a8a1,9c04d74d4 12dba7a4e 5d10bceb8 29b5150ac 83179dfcb ab36a597d
+project/project/resources/lang/ar/auth.php,A,6,0,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/lang/ar/demo-articles.php,A,100,0,83179dfcb d166a5139,83179dfcb
+project/project/resources/lang/ar/demo-content.php,A,77,0,9c04d74d4 d166a5139 b4fefdeb0 f433595a0,9c04d74d4 b4fefdeb0
+project/project/resources/lang/ar/demo-notifications.php,A,74,0,9c04d74d4 5d10bceb8 d166a5139,9c04d74d4 5d10bceb8
+project/project/resources/lang/ar/demo-policies.php,A,149,0,ab36a597d d166a5139,ab36a597d
+project/project/resources/lang/ar/pagination.php,A,6,0,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/lang/ar/passwords.php,A,9,0,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/lang/ar/store-rich-content.php,A,11,0,b4fefdeb0 f433595a0,b4fefdeb0
+project/project/resources/lang/ar/validation.php,A,141,0,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/lang/en.json,M,2356,2,9c04d74d4 12dba7a4e 5d10bceb8 29b5150ac 83179dfcb ab36a597d d166a5139 e054ab458 9d41a6534 644f1a8a1,9c04d74d4 12dba7a4e 5d10bceb8 29b5150ac 83179dfcb ab36a597d
+project/project/resources/views/admin/auth/login.blade.php,M,5,5,9c04d74d4 83179dfcb d166a5139,9c04d74d4 83179dfcb
+project/project/resources/views/admin/auth/passwords/email.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/auth/passwords/reset.blade.php,M,5,5,9c04d74d4 12dba7a4e 83179dfcb d166a5139,9c04d74d4 12dba7a4e 83179dfcb
+project/project/resources/views/admin/blog_category/create.blade.php,M,2,2,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/blog_category/edit.blade.php,M,2,2,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/blog_category/list.blade.php,M,5,5,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/blogs/create.blade.php,M,3,3,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/blogs/edit.blade.php,M,5,5,9c04d74d4 12dba7a4e d166a5139,9c04d74d4 12dba7a4e
+project/project/resources/views/admin/blogs/list.blade.php,M,5,5,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/blogs/seo.blade.php,M,3,3,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/campaign/view.blade.php,M,12,12,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/card/code/create-modal.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/card/code/export-import-modal.blade.php,M,4,4,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/card/code/index.blade.php,M,8,8,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/card/create.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/card/edit.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/card/index.blade.php,M,8,8,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/card/order/index.blade.php,M,13,13,9c04d74d4 83179dfcb d166a5139,9c04d74d4 83179dfcb
+project/project/resources/views/admin/card/order/view.blade.php,M,6,6,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/card/seo.blade.php,M,4,4,9c04d74d4 83179dfcb d166a5139,9c04d74d4 83179dfcb
+project/project/resources/views/admin/card/service/create-edit-modal.blade.php,M,4,4,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/card/service/export-import-modal.blade.php,M,4,4,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/card/service/index.blade.php,M,8,8,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/category/create-edit-modal.blade.php,M,2,2,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/category/index.blade.php,M,8,8,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/control_panel/app_control.blade.php,M,4,4,9c04d74d4 12dba7a4e d166a5139,9c04d74d4 12dba7a4e
+project/project/resources/views/admin/control_panel/basic_control.blade.php,M,10,10,9c04d74d4 12dba7a4e d166a5139,9c04d74d4 12dba7a4e
+project/project/resources/views/admin/control_panel/components/sidebar.blade.php,M,2,2,29b5150ac 83179dfcb d166a5139,29b5150ac 83179dfcb
+project/project/resources/views/admin/control_panel/cookie_policy_settings.blade.php,M,3,3,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/control_panel/exchange_api_setting.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/control_panel/facebookControl.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/control_panel/firebase_config.blade.php,M,7,7,9c04d74d4 12dba7a4e 83179dfcb d166a5139,9c04d74d4 12dba7a4e 83179dfcb
+project/project/resources/views/admin/control_panel/githubControl.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/control_panel/googleControl.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/control_panel/logo.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/control_panel/maintenance_mode.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/control_panel/pusher_config.blade.php,M,7,7,9c04d74d4 12dba7a4e d166a5139,9c04d74d4 12dba7a4e
+project/project/resources/views/admin/control_panel/settings.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/control_panel/socialiteConfig.blade.php,M,4,4,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/coupon/create.blade.php,M,8,8,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/coupon/edit.blade.php,M,12,12,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/coupon/list.blade.php,M,6,19,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/currency/index.blade.php,M,9,9,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/currency/modal.blade.php,M,2,2,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/dashboard-alternative.blade.php,M,16,16,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/delete-modal.blade.php,M,8,8,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/email_controls/email_config.blade.php,M,3,3,9c04d74d4 12dba7a4e d166a5139,9c04d74d4 12dba7a4e
+project/project/resources/views/admin/email_controls/index.blade.php,M,5,5,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/frontend_management/content/create.blade.php,M,4,4,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/frontend_management/content/edit.blade.php,M,4,4,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/frontend_management/content/index.blade.php,M,9,9,9c04d74d4 d166a5139 e054ab458 9d41a6534 644f1a8a1,9c04d74d4
+project/project/resources/views/admin/frontend_management/edit-custom-link.blade.php,M,6,6,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/frontend_management/manage-menu.blade.php,M,11,11,9c04d74d4 83179dfcb d166a5139,9c04d74d4 83179dfcb
+project/project/resources/views/admin/frontend_management/manage-theme.blade.php,M,3,3,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/frontend_management/page/create.blade.php,M,4,4,9c04d74d4 d166a5139 e054ab458 9d41a6534 644f1a8a1,9c04d74d4
+project/project/resources/views/admin/frontend_management/page/edit.blade.php,M,6,6,9c04d74d4 d166a5139 e054ab458 9d41a6534 644f1a8a1,9c04d74d4
+project/project/resources/views/admin/frontend_management/page/edit_static.blade.php,M,3,3,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/frontend_management/page/index.blade.php,M,6,6,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/frontend_management/page/seo.blade.php,M,7,7,9c04d74d4 83179dfcb d166a5139,9c04d74d4 83179dfcb
+project/project/resources/views/admin/kyc/create.blade.php,M,2,2,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/kyc/edit.blade.php,M,4,4,9c04d74d4 83179dfcb d166a5139,9c04d74d4 83179dfcb
+project/project/resources/views/admin/kyc/list.blade.php,M,6,6,9c04d74d4 83179dfcb d166a5139,9c04d74d4 83179dfcb
+project/project/resources/views/admin/kyc/user_kyc.blade.php,M,8,8,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/kyc/view.blade.php,M,4,4,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/language/components/add_keyword_modal.blade.php,M,2,2,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/language/components/auto_translate_keyword_modal.blade.php,M,7,3,9c04d74d4 29b5150ac d166a5139,9c04d74d4 29b5150ac
+project/project/resources/views/admin/language/components/delete_keyword_modal.blade.php,M,4,6,9c04d74d4 29b5150ac d166a5139,9c04d74d4 29b5150ac
+project/project/resources/views/admin/language/components/edit_keyword_modal.blade.php,M,5,3,9c04d74d4 29b5150ac d166a5139,9c04d74d4 29b5150ac
+project/project/resources/views/admin/language/components/import_keyword_modal.blade.php,M,6,3,9c04d74d4 29b5150ac d166a5139,9c04d74d4 29b5150ac
+project/project/resources/views/admin/language/create.blade.php,M,3,3,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/language/edit.blade.php,M,2,2,9c04d74d4 29b5150ac d166a5139,9c04d74d4 29b5150ac
+project/project/resources/views/admin/language/keywords.blade.php,M,37,34,9c04d74d4 29b5150ac d166a5139,9c04d74d4 29b5150ac
+project/project/resources/views/admin/language/list.blade.php,M,10,7,9c04d74d4 29b5150ac d166a5139,9c04d74d4 29b5150ac
+project/project/resources/views/admin/layouts/app.blade.php,M,6,5,9c04d74d4 83179dfcb d166a5139,9c04d74d4 83179dfcb
+project/project/resources/views/admin/layouts/header.blade.php,M,11,10,9c04d74d4 12dba7a4e 29b5150ac 83179dfcb d166a5139,9c04d74d4 12dba7a4e 29b5150ac 83179dfcb
+project/project/resources/views/admin/layouts/login.blade.php,M,4,2,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/layouts/sidebar.blade.php,M,7,7,9c04d74d4 12dba7a4e 83179dfcb d166a5139,9c04d74d4 12dba7a4e 83179dfcb
+project/project/resources/views/admin/manage_staff/create.blade.php,M,7,7,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/manage_staff/edit.blade.php,M,7,7,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/manage_staff/index.blade.php,M,6,6,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/notification_templates/email_template/default.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/notification_templates/email_template/edit.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/notification_templates/email_template/index.blade.php,M,7,7,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/notification_templates/in_app_notification_template/edit.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/notification_templates/in_app_notification_template/index.blade.php,M,7,7,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/notification_templates/push_notification_template/edit.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/notification_templates/push_notification_template/index.blade.php,M,5,5,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/notification_templates/sms_template/edit.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/notification_templates/sms_template/index.blade.php,M,7,7,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/partials/dashboard/order-figure.blade.php,M,6,6,83179dfcb d166a5139,83179dfcb
+project/project/resources/views/admin/partials/dashboard/record.blade.php,M,4,4,5d10bceb8 d166a5139,5d10bceb8
+project/project/resources/views/admin/payment/logs.blade.php,M,7,7,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/payment/request.blade.php,M,10,10,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/payment_methods/edit.blade.php,M,12,12,9c04d74d4 83179dfcb d166a5139,9c04d74d4 83179dfcb
+project/project/resources/views/admin/payment_methods/list.blade.php,M,8,8,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/payment_methods/manual/create.blade.php,M,5,5,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/payment_methods/manual/edit.blade.php,M,10,10,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/payment_methods/manual/list.blade.php,M,3,3,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/payout/logs.blade.php,M,10,10,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/payout_methods/edit.blade.php,M,6,6,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/payout_methods/list.blade.php,M,9,9,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/payout_methods/manual/create.blade.php,M,5,5,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/payout_methods/withdraw_days.blade.php,M,8,8,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/plugin_controls/analytic_control.blade.php,M,2,2,9c04d74d4 12dba7a4e d166a5139,9c04d74d4 12dba7a4e
+project/project/resources/views/admin/plugin_controls/fb_messenger_control.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/plugin_controls/google_recaptcha_control.blade.php,M,4,4,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/plugin_controls/manual_recaptcha.blade.php,M,4,4,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/plugin_controls/plugin_config.blade.php,M,3,3,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/plugin_controls/tawk_control.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/profile.blade.php,M,13,13,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/review/index.blade.php,M,9,9,9c04d74d4 83179dfcb d166a5139,9c04d74d4 83179dfcb
+project/project/resources/views/admin/role_permission/index.blade.php,M,8,8,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/sellPostCategory/categoryCreate.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/sellPostCategory/categoryEdit.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/sellPostCategory/categoryList.blade.php,M,5,5,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/sellPostList/edit.blade.php,M,6,6,9c04d74d4 83179dfcb d166a5139,9c04d74d4 83179dfcb
+project/project/resources/views/admin/sellPostList/index.blade.php,M,5,5,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/sellPostList/offerList.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/sell_summary/postSell.blade.php,M,12,12,9c04d74d4 12dba7a4e d166a5139,9c04d74d4 12dba7a4e
+project/project/resources/views/admin/sms_controls/index.blade.php,M,2,2,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/sms_controls/manual_sms_config.blade.php,M,13,13,9c04d74d4 12dba7a4e d166a5139,9c04d74d4 12dba7a4e
+project/project/resources/views/admin/sms_controls/sms_config.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/storage/edit.blade.php,M,3,3,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/storage/index.blade.php,M,5,5,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/subscribe/list.blade.php,M,5,5,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/support_ticket/list.blade.php,M,10,10,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/support_ticket/view.blade.php,M,2,2,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/templete/home.blade.php,M,2,2,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/topUp/create.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/topUp/edit.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/topUp/index.blade.php,M,8,8,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/topUp/order/index.blade.php,M,13,13,9c04d74d4 83179dfcb d166a5139,9c04d74d4 83179dfcb
+project/project/resources/views/admin/topUp/order/view.blade.php,M,5,5,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/topUp/seo.blade.php,M,4,4,9c04d74d4 83179dfcb d166a5139,9c04d74d4 83179dfcb
+project/project/resources/views/admin/topUp/service/create-edit-modal.blade.php,M,4,4,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/topUp/service/export-import-modal.blade.php,M,4,4,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/topUp/service/index.blade.php,M,8,8,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/transaction/index.blade.php,M,6,6,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/translate_controls/index.blade.php,M,7,133,9c04d74d4 29b5150ac d166a5139,9c04d74d4 29b5150ac
+project/project/resources/views/admin/translate_controls/translate_api_config.blade.php,M,14,125,9c04d74d4 29b5150ac d166a5139,9c04d74d4 29b5150ac
+project/project/resources/views/admin/user_management/add_user.blade.php,M,13,13,9c04d74d4 83179dfcb d166a5139,9c04d74d4 83179dfcb
+project/project/resources/views/admin/user_management/card-order.blade.php,M,13,13,9c04d74d4 83179dfcb d166a5139,9c04d74d4 83179dfcb
+project/project/resources/views/admin/user_management/components/block_profile_modal.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/user_management/components/delete_account_section.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/user_management/components/header_user_profile.blade.php,M,2,2,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/user_management/components/login_as_user.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/user_management/components/multiple_user_delete_modal.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/user_management/components/payment_information_modal.blade.php,M,3,3,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/user_management/components/payout_information_modal.blade.php,M,3,3,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/user_management/components/preferences_section.blade.php,M,2,2,83179dfcb d166a5139,83179dfcb
+project/project/resources/views/admin/user_management/components/recent_devices_section.blade.php,M,3,3,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/user_management/components/update_balance_modal.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/user_management/components/user_add_success_message.blade.php,M,2,2,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/user_management/edit_user.blade.php,M,16,16,9c04d74d4 12dba7a4e 83179dfcb d166a5139,9c04d74d4 12dba7a4e 83179dfcb
+project/project/resources/views/admin/user_management/list.blade.php,M,21,9,9c04d74d4 d166a5139 55e286591,9c04d74d4
+project/project/resources/views/admin/user_management/mail_all_user.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/user_management/payment_log.blade.php,M,7,7,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/user_management/specific_activity.blade.php,M,4,4,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/user_management/topUp-order.blade.php,M,13,13,9c04d74d4 83179dfcb d166a5139,9c04d74d4 83179dfcb
+project/project/resources/views/admin/user_management/transactions.blade.php,M,5,5,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/user_management/user_activity.blade.php,M,7,7,9c04d74d4 83179dfcb d166a5139,9c04d74d4 83179dfcb
+project/project/resources/views/admin/user_management/user_kyc.blade.php,M,9,9,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/admin/user_management/user_view_profile.blade.php,M,8,8,9c04d74d4 ab36a597d d166a5139,9c04d74d4 ab36a597d
+project/project/resources/views/components/locale-switch.blade.php,A,12,0,9c04d74d4 29b5150ac 83179dfcb d166a5139,9c04d74d4 29b5150ac 83179dfcb
+project/project/resources/views/components/page-header.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/failed.blade.php,M,3,2,9c04d74d4 83179dfcb d166a5139,9c04d74d4 83179dfcb
+project/project/resources/views/layouts/locale-styles.blade.php,A,1,0,9c04d74d4 83179dfcb d166a5139,9c04d74d4 83179dfcb
+project/project/resources/views/layouts/mail.blade.php,M,5,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/mobile-payment/crypto.blade.php,M,2,2,83179dfcb d166a5139,83179dfcb
+project/project/resources/views/mobile-payment/layout.blade.php,M,5,4,9c04d74d4 83179dfcb d166a5139,9c04d74d4 83179dfcb
+project/project/resources/views/mobile-payment/redirect.blade.php,M,2,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/payment/cashonex.blade.php,M,1,1,12dba7a4e d166a5139,12dba7a4e
+project/project/resources/views/payment/cinetpay.blade.php,M,2,2,83179dfcb d166a5139,83179dfcb
+project/project/resources/views/payment/redirect.blade.php,M,2,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/seo.blade.php,M,6,6,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/storefront/campaign.blade.php,no-net-change,,,e054ab458 9d41a6534 644f1a8a1,
+project/project/resources/views/storefront/catalog.blade.php,no-net-change,,,e054ab458 9d41a6534 644f1a8a1,
+project/project/resources/views/storefront/exclusive.blade.php,no-net-change,,,e054ab458 9d41a6534 644f1a8a1,
+project/project/resources/views/storefront/games.blade.php,no-net-change,,,e054ab458 9d41a6534 644f1a8a1,
+project/project/resources/views/storefront/help.blade.php,no-net-change,,,4c9cb0244 9d41a6534 644f1a8a1,
+project/project/resources/views/storefront/hero.blade.php,no-net-change,,,e054ab458 9d41a6534 644f1a8a1,
+project/project/resources/views/storefront/product-card.blade.php,no-net-change,,,e054ab458 9d41a6534 644f1a8a1,
+project/project/resources/views/success.blade.php,M,2,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/blog.blade.php,no-net-change,,,e054ab458 9d41a6534 644f1a8a1,
+project/project/resources/views/themes/dark/blog_details.blade.php,M,1,1,9c04d74d4 d166a5139 e054ab458 9d41a6534 644f1a8a1,9c04d74d4
+project/project/resources/views/themes/dark/frontend/card/details.blade.php,M,4,4,12dba7a4e 83179dfcb d166a5139 e054ab458 9d41a6534 644f1a8a1,12dba7a4e 83179dfcb
+project/project/resources/views/themes/dark/frontend/card/index.blade.php,no-net-change,,,e054ab458 9d41a6534 644f1a8a1,
+project/project/resources/views/themes/dark/frontend/card/order.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/frontend/sell_post/sell-post-details.blade.php,M,3,3,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/frontend/sell_post/sell-post.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/frontend/topUp/details.blade.php,no-net-change,,,e054ab458 9d41a6534 644f1a8a1,
+project/project/resources/views/themes/dark/frontend/topUp/list.blade.php,no-net-change,,,e054ab458 9d41a6534 644f1a8a1,
+project/project/resources/views/themes/dark/frontend/topUp/order.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/layouts/app.blade.php,M,3,1,9c04d74d4 d166a5139 e054ab458 9d41a6534 644f1a8a1 44decf75a,9c04d74d4
+project/project/resources/views/themes/dark/layouts/error.blade.php,M,2,2,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/layouts/user.blade.php,M,3,2,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/maintenance.blade.php,M,2,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/partials/cookie.blade.php,M,1,1,ab36a597d d166a5139,ab36a597d
+project/project/resources/views/themes/dark/partials/docx/bearer.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/partials/docx/card.blade.php,M,3,3,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/partials/docx/sidebar.blade.php,M,1,1,83179dfcb d166a5139,83179dfcb
+project/project/resources/views/themes/dark/partials/docx/top_up.blade.php,M,5,5,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/partials/flash-message.blade.php,M,3,3,83179dfcb d166a5139,83179dfcb
+project/project/resources/views/themes/dark/partials/nav.blade.php,M,7,7,9c04d74d4 d166a5139 e054ab458 9d41a6534 644f1a8a1,9c04d74d4
+project/project/resources/views/themes/dark/partials/user/customSidebar.blade.php,M,25,11,83179dfcb d166a5139,83179dfcb
+project/project/resources/views/themes/dark/partials/user/daybreak/flash-message.blade.php,M,3,3,83179dfcb d166a5139,83179dfcb
+project/project/resources/views/themes/dark/partials/user/daybreak/nav.blade.php,M,17,17,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/partials/user/daybreak/script.blade.php,M,4,4,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/partials/user/daybreak/topbar.blade.php,M,3,1,9c04d74d4 83179dfcb d166a5139,9c04d74d4 83179dfcb
+project/project/resources/views/themes/dark/partials/user/mobile-theme-toggle.blade.php,A,6,0,83179dfcb d166a5139,83179dfcb
+project/project/resources/views/themes/dark/partials/user/nightfall/flash-message.blade.php,M,3,3,83179dfcb d166a5139,83179dfcb
+project/project/resources/views/themes/dark/partials/user/nightfall/topbar.blade.php,M,3,1,9c04d74d4 83179dfcb d166a5139,9c04d74d4 83179dfcb
+project/project/resources/views/themes/dark/sections/dark_blog.blade.php,no-net-change,,,e054ab458 9d41a6534 644f1a8a1,
+project/project/resources/views/themes/dark/sections/dark_campaign.blade.php,M,4,4,9c04d74d4 d166a5139 e054ab458 9d41a6534 644f1a8a1,9c04d74d4
+project/project/resources/views/themes/dark/sections/dark_contact.blade.php,M,4,4,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/sections/dark_docx.blade.php,no-net-change,,,73a29d216 644f1a8a1,
+project/project/resources/views/themes/dark/sections/dark_exclusive_card.blade.php,no-net-change,,,e054ab458 9d41a6534 644f1a8a1,
+project/project/resources/views/themes/dark/sections/dark_top_up.blade.php,no-net-change,,,e054ab458 9d41a6534 644f1a8a1,
+project/project/resources/views/themes/dark/sections/dark_uc_catalog.blade.php,no-net-change,,,e054ab458 9d41a6534 644f1a8a1,
+project/project/resources/views/themes/dark/sections/dark_uc_help.blade.php,no-net-change,,,4c9cb0244 9d41a6534 644f1a8a1,
+project/project/resources/views/themes/dark/sections/dark_uc_hero.blade.php,no-net-change,,,e054ab458 9d41a6534 644f1a8a1,
+project/project/resources/views/themes/dark/sections/footer.blade.php,M,1,1,9c04d74d4 d166a5139 e054ab458 9d41a6534 644f1a8a1,9c04d74d4
+project/project/resources/views/themes/dark/support.blade.php,M,4,1,ab36a597d d166a5139,ab36a597d
+project/project/resources/views/themes/dark/user/daybreak/api-key.blade.php,M,3,3,9c04d74d4 83179dfcb d166a5139,9c04d74d4 83179dfcb
+project/project/resources/views/themes/dark/user/daybreak/dashboard.blade.php,M,8,8,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/daybreak/fund/add_fund.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/daybreak/fund/index.blade.php,M,5,5,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/daybreak/gameSell/create.blade.php,M,4,4,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/daybreak/gameSell/edit.blade.php,M,5,5,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/daybreak/gameSell/list.blade.php,M,2,2,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/daybreak/gameSell/orderList.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/daybreak/gameSell/seo.blade.php,M,2,2,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/daybreak/order/card/index.blade.php,M,3,3,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/daybreak/order/collection.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/daybreak/order/topup/index.blade.php,M,2,2,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/daybreak/order/topup/modal.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/daybreak/payout/confirm.blade.php,M,2,2,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/daybreak/payout/gateway/paystack.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/daybreak/payout/index.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/daybreak/payout/request.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/daybreak/profile/kyc.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/daybreak/sell_post/sell-post-offer-chat.blade.php,M,3,3,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/daybreak/sell_post/sell-post-offer.blade.php,M,5,5,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/daybreak/sell_post/sell-post-payment.blade.php,M,2,2,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/daybreak/support_ticket/view.blade.php,M,3,3,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/daybreak/transaction/index.blade.php,M,2,2,9c04d74d4 ab36a597d d166a5139,9c04d74d4 ab36a597d
+project/project/resources/views/themes/dark/user/daybreak/twoFA/index.blade.php,M,3,3,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/nightfall/api-key.blade.php,M,3,3,9c04d74d4 83179dfcb d166a5139,9c04d74d4 83179dfcb
+project/project/resources/views/themes/dark/user/nightfall/dashboard.blade.php,M,6,7,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/nightfall/fund/add_fund.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/nightfall/fund/index.blade.php,M,5,5,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/nightfall/gameSell/create.blade.php,M,4,4,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/nightfall/gameSell/edit.blade.php,M,5,5,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/nightfall/gameSell/list.blade.php,M,2,2,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/nightfall/gameSell/orderList.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/nightfall/gameSell/seo.blade.php,M,2,2,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/nightfall/order/card/index.blade.php,M,3,3,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/nightfall/order/collection.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/nightfall/order/topup/index.blade.php,M,2,2,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/nightfall/order/topup/modal.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/nightfall/payout/confirm.blade.php,M,2,2,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/nightfall/payout/gateway/paystack.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/nightfall/payout/index.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/nightfall/payout/request.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/nightfall/profile/kyc.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/nightfall/sell_post/sell-post-offer-chat.blade.php,M,3,3,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/nightfall/sell_post/sell-post-offer.blade.php,M,5,5,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/nightfall/sell_post/sell-post-payment.blade.php,M,2,2,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/nightfall/support_ticket/view.blade.php,M,2,2,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/dark/user/nightfall/transaction/index.blade.php,M,2,2,9c04d74d4 ab36a597d d166a5139,9c04d74d4 ab36a597d
+project/project/resources/views/themes/dark/user/nightfall/twoFA/index.blade.php,M,3,3,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/light/blog.blade.php,no-net-change,,,e054ab458 9d41a6534 644f1a8a1,
+project/project/resources/views/themes/light/blog_details.blade.php,M,3,3,9c04d74d4 12dba7a4e d166a5139 e054ab458 9d41a6534 644f1a8a1,9c04d74d4 12dba7a4e
+project/project/resources/views/themes/light/frontend/card/cart.blade.php,M,1,1,12dba7a4e d166a5139,12dba7a4e
+project/project/resources/views/themes/light/frontend/card/details.blade.php,M,5,5,12dba7a4e 83179dfcb d166a5139 e054ab458 9d41a6534 644f1a8a1,12dba7a4e 83179dfcb
+project/project/resources/views/themes/light/frontend/card/index.blade.php,M,1,1,9c04d74d4 d166a5139 e054ab458 9d41a6534 644f1a8a1,9c04d74d4
+project/project/resources/views/themes/light/frontend/card/order.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/light/frontend/review.blade.php,M,1,1,12dba7a4e d166a5139,12dba7a4e
+project/project/resources/views/themes/light/frontend/sell_post/sell-post-details.blade.php,M,3,3,9c04d74d4 12dba7a4e d166a5139,9c04d74d4 12dba7a4e
+project/project/resources/views/themes/light/frontend/sell_post/sell-post.blade.php,M,2,2,9c04d74d4 12dba7a4e d166a5139,9c04d74d4 12dba7a4e
+project/project/resources/views/themes/light/frontend/topUp/details.blade.php,M,2,2,12dba7a4e d166a5139 e054ab458 9d41a6534 644f1a8a1,12dba7a4e
+project/project/resources/views/themes/light/frontend/topUp/list.blade.php,M,1,1,9c04d74d4 d166a5139 e054ab458 9d41a6534 644f1a8a1,9c04d74d4
+project/project/resources/views/themes/light/frontend/topUp/order.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/light/layouts/app.blade.php,M,2,1,9c04d74d4 d166a5139 e054ab458 9d41a6534 644f1a8a1,9c04d74d4
+project/project/resources/views/themes/light/layouts/error.blade.php,M,2,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/light/maintenance.blade.php,M,2,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/light/partials/cookie.blade.php,M,1,1,ab36a597d d166a5139,ab36a597d
+project/project/resources/views/themes/light/partials/docx/bearer.blade.php,M,1,1,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/light/partials/docx/card.blade.php,M,3,3,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/light/partials/docx/sidebar.blade.php,M,1,1,83179dfcb d166a5139,83179dfcb
+project/project/resources/views/themes/light/partials/docx/top_up.blade.php,M,5,5,9c04d74d4 d166a5139,9c04d74d4
+project/project/resources/views/themes/light/partials/flash-message.blade.php,M,3,3,83179dfcb d166a5139,83179dfcb
+project/project/resources/views/themes/light/partials/nav.blade.php,M,4,4,9c04d74d4 d166a5139 e054ab458 9d41a6534 644f1a8a1,9c04d74d4
+project/project/resources/views/themes/light/partials/style.blade.php,M,2,0,44decf75a,
+project/project/resources/views/themes/light/sections/footer.blade.php,M,2,2,9c04d74d4 d166a5139 e054ab458 9d41a6534 644f1a8a1,9c04d74d4
+project/project/resources/views/themes/light/sections/light_blog.blade.php,no-net-change,,,e054ab458 9d41a6534 644f1a8a1,
+project/project/resources/views/themes/light/sections/light_campaign.blade.php,M,13,13,9c04d74d4 12dba7a4e d166a5139 e054ab458 9d41a6534 644f1a8a1,9c04d74d4 12dba7a4e
+project/project/resources/views/themes/light/sections/light_contact.blade.php,no-net-change,,,e054ab458 9d41a6534 644f1a8a1,
+project/project/resources/views/themes/light/sections/light_docx.blade.php,no-net-change,,,73a29d216 644f1a8a1,
+project/project/resources/views/themes/light/sections/light_exclusive_card.blade.php,M,2,2,e054ab458 9d41a6534 644f1a8a1 44decf75a,
+project/project/resources/views/themes/light/sections/light_testimonial.blade.php,M,1,1,12dba7a4e d166a5139,12dba7a4e
+project/project/resources/views/themes/light/sections/light_top_up.blade.php,M,1,1,e054ab458 9d41a6534 644f1a8a1 44decf75a,
+project/project/resources/views/themes/light/sections/light_uc_catalog.blade.php,no-net-change,,,e054ab458 9d41a6534 644f1a8a1,
+project/project/resources/views/themes/light/sections/light_uc_help.blade.php,no-net-change,,,4c9cb0244 9d41a6534 644f1a8a1,
+project/project/resources/views/themes/light/sections/light_uc_hero.blade.php,no-net-change,,,e054ab458 9d41a6534 644f1a8a1,
+project/project/resources/views/themes/light/sections/light_why_chose_us.blade.php,M,1,1,12dba7a4e d166a5139,12dba7a4e
+project/project/resources/views/themes/light/support.blade.php,M,4,1,ab36a597d d166a5139,ab36a597d
+project/project/routes/admin.php,M,4,0,9fd5ee24a 1be3f4211,
+project/project/routes/web.php,M,7,19,d375d8707 9c04d74d4 d166a5139,9c04d74d4
+project/project/tests/Feature/ArabicStoreContentTest.php,A,62,0,b4fefdeb0 f433595a0,b4fefdeb0
+project/project/tests/Feature/CategoryLiveCountTest.php,A,78,0,7774d51e6 1be3f4211 d166a5139,
+project/project/tests/Feature/LanguageManagementTest.php,A,203,0,29b5150ac 83179dfcb d166a5139,29b5150ac 83179dfcb
+project/project/tests/Feature/LocalizationAcceptanceTest.php,A,128,0,ab36a597d d166a5139,ab36a597d
+project/project/tests/Feature/PublicEdgeStatusTest.php,A,23,0,67e8c251f 1be3f4211,
+project/project/tests/Feature/UpdateCardDemoSeederTest.php,A,90,0,d96381f61,
+project/project/tests/Feature/UpdateCardDemoStockTest.php,A,105,0,b405dd910,
+project/project/tests/Feature/UpdateCardMarketingSeederTest.php,A,213,0,b43294eb0,
+project/project/tests/Unit/LocalizationCatalogTest.php,A,48,0,12dba7a4e d166a5139,12dba7a4e
+project/project/tests/Unit/UserProfilePictureUtf8Test.php,A,25,0,55e286591,
+railway/apache.conf,A,28,0,ad3d6854f d375d8707,
+railway/campaign-worker.sh,A,11,0,b405dd910,
+railway/demo-setup.sh,A,41,0,b405dd910,
+railway/start.sh,A,86,0,ad3d6854f e0e3254a0 d375d8707 6d094a62c 1be3f4211 8ae4e78dc d166a5139 b4fefdeb0 f433595a0 b405dd910 e054ab458 28a1e66d8 9d41a6534 87c4f37cd e9ae39843 644f1a8a1 c8e78e873 44decf75a,b4fefdeb0

@@ -1,0 +1,164 @@
+{
+  "method": "all active JSONL rows; inline relative Markdown file targets outside fences",
+  "documentation_head": "3e6ae36ec4f80cc87f7a3df2c96628e85720b85f",
+  "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
+  "required_inputs": {
+    "AGENTS.md": {
+      "bytes": 1487,
+      "sha256": "59c5b11591da54099264547e913a833a4116d928dde8710b276b23fdabc3e803"
+    },
+    "docs/00-governance/RESUME.md": {
+      "bytes": 2118,
+      "sha256": "7bce3e12a92538f38720348f7832c86bf8ac88d76953301ec30cc11f5bbe72f2"
+    },
+    "docs/00-governance/ANALYSIS-STATE.json": {
+      "bytes": 22954,
+      "sha256": "6e369cc3f2ec403176918bd628ef36e814cb0ef4d8648f239d3a38d86cb96e98"
+    },
+    "docs/00-governance/ANALYSIS-PLAN.md": {
+      "bytes": 3651,
+      "sha256": "1030de464cd86b6ac490fa062838833b8ceed9b4afa147a6d542d22ce3a36da6"
+    },
+    "docs/00-governance/REGISTRY.md": {
+      "bytes": 3473,
+      "sha256": "c011e190b1a782d910fda060c09558d01e69d8377240e20c69295e695fb5237e"
+    },
+    "docs/00-governance/BASELINE.md": {
+      "bytes": 851,
+      "sha256": "c73a467a6f2c001918787c73715fb54e74e687873307f6c836b109bd555fc492"
+    },
+    "docs/00-governance/PROTOCOL.md": {
+      "bytes": 9092,
+      "sha256": "91d69c984e45e7a1b3c328dd78c75aa0f3360e05414501befd3669746749d391"
+    },
+    "docs/00-governance/COMPREHENSIVE-AUDIT.md": {
+      "bytes": 9938,
+      "sha256": "ebb33e31df9863bad669dbfa026d1d1860d8cfee12e4a21d7fd18fdb6d7f3070"
+    },
+    "docs/CHANGELOG.md": {
+      "bytes": 292829,
+      "sha256": "5e9ce0ad7e00bfd74922ce3d8d9a8ceb32708ce86ce1c67278ec13191ee9b662"
+    },
+    "docs/KNOWN-ISSUES.md": {
+      "bytes": 229468,
+      "sha256": "153446512f5bafd72e5bfa2ee7e409c30d738040e706ae34ca82cc4b65424750"
+    },
+    "docs/13-testing/TEST-MATRIX.md": {
+      "bytes": 110443,
+      "sha256": "c211eedcd60e658ee601ebafcba780cbf4c86555031cf53c13dae04854ba9a59"
+    },
+    "docs/13-testing/checks/validate_docs.py": {
+      "bytes": 6901,
+      "sha256": "8e79d754def5b9140d50102934a511d92039cc2f84f6118778be87b4534d0863"
+    }
+  },
+  "registry_shards": 71,
+  "registry_rows": 6446,
+  "status_by_type": {
+    "architecture": {
+      "PARTIAL": 2
+    },
+    "audit": {
+      "PARTIAL": 10
+    },
+    "column": {
+      "PARTIAL": 648,
+      "PENDING": 124
+    },
+    "endpoint": {
+      "PARTIAL": 624
+    },
+    "feature": {
+      "PARTIAL": 16
+    },
+    "file": {
+      "PARTIAL": 596
+    },
+    "index": {
+      "PARTIAL": 1
+    },
+    "infrastructure": {
+      "PARTIAL": 1
+    },
+    "journey": {
+      "PARTIAL": 35
+    },
+    "page": {
+      "PARTIAL": 84
+    },
+    "role": {
+      "PARTIAL": 5
+    },
+    "scope": {
+      "PARTIAL": 4
+    },
+    "setting": {
+      "PARTIAL": 45
+    },
+    "table": {
+      "PARTIAL": 61
+    },
+    "test-plan": {
+      "PARTIAL": 45,
+      "PENDING": 162,
+      "BLOCKED": 1
+    },
+    "tree": {
+      "PARTIAL": 4
+    },
+    "ui-element": {
+      "PARTIAL": 3545
+    },
+    "view": {
+      "PARTIAL": 433
+    }
+  },
+  "dependency_states": {
+    "UNKNOWN": 306,
+    "PARTIAL": 6140
+  },
+  "freshness": {
+    "UNRECONCILED": 29,
+    "CURRENT": 6401,
+    "CHANGED": 8,
+    "STALE": 8
+  },
+  "local_inline_links_checked": 1501,
+  "missing_local_file_targets": [],
+  "preserve_resume": {
+    "last_batch": "A08-N10n3",
+    "current_unit": "A08",
+    "next_action": {
+      "id": "A08-N10n4",
+      "description": "تابع feedback components: flash-message/preloader/cookie/right-topbar/pagination في الثيمين وdashboard variants؛ اقرأ source وproducer/layout/assets وثبت forward edges، لا تحذف unresolved runtime أو تفترض unused. 71 VIEW بلا edges و48 VIEW فيها 50 refs قبل الدفعة. بعد ذلك unresolved auth/order collection وadmin header/dashboard؛ special assets 4 conditional وPAGE/UI/graph/runtime مفتوحة.",
+      "source_paths": [
+        "project/project/resources/views/themes/dark/partials",
+        "project/project/resources/views/themes/light/partials",
+        "project/project/resources/views/themes/dark/layouts",
+        "project/project/resources/views/themes/light/layouts"
+      ],
+      "read_first": [
+        "docs/14-audit/A08-ACCEPTANCE-RECONCILIATION.md",
+        "docs/06-components/IMPACT-MATRIX.md",
+        "docs/00-governance/REGISTRY.md",
+        "docs/17-indexes/registry",
+        "docs/05-pages/shared-feedback-navigation-notification-map.md",
+        "docs/05-pages/shared-mail-cookie-auth-background-map.md",
+        "docs/13-testing/TEST-MATRIX.md"
+      ]
+    }
+  },
+  "limitations": [
+    "No external URLs, Markdown anchors, reference-style links, dynamic dependencies or semantic correctness tested.",
+    "Counts across types cannot be combined into a project coverage percentage.",
+    "Input hashes identify bytes read; they are not proof of semantic review."
+  ],
+  "reconciled_parent": "3e6ae36ec",
+  "resume_fields_unchanged_from_reconciled_parent": true,
+  "functional_application_acceptance": "NOT_CLOSED;UNIT_SUBSETS_WITH_FAILURES;INTEGRATION_GAPS",
+  "validator_summary": {
+    "records": 6446,
+    "errors": 0,
+    "warnings": 79
+  }
+}

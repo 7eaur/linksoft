@@ -1,0 +1,332 @@
+{
+  "batch": "A02-R03",
+  "documentation_parent": "266a70b83503147adac4d296cd1c2076a43617ad",
+  "source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
+  "resolved_reference_occurrences": 21,
+  "resolved_reference_records": 20,
+  "identity_aliases": {
+    "CARDS-STOCK-01": "SCOPE:CARDS-STOCK-01",
+    "CARDS-STOCK-02": "SCOPE:CARDS-STOCK-02"
+  },
+  "resolved_historical_references": [
+    {
+      "record": "SCOPE:CARDS-CATALOG",
+      "reference": "CARDS-STOCK-01",
+      "registry_id": "SCOPE:CARDS-STOCK-01",
+      "kind": "HISTORICAL_DOCUMENTATION_SCOPE_NOT_RUNTIME_DEPENDENCY",
+      "batch": "A02-R03",
+      "identity_document": "docs/15-history/study-evidence/team/CARDS-STOCK-01.md"
+    },
+    {
+      "record": "SCOPE:CARDS-STOCK-02",
+      "reference": "CARDS-STOCK-01",
+      "registry_id": "SCOPE:CARDS-STOCK-01",
+      "kind": "HISTORICAL_DOCUMENTATION_SCOPE_NOT_RUNTIME_DEPENDENCY",
+      "batch": "A02-R03",
+      "identity_document": "docs/15-history/study-evidence/team/CARDS-STOCK-01.md"
+    },
+    {
+      "record": "VIEW:project/project/resources/views/admin/card/code/create-modal.blade.php",
+      "reference": "CARDS-STOCK-02",
+      "registry_id": "SCOPE:CARDS-STOCK-02",
+      "kind": "HISTORICAL_DOCUMENTATION_SCOPE_NOT_RUNTIME_DEPENDENCY",
+      "batch": "A02-R03",
+      "identity_document": "docs/15-history/study-evidence/team/CARDS-STOCK-02.md"
+    },
+    {
+      "record": "VIEW:project/project/resources/views/admin/card/code/export-import-modal.blade.php",
+      "reference": "CARDS-STOCK-02",
+      "registry_id": "SCOPE:CARDS-STOCK-02",
+      "kind": "HISTORICAL_DOCUMENTATION_SCOPE_NOT_RUNTIME_DEPENDENCY",
+      "batch": "A02-R03",
+      "identity_document": "docs/15-history/study-evidence/team/CARDS-STOCK-02.md"
+    },
+    {
+      "record": "VIEW:project/project/resources/views/admin/card/code/index.blade.php",
+      "reference": "CARDS-STOCK-01",
+      "registry_id": "SCOPE:CARDS-STOCK-01",
+      "kind": "HISTORICAL_DOCUMENTATION_SCOPE_NOT_RUNTIME_DEPENDENCY",
+      "batch": "A02-R03",
+      "identity_document": "docs/15-history/study-evidence/team/CARDS-STOCK-01.md"
+    },
+    {
+      "record": "VIEW:project/project/resources/views/admin/card/code/index.blade.php",
+      "reference": "CARDS-STOCK-02",
+      "registry_id": "SCOPE:CARDS-STOCK-02",
+      "kind": "HISTORICAL_DOCUMENTATION_SCOPE_NOT_RUNTIME_DEPENDENCY",
+      "batch": "A02-R03",
+      "identity_document": "docs/15-history/study-evidence/team/CARDS-STOCK-02.md"
+    },
+    {
+      "record": "VIEW:project/project/resources/views/admin/control_panel/basic_control.blade.php",
+      "reference": "CARDS-STOCK-02",
+      "registry_id": "SCOPE:CARDS-STOCK-02",
+      "kind": "HISTORICAL_DOCUMENTATION_SCOPE_NOT_RUNTIME_DEPENDENCY",
+      "batch": "A02-R03",
+      "identity_document": "docs/15-history/study-evidence/team/CARDS-STOCK-02.md"
+    },
+    {
+      "record": "VIEW:project/project/resources/views/admin/delete-modal.blade.php",
+      "reference": "CARDS-STOCK-02",
+      "registry_id": "SCOPE:CARDS-STOCK-02",
+      "kind": "HISTORICAL_DOCUMENTATION_SCOPE_NOT_RUNTIME_DEPENDENCY",
+      "batch": "A02-R03",
+      "identity_document": "docs/15-history/study-evidence/team/CARDS-STOCK-02.md"
+    },
+    {
+      "record": "FILE:project/project/app/Exports/CodeExport.php",
+      "reference": "CARDS-STOCK-02",
+      "registry_id": "SCOPE:CARDS-STOCK-02",
+      "kind": "HISTORICAL_DOCUMENTATION_SCOPE_NOT_RUNTIME_DEPENDENCY",
+      "batch": "A02-R03",
+      "identity_document": "docs/15-history/study-evidence/team/CARDS-STOCK-02.md"
+    },
+    {
+      "record": "FILE:project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php",
+      "reference": "CARDS-STOCK-02",
+      "registry_id": "SCOPE:CARDS-STOCK-02",
+      "kind": "HISTORICAL_DOCUMENTATION_SCOPE_NOT_RUNTIME_DEPENDENCY",
+      "batch": "A02-R03",
+      "identity_document": "docs/15-history/study-evidence/team/CARDS-STOCK-02.md"
+    },
+    {
+      "record": "FILE:project/project/app/Imports/CodeImport.php",
+      "reference": "CARDS-STOCK-02",
+      "registry_id": "SCOPE:CARDS-STOCK-02",
+      "kind": "HISTORICAL_DOCUMENTATION_SCOPE_NOT_RUNTIME_DEPENDENCY",
+      "batch": "A02-R03",
+      "identity_document": "docs/15-history/study-evidence/team/CARDS-STOCK-02.md"
+    },
+    {
+      "record": "FILE:project/project/app/Models/Code.php",
+      "reference": "CARDS-STOCK-01",
+      "registry_id": "SCOPE:CARDS-STOCK-01",
+      "kind": "HISTORICAL_DOCUMENTATION_SCOPE_NOT_RUNTIME_DEPENDENCY",
+      "batch": "A02-R03",
+      "identity_document": "docs/15-history/study-evidence/team/CARDS-STOCK-01.md"
+    },
+    {
+      "record": "FILE:project/project/app/Traits/Sample.php",
+      "reference": "CARDS-STOCK-02",
+      "registry_id": "SCOPE:CARDS-STOCK-02",
+      "kind": "HISTORICAL_DOCUMENTATION_SCOPE_NOT_RUNTIME_DEPENDENCY",
+      "batch": "A02-R03",
+      "identity_document": "docs/15-history/study-evidence/team/CARDS-STOCK-02.md"
+    },
+    {
+      "record": "ROUTE:project/project/routes/module/admin-module.php:ANY:card/service/code/store:CardServiceCodeController::store",
+      "reference": "CARDS-STOCK-02",
+      "registry_id": "SCOPE:CARDS-STOCK-02",
+      "kind": "HISTORICAL_DOCUMENTATION_SCOPE_NOT_RUNTIME_DEPENDENCY",
+      "batch": "A02-R03",
+      "identity_document": "docs/15-history/study-evidence/team/CARDS-STOCK-02.md"
+    },
+    {
+      "record": "ROUTE:project/project/routes/module/admin-module.php:GET:card/service/code/export:CardServiceCodeController::export",
+      "reference": "CARDS-STOCK-02",
+      "registry_id": "SCOPE:CARDS-STOCK-02",
+      "kind": "HISTORICAL_DOCUMENTATION_SCOPE_NOT_RUNTIME_DEPENDENCY",
+      "batch": "A02-R03",
+      "identity_document": "docs/15-history/study-evidence/team/CARDS-STOCK-02.md"
+    },
+    {
+      "record": "ROUTE:project/project/routes/module/admin-module.php:GET:card/service/code/list:CardServiceCodeController::list",
+      "reference": "CARDS-STOCK-01",
+      "registry_id": "SCOPE:CARDS-STOCK-01",
+      "kind": "HISTORICAL_DOCUMENTATION_SCOPE_NOT_RUNTIME_DEPENDENCY",
+      "batch": "A02-R03",
+      "identity_document": "docs/15-history/study-evidence/team/CARDS-STOCK-01.md"
+    },
+    {
+      "record": "ROUTE:project/project/routes/module/admin-module.php:GET:card/service/code/sample:CardServiceCodeController::sample",
+      "reference": "CARDS-STOCK-02",
+      "registry_id": "SCOPE:CARDS-STOCK-02",
+      "kind": "HISTORICAL_DOCUMENTATION_SCOPE_NOT_RUNTIME_DEPENDENCY",
+      "batch": "A02-R03",
+      "identity_document": "docs/15-history/study-evidence/team/CARDS-STOCK-02.md"
+    },
+    {
+      "record": "ROUTE:project/project/routes/module/admin-module.php:GET:card/service/code/search:CardServiceCodeController::search",
+      "reference": "CARDS-STOCK-01",
+      "registry_id": "SCOPE:CARDS-STOCK-01",
+      "kind": "HISTORICAL_DOCUMENTATION_SCOPE_NOT_RUNTIME_DEPENDENCY",
+      "batch": "A02-R03",
+      "identity_document": "docs/15-history/study-evidence/team/CARDS-STOCK-01.md"
+    },
+    {
+      "record": "ROUTE:project/project/routes/module/admin-module.php:POST:card/service/code/import:CardServiceCodeController::import",
+      "reference": "CARDS-STOCK-02",
+      "registry_id": "SCOPE:CARDS-STOCK-02",
+      "kind": "HISTORICAL_DOCUMENTATION_SCOPE_NOT_RUNTIME_DEPENDENCY",
+      "batch": "A02-R03",
+      "identity_document": "docs/15-history/study-evidence/team/CARDS-STOCK-02.md"
+    },
+    {
+      "record": "ROUTE:project/project/routes/module/admin-module.php:POST:card/service/code/multiple-delete:CardServiceCodeController::multipleDelete",
+      "reference": "CARDS-STOCK-02",
+      "registry_id": "SCOPE:CARDS-STOCK-02",
+      "kind": "HISTORICAL_DOCUMENTATION_SCOPE_NOT_RUNTIME_DEPENDENCY",
+      "batch": "A02-R03",
+      "identity_document": "docs/15-history/study-evidence/team/CARDS-STOCK-02.md"
+    },
+    {
+      "record": "ROUTE:project/project/routes/module/admin-module.php:POST:card/service/code/multiple/status-change:CardServiceCodeController::multipleStatusChange",
+      "reference": "CARDS-STOCK-02",
+      "registry_id": "SCOPE:CARDS-STOCK-02",
+      "kind": "HISTORICAL_DOCUMENTATION_SCOPE_NOT_RUNTIME_DEPENDENCY",
+      "batch": "A02-R03",
+      "identity_document": "docs/15-history/study-evidence/team/CARDS-STOCK-02.md"
+    }
+  ],
+  "required_technical_edges": 14,
+  "new_technical_edges": [
+    {
+      "consumer": "FILE:project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php",
+      "dependency": "FILE:project/project/app/Exports/CodeExport.php",
+      "source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
+      "source_path": "project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php",
+      "proof_tokens": [
+        "use App\\Exports\\CodeExport;",
+        "new CodeExport($data)"
+      ]
+    },
+    {
+      "consumer": "FILE:project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php",
+      "dependency": "FILE:project/project/app/Imports/CodeImport.php",
+      "source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
+      "source_path": "project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php",
+      "proof_tokens": [
+        "use App\\Imports\\CodeImport;",
+        "new CodeImport($data)"
+      ]
+    },
+    {
+      "consumer": "FILE:project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php",
+      "dependency": "FILE:project/project/app/Models/CardService.php",
+      "source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
+      "source_path": "project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php",
+      "proof_tokens": [
+        "use App\\Models\\CardService;",
+        "CardService::"
+      ]
+    },
+    {
+      "consumer": "FILE:project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php",
+      "dependency": "FILE:project/project/app/Models/Code.php",
+      "source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
+      "source_path": "project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php",
+      "proof_tokens": [
+        "use App\\Models\\Code;",
+        "Code::"
+      ]
+    },
+    {
+      "consumer": "FILE:project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php",
+      "dependency": "FILE:project/project/app/Traits/Sample.php",
+      "source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
+      "source_path": "project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php",
+      "proof_tokens": [
+        "use App\\Traits\\Sample;",
+        "use Sample;",
+        "$this->csvSampleDownload("
+      ]
+    },
+    {
+      "consumer": "FILE:project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php",
+      "dependency": "FILE:project/project/app/Http/Controllers/Controller.php",
+      "source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
+      "source_path": "project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php",
+      "proof_tokens": [
+        "use App\\Http\\Controllers\\Controller;",
+        "extends Controller"
+      ]
+    },
+    {
+      "consumer": "FILE:project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php",
+      "dependency": "VIEW:project/project/resources/views/admin/card/code/index.blade.php",
+      "source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
+      "source_path": "project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php",
+      "proof_tokens": [
+        "view('admin.card.code.index', $data)"
+      ]
+    },
+    {
+      "consumer": "FILE:project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php",
+      "dependency": "FILE:project/project/app/Helpers/helpers.php",
+      "source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
+      "source_path": "project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php",
+      "proof_tokens": [
+        "dateTime(",
+        "basicControl()"
+      ]
+    },
+    {
+      "consumer": "FILE:project/project/app/Exports/CodeExport.php",
+      "dependency": "FILE:project/project/app/Helpers/helpers.php",
+      "source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
+      "source_path": "project/project/app/Exports/CodeExport.php",
+      "proof_tokens": [
+        "basicControl()",
+        "dateTime("
+      ]
+    },
+    {
+      "consumer": "FILE:project/project/app/Models/Code.php",
+      "dependency": "DB:codes",
+      "source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
+      "source_path": "project/project/app/Models/Code.php",
+      "proof_tokens": [
+        "class Code extends Model",
+        "morphTo()"
+      ]
+    }
+  ],
+  "core_file_blob_comparison": [
+    {
+      "path": "project/project/app/Http/Controllers/Admin/Module/CardServiceCodeController.php",
+      "blob_shas": {
+        "d166a513988abce8b705de057665f63a3fe04e70": "acda46fdfe01edb0301641f9a20401da452f1165",
+        "b405dd9107583929ea280e091a945f0ced4ccba8": "acda46fdfe01edb0301641f9a20401da452f1165",
+        "55e286591ac09b60129153c364212d4d5f1067aa": "acda46fdfe01edb0301641f9a20401da452f1165"
+      },
+      "all_equal": true
+    },
+    {
+      "path": "project/project/app/Exports/CodeExport.php",
+      "blob_shas": {
+        "d166a513988abce8b705de057665f63a3fe04e70": "b0d413c91fddd96a508bc8bafd2c4846d4558274",
+        "b405dd9107583929ea280e091a945f0ced4ccba8": "b0d413c91fddd96a508bc8bafd2c4846d4558274",
+        "55e286591ac09b60129153c364212d4d5f1067aa": "b0d413c91fddd96a508bc8bafd2c4846d4558274"
+      },
+      "all_equal": true
+    },
+    {
+      "path": "project/project/app/Imports/CodeImport.php",
+      "blob_shas": {
+        "d166a513988abce8b705de057665f63a3fe04e70": "14810cd356ef1f2bc8b71aadc350ab3e4a517dfb",
+        "b405dd9107583929ea280e091a945f0ced4ccba8": "14810cd356ef1f2bc8b71aadc350ab3e4a517dfb",
+        "55e286591ac09b60129153c364212d4d5f1067aa": "14810cd356ef1f2bc8b71aadc350ab3e4a517dfb"
+      },
+      "all_equal": true
+    },
+    {
+      "path": "project/project/app/Models/Code.php",
+      "blob_shas": {
+        "d166a513988abce8b705de057665f63a3fe04e70": "c76253e60c7c91cfa355387e8bbdadc5b7176755",
+        "b405dd9107583929ea280e091a945f0ced4ccba8": "c76253e60c7c91cfa355387e8bbdadc5b7176755",
+        "55e286591ac09b60129153c364212d4d5f1067aa": "c76253e60c7c91cfa355387e8bbdadc5b7176755"
+      },
+      "all_equal": true
+    },
+    {
+      "path": "project/project/app/Traits/Sample.php",
+      "blob_shas": {
+        "d166a513988abce8b705de057665f63a3fe04e70": "95cc6bad0ee0cdca502c45ca192e7b56b399d25b",
+        "b405dd9107583929ea280e091a945f0ced4ccba8": "95cc6bad0ee0cdca502c45ca192e7b56b399d25b",
+        "55e286591ac09b60129153c364212d4d5f1067aa": "95cc6bad0ee0cdca502c45ca192e7b56b399d25b"
+      },
+      "all_equal": true
+    }
+  ],
+  "meaning": "Identity references do not become runtime edges. New technical edges have independent source evidence. All phase statuses remain PARTIAL; no runtime tests or gap deletion."
+}

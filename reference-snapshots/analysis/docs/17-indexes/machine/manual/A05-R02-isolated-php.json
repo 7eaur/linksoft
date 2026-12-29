@@ -1,0 +1,151 @@
+{
+  "stage": "A05",
+  "source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
+  "php": "8.2.32",
+  "checks": [
+    {
+      "id": "disabled-module-denies-next",
+      "issue": "A05-P02",
+      "expected": {
+        "status": "failed",
+        "message": "Module currently unreachable"
+      },
+      "actual": {
+        "status": "failed",
+        "message": "Module currently unreachable"
+      },
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "enabled-module-allows-next",
+      "issue": "A05-P02",
+      "expected": "NEXT",
+      "actual": "NEXT",
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "topup-payment-manual-pending-execution",
+      "issue": "A05-P01",
+      "expected": [
+        true,
+        1,
+        0,
+        [
+          "App\\Jobs\\UserTrackingJob"
+        ]
+      ],
+      "actual": [
+        true,
+        1,
+        0,
+        [
+          "App\\Jobs\\UserTrackingJob"
+        ]
+      ],
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "card-payment-dispatches-stock-job",
+      "issue": "A05-P01",
+      "expected": true,
+      "actual": true,
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "local-import-key-and-initial-price",
+      "issue": "A03-S04",
+      "expected": [
+        1,
+        555,
+        "SYNTHETIC-SKU",
+        10
+      ],
+      "actual": [
+        1,
+        555,
+        "SYNTHETIC-SKU",
+        10
+      ],
+      "result": "PASS_UNIT_PHP"
+    },
+    {
+      "id": "import-as-price-sync-contract",
+      "issue": "A03-S04",
+      "expected": 20,
+      "actual": 10,
+      "result": "FAIL_UNIT_PHP"
+    }
+  ],
+  "blocked": [
+    {
+      "id": "provider-success",
+      "result": "NOT_RUN_MISSING_ADAPTER",
+      "issue": "A05-P01",
+      "requirement": "Actual provider adapter/request-response/status/mapping contract absent in reviewed fulfillment branch; do not invent a passing mock integration."
+    },
+    {
+      "id": "provider-failure",
+      "result": "NOT_RUN_MISSING_ADAPTER",
+      "issue": "A05-P01",
+      "requirement": "Actual provider adapter/request-response/status/mapping contract absent in reviewed fulfillment branch; do not invent a passing mock integration."
+    },
+    {
+      "id": "provider-timeout",
+      "result": "NOT_RUN_MISSING_ADAPTER",
+      "issue": "A05-P01",
+      "requirement": "Actual provider adapter/request-response/status/mapping contract absent in reviewed fulfillment branch; do not invent a passing mock integration."
+    },
+    {
+      "id": "provider-unknown-response",
+      "result": "NOT_RUN_MISSING_ADAPTER",
+      "issue": "A05-P01",
+      "requirement": "Actual provider adapter/request-response/status/mapping contract absent in reviewed fulfillment branch; do not invent a passing mock integration."
+    },
+    {
+      "id": "provider-retry-reconcile",
+      "result": "NOT_RUN_MISSING_ADAPTER",
+      "issue": "A05-P01",
+      "requirement": "Actual provider adapter/request-response/status/mapping contract absent in reviewed fulfillment branch; do not invent a passing mock integration."
+    },
+    {
+      "id": "provider-multi-provider-fallback",
+      "result": "NOT_RUN_MISSING_ADAPTER",
+      "issue": "A05-P01",
+      "requirement": "Actual provider adapter/request-response/status/mapping contract absent in reviewed fulfillment branch; do not invent a passing mock integration."
+    }
+  ],
+  "pass": 5,
+  "fail": 1,
+  "limits": [
+    "Actual pinned class methods; DB/ORM/Excel/queue/HTTP/notification dependencies are memory doubles.",
+    "Simulated read interleaving is not a MySQL lock/race test. Fault injection is a unit contract, not real rollback.",
+    "No app bootstrap/autoload, .env, migration, seeder, queue worker, cron, live account, provider or payment."
+  ],
+  "exit_code": 1,
+  "sources": [
+    {
+      "path": "project/project/app/Traits/ApiValidation.php",
+      "sha256": "037974086a8404a4bd64a9e7fe8cb8c81c3be17b904b6ed21f18bd2459e0f385"
+    },
+    {
+      "path": "project/project/app/Http/Middleware/CheckModuleApi.php",
+      "sha256": "e3f66388aabea382c7288bc108e35b59fdd7485616365a8679399c5b0f42d21c"
+    },
+    {
+      "path": "project/project/app/Traits/MakeOrder.php",
+      "sha256": "f73b0fab0b5799cdba0ac4ae5e25354dedbcad1ae0d7fd4490e63651deaf3009"
+    },
+    {
+      "path": "project/project/app/Jobs/CodeSendBuyer.php",
+      "sha256": "cdc84efc8e664271252c8f3de4359be7c27ecfbe0e1aa5df68280f1078a76b69"
+    },
+    {
+      "path": "project/project/app/Models/TopUpService.php",
+      "sha256": "3a52f2de40bfb86a547274723c1e859eb4e6e824863ff9eef2b576b41fd024fd"
+    },
+    {
+      "path": "project/project/app/Imports/TopUpServiceImport.php",
+      "sha256": "97b1f0c22b5b220575fc49670fa61a01ba0adddb6b448c4e6b2ebd5e703f23c3"
+    }
+  ]
+}

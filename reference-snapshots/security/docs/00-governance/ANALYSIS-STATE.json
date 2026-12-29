@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "mode": "analysis_only",
+  "documentation_branch": "docs/security-operational-independence",
+  "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
+  "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
+  "last_batch": "SEC-AUDIT-B11",
+  "current_unit": "SEC-AUDIT",
+  "next_action": {
+    "id": "SEC-AUDIT-B12",
+    "description": "استأنف مصالحة Gateway المحفوظة: راجع الموجه PaymentController وBasicService ثم محولات الإيداع الـ42 وثلاثة المساعدات على دفعات، مع سجل لكل محول للتوقيع/الاستعلام والمبلغ والعملة وملكية الطلب والتاجر والمرجع والحالة والتكرار والتزامن. التخزين وSMS موثقان في B11؛ لا تعدهما إلا لفجوة محددة، وتبقى هوية حسابات الخدمات وكل نقاط نقل SDK والرصد والاختبارات المعزولة وقرص runtime غير متحققة. راجع لاحقًا صلاحيات قراءة/تنزيل التذاكر وكل مستهلك وثيقة حساسة؛ قراءة المقاطع السابقة لا تغلقها. تابع الأصول والملفات الثنائية والتغطية الدلالية. لا تطبيق/DB/نشر أو تراخيص/رسائل/مدفوعات حقيقية.",
+    "source_paths": [
+      "project/project/app/Services/Gateway",
+      "project/project/app/Http/Controllers/PaymentController.php",
+      "project/project/app/Services/BasicService.php",
+      "project/project/app/Traits/MakeOrder.php",
+      "project/project/app/Models/Deposit.php",
+      "project/project/routes/web.php"
+    ],
+    "read_first": [
+      "docs/11-security/STORAGE-SMS-AND-CONFIG-BOUNDARIES.md",
+      "docs/11-security/FINANCIAL-ADAPTERS-AND-AUTH.md",
+      "docs/11-security/PAYOUT-SETTLEMENT-AUDIT.md",
+      "docs/10-integrations/FINANCIAL-ADAPTER-SOURCE-INDEX.tsv",
+      "docs/11-security/OPERATIONAL-INDEPENDENCE.md",
+      "docs/KNOWN-ISSUES.md"
+    ]
+  },
+  "blocked": [
+    {
+      "id": "A02-RUNTIME",
+      "reason": "PHP/DB/HTTP/queue/CSV/browser لم تنفذ؛ جميع التوليفات البصرية الموثقة VISUAL_NOT_TESTED، ولا اتصال بالإنتاج."
+    },
+    {
+      "id": "A03-RUNTIME",
+      "reason": "A03 PARTIAL لا قبول نهائي؛ PHP/DB/browser/queue غير منفذة، مصفوفة 48 صفحة/12 مكون VISUAL_NOT_TESTED؛ DDL حي وglobal consumers وUI inventory متبقية. حراس A07، UI A08، schema/consumers A12، cache/runtime A13، القبول A14؛ يبقى A03 في remaining_units ويعاد فتح الفجوات فقط."
+    },
+    {
+      "id": "A04-RUNTIME",
+      "reason": "A04-N01..N04 STATIC_ONLY؛ القوالب المقصودة مقروءة، PHP/DB/HTTP/queue/browser غير منفذة؛ VISUAL_NOT_TESTED؛ adapter callbacks/settlement A06، guards A07، UI/locale A08/A09، DDL/عميل API A12، scheduler A13، validator كامل A14. A04 PARTIAL ويبقى remaining_units؛ انتقل A05."
+    },
+    {
+      "id": "A05-RUNTIME",
+      "reason": "A05-N01..N29 STATIC_ONLY؛ app 305/305، config 40/40، migrations 60/60 على target؛ فرق الرأس 12 ملفًا ومستهلكون/mخطط حي/جرد dump وseeders جزئيون؛ لا checkout/validator Python أو DB/HTTP/queue/browser/SMTP أو مزود حي/عميل API؛ A05 PARTIAL."
+    },
+    {
+      "id": "SEC-AUDIT-RUNTIME",
+      "reason": "المراجعة الحالية 55e28659؛ لا رصد معزول أو تأكيد ملكية حسابات أو صلاحية مفاتيح. تغطية الجرد كاملة لملفات Git، التدقيق الدلالي مفتوح. المحافظة على target_source_sha الموروث تخصص مقام وثائق التطبيق السابقة؛ audit_source_sha لنتائج هذا التدقيق."
+    }
+  ],
+  "remaining_units": [
+    "SEC-AUDIT",
+    "A00",
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "A08",
+    "A09",
+    "A10",
+    "A11",
+    "A12",
+    "A13",
+    "A14"
+  ],
+  "observed_deployment_sha": "55e286591ac09b60129153c364212d4d5f1067aa",
+  "inherited_resume": {
+    "documentation_branch": "docs/change-history",
+    "last_batch": "A05-N29",
+    "current_unit": "A05",
+    "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
+    "next_action": {
+      "id": "A05-N30",
+      "description": "اكتمل مقام المسح target: app 305/305، config 40/40، migrations 60/60. راجع SOURCE-DELTA بين b405dd9107583929ea280e091a945f0ced4ccba8 و55e286591ac09b60129153c364212d4d5f1067aa (12 ملفًا)، اقرأ patch/المصدر لكل ملف وحدد الأثر والمستهلكين ووسم freshness، لا تعِد N04/N05 إلا فجوة مثبتة. ركز على CSS/JS/layout/start.sh والأثر غير المباشر وmigration الهوية، تحقق من عدم تغير الرأس قبل أي نقل target. طابق سجلات FILE/VIEW/DB/SETTING/TEST ذات الصلة دون تكرار، ووثق المقام الجديد عند نقل الهدف فقط بعد المصالحة. ثم انتقل إلى A06 وفق PLAN مع إبقاء A05 PARTIAL والفجوات A06–A14. لا تعديل التطبيق/DB أو نشر.",
+      "source_paths": [
+        "project/project/app/Models/User.php",
+        "project/project/assets/global/css/mobile-product-cards.css",
+        "project/project/assets/identity/update-card-logo.webp",
+        "project/project/assets/themes/light/js/main.js",
+        "project/project/database/migrations/2026_12_02_020000_update_store_name_and_logo.php",
+        "project/project/resources/views/admin/user_management/list.blade.php",
+        "project/project/resources/views/themes/dark/layouts/app.blade.php",
+        "project/project/resources/views/themes/light/partials/style.blade.php",
+        "project/project/resources/views/themes/light/sections/light_exclusive_card.blade.php",
+        "project/project/resources/views/themes/light/sections/light_top_up.blade.php",
+        "project/project/tests/Unit/UserProfilePictureUtf8Test.php",
+        "railway/start.sh"
+      ],
+      "read_first": [
+        "docs/14-audit/SOURCE-DELTA.md",
+        "docs/03-database/TABLES.md",
+        "docs/03-database/migration-inventory-a05.md",
+        "docs/00-governance/COMPREHENSIVE-AUDIT.md",
+        "docs/00-governance/REGISTRY.md",
+        "docs/09-settings/SETTINGS-REGISTRY.md",
+        "docs/KNOWN-ISSUES.md",
+        "docs/13-testing/TEST-MATRIX.md",
+        "docs/10-integrations/topup-provider-readiness.md",
+        "docs/10-integrations/topup-provider-source-scan.md"
+      ]
+    }
+  },
+  "audit_source_sha": "55e286591ac09b60129153c364212d4d5f1067aa",
+  "deferred_action_after_user_steering": {
+    "id": "SEC-AUDIT-B08",
+    "description": "استكمل محولات إيداع Gateway الـ42 وثلاثة المساعدات ملفًا بملف، بدءًا من كل ipn ثم الموجه PaymentController إلى BasicService والرصيد والدفتر. حدد التوقيع أو الاستعلام الموثوق ومطابقة المبلغ والعملة وحساب التاجر والمرجع والحالة والتكرار والتزامن، وأضف صف مصالحة لكل محول مع حدود الوصول الفعلي. لا تعد قراءة محولات Payout السبعة إلا لدليل عقد خارجي أو فجوة محددة من B07. بعد ذلك أكمل 49 ملف vendor خارج مقارنة المصدر والوجهات الديناميكية وملكية الخدمات والاختبارات المعزولة المعلقة. حافظ على المقامات المنفصلة ولا تزعم تحققًا تشغيليًا.",
+    "source_paths": [
+      "project/project/app/Services/Gateway",
+      "project/project/app/Http/Controllers/PaymentController.php",
+      "project/project/app/Services/BasicService.php",
+      "project/project/app/Traits/MakeOrder.php",
+      "project/project/app/Models/Deposit.php",
+      "project/project/routes/web.php",
+      "project/SQL/install.sql"
+    ],
+    "read_first": [
+      "docs/11-security/PAYOUT-SETTLEMENT-AUDIT.md",
+      "docs/11-security/FINANCIAL-ADAPTERS-AND-AUTH.md",
+      "docs/10-integrations/FINANCIAL-ADAPTER-SOURCE-INDEX.tsv",
+      "docs/11-security/OPERATIONAL-INDEPENDENCE.md",
+      "docs/KNOWN-ISSUES.md",
+      "docs/00-governance/REGISTRY.md"
+    ]
+  },
+  "last_verified_utc": "2026-12-03T02:54:52Z"
+}

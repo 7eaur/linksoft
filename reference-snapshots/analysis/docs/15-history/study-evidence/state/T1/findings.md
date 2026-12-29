@@ -1,0 +1,16 @@
+> سجل تاريخي محفوظ من الدراسة السابقة؛ تعليمات تشغيل المهام الواردة فيه ملغاة منذ 2026-12-01. المرجع الحالي: [تقدم التحليل](../../../../00-governance/ANALYSIS-PROGRESS.md).
+
+# T1 — الملاحظات
+- T1-F001: /healthz ثابت حسب Dockerfile؛ لا يختبر DB. اقتراح readiness منفصل، يحتاج اختبار.
+- T1-F002: start.sh:17–18 يتحقق من عدد الجداول لا الأعمدة والقيود؛ اربط D07/D09. لا إصلاح منفذ.
+## T1-F003 — اختلاف تسمية مؤشر trending (ملاحظة مصدرية؛ أثر التشغيل غير مثبت)
+[app/Http/Controllers/Api/CardController.php:36-45](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/app/Http/Controllers/Api/CardController.php#L36-L45) يرشح trending؛ تعريف cards الأصلي [database/migrations/2024_07_06_192044_create_cards_table.php:20-22](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/database/migrations/2024_07_06_192044_create_cards_table.php#L20-L22) يسمي is_trending. تحقق من dump والمخطط النهائي قبل الحكم، واختبر sort_by=trending اصطناعيًا في بيئة معزولة. المالك المقترح T2/T4؛ T5 يراجع. ثقة عالية في اختلاف النص، غير معلومة في أثر runtime.
+## T1-F004 — اختلاف ترشيح الخدمات بين الويب وAPI (دليل ثابت)
+[app/Http/Controllers/Frontend/CardController.php:78-80](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/app/Http/Controllers/Frontend/CardController.php#L78-L80) يستخدم activeServices.activeCodes؛ [app/Http/Controllers/Api/CardController.php:68-100](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/app/Http/Controllers/Api/CardController.php#L68-L100) يستخدم services دون status ظاهر. خطر اتساق العرض؛ اختبر بطاقة بها خدمة inactive في بيئة معزولة، وتحقق من حواجز الشراء. T2/T4، T5 يراجع. لا اختبار حي.
+
+## T1-F005 — تسليم الأكواد يحتاج تحقق ذرية/إعادة المحاولة
+[app/Jobs/CodeSendBuyer.php:28-60](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/app/Jobs/CodeSendBuyer.php#L28-L60) يقرأ المخزون ويكتب التفاصيل ويحذف الأكواد؛ لا transaction/lock أو guard idempotency ظاهر داخل handle. المخاطر المحتملة: اتساق المخزون عند التزامن أو retry. T2/T4 يراجعان حدود التنفيذ والتشغيل؛ T5 اختبار اصطناعي معزول. لم يثبت وقوعه.
+## T1-F006 — تحقق ملكية وحالة الطلب عند الدفع
+[app/Http/Controllers/Frontend/CardController.php:168-205](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/app/Http/Controllers/Frontend/CardController.php#L168-L205) و[app/Http/Controllers/Api/ShopController.php:387-433](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/app/Http/Controllers/Api/ShopController.php#L387-L433) يبحثان عن الطلب عبر utr؛ قارن شروط ownership/payment state عبر middleware وMakeOrder قبل اعتماد العقد. خطر عدم كفاية الضوابط، غير مثبت runtime. T4 مراجعة دفاعية واختبارات معزولة.
+## T1-F007 — استرداد طلب ناقص المخزون
+[app/Http/Controllers/Admin/Module/CardOrderController.php:252-289](https://github.com/7eaur/linksoft/blob/d166a513988abce8b705de057665f63a3fe04e70/project/project/app/Http/Controllers/Admin/Module/CardOrderController.php#L252-L289) يكتب حالة الاسترداد ويضيف كامل amount للمحفظة ويكتب transaction وتفاصيل؛ لا transaction/lock ظاهر في الدالة. راجع أثر الأكواد المسلّمة جزئيًا وذرية العملية وسياسة المبلغ؛ T2/T4/T5. لا تنفيذ أو إثبات أثر حي.

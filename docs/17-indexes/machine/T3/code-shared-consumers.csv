@@ -1,0 +1,484 @@
+kind,source_path,line,excerpt
+delete_include,project/project/resources/views/admin/card/code/index.blade.php,347,@include('admin.delete-modal')
+delete_include,project/project/resources/views/admin/card/index.blade.php,330,@include('admin.delete-modal')
+delete_include,project/project/resources/views/admin/card/service/index.blade.php,326,@include('admin.delete-modal')
+delete_include,project/project/resources/views/admin/category/index.blade.php,298,@include('admin.delete-modal')
+delete_include,project/project/resources/views/admin/coupon/list.blade.php,189,@include('admin.delete-modal')
+delete_include,project/project/resources/views/admin/currency/index.blade.php,262,@include('admin.delete-modal')
+delete_include,project/project/resources/views/admin/review/index.blade.php,346,@include('admin.delete-modal')
+delete_include,project/project/resources/views/admin/sellPostCategory/categoryList.blade.php,174,@include('admin.delete-modal')
+delete_include,project/project/resources/views/admin/sellPostList/edit.blade.php,509,@include('admin.delete-modal')
+delete_include,project/project/resources/views/admin/topUp/index.blade.php,324,@include('admin.delete-modal')
+delete_include,project/project/resources/views/admin/topUp/service/index.blade.php,326,@include('admin.delete-modal')
+layout_extends,project/project/resources/views/admin/blog_category/create.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/blog_category/edit.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/blog_category/list.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/blogs/create.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/blogs/edit.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/blogs/list.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/blogs/seo.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/campaign/view.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/card/code/index.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/card/create.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/card/edit.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/card/index.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/card/order/index.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/card/order/view.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/card/seo.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/card/service/index.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/category/index.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/control_panel/app_control.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/control_panel/basic_control.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/control_panel/cookie_policy_settings.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/control_panel/exchange_api_setting.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/control_panel/facebookControl.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/control_panel/firebase_config.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/control_panel/githubControl.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/control_panel/googleControl.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/control_panel/logo.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/control_panel/maintenance_mode.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/control_panel/pusher_config.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/control_panel/settings.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/control_panel/socialiteConfig.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/coupon/create.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/coupon/edit.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/coupon/list.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/currency/index.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/dashboard-alternative.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/email_controls/email_config.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/email_controls/index.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/frontend_management/content/create.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/frontend_management/content/edit.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/frontend_management/content/index.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/frontend_management/edit-custom-link.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/frontend_management/manage-menu.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/frontend_management/manage-theme.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/frontend_management/page/create.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/frontend_management/page/edit.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/frontend_management/page/edit_static.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/frontend_management/page/index.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/frontend_management/page/seo.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/kyc/create.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/kyc/edit.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/kyc/list.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/kyc/user_kyc.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/kyc/view.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/language/create.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/language/edit.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/language/keywords.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/language/list.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/manage_staff/create.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/manage_staff/edit.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/manage_staff/index.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/notification_templates/email_template/default.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/notification_templates/email_template/edit.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/notification_templates/email_template/index.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/notification_templates/in_app_notification_template/edit.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/notification_templates/in_app_notification_template/index.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/notification_templates/push_notification_template/edit.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/notification_templates/push_notification_template/index.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/notification_templates/sms_template/edit.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/notification_templates/sms_template/index.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/payment/logs.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/payment/request.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/payment_methods/edit.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/payment_methods/list.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/payment_methods/manual/create.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/payment_methods/manual/edit.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/payment_methods/manual/list.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/payout/logs.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/payout_methods/edit.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/payout_methods/list.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/payout_methods/manual/create.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/payout_methods/withdraw_days.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/plugin_controls/analytic_control.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/plugin_controls/fb_messenger_control.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/plugin_controls/google_recaptcha_control.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/plugin_controls/manual_recaptcha.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/plugin_controls/plugin_config.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/plugin_controls/tawk_control.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/profile.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/review/index.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/role_permission/index.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/sellPostCategory/categoryCreate.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/sellPostCategory/categoryEdit.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/sellPostCategory/categoryList.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/sellPostList/edit.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/sellPostList/index.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/sellPostList/offerList.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/sell_summary/postSell.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/sms_controls/index.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/sms_controls/manual_sms_config.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/sms_controls/sms_config.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/storage/edit.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/storage/index.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/subscribe/list.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/support_ticket/list.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/support_ticket/view.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/templete/home.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/topUp/create.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/topUp/edit.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/topUp/index.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/topUp/order/index.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/topUp/order/view.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/topUp/seo.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/topUp/service/index.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/transaction/index.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/translate_controls/index.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/translate_controls/translate_api_config.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/user_management/add_user.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/user_management/card-order.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/user_management/components/user_add_success_message.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/user_management/edit_user.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/user_management/list.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/user_management/mail_all_user.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/user_management/payment_log.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/user_management/send_mail_form.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/user_management/specific_activity.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/user_management/topUp-order.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/user_management/transactions.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/user_management/user_activity.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/user_management/user_kyc.blade.php,1,@extends('admin.layouts.app')
+layout_extends,project/project/resources/views/admin/user_management/user_view_profile.blade.php,1,@extends('admin.layouts.app')
+main_filter_ids,project/project/resources/views/admin/campaign/view.blade.php,50,"id=""flatpickr_filter_date_range"">"
+main_filter_ids,project/project/resources/views/admin/card/code/index.blade.php,184,"id=""filter_close_btn"">"
+main_filter_ids,project/project/resources/views/admin/card/code/index.blade.php,242,"id=""flatpickr_filter_date_range"">"
+main_filter_ids,project/project/resources/views/admin/card/code/index.blade.php,254,"<button type=""button"" id=""clear_filter"""
+main_filter_ids,project/project/resources/views/admin/card/index.blade.php,155,"id=""filter_close_btn"">"
+main_filter_ids,project/project/resources/views/admin/card/index.blade.php,212,"id=""flatpickr_filter_date_range"">"
+main_filter_ids,project/project/resources/views/admin/card/index.blade.php,224,"<button type=""button"" id=""clear_filter"""
+main_filter_ids,project/project/resources/views/admin/card/order/index.blade.php,129,"id=""filter_close_btn"">"
+main_filter_ids,project/project/resources/views/admin/card/order/index.blade.php,200,"id=""flatpickr_filter_date_range"">"
+main_filter_ids,project/project/resources/views/admin/card/order/index.blade.php,212,"<button type=""button"" id=""clear_filter"""
+main_filter_ids,project/project/resources/views/admin/card/service/index.blade.php,153,"id=""filter_close_btn"">"
+main_filter_ids,project/project/resources/views/admin/card/service/index.blade.php,210,"id=""flatpickr_filter_date_range"">"
+main_filter_ids,project/project/resources/views/admin/card/service/index.blade.php,222,"<button type=""button"" id=""clear_filter"""
+main_filter_ids,project/project/resources/views/admin/category/index.blade.php,134,"id=""filter_close_btn"">"
+main_filter_ids,project/project/resources/views/admin/category/index.blade.php,191,"id=""flatpickr_filter_date_range"">"
+main_filter_ids,project/project/resources/views/admin/category/index.blade.php,203,"<button type=""button"" id=""clear_filter"""
+main_filter_ids,project/project/resources/views/admin/currency/index.blade.php,93,"id=""filter_close_btn"">"
+main_filter_ids,project/project/resources/views/admin/currency/index.blade.php,150,"id=""flatpickr_filter_date_range"">"
+main_filter_ids,project/project/resources/views/admin/currency/index.blade.php,162,"<button type=""button"" id=""clear_filter"""
+main_filter_ids,project/project/resources/views/admin/kyc/user_kyc.blade.php,132,"id=""filter_close_btn"">"
+main_filter_ids,project/project/resources/views/admin/kyc/user_kyc.blade.php,198,"<button type=""button"" id=""clear_filter"""
+main_filter_ids,project/project/resources/views/admin/payment/logs.blade.php,126,"id=""filter_close_btn"">"
+main_filter_ids,project/project/resources/views/admin/payment/logs.blade.php,214,"<span class=""input-group-text"" id=""flatpickr_filter_date_range"">"
+main_filter_ids,project/project/resources/views/admin/payment/logs.blade.php,226,"<button type=""button"" id=""clear_filter"""
+main_filter_ids,project/project/resources/views/admin/payment/request.blade.php,53,"id=""filter_close_btn"">"
+main_filter_ids,project/project/resources/views/admin/payment/request.blade.php,129,"<span class=""input-group-text"" id=""flatpickr_filter_date_range"">"
+main_filter_ids,project/project/resources/views/admin/payment/request.blade.php,141,"<button type=""button"" id=""clear_filter"""
+main_filter_ids,project/project/resources/views/admin/payout/logs.blade.php,121,"id=""filter_close_btn"">"
+main_filter_ids,project/project/resources/views/admin/payout/logs.blade.php,205,"<span class=""input-group-text"" id=""flatpickr_filter_date_range"">"
+main_filter_ids,project/project/resources/views/admin/payout/logs.blade.php,215,"<button type=""button"" id=""clear_filter"""
+main_filter_ids,project/project/resources/views/admin/review/index.blade.php,146,"id=""filter_close_btn"">"
+main_filter_ids,project/project/resources/views/admin/review/index.blade.php,238,"id=""flatpickr_filter_date_range"">"
+main_filter_ids,project/project/resources/views/admin/review/index.blade.php,250,"<button type=""button"" id=""clear_filter"""
+main_filter_ids,project/project/resources/views/admin/sellPostList/index.blade.php,144,"id=""filter_close_btn"">"
+main_filter_ids,project/project/resources/views/admin/sellPostList/index.blade.php,186,"id=""flatpickr_filter_date_range"">"
+main_filter_ids,project/project/resources/views/admin/sellPostList/index.blade.php,198,"<button type=""button"" id=""clear_filter"""
+main_filter_ids,project/project/resources/views/admin/sell_summary/postSell.blade.php,131,"id=""filter_close_btn"">"
+main_filter_ids,project/project/resources/views/admin/sell_summary/postSell.blade.php,191,"id=""flatpickr_filter_date_range"">"
+main_filter_ids,project/project/resources/views/admin/sell_summary/postSell.blade.php,203,"<button type=""button"" id=""clear_filter"""
+main_filter_ids,project/project/resources/views/admin/subscribe/list.blade.php,142,"id=""filter_close_btn"">"
+main_filter_ids,project/project/resources/views/admin/subscribe/list.blade.php,173,"id=""flatpickr_filter_date_range"">"
+main_filter_ids,project/project/resources/views/admin/subscribe/list.blade.php,185,"<button type=""button"" id=""clear_filter"""
+main_filter_ids,project/project/resources/views/admin/support_ticket/list.blade.php,121,"id=""filter_close_btn"">"
+main_filter_ids,project/project/resources/views/admin/support_ticket/list.blade.php,188,"<span class=""input-group-text"" id=""flatpickr_filter_date_range"">"
+main_filter_ids,project/project/resources/views/admin/support_ticket/list.blade.php,200,"<button type=""button"" id=""clear_filter"""
+main_filter_ids,project/project/resources/views/admin/topUp/index.blade.php,151,"id=""filter_close_btn"">"
+main_filter_ids,project/project/resources/views/admin/topUp/index.blade.php,208,"id=""flatpickr_filter_date_range"">"
+main_filter_ids,project/project/resources/views/admin/topUp/index.blade.php,220,"<button type=""button"" id=""clear_filter"""
+main_filter_ids,project/project/resources/views/admin/topUp/order/index.blade.php,128,"id=""filter_close_btn"">"
+main_filter_ids,project/project/resources/views/admin/topUp/order/index.blade.php,199,"id=""flatpickr_filter_date_range"">"
+main_filter_ids,project/project/resources/views/admin/topUp/order/index.blade.php,211,"<button type=""button"" id=""clear_filter"""
+main_filter_ids,project/project/resources/views/admin/topUp/service/index.blade.php,154,"id=""filter_close_btn"">"
+main_filter_ids,project/project/resources/views/admin/topUp/service/index.blade.php,211,"id=""flatpickr_filter_date_range"">"
+main_filter_ids,project/project/resources/views/admin/topUp/service/index.blade.php,223,"<button type=""button"" id=""clear_filter"""
+main_filter_ids,project/project/resources/views/admin/transaction/index.blade.php,58,"id=""filter_close_btn"">"
+main_filter_ids,project/project/resources/views/admin/transaction/index.blade.php,88,"<span class=""input-group-text"" id=""flatpickr_filter_date_range"">"
+main_filter_ids,project/project/resources/views/admin/transaction/index.blade.php,99,"<button type=""button"" id=""clear_filter"""
+main_filter_ids,project/project/resources/views/admin/user_management/card-order.blade.php,47,"id=""filter_close_btn"">"
+main_filter_ids,project/project/resources/views/admin/user_management/card-order.blade.php,107,"id=""flatpickr_filter_date_range"">"
+main_filter_ids,project/project/resources/views/admin/user_management/card-order.blade.php,119,"<button type=""button"" id=""clear_filter"""
+main_filter_ids,project/project/resources/views/admin/user_management/list.blade.php,133,"id=""filter_close_btn"">"
+main_filter_ids,project/project/resources/views/admin/user_management/payment_log.blade.php,40,"id=""filter_close_btn"">"
+main_filter_ids,project/project/resources/views/admin/user_management/payment_log.blade.php,128,"<span class=""input-group-text"" id=""flatpickr_filter_date_range"">"
+main_filter_ids,project/project/resources/views/admin/user_management/payment_log.blade.php,139,"<button type=""button"" id=""clear_filter"""
+main_filter_ids,project/project/resources/views/admin/user_management/specific_activity.blade.php,33,"id=""filter_close_btn"">"
+main_filter_ids,project/project/resources/views/admin/user_management/topUp-order.blade.php,47,"id=""filter_close_btn"">"
+main_filter_ids,project/project/resources/views/admin/user_management/topUp-order.blade.php,110,"id=""flatpickr_filter_date_range"">"
+main_filter_ids,project/project/resources/views/admin/user_management/topUp-order.blade.php,122,"<button type=""button"" id=""clear_filter"""
+main_filter_ids,project/project/resources/views/admin/user_management/transactions.blade.php,43,"id=""filter_close_btn"">"
+main_filter_ids,project/project/resources/views/admin/user_management/transactions.blade.php,73,"<span class=""input-group-text"" id=""flatpickr_filter_date_range"">"
+main_filter_ids,project/project/resources/views/admin/user_management/transactions.blade.php,84,"<button type=""button"" id=""clear_filter"""
+main_filter_ids,project/project/resources/views/admin/user_management/user_activity.blade.php,51,"id=""filter_close_btn"">"
+main_filter_ids,project/project/resources/views/admin/user_management/user_kyc.blade.php,33,"id=""filter_close_btn"">"
+main_filter_ids,project/project/resources/views/admin/user_management/user_kyc.blade.php,96,"<span class=""input-group-text"" id=""flatpickr_filter_date_range"">"
+main_filter_ids,project/project/resources/views/admin/user_management/user_kyc.blade.php,108,"<button type=""button"" id=""clear_filter"" class=""btn btn-white"">@lang('Clear Filters')</button>"
+file_attach_markup,project/project/resources/views/admin/blogs/create.blade.php,126,"<input type=""file"" class=""js-file-attach form-check-input"""
+file_attach_markup,project/project/resources/views/admin/blogs/create.blade.php,128,data-hs-file-attach-options='{
+file_attach_markup,project/project/resources/views/admin/blogs/create.blade.php,156,"<input type=""file"" class=""js-file-attach form-check-input"""
+file_attach_markup,project/project/resources/views/admin/blogs/create.blade.php,158,data-hs-file-attach-options='{
+file_attach_markup,project/project/resources/views/admin/blogs/create.blade.php,232,"<input type=""file"" class=""js-file-attach form-check-input"""
+file_attach_markup,project/project/resources/views/admin/blogs/create.blade.php,234,data-hs-file-attach-options='{
+file_attach_markup,project/project/resources/views/admin/blogs/create.blade.php,271,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/blogs/edit.blade.php,157,"<input type=""file"" class=""js-file-attach form-check-input"""
+file_attach_markup,project/project/resources/views/admin/blogs/edit.blade.php,159,data-hs-file-attach-options='{
+file_attach_markup,project/project/resources/views/admin/blogs/edit.blade.php,188,"<input type=""file"" class=""js-file-attach form-check-input"""
+file_attach_markup,project/project/resources/views/admin/blogs/edit.blade.php,190,data-hs-file-attach-options='{
+file_attach_markup,project/project/resources/views/admin/blogs/edit.blade.php,300,"<input type=""file"" class=""js-file-attach form-check-input"""
+file_attach_markup,project/project/resources/views/admin/blogs/edit.blade.php,302,data-hs-file-attach-options='{
+file_attach_markup,project/project/resources/views/admin/blogs/edit.blade.php,339,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/blogs/seo.blade.php,107,"<input type=""file"" class=""js-file-attach form-check-input"""
+file_attach_markup,project/project/resources/views/admin/blogs/seo.blade.php,109,data-hs-file-attach-options='{
+file_attach_markup,project/project/resources/views/admin/blogs/seo.blade.php,147,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/card/code/export-import-modal.blade.php,57,"<input type=""file"" class=""js-file-attach form-check-input"""
+file_attach_markup,project/project/resources/views/admin/card/code/export-import-modal.blade.php,59,data-hs-file-attach-options='{
+file_attach_markup,project/project/resources/views/admin/card/create.blade.php,209,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/card/edit.blade.php,269,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/card/index.blade.php,370,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/card/order/index.blade.php,419,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/card/partials/create-image.blade.php,17,"<input type=""file"" class=""js-file-attach form-check-input"""
+file_attach_markup,project/project/resources/views/admin/card/partials/create-image.blade.php,19,data-hs-file-attach-options='{
+file_attach_markup,project/project/resources/views/admin/card/partials/create-image.blade.php,50,"<input type=""file"" class=""js-file-attach form-check-input"""
+file_attach_markup,project/project/resources/views/admin/card/partials/create-image.blade.php,52,data-hs-file-attach-options='{
+file_attach_markup,project/project/resources/views/admin/card/partials/edit-image.blade.php,17,"<input type=""file"" class=""js-file-attach form-check-input"""
+file_attach_markup,project/project/resources/views/admin/card/partials/edit-image.blade.php,19,data-hs-file-attach-options='{
+file_attach_markup,project/project/resources/views/admin/card/partials/edit-image.blade.php,50,"<input type=""file"" class=""js-file-attach form-check-input"""
+file_attach_markup,project/project/resources/views/admin/card/partials/edit-image.blade.php,52,data-hs-file-attach-options='{
+file_attach_markup,project/project/resources/views/admin/card/seo.blade.php,142,"<input type=""file"" class=""js-file-attach form-check-input"""
+file_attach_markup,project/project/resources/views/admin/card/seo.blade.php,144,data-hs-file-attach-options='{
+file_attach_markup,project/project/resources/views/admin/card/seo.blade.php,183,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/card/service/create-edit-modal.blade.php,76,"<input type=""file"" class=""js-file-attach form-check-input"""
+file_attach_markup,project/project/resources/views/admin/card/service/create-edit-modal.blade.php,78,data-hs-file-attach-options='{
+file_attach_markup,project/project/resources/views/admin/card/service/create-edit-modal.blade.php,179,"<input type=""file"" class=""js-file-attach form-check-input"""
+file_attach_markup,project/project/resources/views/admin/card/service/create-edit-modal.blade.php,181,data-hs-file-attach-options='{
+file_attach_markup,project/project/resources/views/admin/card/service/export-import-modal.blade.php,57,"<input type=""file"" class=""js-file-attach form-check-input"""
+file_attach_markup,project/project/resources/views/admin/card/service/export-import-modal.blade.php,59,data-hs-file-attach-options='{
+file_attach_markup,project/project/resources/views/admin/card/service/index.blade.php,379,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/category/index.blade.php,336,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/control_panel/app_control.blade.php,149,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/control_panel/cookie_policy_settings.blade.php,106,"<input type=""file"" name=""cookie_image"" class=""js-file-attach form-check-input @error('cookie_image') is-invalid @enderror"""
+file_attach_markup,project/project/resources/views/admin/control_panel/cookie_policy_settings.blade.php,107,"id=""logoUploader"" data-hs-file-attach-options='{"
+file_attach_markup,project/project/resources/views/admin/control_panel/cookie_policy_settings.blade.php,162,$(document).ready(() => new HSFileAttach('.js-file-attach'));
+file_attach_markup,project/project/resources/views/admin/control_panel/firebase_config.blade.php,373,"<label for=""basicFormFile"" class=""js-file-attach form-label"""
+file_attach_markup,project/project/resources/views/admin/control_panel/firebase_config.blade.php,374,data-hs-file-attach-options='{
+file_attach_markup,project/project/resources/views/admin/control_panel/firebase_config.blade.php,420,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/control_panel/logo.blade.php,51,"<input type=""file"" class=""js-file-attach-logo form-check-input"""
+file_attach_markup,project/project/resources/views/admin/control_panel/logo.blade.php,53,data-hs-file-attach-options='{
+file_attach_markup,project/project/resources/views/admin/control_panel/logo.blade.php,78,"<input type=""file"" class=""js-file-attach-favicon form-check-input"""
+file_attach_markup,project/project/resources/views/admin/control_panel/logo.blade.php,80,data-hs-file-attach-options='{
+file_attach_markup,project/project/resources/views/admin/control_panel/logo.blade.php,107,"<input type=""file"" class=""js-file-attach-admin-logo form-check-input"""
+file_attach_markup,project/project/resources/views/admin/control_panel/logo.blade.php,109,data-hs-file-attach-options='{
+file_attach_markup,project/project/resources/views/admin/control_panel/logo.blade.php,135,"<input type=""file"" class=""js-file-attach-admin-dark-logo form-check-input"""
+file_attach_markup,project/project/resources/views/admin/control_panel/logo.blade.php,137,data-hs-file-attach-options='{
+file_attach_markup,project/project/resources/views/admin/control_panel/logo.blade.php,173,"new HSFileAttach('.js-file-attach-logo', {"
+file_attach_markup,project/project/resources/views/admin/control_panel/logo.blade.php,176,"new HSFileAttach('.js-file-attach-favicon', {"
+file_attach_markup,project/project/resources/views/admin/control_panel/logo.blade.php,179,"new HSFileAttach('.js-file-attach-admin-logo', {"
+file_attach_markup,project/project/resources/views/admin/control_panel/logo.blade.php,183,"new HSFileAttach('.js-file-attach-admin-dark-logo', {"
+file_attach_markup,project/project/resources/views/admin/control_panel/maintenance_mode.blade.php,74,"<input type=""file"" class=""js-file-attach form-check-input"" name=""image"" id=""logoUploader"""
+file_attach_markup,project/project/resources/views/admin/control_panel/maintenance_mode.blade.php,75,data-hs-file-attach-options='{
+file_attach_markup,project/project/resources/views/admin/control_panel/maintenance_mode.blade.php,128,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/currency/index.blade.php,302,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/frontend_management/content/create.blade.php,148,"<input type=""file"" class=""js-file-attach form-check-input"" name=""{{ $name }}"""
+file_attach_markup,project/project/resources/views/admin/frontend_management/content/create.blade.php,149,"id=""logoUploader{{$name}}"" data-hs-file-attach-options='{"
+file_attach_markup,project/project/resources/views/admin/frontend_management/content/create.blade.php,197,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/frontend_management/content/edit.blade.php,158,"class=""js-file-attach form-check-input"""
+file_attach_markup,project/project/resources/views/admin/frontend_management/content/edit.blade.php,159,"id=""logoUploader{{$name}}"" data-hs-file-attach-options='{"
+file_attach_markup,project/project/resources/views/admin/frontend_management/content/edit.blade.php,206,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/frontend_management/content/index.blade.php,156,"class=""js-file-attach form-check-input"""
+file_attach_markup,project/project/resources/views/admin/frontend_management/content/index.blade.php,157,"id=""logoUploader{{$loop->index}}"" data-hs-file-attach-options='{"
+file_attach_markup,project/project/resources/views/admin/frontend_management/content/index.blade.php,343,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/frontend_management/content/index.blade.php,344,"$(document).on('change', '.js-file-attach', function(e) {"
+file_attach_markup,project/project/resources/views/admin/frontend_management/edit-custom-link.blade.php,112,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/frontend_management/page/create.blade.php,155,"<input type=""file"" class=""js-file-attach form-check-input"""
+file_attach_markup,project/project/resources/views/admin/frontend_management/page/create.blade.php,157,data-hs-file-attach-options='{
+file_attach_markup,project/project/resources/views/admin/frontend_management/page/create.blade.php,217,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/frontend_management/page/edit.blade.php,224,"<input type=""file"" class=""js-file-attach form-check-input"""
+file_attach_markup,project/project/resources/views/admin/frontend_management/page/edit.blade.php,226,data-hs-file-attach-options='{
+file_attach_markup,project/project/resources/views/admin/frontend_management/page/edit.blade.php,293,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/frontend_management/page/edit_static.blade.php,82,"<input type=""file"" class=""js-file-attach form-check-input"""
+file_attach_markup,project/project/resources/views/admin/frontend_management/page/edit_static.blade.php,84,data-hs-file-attach-options='{
+file_attach_markup,project/project/resources/views/admin/frontend_management/page/edit_static.blade.php,189,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/frontend_management/page/seo.blade.php,160,"<input type=""file"" class=""js-file-attach form-check-input"""
+file_attach_markup,project/project/resources/views/admin/frontend_management/page/seo.blade.php,162,data-hs-file-attach-options='{
+file_attach_markup,project/project/resources/views/admin/frontend_management/page/seo.blade.php,200,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/language/create.blade.php,207,"<input type=""file"" class=""js-file-attach form-check-input"""
+file_attach_markup,project/project/resources/views/admin/language/create.blade.php,209,data-hs-file-attach-options='{
+file_attach_markup,project/project/resources/views/admin/language/create.blade.php,250,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/language/edit.blade.php,194,"<input type=""file"" class=""js-file-attach form-check-input"""
+file_attach_markup,project/project/resources/views/admin/language/edit.blade.php,196,data-hs-file-attach-options='{
+file_attach_markup,project/project/resources/views/admin/language/edit.blade.php,237,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/payment_methods/edit.blade.php,165,"<input type=""file"" class=""js-file-attach form-check-input"" name=""image"""
+file_attach_markup,project/project/resources/views/admin/payment_methods/edit.blade.php,166,"id=""logoUploader"" data-hs-file-attach-options='{"
+file_attach_markup,project/project/resources/views/admin/payment_methods/edit.blade.php,495,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/payment_methods/manual/create.blade.php,89,"<input type=""file"" class=""js-file-attach form-check-input"" name=""image"""
+file_attach_markup,project/project/resources/views/admin/payment_methods/manual/create.blade.php,90,"id=""logoUploader"" data-hs-file-attach-options='{"
+file_attach_markup,project/project/resources/views/admin/payment_methods/manual/create.blade.php,658,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/payment_methods/manual/edit.blade.php,91,"<input type=""file"" class=""js-file-attach form-check-input"" name=""image"""
+file_attach_markup,project/project/resources/views/admin/payment_methods/manual/edit.blade.php,92,"id=""logoUploader"" data-hs-file-attach-options='{"
+file_attach_markup,project/project/resources/views/admin/payment_methods/manual/edit.blade.php,518,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/payout_methods/edit.blade.php,177,"<input type=""file"" class=""js-file-attach form-check-input"" name=""image"""
+file_attach_markup,project/project/resources/views/admin/payout_methods/edit.blade.php,178,"id=""logoUploader"" data-hs-file-attach-options='{"
+file_attach_markup,project/project/resources/views/admin/payout_methods/edit.blade.php,542,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/payout_methods/manual/create.blade.php,78,"<input type=""file"" class=""js-file-attach form-check-input"" name=""image"""
+file_attach_markup,project/project/resources/views/admin/payout_methods/manual/create.blade.php,79,"id=""logoUploader"" data-hs-file-attach-options='{"
+file_attach_markup,project/project/resources/views/admin/payout_methods/manual/create.blade.php,653,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/profile.blade.php,45,"<input type=""file"" class=""js-file-attach avatar-uploader-input"""
+file_attach_markup,project/project/resources/views/admin/profile.blade.php,48,data-hs-file-attach-options='{
+file_attach_markup,project/project/resources/views/admin/profile.blade.php,371,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/sellPostCategory/categoryCreate.blade.php,121,"<input type=""file"" class=""js-file-attach form-check-input"""
+file_attach_markup,project/project/resources/views/admin/sellPostCategory/categoryCreate.blade.php,123,data-hs-file-attach-options='{
+file_attach_markup,project/project/resources/views/admin/sellPostCategory/categoryCreate.blade.php,266,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/sellPostCategory/categoryEdit.blade.php,123,"<input type=""file"" class=""js-file-attach form-check-input"""
+file_attach_markup,project/project/resources/views/admin/sellPostCategory/categoryEdit.blade.php,125,data-hs-file-attach-options='{
+file_attach_markup,project/project/resources/views/admin/sellPostCategory/categoryEdit.blade.php,346,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/sellPostList/edit.blade.php,332,"<input type=""file"" class=""js-file-attach form-check-input"""
+file_attach_markup,project/project/resources/views/admin/sellPostList/edit.blade.php,334,data-hs-file-attach-options='{
+file_attach_markup,project/project/resources/views/admin/sellPostList/edit.blade.php,527,"document.querySelectorAll('.js-file-attach').forEach(function(input, index) {"
+file_attach_markup,project/project/resources/views/admin/sellPostList/edit.blade.php,539,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/sellPostList/edit.blade.php,628,"<input type=""file"" class=""js-file-attach form-check-input"""
+file_attach_markup,project/project/resources/views/admin/sellPostList/edit.blade.php,630,data-hs-file-attach-options='{
+file_attach_markup,project/project/resources/views/admin/sellPostList/edit.blade.php,646,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/sellPostList/index.blade.php,312,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/sell_summary/postSell.blade.php,408,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/topUp/create.blade.php,271,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/topUp/edit.blade.php,272,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/topUp/index.blade.php,362,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/topUp/order/index.blade.php,422,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/topUp/partials/create-image.blade.php,17,"<input type=""file"" class=""js-file-attach form-check-input"""
+file_attach_markup,project/project/resources/views/admin/topUp/partials/create-image.blade.php,19,data-hs-file-attach-options='{
+file_attach_markup,project/project/resources/views/admin/topUp/partials/create-image.blade.php,50,"<input type=""file"" class=""js-file-attach form-check-input"""
+file_attach_markup,project/project/resources/views/admin/topUp/partials/create-image.blade.php,52,data-hs-file-attach-options='{
+file_attach_markup,project/project/resources/views/admin/topUp/partials/edit-image.blade.php,17,"<input type=""file"" class=""js-file-attach form-check-input"""
+file_attach_markup,project/project/resources/views/admin/topUp/partials/edit-image.blade.php,19,data-hs-file-attach-options='{
+file_attach_markup,project/project/resources/views/admin/topUp/partials/edit-image.blade.php,50,"<input type=""file"" class=""js-file-attach form-check-input"""
+file_attach_markup,project/project/resources/views/admin/topUp/partials/edit-image.blade.php,52,data-hs-file-attach-options='{
+file_attach_markup,project/project/resources/views/admin/topUp/seo.blade.php,142,"<input type=""file"" class=""js-file-attach form-check-input"""
+file_attach_markup,project/project/resources/views/admin/topUp/seo.blade.php,144,data-hs-file-attach-options='{
+file_attach_markup,project/project/resources/views/admin/topUp/seo.blade.php,183,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/topUp/service/create-edit-modal.blade.php,76,"<input type=""file"" class=""js-file-attach form-check-input"""
+file_attach_markup,project/project/resources/views/admin/topUp/service/create-edit-modal.blade.php,78,data-hs-file-attach-options='{
+file_attach_markup,project/project/resources/views/admin/topUp/service/create-edit-modal.blade.php,179,"<input type=""file"" class=""js-file-attach form-check-input"""
+file_attach_markup,project/project/resources/views/admin/topUp/service/create-edit-modal.blade.php,181,data-hs-file-attach-options='{
+file_attach_markup,project/project/resources/views/admin/topUp/service/export-import-modal.blade.php,57,"<input type=""file"" class=""js-file-attach form-check-input"""
+file_attach_markup,project/project/resources/views/admin/topUp/service/export-import-modal.blade.php,59,data-hs-file-attach-options='{
+file_attach_markup,project/project/resources/views/admin/topUp/service/index.blade.php,379,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/user_management/add_user.blade.php,50,"<input type=""file"" class=""js-file-attach avatar-uploader-input"""
+file_attach_markup,project/project/resources/views/admin/user_management/add_user.blade.php,52,"id=""avatarUploader"" data-hs-file-attach-options='{"
+file_attach_markup,project/project/resources/views/admin/user_management/add_user.blade.php,56,"""resetTarget"": "".js-file-attach-reset-img"","
+file_attach_markup,project/project/resources/views/admin/user_management/edit_user.blade.php,123,"<input type=""file"" class=""js-file-attach avatar-uploader-input"" id=""editAvatarUploaderModal"""
+file_attach_markup,project/project/resources/views/admin/user_management/edit_user.blade.php,125,data-hs-file-attach-options='{
+file_attach_markup,project/project/resources/views/admin/user_management/edit_user.blade.php,323,new HSFileAttach('.js-file-attach')
+file_attach_markup,project/project/resources/views/admin/user_management/list.blade.php,322,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/blogs/create.blade.php,264,"<script src=""{{ asset(""assets/admin/js/hs-file-attach.min.js"") }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/blogs/create.blade.php,271,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/blogs/edit.blade.php,332,"<script src=""{{ asset(""assets/admin/js/hs-file-attach.min.js"") }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/blogs/edit.blade.php,339,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/blogs/seo.blade.php,139,"<script src=""{{ asset('assets/admin/js/hs-file-attach.min.js') }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/blogs/seo.blade.php,147,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/card/create.blade.php,183,"<script src=""{{ asset(""assets/admin/js/hs-file-attach.min.js"") }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/card/create.blade.php,209,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/card/edit.blade.php,184,"<script src=""{{ asset(""assets/admin/js/hs-file-attach.min.js"") }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/card/edit.blade.php,269,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/card/index.blade.php,334,"<script src=""{{ asset(""assets/admin/js/hs-file-attach.min.js"") }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/card/index.blade.php,370,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/card/order/index.blade.php,351,"<script src=""{{ asset(""assets/admin/js/hs-file-attach.min.js"") }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/card/order/index.blade.php,419,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/card/seo.blade.php,175,"<script src=""{{ asset('assets/admin/js/hs-file-attach.min.js') }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/card/seo.blade.php,183,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/card/service/index.blade.php,338,"<script src=""{{ asset(""assets/admin/js/hs-file-attach.min.js"") }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/card/service/index.blade.php,379,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/category/index.blade.php,311,"<script src=""{{ asset(""assets/admin/js/hs-file-attach.min.js"") }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/category/index.blade.php,336,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/control_panel/app_control.blade.php,139,"<script src=""{{ asset(""assets/admin/js/hs-file-attach.min.js"") }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/control_panel/app_control.blade.php,149,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/control_panel/cookie_policy_settings.blade.php,158,"<script src=""{{ asset(""assets/admin/js/hs-file-attach.min.js"") }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/control_panel/cookie_policy_settings.blade.php,162,$(document).ready(() => new HSFileAttach('.js-file-attach'));
+asset_or_locale_reference,project/project/resources/views/admin/control_panel/firebase_config.blade.php,412,"<script src=""{{ asset(""assets/admin/js/hs-file-attach.min.js"") }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/control_panel/firebase_config.blade.php,420,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/control_panel/logo.blade.php,165,"<script src=""{{ asset(""assets/admin/js/hs-file-attach.min.js"") }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/control_panel/logo.blade.php,173,"new HSFileAttach('.js-file-attach-logo', {"
+asset_or_locale_reference,project/project/resources/views/admin/control_panel/logo.blade.php,176,"new HSFileAttach('.js-file-attach-favicon', {"
+asset_or_locale_reference,project/project/resources/views/admin/control_panel/logo.blade.php,179,"new HSFileAttach('.js-file-attach-admin-logo', {"
+asset_or_locale_reference,project/project/resources/views/admin/control_panel/logo.blade.php,183,"new HSFileAttach('.js-file-attach-admin-dark-logo', {"
+asset_or_locale_reference,project/project/resources/views/admin/control_panel/maintenance_mode.blade.php,122,"<script src=""{{ asset(""assets/admin/js/hs-file-attach.min.js"") }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/control_panel/maintenance_mode.blade.php,128,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/currency/index.blade.php,270,"<script src=""{{ asset(""assets/admin/js/hs-file-attach.min.js"") }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/currency/index.blade.php,302,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/frontend_management/content/create.blade.php,188,"<script src=""{{ asset('assets/admin/js/hs-file-attach.min.js') }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/frontend_management/content/create.blade.php,197,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/frontend_management/content/edit.blade.php,197,"<script src=""{{ asset('assets/admin/js/hs-file-attach.min.js') }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/frontend_management/content/edit.blade.php,206,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/frontend_management/content/index.blade.php,334,"<script src=""{{ asset('assets/admin/js/hs-file-attach.min.js') }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/frontend_management/content/index.blade.php,343,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/frontend_management/edit-custom-link.blade.php,103,"<script src=""{{ asset('assets/admin/js/hs-file-attach.min.js') }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/frontend_management/edit-custom-link.blade.php,112,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/frontend_management/page/create.blade.php,210,"<script src=""{{ asset(""assets/admin/js/hs-file-attach.min.js"") }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/frontend_management/page/create.blade.php,217,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/frontend_management/page/edit.blade.php,286,"<script src=""{{ asset(""assets/admin/js/hs-file-attach.min.js"") }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/frontend_management/page/edit.blade.php,293,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/frontend_management/page/edit_static.blade.php,183,"<script src=""{{ asset(""assets/admin/js/hs-file-attach.min.js"") }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/frontend_management/page/edit_static.blade.php,189,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/frontend_management/page/seo.blade.php,192,"<script src=""{{ asset('assets/admin/js/hs-file-attach.min.js') }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/frontend_management/page/seo.blade.php,200,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/language/create.blade.php,240,"<script src=""{{ asset(""assets/admin/js/hs-file-attach.min.js"") }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/language/create.blade.php,250,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/language/edit.blade.php,227,"<script src=""{{ asset(""assets/admin/js/hs-file-attach.min.js"") }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/language/edit.blade.php,237,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/layouts/app.blade.php,93,@include('layouts.locale-styles')
+asset_or_locale_reference,project/project/resources/views/admin/layouts/login.blade.php,91,@include('layouts.locale-styles')
+asset_or_locale_reference,project/project/resources/views/admin/payment_methods/edit.blade.php,387,"<script src=""{{ asset('assets/admin/js/hs-file-attach.min.js') }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/payment_methods/edit.blade.php,495,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/payment_methods/manual/create.blade.php,516,"<script src=""{{ asset('assets/admin/js/hs-file-attach.min.js') }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/payment_methods/manual/create.blade.php,658,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/payment_methods/manual/edit.blade.php,379,"<script src=""{{ asset('assets/admin/js/hs-file-attach.min.js') }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/payment_methods/manual/edit.blade.php,518,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/payout_methods/edit.blade.php,534,"<script src=""{{ asset('assets/admin/js/hs-file-attach.min.js') }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/payout_methods/edit.blade.php,542,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/payout_methods/manual/create.blade.php,508,"<script src=""{{ asset('assets/admin/js/hs-file-attach.min.js') }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/payout_methods/manual/create.blade.php,653,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/profile.blade.php,357,"<script src=""{{ asset(""assets/admin/js/hs-file-attach.min.js"") }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/profile.blade.php,371,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/review/index.blade.php,350,"<script src=""{{ asset(""assets/admin/js/hs-file-attach.min.js"") }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/sellPostCategory/categoryCreate.blade.php,189,"<script src=""{{ asset('assets/admin/js/hs-file-attach.min.js') }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/sellPostCategory/categoryCreate.blade.php,266,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/sellPostCategory/categoryEdit.blade.php,270,"<script src=""{{ asset('assets/admin/js/hs-file-attach.min.js') }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/sellPostCategory/categoryEdit.blade.php,346,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/sellPostList/edit.blade.php,519,"<script src=""{{ asset('assets/admin/js/hs-file-attach.min.js') }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/sellPostList/edit.blade.php,539,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/sellPostList/edit.blade.php,646,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/sellPostList/index.blade.php,294,"<script src=""{{ asset(""assets/admin/js/hs-file-attach.min.js"") }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/sellPostList/index.blade.php,312,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/sell_summary/postSell.blade.php,371,"<script src=""{{ asset(""assets/admin/js/hs-file-attach.min.js"") }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/sell_summary/postSell.blade.php,408,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/topUp/create.blade.php,186,"<script src=""{{ asset(""assets/admin/js/hs-file-attach.min.js"") }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/topUp/create.blade.php,271,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/topUp/edit.blade.php,186,"<script src=""{{ asset(""assets/admin/js/hs-file-attach.min.js"") }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/topUp/edit.blade.php,272,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/topUp/index.blade.php,331,"<script src=""{{ asset(""assets/admin/js/hs-file-attach.min.js"") }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/topUp/index.blade.php,362,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/topUp/order/index.blade.php,353,"<script src=""{{ asset(""assets/admin/js/hs-file-attach.min.js"") }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/topUp/order/index.blade.php,422,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/topUp/seo.blade.php,175,"<script src=""{{ asset('assets/admin/js/hs-file-attach.min.js') }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/topUp/seo.blade.php,183,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/topUp/service/index.blade.php,338,"<script src=""{{ asset(""assets/admin/js/hs-file-attach.min.js"") }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/topUp/service/index.blade.php,379,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/user_management/add_user.blade.php,344,"<script src=""{{ asset('assets/admin/js/hs-file-attach.min.js') }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/user_management/edit_user.blade.php,303,"<script src=""{{ asset('assets/admin/js/hs-file-attach.min.js') }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/user_management/edit_user.blade.php,323,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/user_management/list.blade.php,309,"<script src=""{{ asset('assets/admin/js/hs-file-attach.min.js') }}""></script>"
+asset_or_locale_reference,project/project/resources/views/admin/user_management/list.blade.php,322,new HSFileAttach('.js-file-attach')
+asset_or_locale_reference,project/project/resources/views/admin/user_management/user_activity.blade.php,166,"<script src=""{{ asset('assets/admin/js/hs-file-attach.min.js') }}""></script>"
+asset_or_locale_reference,project/project/resources/views/failed.blade.php,13,@include('layouts.locale-styles')
+asset_or_locale_reference,project/project/resources/views/mobile-payment/layout.blade.php,60,@include('layouts.locale-styles')
+asset_or_locale_reference,project/project/resources/views/mobile-payment/redirect.blade.php,6,@include('layouts.locale-styles')
+asset_or_locale_reference,project/project/resources/views/payment/redirect.blade.php,6,@include('layouts.locale-styles')
+asset_or_locale_reference,project/project/resources/views/success.blade.php,13,@include('layouts.locale-styles')
+asset_or_locale_reference,project/project/resources/views/themes/dark/layouts/app.blade.php,41,@include('layouts.locale-styles')
+asset_or_locale_reference,project/project/resources/views/themes/dark/layouts/error.blade.php,41,@include('layouts.locale-styles')
+asset_or_locale_reference,project/project/resources/views/themes/dark/layouts/user.blade.php,13,@include('layouts.locale-styles')
+asset_or_locale_reference,project/project/resources/views/themes/dark/maintenance.blade.php,10,@include('layouts.locale-styles')
+asset_or_locale_reference,project/project/resources/views/themes/light/layouts/app.blade.php,20,@include('layouts.locale-styles')
+asset_or_locale_reference,project/project/resources/views/themes/light/layouts/error.blade.php,19,@include('layouts.locale-styles')
+asset_or_locale_reference,project/project/resources/views/themes/light/maintenance.blade.php,10,@include('layouts.locale-styles')

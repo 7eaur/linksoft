@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-29",
+  "branch": "work/consolidated-development",
+  "status": "READY_TO_RESUME_NOT_RELEASE_READY",
+  "code_baseline": "480730bc174006b72a2cb9e69cd0d343ff932a3b",
+  "published_branch_baseline": "55e286591ac09b60129153c364212d4d5f1067aa",
+  "snapshots": {
+    "analysis": {
+      "branch": "docs/change-history",
+      "commit": "64c937040b1a5369318c2dda4f96a3357daab2a8",
+      "tree": "c9a780493621187a5146dee744f9be90266fcb29",
+      "files": 449
+    },
+    "security": {
+      "branch": "docs/security-operational-independence",
+      "commit": "119e6463c94efeaa2a00d4c31263640cf47fde68",
+      "tree": "77bc2b91dc1da5b7fe0673db039a59f333a785d6",
+      "files": 235
+    },
+    "dot": {
+      "branch": "work/arabic-first-maintenance",
+      "commit": "480730bc174006b72a2cb9e69cd0d343ff932a3b",
+      "tree": "b1c984bc20ca0a8672f2a53bbce6051744e06f44",
+      "files": 67
+    }
+  },
+  "analysis": {
+    "last_batch": "A14-L10N-10",
+    "target_source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
+    "next": "A14-RUNTIME-ACCEPTANCE",
+    "status": "PARTIAL",
+    "remaining_units": [
+      "A00",
+      "A01",
+      "A02",
+      "A03",
+      "A04",
+      "A05",
+      "A06",
+      "A07",
+      "A08",
+      "A09",
+      "A10",
+      "A11",
+      "A12",
+      "A13",
+      "A14"
+    ]
+  },
+  "security": {
+    "last_batch": "SEC-AUDIT-B11",
+    "next": "SEC-AUDIT-B12",
+    "status": "PARTIAL_SOURCE_ONLY"
+  },
+  "dot": {
+    "last_lab_batch": "BIL-29",
+    "latest": "BIL-30",
+    "status": "FAIL_ADMIN_UPLOAD",
+    "github_run": 51112344057,
+    "github_job": 157835741382
+  },
+  "last_batch": "C00",
+  "next_action": {
+    "id": "C01",
+    "description": "Diagnose BIL-30 in isolated Docker; verify admin upload and replacement; no production changes",
+    "read_first": [
+      "docs/consolidated/RESUME.md",
+      "docs/consolidated/ISSUE-REGISTER.md",
+      "docs/localization/bilingual-evidence/BIL-30.md",
+      "docs/localization/BILINGUAL-RELEASE-CHECKLIST.md"
+    ],
+    "source_paths": [
+      "railway/tests/staging-image.sh",
+      "railway/tests/staging-image-upload.cjs",
+      "railway/tests/staging-image-fixture.php",
+      ".github/workflows/bilingual-image-acceptance.yml"
+    ]
+  },
+  "remaining": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08"
+  ],
+  "blockers": [
+    "BIL-30 failed; root cause unknown",
+    "historical audit not reconciled to Dot SHA",
+    "Docker/Laravel final acceptance not rerun",
+    "security ownership and safe provider/payment integration unverified",
+    "owner content and deployment authorization required"
+  ],
+  "release_authorized": false
+}

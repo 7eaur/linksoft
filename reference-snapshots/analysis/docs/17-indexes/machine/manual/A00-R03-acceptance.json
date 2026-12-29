@@ -1,0 +1,69 @@
+{
+  "batch": "A00-R03",
+  "recorded_utc": "2026-12-04T21:57:21.669022+00:00",
+  "documentation_parent": "e2bfff16d9cae7e8c0491ecd167a3073b34429e1",
+  "before_registry_rows": 6446,
+  "after_registry_rows": 6447,
+  "before_unresolved_warning_rows": 82,
+  "after_unresolved_warning_rows": 82,
+  "validator": {
+    "records": 6447,
+    "errors": 0,
+    "warnings": 82,
+    "exit_code": 0
+  },
+  "preserve_resume": {
+    "last_batch": "A08-N10n8",
+    "current_unit": "A08",
+    "next_action": {
+      "id": "A08-N10n9",
+      "description": "استكمل zero-edge dashboard profile/KYC/password وsupport_ticket create/view في daybreak/nightfall ثم payout forms/gateway وmarketplace offer/payment/orderList. ثبت المسار والمنتج والاعتماديات الحقيقية، احتفظ بمراجع root/local/admin legacy غير المحسومة. 28 VIEW بلا edges و51 VIEW فيها 54 refs. special assets/PAGE/UI/graph/runtime مفتوحة.",
+      "source_paths": [
+        "project/project/resources/views/themes/dark/user/daybreak/profile",
+        "project/project/resources/views/themes/dark/user/nightfall/profile",
+        "project/project/resources/views/themes/dark/user/daybreak/support_ticket",
+        "project/project/resources/views/themes/dark/user/nightfall/support_ticket",
+        "project/project/resources/views/themes/dark/user/daybreak/payout",
+        "project/project/resources/views/themes/dark/user/nightfall/payout",
+        "project/project/routes/web.php"
+      ],
+      "read_first": [
+        "docs/14-audit/A08-ACCEPTANCE-RECONCILIATION.md",
+        "docs/06-components/IMPACT-MATRIX.md",
+        "docs/00-governance/REGISTRY.md",
+        "docs/17-indexes/registry",
+        "docs/13-testing/TEST-MATRIX.md"
+      ]
+    },
+    "remaining_units": [
+      "A00",
+      "A01",
+      "A02",
+      "A03",
+      "A04",
+      "A05",
+      "A06",
+      "A07",
+      "A08",
+      "A09",
+      "A10",
+      "A11",
+      "A12",
+      "A13",
+      "A14"
+    ]
+  },
+  "resume_fields_unchanged": true,
+  "tool_fixtures": {
+    "pass_count": 23,
+    "fail_count": 0,
+    "application_tests_executed": 0
+  },
+  "scope": "documentation-only link reachability and syntax; app/database/Railway untouched",
+  "remaining_acceptance": [
+    "independent reader",
+    "GitHub/browser-render verification",
+    "external URLs/non-Markdown fragments",
+    "full semantic dependency review"
+  ]
+}

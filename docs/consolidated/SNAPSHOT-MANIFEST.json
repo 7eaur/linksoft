@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-29",
+  "sources": {
+    "analysis": {
+      "branch": "docs/change-history",
+      "commit": "64c937040b1a5369318c2dda4f96a3357daab2a8",
+      "tree": "c9a780493621187a5146dee744f9be90266fcb29",
+      "files": 449
+    },
+    "security": {
+      "branch": "docs/security-operational-independence",
+      "commit": "119e6463c94efeaa2a00d4c31263640cf47fde68",
+      "tree": "77bc2b91dc1da5b7fe0673db039a59f333a785d6",
+      "files": 235
+    },
+    "dot": {
+      "branch": "work/arabic-first-maintenance",
+      "commit": "480730bc174006b72a2cb9e69cd0d343ff932a3b",
+      "tree": "b1c984bc20ca0a8672f2a53bbce6051744e06f44",
+      "files": 67
+    }
+  },
+  "source_root_tree": "d953dafd7a092df7c6bdfcf391486e3ae0efa065",
+  "code_root_entries": [
+    {
+      "path": ".dockerignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb895253b823be3b19db4a5a1e518edd768270a4"
+    },
+    {
+      "path": ".github",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "9b280771c4eafff4fb2bbb36ae5ee30332b56a5c"
+    },
+    {
+      "path": "Dockerfile",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "651f3825673fe9507dbb39fcf9a8745e007efe2d"
+    },
+    {
+      "path": "project",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3753aa6ae0139f3a97f3f9ba7834509b7d09337f"
+    },
+    {
+      "path": "railway",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2fb83629337ab28b757d2b1bf9d5b9f9e4ba3693"
+    }
+  ],
+  "placement": {
+    "analysis": "reference-snapshots/analysis/docs/",
+    "security": "reference-snapshots/security/docs/",
+    "dot": "reference-snapshots/dot/docs/",
+    "working_docs": "docs/",
+    "active_index": "docs/consolidated/"
+  },
+  "policy": {
+    "general": "original docs tree plus Dot-only docs",
+    "security": "entire independent snapshot, no registry merge",
+    "dot": "original docs under snapshot; all unique docs copied to working docs"
+  },
+  "conflicts": [
+    {
+      "path": "docs/README.md",
+      "working": "analysis",
+      "other": "dot snapshot"
+    },
+    {
+      "path": "docs/CHANGELOG.md",
+      "working": "analysis",
+      "other": "dot snapshot"
+    },
+    {
+      "path": "docs/localization/demo-stock-release.md",
+      "working": "dot",
+      "other": "analysis snapshot"
+    }
+  ],
+  "verification": "Compare actual Git tree SHA of each snapshot to original, compare root application entries to Dot; check all working docs expected blob paths and new internal links. Does not re-run historic semantic validator or application tests."
+}

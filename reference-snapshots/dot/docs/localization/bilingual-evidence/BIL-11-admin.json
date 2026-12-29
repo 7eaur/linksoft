@@ -1,0 +1,58 @@
+[
+  {
+    "width": 360,
+    "locale": "ar",
+    "viewport": 360,
+    "scrollWidth": 360,
+    "errors": []
+  },
+  {
+    "width": 360,
+    "locale": "en",
+    "viewport": 360,
+    "scrollWidth": 360,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "locale": "ar",
+    "viewport": 390,
+    "scrollWidth": 390,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "locale": "en",
+    "viewport": 390,
+    "scrollWidth": 390,
+    "errors": []
+  },
+  {
+    "width": 768,
+    "locale": "ar",
+    "viewport": 768,
+    "scrollWidth": 768,
+    "errors": []
+  },
+  {
+    "width": 768,
+    "locale": "en",
+    "viewport": 768,
+    "scrollWidth": 768,
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "locale": "ar",
+    "viewport": 1440,
+    "scrollWidth": 1440,
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "locale": "en",
+    "viewport": 1440,
+    "scrollWidth": 1440,
+    "errors": []
+  }
+]

@@ -1,0 +1,40 @@
+{
+  "baseline_sha": "d166a513988abce8b705de057665f63a3fe04e70",
+  "run_id": "T3-20261130T034521Z-reverse",
+  "last_verified_utc": "2026-11-30T03:48:44.348171Z",
+  "blade_files_scanned": 433,
+  "method": "git ls-tree tracked views, git show pinned blobs, case-sensitive literal line matching",
+  "patterns": {
+    "delete_include": "@include( and admin.delete-modal",
+    "layout_extends": "@extends( and admin.layouts.app",
+    "main_filter_ids": "id=\"clear_filter\", id=\"filter_close_btn\", id=\"flatpickr_filter_date_range\"",
+    "file_attach_markup": "js-file-attach or data-hs-file-attach-options",
+    "asset_or_locale_reference": "HSFileAttach or hs-file-attach.min.js or layouts.locale-styles"
+  },
+  "counts": {
+    "delete_include": {
+      "files": 11,
+      "line_matches": 11
+    },
+    "layout_extends": {
+      "files": 130,
+      "line_matches": 130
+    },
+    "main_filter_ids": {
+      "files": 28,
+      "line_matches": 75
+    },
+    "file_attach_markup": {
+      "files": 55,
+      "line_matches": 156
+    }
+  },
+  "attachment_reference_files": 48,
+  "locale_style_include_files": 14,
+  "limitations": [
+    "Literal source references, not resolved runtime DOM or dynamic includes",
+    "No semantic completion implied for consumer pages",
+    "No tests or production actions",
+    "Third-party plugin inspected only for integration metadata, not full library coverage"
+  ]
+}

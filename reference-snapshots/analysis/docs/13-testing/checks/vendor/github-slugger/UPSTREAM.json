@@ -1,0 +1,30 @@
+{
+  "repository": "https://github.com/Flet/github-slugger",
+  "commit": "3461c4350868329c8530904d170358bca1d31448",
+  "version": "2.0.0",
+  "license": "ISC",
+  "files": [
+    {
+      "path": "index.js",
+      "upstream_blob_sha": "dc8c3f1ff112af6090dc656a95fabc243b7b2e84",
+      "local_blob_sha": "dc8c3f1ff112af6090dc656a95fabc243b7b2e84",
+      "sha256": "76082571f2ada4508b1d5ab1267e58c888a5cbc964663221e05830d413d52b14",
+      "bytes": 1843
+    },
+    {
+      "path": "regex.js",
+      "upstream_blob_sha": "6b30d7e5649a887c1bf5f63a99e29bbde10f385b",
+      "local_blob_sha": "6b30d7e5649a887c1bf5f63a99e29bbde10f385b",
+      "sha256": "3bcbb3836a4e76f0f343c34d223ddd9eac83cc73a4e2c7a1118ef0829bc9129b",
+      "bytes": 8321
+    },
+    {
+      "path": "LICENSE",
+      "upstream_blob_sha": "7349890cd201f5053c2933dba8fb1b8ad376db41",
+      "local_blob_sha": "7349890cd201f5053c2933dba8fb1b8ad376db41",
+      "sha256": "542aefa99456832996da0cc63b14d8b89f04a30ba403e241dbe3e5aaf49fa372",
+      "bytes": 750
+    }
+  ],
+  "local_package_json": "Locally generated private type=module declaration; not the upstream package manifest."
+}

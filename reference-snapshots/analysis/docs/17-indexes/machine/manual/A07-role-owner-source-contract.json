@@ -1,0 +1,178 @@
+{
+  "batch": "A07-R02",
+  "source_sha": "b405dd9107583929ea280e091a945f0ced4ccba8",
+  "source_evidence": [
+    {
+      "id": "guard-and-role-registration",
+      "result": "PASS_SOURCE_EVIDENCE",
+      "path": "project/project/routes/admin.php",
+      "matching_lines": [
+        102,
+        127,
+        129,
+        133
+      ]
+    },
+    {
+      "id": "auth-middleware-binding",
+      "result": "PASS_SOURCE_EVIDENCE",
+      "path": "project/project/app/Http/Kernel.php",
+      "matching_lines": [
+        64
+      ]
+    },
+    {
+      "id": "app-auth-inherits-framework",
+      "result": "PASS_SOURCE_EVIDENCE",
+      "path": "project/project/app/Http/Middleware/Authenticate.php",
+      "matching_lines": [
+        5,
+        8
+      ]
+    },
+    {
+      "id": "successful-guard-becomes-default",
+      "result": "PASS_SOURCE_EVIDENCE",
+      "path": "project/project/vendor/laravel/framework/src/Illuminate/Auth/Middleware/Authenticate.php",
+      "matching_lines": [
+        76,
+        77
+      ]
+    },
+    {
+      "id": "admin-provider-model",
+      "result": "PASS_SOURCE_EVIDENCE",
+      "path": "project/project/config/auth.php",
+      "matching_lines": [
+        45,
+        74,
+        110
+      ]
+    },
+    {
+      "id": "admin-model",
+      "result": "PASS_SOURCE_EVIDENCE",
+      "path": "project/project/app/Models/Admin.php",
+      "matching_lines": [
+        6,
+        13
+      ]
+    },
+    {
+      "id": "eloquent-table-convention",
+      "result": "PASS_SOURCE_EVIDENCE",
+      "path": "project/project/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php",
+      "matching_lines": [
+        1861
+      ]
+    },
+    {
+      "id": "authenticatable-model-chain",
+      "result": "PASS_SOURCE_EVIDENCE",
+      "path": "project/project/vendor/laravel/framework/src/Illuminate/Foundation/Auth/User.php",
+      "matching_lines": [
+        14
+      ]
+    },
+    {
+      "id": "role-writer-owner",
+      "result": "PASS_SOURCE_EVIDENCE",
+      "path": "project/project/app/Http/Controllers/Admin/RolePermissionController.php",
+      "matching_lines": [
+        251,
+        263
+      ]
+    },
+    {
+      "id": "cleanup-reuses-owner-column",
+      "result": "PASS_SOURCE_EVIDENCE",
+      "path": "project/project/app/Jobs/UserAllRecordDeleteJob.php",
+      "matching_lines": [
+        43
+      ]
+    },
+    {
+      "id": "existing-account-cleanup-contract",
+      "result": "PASS_SOURCE_EVIDENCE",
+      "path": "project/project/app/Http/Controllers/Admin/UsersController.php",
+      "matching_lines": [
+        227,
+        228,
+        527,
+        528
+      ]
+    }
+  ],
+  "source_evidence_counts": {
+    "pass": 11,
+    "unresolved": 0
+  },
+  "owner_contract": {
+    "actor_table_by_guard_and_orm_source": "admins",
+    "foreign_key_table_in_dump": "users",
+    "foreign_key": {
+      "kind": "FOREIGN",
+      "name": "roles_ibfk_1",
+      "columns": [
+        "user_id"
+      ],
+      "line": 2533,
+      "references_table": "users",
+      "references_columns": [
+        "id"
+      ]
+    },
+    "result": "FAIL_SOURCE_CONTRACT"
+  },
+  "migration_literal_scan": {
+    "php_files": 60,
+    "pattern": "quoted roles table literal",
+    "hits": [],
+    "not_a_dynamic_migration_absence_proof": true
+  },
+  "files": {
+    "project/project/routes/admin.php": {
+      "blob_sha": "c2a3232ff80099513dab88d51387acd39b52b6fa"
+    },
+    "project/project/app/Http/Kernel.php": {
+      "blob_sha": "96483953831dc7e616e97a5679f7aeea5eeba548"
+    },
+    "project/project/app/Http/Middleware/Authenticate.php": {
+      "blob_sha": "cf8b0cbd4f7989a5396f87f954db994408bd12d9"
+    },
+    "project/project/vendor/laravel/framework/src/Illuminate/Auth/Middleware/Authenticate.php": {
+      "blob_sha": "b1b4cf90abc20e99c9fdca0aa47c85c2f9de8718"
+    },
+    "project/project/config/auth.php": {
+      "blob_sha": "7b5347e4b11dad3e2292c432a90e122f3ebdbd2e"
+    },
+    "project/project/app/Models/Admin.php": {
+      "blob_sha": "894457528046168353c9bcc9ad872eb2a630bc0c"
+    },
+    "project/project/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php": {
+      "blob_sha": "8444d8251324819b19828526d504550b5347443f"
+    },
+    "project/project/vendor/laravel/framework/src/Illuminate/Foundation/Auth/User.php": {
+      "blob_sha": "be1dff542b13c70cabf71c63c55cdeedb04f1fea"
+    },
+    "project/project/app/Http/Controllers/Admin/RolePermissionController.php": {
+      "blob_sha": "a6e45427e5f49618085f0eb3d36fcea5dabcfcb6"
+    },
+    "project/project/app/Jobs/UserAllRecordDeleteJob.php": {
+      "blob_sha": "4a0c051c43978d7c053da7ca17611f95949410c2"
+    },
+    "project/project/app/Http/Controllers/Admin/UsersController.php": {
+      "blob_sha": "af04e877b2220245f6a32adee509ad6f9208a38c"
+    },
+    "project/SQL/install.sql": {
+      "blob_sha": "66eb43f2eda641e36f9a7a4b6b65b3f000779294"
+    }
+  },
+  "limits": [
+    "No PHP/DB/queue/HTTP execution or account deletion. Source contract mismatch is not a live incident.",
+    "Inference assumes the pinned guards/providers and middleware are used without runtime overrides.",
+    "Foreign-key enforcement, installed schema and migration path require an isolated SQL engine check.",
+    "Cleanup receives a User model in existing callers; Q04/A07-S20 remains independent and unresolved.",
+    "No claim that cleanup currently deletes roles or that a real role creation failed."
+  ]
+}
